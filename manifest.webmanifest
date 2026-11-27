@@ -1,0 +1,25 @@
+{
+  "name": "Chiến Dịch Bóng Ma — Game Chiến Thuật 2D",
+  "short_name": "Bóng Ma",
+  "description": "Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống — 20 chiến dịch, Chế độ Phòng Thủ 9 người, UAV & Pháo binh.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090d0b",
+  "theme_color": "#090d0b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
