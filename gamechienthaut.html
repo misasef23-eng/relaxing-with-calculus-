@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Chiến Dịch Bóng Ma - Game Chiến Thuật 2D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+            background-color: #090d0b;
+            font-family: 'Inter', sans-serif;
+            color: #e5e7eb;
+            touch-action: none;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        #game-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #070a08;
+        }
+        #gameCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        /* Dark tactical glass HUD */
+        .hud-panel {
+            background: rgba(13, 18, 16, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(110, 155, 130, 0.28);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        }
+        .hud-btn {
+            background: linear-gradient(180deg, rgba(34, 44, 39, 0.96) 0%, rgba(20, 27, 24, 0.96) 100%);
+            border: 1px solid rgba(134, 175, 152, 0.28);
+            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+            touch-action: manipulation;
+        }
+        .hud-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, rgba(46, 61, 53, 0.96) 0%, rgba(28, 38, 33, 0.96) 100%);
+            border-color: rgba(167, 243, 208, 0.55);
+        }
+        .hud-btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .hud-btn.active-amber {
+            background: linear-gradient(180deg, rgba(217, 119, 6, 0.4) 0%, rgba(146, 64, 14, 0.55) 100%);
+            border-color: #f59e0b;
+            color: #fef3c7;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+        }
+        .hud-btn.active-emerald {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.35) 0%, rgba(5, 150, 105, 0.5) 100%);
+            border-color: #34d399;
+            color: #ecfdf5;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+        }
+        .hud-btn.active-blue {
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.42) 0%, rgba(29, 78, 216, 0.52) 100%);
+            border-color: #60a5fa;
+            color: #eff6ff;
+        }
+        .hud-btn.active-red {
+            background: linear-gradient(180deg, rgba(220, 38, 38, 0.42) 0%, rgba(153, 27, 27, 0.52) 100%);
+            border-color: #f87171;
+            color: #fef2f2;
+        }
+        .hud-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+        .unit-card {
+            background: linear-gradient(180deg, rgba(23, 30, 27, 0.94) 0%, rgba(13, 18, 16, 0.97) 100%);
+            border: 1.5px solid rgba(110, 155, 130, 0.26);
+            transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            touch-action: manipulation;
+        }
+        .unit-card.selected {
+            border-color: #fbbf24;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.35), inset 0 0 10px rgba(251, 191, 36, 0.12);
+            transform: translateY(-2px);
+        }
+        .unit-card.dead {
+            opacity: 0.42;
+            filter: grayscale(100%);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+        /* Big thumb-friendly Pause/Play button */
+        .play-fab {
+            transition: transform 0.14s ease, box-shadow 0.18s ease;
+            touch-action: manipulation;
+        }
+        .play-fab:active {
+            transform: scale(0.94);
+        }
+        @keyframes pulseAmber {
+            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.45); }
+            50% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.15); }
+        }
+        .fab-planning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #111827;
+            border: 2px solid #fde68a;
+            animation: pulseAmber 2s infinite;
+        }
+        .fab-executing {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #052e16;
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+        }
+        /* Toast notification */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-msg {
+            animation: toastIn 0.2s ease-out;
+        }
+        /* Custom scrollbar for dossier */
+        .dossier-scroll {
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dossier-scroll::-webkit-scrollbar { width: 6px; }
+        .dossier-scroll::-webkit-scrollbar-track { background: #0d1210; }
+        .dossier-scroll::-webkit-scrollbar-thumb { background: #334a3e; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div id="game-wrapper">
+        <!-- Main Fullscreen Tactical Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- ==================== IN-GAME HUD ==================== -->
+        <div id="game-hud" class="hidden pointer-events-none fixed inset-0 z-20">
+
+            <!-- TOP-LEFT: COLLAPSIBLE OBJECTIVES PANEL -->
+            <div class="fixed top-2.5 left-2.5 z-30 flex flex-col items-start gap-1.5 pointer-events-auto max-w-[260px] sm:max-w-[290px]">
+                <button id="btn-toggle-obj" class="hud-panel rounded-xl px-2.5 py-1.5 flex items-center gap-2 text-xs font-bold text-amber-300 hover:border-amber-400/60">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="obj-summary-text" class="uppercase tracking-wide">Mục Tiêu (0/3)</span>
+                    <span id="hud-timer" class="font-mono-tech text-[11px] text-emerald-300 pl-1 border-l border-emerald-800/70">00:00</span>
+                    <span id="obj-chevron" class="text-[10px] text-gray-400">▲</span>
+                </button>
+
+                <div id="obj-panel-body" class="hud-panel rounded-xl p-2.5 w-full text-xs">
+                    <div id="hud-mission-title" class="text-[10px] font-mono-tech uppercase tracking-wider text-emerald-400 mb-1.5 truncate">
+                        MÀN 1 // CHIẾN DỊCH RỪNG SÂU
+                    </div>
+                    <ul id="obj-list" class="space-y-1.5 text-[11px] leading-snug"></ul>
+                    <div class="mt-2 pt-1.5 border-t border-emerald-900/60 flex justify-between text-[10px] text-gray-400 font-mono-tech">
+                        <span>Địch: <strong id="hud-enemies" class="text-red-400">0</strong></span>
+                        <span>Cam: <strong id="hud-cams" class="text-sky-400">0</strong></span>
+                        <span>Báo động: <strong id="hud-alarms" class="text-amber-300">0</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOP-CENTER: MODE INDICATOR & QUICK ACTIONS -->
+            <div class="fixed top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+                <div class="hud-panel pointer-events-auto rounded-xl px-2.5 py-1 flex items-center gap-1.5 sm:gap-2">
+                    <span id="mode-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="mode-label" class="text-[11px] sm:text-xs font-extrabold tracking-wider text-amber-300 uppercase whitespace-nowrap">
+                        LÊN KẾ HOẠCH
+                    </span>
+                    <div class="w-px h-4 bg-emerald-800/70 mx-0.5"></div>
+                    <button id="btn-speed" class="hud-btn px-2 py-1 rounded-lg text-[11px] font-mono-tech font-bold text-emerald-200" title="Tốc độ">1x</button>
+                    <button id="btn-sound" class="hud-btn px-2 py-1 rounded-lg text-xs text-emerald-300" title="Âm thanh">🔊</button>
+                    <button id="btn-restart" class="hud-btn px-2 py-1 rounded-lg text-xs text-gray-200" title="Chơi lại màn này">↻</button>
+                    <button id="btn-campaign-menu" class="hud-btn px-2 py-1 rounded-lg text-[11px] font-bold text-amber-300" title="Danh sách Chiến dịch">☰</button>
+                </div>
+                <!-- Tactical Toast Stack -->
+                <div id="toast-container" class="flex flex-col items-center gap-1 max-w-[90vw]"></div>
+            </div>
+
+            <!-- TOP-RIGHT: COLLAPSIBLE MINIMAP + ZOOM CONTROLS -->
+            <div class="fixed top-2.5 right-2.5 z-30 flex flex-col items-end gap-1.5 pointer-events-auto">
+                <div class="flex items-center gap-1.5">
+                    <!-- Zoom controls (+, -, Reset) -->
+                    <div class="hud-panel rounded-xl p-1 flex items-center gap-1">
+                        <button id="btn-zoom-out" class="hud-btn w-7 h-7 rounded-lg text-sm font-bold text-gray-200 flex items-center justify-center" title="Thu nhỏ">−</button>
+                        <button id="btn-zoom-reset" class="hud-btn px-2 h-7 rounded-lg text-[10px] font-mono-tech font-bold text-emerald-300 flex items-center justify-center" title="Vừa khung hình">⟲</button>
+                        <button id="btn-zoom-in" class="hud-btn w-7 h-7 rounded-lg text-sm font-bold text-gray-200 flex items-center justify-center" title="Phóng to">+</button>
+                    </div>
+                    <button id="btn-toggle-map" class="hud-panel rounded-xl px-2.5 h-9 flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:border-emerald-400/60" title="Ẩn/Hiện Radar">
+                        <span>🗺</span>
+                        <span class="hidden sm:inline">RADAR</span>
+                    </button>
+                </div>
+
+                <div id="minimap-box" class="hud-panel rounded-xl p-1.5 w-36 h-24 sm:w-44 sm:h-28 relative overflow-hidden">
+                    <canvas id="minimapCanvas" width="210" height="135" class="w-full h-full block rounded-lg"></canvas>
+                    <span class="absolute top-2 left-2.5 text-[8px] font-mono-tech text-emerald-300/80 pointer-events-none">TACTICAL RADAR</span>
+                </div>
+            </div>
+
+            <!-- BOTTOM-LEFT / CENTER: CONTEXTUAL SKILL BAR + 4 SQUAD CARDS -->
+            <div class="fixed bottom-2.5 left-2.5 z-30 flex flex-col items-start gap-1.5 pointer-events-auto max-w-[calc(100vw-116px)] sm:max-w-[calc(100vw-160px)]">
+                <!-- Contextual Action Bar for Selected Operator -->
+                <div id="context-skill-bar" class="hud-panel rounded-xl px-2 py-1.5 flex items-center flex-wrap gap-1.5">
+                    <span id="ctx-unit-badge" class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">VIPER</span>
+                    <button id="btn-stance-stealth" class="hud-btn active-blue rounded-lg px-2 py-1 text-[11px] font-semibold flex items-center gap-1" title="Phím Q">
+                        <span>👁</span><span class="hidden sm:inline">Ẩn nấp</span>
+                    </button>
+                    <button id="btn-stance-fire" class="hud-btn rounded-lg px-2 py-1 text-[11px] font-semibold flex items-center gap-1" title="Phím E">
+                        <span>🎯</span><span class="hidden sm:inline">Khai hỏa</span>
+                    </button>
+                    <button id="btn-skill" class="hud-btn rounded-lg px-2.5 py-1 text-[11px] font-bold text-amber-200 border-amber-500/40 flex items-center gap-1.5" title="Phím F">
+                        <span id="btn-skill-label">⚡ Mồi Nhử</span>
+                        <span id="btn-skill-cd" class="font-mono-tech text-[10px] text-amber-400">OK</span>
+                    </button>
+                    <button id="btn-clear-path" class="hud-btn rounded-lg px-2 py-1 text-[11px] font-semibold text-gray-300 flex items-center gap-1" title="Phím C: Xóa lộ trình">
+                        <span>✕</span><span class="hidden md:inline">Xóa đường</span>
+                    </button>
+                </div>
+
+                <!-- 4 Compact Squad Cards -->
+                <div id="squad-cards" class="flex items-end gap-1.5 overflow-x-auto max-w-full pb-0.5"></div>
+            </div>
+
+            <!-- BOTTOM-RIGHT: BIG THUMB-FRIENDLY PAUSE / EXECUTE FAB -->
+            <div class="fixed bottom-2.5 right-2.5 z-30 pointer-events-auto flex flex-col items-end gap-1">
+                <button id="btn-fab-play" class="play-fab fab-planning rounded-2xl w-20 h-20 sm:w-24 sm:h-20 flex flex-col items-center justify-center shadow-2xl">
+                    <span id="fab-icon" class="text-2xl leading-none font-black">▶</span>
+                    <span id="fab-text" class="text-[10px] sm:text-[11px] font-black uppercase tracking-wider mt-1">THỰC THI</span>
+                    <span class="hidden sm:inline text-[9px] font-mono-tech opacity-75">[SPACE]</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== CAMPAIGN DOSSIER (MISSION SELECT) ==================== -->
+        <div id="modal-dossier" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5">
+            <div class="hud-panel rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col border-emerald-600/40 overflow-hidden">
+                <!-- Header -->
+                <div class="px-5 py-4 border-b border-emerald-900/70 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-emerald-950/60 to-transparent">
+                    <div>
+                        <div class="text-[10px] sm:text-xs font-mono-tech text-amber-400 tracking-[0.2em] uppercase">
+                            HỒ SƠ TÁC CHIẾN TỐI MẬT // TOP SECRET DOSSIER
+                        </div>
+                        <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight mt-0.5">
+                            CHIẾN DỊCH BÓNG MA
+                        </h1>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-show-controls" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300">
+                            📖 Hướng dẫn điều khiển
+                        </button>
+                        <button id="btn-close-dossier" class="hidden hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-200">
+                            ✕ Quay lại màn đang chơi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Quick Banner (collapsible) -->
+                <div id="controls-guide-box" class="hidden px-5 py-3 bg-black/50 border-b border-emerald-900/60 text-xs text-gray-300">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-amber-300 mb-1">📱 Trên Điện Thoại (Cảm Ứng)</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>Chạm đặc nhiệm &amp; kéo:</b> Vẽ trực tiếp lộ trình mượt mà.</li>
+                                <li>• <b>Chạm bản đồ:</b> Thêm từng điểm đến (Waypoint).</li>
+                                <li>• <b>2 ngón tay:</b> Chụm để Zoom, kéo 2 ngón (hoặc kéo vùng trống) để lia bản đồ.</li>
+                                <li>• Nút <b>THỰC THI / TẠM DỪNG</b> lớn ở góc dưới phải.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-sky-300 mb-1">💻 Trên Máy Tính (Chuột &amp; Phím)</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>Phím 1-4:</b> Chọn đặc nhiệm. <b>SPACE:</b> Lên kế hoạch / Thực thi.</li>
+                                <li>• <b>Kéo chuột trái từ đặc nhiệm</b> hoặc click để vẽ đường.</li>
+                                <li>• <b>Cuộn chuột:</b> Zoom. <b>Kéo chuột phải / vùng trống:</b> Lia bản đồ.</li>
+                                <li>• <b>Q / E:</b> Ẩn nấp / Khai hỏa. <b>F:</b> Kỹ năng. <b>C:</b> Xóa đường.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-emerald-300 mb-1">🎯 4 Đặc Nhiệm Chuyên Biệt</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>1. Viper (Chỉ huy):</b> Ném Mồi Nhử dụ địch quay đầu, hạ gục lén.</li>
+                                <li>• <b>2. Ghost (Bắn tỉa):</b> Bắn tỉa giảm thanh tầm cực xa.</li>
+                                <li>• <b>3. Hammer (Công binh):</b> Đặt C4 phá tường/mục tiêu, cắt cầu dao tắt camera.</li>
+                                <li>• <b>4. Doc (Quân y/Kỹ thuật):</b> Hồi máu, giải cứu &amp; Hack siêu nhanh.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Campaign Cards Grid -->
+                <div class="p-4 sm:p-5 overflow-y-auto dossier-scroll flex-1">
+                    <div class="text-xs text-gray-400 mb-3 flex items-center justify-between">
+                        <span>Chọn bất kỳ chiến dịch nào bên dưới để triển khai đội đặc nhiệm ngay lập tức:</span>
+                        <span class="hidden sm:inline font-mono-tech text-emerald-400">5/5 CHIẾN DỊCH MỞ KHÓA</span>
+                    </div>
+                    <div id="mission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <!-- Dynamically rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== POST-MISSION DEBRIEF MODAL ==================== -->
+        <div id="modal-end" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+            <div class="hud-panel rounded-2xl max-w-md w-full p-5 sm:p-6 text-center border-amber-500/50">
+                <div id="end-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-mono-tech font-bold uppercase tracking-widest mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    NHIỆM VỤ HOÀN THÀNH
+                </div>
+                <h2 id="end-title" class="text-2xl font-black text-white mb-1">CHIẾN THẮNG!</h2>
+                <p id="end-subtitle" class="text-xs text-gray-300 mb-4"></p>
+
+                <div id="end-style-box" class="my-3 py-3 px-4 rounded-xl bg-black/50 border border-emerald-900/70">
+                    <div class="text-[10px] uppercase tracking-widest text-gray-400">Xếp Hạng Phong Cách</div>
+                    <div id="end-style-rank" class="text-2xl sm:text-3xl font-black text-amber-400 tracking-wide mt-1">BÓNG MA</div>
+                    <div id="end-style-desc" class="text-[11px] text-emerald-300/90 mt-0.5">Hoàn hảo! Không báo động, không thương vong.</div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs mb-5">
+                    <div class="bg-black/45 p-2.5 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Thời gian</div>
+                        <div id="stat-time" class="font-mono-tech font-bold text-white mt-0.5">00:00</div>
+                    </div>
+                    <div class="bg-black/45 p-2.5 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Thương vong</div>
+                        <div id="stat-casualties" class="font-mono-tech font-bold text-emerald-400 mt-0.5">0/4</div>
+                    </div>
+                    <div class="bg-black/45 p-2.5 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Báo động</div>
+                        <div id="stat-alarms" class="font-mono-tech font-bold text-amber-400 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <button id="btn-next-mission" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-black text-xs sm:text-sm tracking-wide transition">
+                        CHIẾN DỊCH TIẾP THEO ➔
+                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-replay-mission" class="hud-btn py-2 rounded-xl text-xs font-bold text-emerald-300">
+                            ↻ Chơi lại
+                        </button>
+                        <button id="btn-end-dossier" class="hud-btn py-2 rounded-xl text-xs font-bold text-gray-200">
+                            ☰ Danh sách màn
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /**
+     * ============================================================================
+     * CHIẾN DỊCH BÓNG MA - TOP-DOWN TACTICAL STEALTH & STRATEGY (5 CAMPAIGNS)
+     * Single-file HTML5 Canvas + Touch/Mouse Drag-to-Draw + Pinch-to-Zoom & Pan
+     * Raycasted Enemy & Camera Vision Cones + Procedural Web Audio SFX
+     * ============================================================================
+     */
+    (() => {
+        'use strict';
+
+        const WORLD_W = 1400;
+        const WORLD_H = 900;
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const miniCanvas = document.getElementById('minimapCanvas');
+        const miniCtx = miniCanvas.getContext('2d');
+
+        // Pre-rendered static terrain layer per mission for silky 60fps
+        const terrainCanvas = document.createElement('canvas');
+        terrainCanvas.width = WORLD_W;
+        terrainCanvas.height = WORLD_H;
+        const tCtx = terrainCanvas.getContext('2d');
+
+        // Viewport camera state (Zoom & Pan)
+        const camera = {
+            x: WORLD_W / 2,
+            y: WORLD_H / 2,
+            zoom: 1,
+            minZoom: 0.55,
+            maxZoom: 2.6
+        };
+
+        // --- PROCEDURAL WEB AUDIO ENGINE ---
+        class SoundEngine {
+            constructor() { this.enabled = true; this.ctx = null; }
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            }
+            playTone(f1, f2, dur, type = 'sine', vol = 0.1) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(f1, t);
+                osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+                g.gain.setValueAtTime(vol, t);
+                g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+                osc.connect(g); g.connect(this.ctx.destination);
+                osc.start(t); osc.stop(t + dur);
+            }
+            playNoise(dur, freq = 1000, vol = 0.14) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const len = Math.floor(this.ctx.sampleRate * dur);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const data = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+                const src = this.ctx.createBufferSource(); src.buffer = buf;
+                const flt = this.ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = freq;
+                const g = this.ctx.createGain();
+                g.gain.setValueAtTime(vol, this.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+                src.connect(flt); flt.connect(g); g.connect(this.ctx.destination);
+                src.start();
+            }
+            click() { this.playTone(860, 600, 0.04, 'triangle', 0.06); }
+            waypoint() { this.playTone(660, 920, 0.045, 'sine', 0.05); }
+            silencedShot() { this.playTone(300, 85, 0.075, 'triangle', 0.1); this.playNoise(0.055, 1700, 0.09); }
+            sniperShot() { this.playTone(460, 70, 0.13, 'sawtooth', 0.13); this.playNoise(0.1, 2200, 0.14); }
+            enemyShot() { this.playTone(210, 55, 0.11, 'square', 0.1); this.playNoise(0.11, 1400, 0.16); }
+            stealthKill() { this.playNoise(0.08, 880, 0.13); this.playTone(170, 65, 0.09, 'sine', 0.09); }
+            decoy() { this.playTone(520, 260, 0.08, 'sine', 0.09); setTimeout(() => this.playTone(420, 220, 0.06, 'sine', 0.06), 65); }
+            c4Beep() { this.playTone(1380, 1380, 0.07, 'square', 0.07); }
+            powerDown() { this.playTone(540, 65, 0.45, 'sawtooth', 0.12); }
+            hackDone() { this.playTone(680, 1020, 0.12, 'triangle', 0.09); setTimeout(() => this.playTone(900, 1320, 0.16, 'triangle', 0.09), 90); }
+            explosion() { this.playTone(105, 22, 0.72, 'sawtooth', 0.26); this.playNoise(0.8, 620, 0.32); }
+            heal() { this.playTone(520, 780, 0.16, 'sine', 0.09); setTimeout(() => this.playTone(780, 1040, 0.2, 'sine', 0.09), 110); }
+            alarm() { this.playTone(760, 560, 0.15, 'sawtooth', 0.09); }
+            victory() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, f * 1.02, 0.24, 'triangle', 0.11), i * 115)); }
+        }
+        const sfx = new SoundEngine();
+
+        // --- MATH & GEOMETRY HELPERS ---
+        const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const normAngle = (a) => {
+            while (a > Math.PI) a -= Math.PI * 2;
+            while (a < -Math.PI) a += Math.PI * 2;
+            return a;
+        };
+
+        function segIntersect(x1, y1, x2, y2, x3, y3, x4, y4) {
+            const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+            if (Math.abs(denom) < 1e-6) return null;
+            const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
+            const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom;
+            if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
+                return { x: x1 + t * (x2 - x1), y: y1 + t * (y2 - y1), t };
+            }
+            return null;
+        }
+
+        function pointToSegDist(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return dist(px, py, x1, y1);
+            const t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+            return dist(px, py, x1 + t * dx, y1 + t * dy);
+        }
+
+        function drawRoundRect(c, x, y, w, h, r) {
+            c.beginPath();
+            c.moveTo(x + r, y);
+            c.arcTo(x + w, y, x + w, y + h, r);
+            c.arcTo(x + w, y + h, x, y + h, r);
+            c.arcTo(x, y + h, x, y, r);
+            c.arcTo(x, y, x + w, y, r);
+            c.closePath();
+        }
+
+        // --- OPERATOR SVG PORTRAITS ---
+        const UNIT_SVGS = {
+            leader: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#1a241e"/><circle cx="32" cy="30" r="14" fill="#d9a077"/><path d="M16 58 C16 44 48 44 48 58 Z" fill="#364935"/><path d="M17 26 C17 13 47 13 47 26 L45 22 L19 22 Z" fill="#273527"/><rect x="20" y="21" width="24" height="4" rx="1" fill="#4f6b4e"/><circle cx="27" cy="30" r="2" fill="#111"/><circle cx="37" cy="30" r="2" fill="#111"/><path d="M27 37 Q32 40 37 37" stroke="#5c3a21" stroke-width="2" fill="none"/><path d="M44 33 L48 37 L41 39" stroke="#f59e0b" stroke-width="2" fill="none"/></svg>`,
+            sniper: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#142026"/><circle cx="32" cy="30" r="14" fill="#e0b088"/><path d="M16 58 C16 44 48 44 48 58 Z" fill="#27393b"/><path d="M16 25 Q32 8 48 25 L49 32 L44 26 L20 26 L15 32 Z" fill="#3a4f40"/><rect x="22" y="26" width="9" height="6" rx="2" fill="#38bdf8" opacity="0.9"/><rect x="33" y="26" width="9" height="6" rx="2" fill="#38bdf8" opacity="0.9"/><line x1="31" y1="29" x2="33" y2="29" stroke="#111" stroke-width="2"/><path d="M26 37 L38 37" stroke="#5c3a21" stroke-width="2"/></svg>`,
+            demo: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#241b16"/><circle cx="32" cy="31" r="14" fill="#8d5a3b"/><path d="M14 58 C14 43 50 43 50 58 Z" fill="#4d3d2f"/><path d="M15 28 C15 11 49 11 49 28 Z" fill="#3b4434"/><rect x="19" y="19" width="26" height="6" rx="2" fill="#f97316"/><circle cx="27" cy="31" r="2" fill="#111"/><circle cx="37" cy="31" r="2" fill="#111"/><path d="M28 38 L36 38" stroke="#2d1a0f" stroke-width="2.5"/></svg>`,
+            medic: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#15241d"/><circle cx="32" cy="31" r="14" fill="#e6b898"/><path d="M16 58 C16 44 48 44 48 58 Z" fill="#2c4839"/><path d="M17 26 C17 13 47 13 47 26 Z" fill="#335240"/><rect x="29" y="15" width="6" height="10" fill="#ef4444"/><rect x="27" y="17" width="10" height="6" fill="#ef4444"/><circle cx="27" cy="31" r="2" fill="#111"/><circle cx="37" cy="31" r="2" fill="#111"/><path d="M28 37 Q32 40 36 37" stroke="#7c4732" stroke-width="2" fill="none"/></svg>`
+        };
+
+        // --- HELPER TO BUILD RECTANGULAR WALLS WITH DOORS ---
+        function boxWalls(prefix, x, y, w, h, openings = [], type = 'wall') {
+            // openings: [{ side: 'top'|'bottom'|'left'|'right', start, end, weakId? }]
+            const walls = [];
+            const addSide = (side, x1, y1, x2, y2, isHoriz) => {
+                const ops = openings.filter(o => o.side === side).sort((a, b) => a.start - b.start);
+                let cursor = isHoriz ? x1 : y1;
+                const limit = isHoriz ? x2 : y2;
+                let idx = 0;
+                for (const op of ops) {
+                    if (op.start > cursor) {
+                        walls.push({
+                            id: `${prefix}_${side}_${idx++}`,
+                            x1: isHoriz ? cursor : x1, y1: isHoriz ? y1 : cursor,
+                            x2: isHoriz ? op.start : x2, y2: isHoriz ? y2 : op.start,
+                            type, blocksSight: type !== 'fence' && type !== 'sandbag', blocksMove: true
+                        });
+                    }
+                    if (op.weakId) {
+                        walls.push({
+                            id: op.weakId,
+                            x1: isHoriz ? op.start : x1, y1: isHoriz ? y1 : op.start,
+                            x2: isHoriz ? op.end : x2, y2: isHoriz ? y2 : op.end,
+                            type: 'weak_wall', blocksSight: true, blocksMove: true
+                        });
+                    }
+                    cursor = op.end;
+                }
+                if (cursor < limit) {
+                    walls.push({
+                        id: `${prefix}_${side}_${idx++}`,
+                        x1: isHoriz ? cursor : x1, y1: isHoriz ? y1 : cursor,
+                        x2: isHoriz ? limit : x2, y2: isHoriz ? y2 : limit,
+                        type, blocksSight: type !== 'fence' && type !== 'sandbag', blocksMove: true
+                    });
+                }
+            };
+            addSide('top', x, y, x + w, y, true);
+            addSide('bottom', x, y + h, x + w, y + h, true);
+            addSide('left', x, y, x, y + h, false);
+            addSide('right', x + w, y, x + w, y + h, false);
+            return walls;
+        }
+
+        // =========================================================================
+        // 5 DIVERSE CAMPAIGN MISSIONS (CIA / MI6 / SAS / NAVAL SPEC-OPS)
+        // =========================================================================
+        const MISSIONS = [
+            // ---------------------------------------------------------------------
+            // MÀN 1: CHIẾN DỊCH RỪNG SÂU (Bám sát bản đồ phác thảo gốc)
+            // ---------------------------------------------------------------------
+            {
+                id: 0,
+                code: 'OP-01',
+                name: 'CHIẾN DỊCH RỪNG SÂU',
+                inspiration: 'Cảm hứng: Đặc nhiệm Rừng rậm (Bản đồ gốc)',
+                terrain: 'jungle',
+                terrainLabel: 'Rừng nhiệt đới & Sông',
+                weather: 'none',
+                difficulty: '★★☆☆☆',
+                diffColor: 'text-emerald-400',
+                briefing: 'Vượt sông qua cầu gỗ hoặc khúc sông cạn đá ngầm bí mật. Đột nhập căn cứ rừng sâu, giải cứu con tin về xe bọc thép, đặt C4 phá kho vũ khí và tiêu diệt Trùm khủng bố.',
+                extraction: { x: 655, y: 808, r: 62, label: 'XE BỌC THÉP', type: 'apc' },
+                requireSquadExtract: false,
+                riverPoints: [
+                    { x: 640, y: -30, w: 68 }, { x: 560, y: 70, w: 66 }, { x: 470, y: 155, w: 62 },
+                    { x: 485, y: 260, w: 64 }, { x: 555, y: 365, w: 66 }, { x: 650, y: 450, w: 68 },
+                    { x: 775, y: 520, w: 66 }, { x: 940, y: 575, w: 64 }, { x: 1125, y: 615, w: 68 },
+                    { x: 1295, y: 635, w: 72 }, { x: 1440, y: 645, w: 74 }
+                ],
+                shallowFord: { x: 472, y: 162, r: 58 },
+                bridge: { cx: 645, cy: 448, angle: -0.68, length: 146, width: 58 },
+                hqBuilding: { x: 425, y: 745, w: 140, h: 120 },
+                squadSpawns: [
+                    { x: 595, y: 780 }, { x: 628, y: 752 }, { x: 672, y: 754 }, { x: 708, y: 782 }
+                ],
+                coverZones: [
+                    { x: 110, y: 95, r: 56, style: 'bush' }, { x: 225, y: 78, r: 50, style: 'bush' },
+                    { x: 340, y: 85, r: 46, style: 'bush' }, { x: 95, y: 225, r: 48, style: 'bush' },
+                    { x: 195, y: 315, r: 54, style: 'bush' }, { x: 345, y: 270, r: 52, style: 'bush' },
+                    { x: 255, y: 465, r: 50, style: 'bush' }, { x: 640, y: 185, r: 50, style: 'bush' },
+                    { x: 735, y: 220, r: 46, style: 'bush' }, { x: 685, y: 310, r: 48, style: 'bush' },
+                    { x: 845, y: 455, r: 54, style: 'bush' }, { x: 925, y: 475, r: 44, style: 'bush' },
+                    { x: 992, y: 215, r: 34, style: 'bush' }, { x: 992, y: 275, r: 34, style: 'bush' },
+                    { x: 992, y: 335, r: 34, style: 'bush' }, { x: 1265, y: 555, r: 44, style: 'bush' },
+                    { x: 215, y: 785, r: 56, style: 'bush' }, { x: 980, y: 760, r: 46, style: 'bush' }
+                ],
+                trees: [
+                    { x: 45, y: 40, r: 50 }, { x: 45, y: 155, r: 46 }, { x: 40, y: 340, r: 54 },
+                    { x: 55, y: 475, r: 50 }, { x: 48, y: 585, r: 48 }, { x: 135, y: 565, r: 44 },
+                    { x: 115, y: 845, r: 54 }, { x: 330, y: 855, r: 48 }, { x: 430, y: 35, r: 42 },
+                    { x: 775, y: 40, r: 46 }, { x: 875, y: 38, r: 42 }, { x: 1370, y: 60, r: 44 },
+                    { x: 1365, y: 780, r: 52 }, { x: 1270, y: 850, r: 46 }
+                ],
+                walls: [
+                    // Outer compound fence & sandbags
+                    ...boxWalls('m1_fen', 960, 22, 405, 393, [
+                        { side: 'left', start: 205, end: 355 },
+                        { side: 'bottom', start: 1130, end: 1235 }
+                    ], 'fence'),
+                    // Main building with weak wall on left & main door bottom
+                    ...boxWalls('m1_b', 1055, 52, 260, 293, [
+                        { side: 'left', start: 175, end: 265, weakId: 'weak_m1_1' },
+                        { side: 'bottom', start: 1150, end: 1218 }
+                    ], 'wall'),
+                    // Interior dividers
+                    { id: 'm1_h1', x1: 1055, y1: 165, x2: 1122, y2: 165, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm1_h2', x1: 1180, y1: 165, x2: 1315, y2: 165, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm1_v1', x1: 1205, y1: 52, x2: 1205, y2: 110, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm1_v2', x1: 1205, y1: 165, x2: 1205, y2: 232, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm1_v3', x1: 1205, y1: 288, x2: 1205, y2: 345, type: 'wall', blocksSight: true, blocksMove: true },
+                    // HQ walls
+                    ...boxWalls('m1_hq', 425, 745, 140, 120, [], 'hq')
+                ],
+                hostages: [
+                    { id: 'h1', x: 1264, y: 102, label: 'CON TIN' }
+                ],
+                c4Targets: [
+                    { id: 'c4_armory', x: 1122, y: 278, r: 26, label: 'KHO VŨ KHÍ' }
+                ],
+                intels: [],
+                breakers: [],
+                cameras: [],
+                enemies: [
+                    { x: 245, y: 185, hp: 100, visionRange: 175, fov: 1.05, patrol: [{ x: 245, y: 185 }, { x: 355, y: 195 }], lookAngle: 0.2 },
+                    { x: 565, y: 185, hp: 100, visionRange: 170, fov: 1.0, patrol: [{ x: 565, y: 185 }, { x: 565, y: 295 }], lookAngle: Math.PI },
+                    { x: 520, y: 455, hp: 100, visionRange: 175, fov: 1.05, patrol: [{ x: 515, y: 445 }, { x: 475, y: 510 }], lookAngle: 2.3 },
+                    { x: 745, y: 392, hp: 100, visionRange: 185, fov: 1.05, patrol: [{ x: 745, y: 392 }, { x: 805, y: 375 }], lookAngle: 2.5 },
+                    { x: 845, y: 135, hp: 100, visionRange: 180, fov: 1.05, patrol: [{ x: 830, y: 130 }, { x: 920, y: 215 }], lookAngle: 2.7 },
+                    { x: 1018, y: 245, hp: 100, visionRange: 155, fov: 1.0, patrol: [{ x: 1018, y: 190 }, { x: 1018, y: 325 }], lookAngle: Math.PI },
+                    { x: 1115, y: 442, hp: 110, visionRange: 185, fov: 1.1, patrol: [{ x: 1115, y: 442 }], lookAngle: Math.PI / 2 + 0.35 },
+                    { x: 1245, y: 442, hp: 110, visionRange: 185, fov: 1.1, patrol: [{ x: 1245, y: 442 }], lookAngle: Math.PI / 2 - 0.35 },
+                    { x: 1225, y: 525, hp: 100, visionRange: 170, fov: 1.0, patrol: [{ x: 1120, y: 525 }, { x: 1310, y: 510 }], lookAngle: Math.PI },
+                    { x: 1155, y: 215, hp: 110, visionRange: 165, fov: 1.1, patrol: [{ x: 1155, y: 205 }, { x: 1155, y: 300 }], lookAngle: Math.PI / 2 },
+                    { x: 1255, y: 138, hp: 110, visionRange: 145, fov: 1.1, patrol: [{ x: 1235, y: 138 }, { x: 1285, y: 138 }], lookAngle: Math.PI },
+                    { id: 'boss_1', isBoss: true, name: 'TRÙM KHỦNG BỐ', x: 1265, y: 265, hp: 220, visionRange: 190, fov: 1.2, patrol: [{ x: 1265, y: 225 }, { x: 1265, y: 305 }], lookAngle: Math.PI }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÀN 2: BÓNG ĐÊM ABBOTTABAD (Khu nhà kín ban đêm - cảm hứng CIA)
+            // ---------------------------------------------------------------------
+            {
+                id: 1,
+                code: 'OP-02',
+                name: 'BÓNG ĐÊM ABBOTTABAD',
+                inspiration: 'Cảm hứng: Chiến dịch CIA Neptune Spear',
+                terrain: 'night',
+                terrainLabel: 'Khu phức hợp ban đêm',
+                weather: 'night',
+                difficulty: '★★★☆☆',
+                diffColor: 'text-amber-300',
+                briefing: 'Đêm không trăng. Đột nhập khu phức hợp tường cao có camera an ninh. Cắt cầu dao hoặc đặt C4 phá tường, tiêu diệt Mục tiêu giá trị cao (HVT), hack lấy Ổ cứng tình báo rồi rút cả đội ra bãi đáp trực thăng LZ.',
+                extraction: { x: 150, y: 760, r: 72, label: 'BÃI ĐÁP LZ', type: 'heli' },
+                requireSquadExtract: true,
+                squadSpawns: [
+                    { x: 115, y: 740 }, { x: 165, y: 718 }, { x: 195, y: 765 }, { x: 142, y: 800 }
+                ],
+                coverZones: [
+                    { x: 295, y: 635, r: 44, style: 'darkbush' }, { x: 350, y: 470, r: 46, style: 'darkbush' },
+                    { x: 345, y: 235, r: 46, style: 'darkbush' }, { x: 540, y: 740, r: 44, style: 'darkbush' },
+                    { x: 960, y: 745, r: 46, style: 'darkbush' }, { x: 1245, y: 560, r: 44, style: 'darkbush' },
+                    { x: 525, y: 120, r: 42, style: 'darkbush' }, { x: 1230, y: 140, r: 44, style: 'darkbush' }
+                ],
+                trees: [
+                    { x: 60, y: 80, r: 48 }, { x: 170, y: 70, r: 44 }, { x: 75, y: 310, r: 50 },
+                    { x: 1340, y: 80, r: 50 }, { x: 1345, y: 820, r: 52 }
+                ],
+                walls: [
+                    // High outer perimeter compound wall (x: 410..1200, y: 120..700)
+                    ...boxWalls('m2_out', 410, 120, 790, 580, [
+                        { side: 'left', start: 340, end: 420, weakId: 'weak_m2_west' },
+                        { side: 'bottom', start: 670, end: 760 }, // Main south gate
+                        { side: 'top', start: 820, end: 900, weakId: 'weak_m2_north' }
+                    ], 'wall'),
+                    // Main Compound Villa (x: 560..1110, y: 190..540)
+                    ...boxWalls('m2_villa', 560, 190, 550, 350, [
+                        { side: 'bottom', start: 785, end: 855 },
+                        { side: 'left', start: 320, end: 390 },
+                        { side: 'right', start: 290, end: 360 }
+                    ], 'wall'),
+                    // Interior rooms of Villa
+                    { id: 'm2_iv1', x1: 760, y1: 190, x2: 760, y2: 310, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm2_iv2', x1: 760, y1: 375, x2: 760, y2: 540, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm2_iv3', x1: 940, y1: 190, x2: 940, y2: 280, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm2_iv4', x1: 940, y1: 345, x2: 940, y2: 540, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm2_ih1', x1: 560, y1: 340, x2: 640, y2: 340, type: 'wall', blocksSight: true, blocksMove: true },
+                    { id: 'm2_ih2', x1: 705, y1: 340, x2: 940, y2: 340, type: 'wall', blocksSight: true, blocksMove: true }
+                ],
+                hostages: [],
+                c4Targets: [],
+                intels: [
+                    { id: 'intel_hdd', x: 645, y: 245, r: 24, label: 'Ổ CỨNG TÌNH BÁO' }
+                ],
+                breakers: [
+                    { id: 'brk_m2', x: 446, y: 650, label: 'CẦU DAO ĐIỆN' }
+                ],
+                cameras: [
+                    { id: 'cam_m2_1', x: 760, y: 696, baseAngle: Math.PI / 2, sweepArc: 1.3, sweepSpeed: 0.75, range: 215, fov: 0.65 },
+                    { id: 'cam_m2_2', x: 564, y: 536, baseAngle: 2.3, sweepArc: 1.2, sweepSpeed: 0.85, range: 200, fov: 0.65 },
+                    { id: 'cam_m2_3', x: 1106, y: 194, baseAngle: -0.6, sweepArc: 1.1, sweepSpeed: 0.7, range: 195, fov: 0.65 }
+                ],
+                enemies: [
+                    { x: 520, y: 615, hp: 100, visionRange: 165, fov: 1.0, patrol: [{ x: 470, y: 625 }, { x: 615, y: 625 }], lookAngle: Math.PI },
+                    { x: 870, y: 630, hp: 100, visionRange: 175, fov: 1.05, patrol: [{ x: 780, y: 630 }, { x: 1040, y: 630 }], lookAngle: Math.PI / 2 },
+                    { x: 485, y: 310, hp: 100, visionRange: 165, fov: 1.0, patrol: [{ x: 485, y: 210 }, { x: 485, y: 470 }], lookAngle: Math.PI / 2 },
+                    { x: 1155, y: 410, hp: 100, visionRange: 170, fov: 1.0, patrol: [{ x: 1155, y: 240 }, { x: 1155, y: 560 }], lookAngle: -Math.PI / 2 },
+                    { x: 660, y: 440, hp: 110, visionRange: 155, fov: 1.05, patrol: [{ x: 615, y: 440 }, { x: 715, y: 440 }], lookAngle: 0 },
+                    { x: 850, y: 440, hp: 110, visionRange: 165, fov: 1.1, patrol: [{ x: 820, y: 405 }, { x: 885, y: 485 }], lookAngle: Math.PI / 2 },
+                    { x: 850, y: 265, hp: 110, visionRange: 160, fov: 1.05, patrol: [{ x: 805, y: 255 }, { x: 895, y: 255 }], lookAngle: Math.PI },
+                    { x: 675, y: 275, hp: 110, visionRange: 145, fov: 1.0, patrol: [{ x: 675, y: 275 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_2', isBoss: true, name: 'MỤC TIÊU HVT', x: 1025, y: 280, hp: 230, visionRange: 185, fov: 1.15, patrol: [{ x: 1025, y: 245 }, { x: 1025, y: 380 }], lookAngle: Math.PI }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÀN 3: CHIẾN DỊCH BĂNG GIÁ (Trạm Radar núi tuyết - cảm hứng MI6)
+            // ---------------------------------------------------------------------
+            {
+                id: 2,
+                code: 'OP-03',
+                name: 'CHIẾN DỊCH BĂNG GIÁ',
+                inspiration: 'Cảm hứng: Điệp vụ MI6 Bắc Cực',
+                terrain: 'snow',
+                terrainLabel: 'Trạm Radar núi tuyết',
+                weather: 'snow',
+                difficulty: '★★★☆☆',
+                diffColor: 'text-sky-300',
+                briefing: 'Bão tuyết vùng cực. Trạm tên lửa được bảo vệ bởi hệ thống camera dày đặc. Vô hiệu hóa Trạm phát điện để tắt toàn bộ camera, đặt C4 phá hủy 2 Trạm Radar/Tên lửa rồi rút về điểm sơ tán.',
+                extraction: { x: 135, y: 455, r: 66, label: 'ĐIỂM SƠ TÁN', type: 'evac' },
+                requireSquadExtract: true,
+                squadSpawns: [
+                    { x: 105, y: 425 }, { x: 155, y: 410 }, { x: 155, y: 485 }, { x: 105, y: 495 }
+                ],
+                coverZones: [
+                    { x: 310, y: 285, r: 46, style: 'snowrock' }, { x: 335, y: 605, r: 48, style: 'snowrock' },
+                    { x: 560, y: 185, r: 44, style: 'snowrock' }, { x: 585, y: 715, r: 46, style: 'snowrock' },
+                    { x: 750, y: 455, r: 48, style: 'snowrock' }, { x: 960, y: 445, r: 44, style: 'snowrock' },
+                    { x: 1185, y: 455, r: 44, style: 'snowrock' }
+                ],
+                trees: [
+                    { x: 70, y: 110, r: 48 }, { x: 180, y: 95, r: 44 }, { x: 95, y: 780, r: 52 },
+                    { x: 245, y: 820, r: 46 }, { x: 1330, y: 110, r: 46 }, { x: 1320, y: 790, r: 48 }
+                ],
+                walls: [
+                    // Perimeter security fence (x: 410..1260, y: 95..805)
+                    ...boxWalls('m3_fen', 410, 95, 850, 710, [
+                        { side: 'left', start: 390, end: 510 },
+                        { side: 'top', start: 700, end: 790 },
+                        { side: 'bottom', start: 700, end: 790 }
+                    ], 'fence'),
+                    // Power Station Bunker (Middle-Left inside compound)
+                    ...boxWalls('m3_pwr', 480, 360, 175, 180, [
+                        { side: 'right', start: 415, end: 485 },
+                        { side: 'top', start: 535, end: 600, weakId: 'weak_m3_pwr' }
+                    ], 'wall'),
+                    // North Missile/Radar Silo Complex
+                    ...boxWalls('m3_n', 880, 140, 310, 210, [
+                        { side: 'left', start: 210, end: 280 },
+                        { side: 'bottom', start: 995, end: 1065 }
+                    ], 'wall'),
+                    // South Missile/Radar Silo Complex
+                    ...boxWalls('m3_s', 880, 550, 310, 210, [
+                        { side: 'left', start: 620, end: 690 },
+                        { side: 'top', start: 995, end: 1065 }
+                    ], 'wall')
+                ],
+                hostages: [],
+                c4Targets: [
+                    { id: 'c4_radar_n', x: 1055, y: 245, r: 30, label: 'TRẠM RADAR BẮC' },
+                    { id: 'c4_radar_s', x: 1055, y: 655, r: 30, label: 'BỆ TÊN LỬA NAM' }
+                ],
+                intels: [],
+                breakers: [
+                    { id: 'brk_m3_main', x: 560, y: 450, required: true, label: 'TRẠM PHÁT ĐIỆN' }
+                ],
+                cameras: [
+                    { id: 'cam_m3_1', x: 484, y: 364, baseAngle: -2.4, sweepArc: 1.2, sweepSpeed: 0.75, range: 210, fov: 0.65 },
+                    { id: 'cam_m3_2', x: 882, y: 346, baseAngle: 2.3, sweepArc: 1.3, sweepSpeed: 0.8, range: 220, fov: 0.65 },
+                    { id: 'cam_m3_3', x: 882, y: 554, baseAngle: -2.3, sweepArc: 1.3, sweepSpeed: 0.85, range: 220, fov: 0.65 },
+                    { id: 'cam_m3_4', x: 1185, y: 350, baseAngle: Math.PI / 2, sweepArc: 1.2, sweepSpeed: 0.7, range: 205, fov: 0.65 }
+                ],
+                enemies: [
+                    { x: 445, y: 260, hp: 100, visionRange: 175, fov: 1.0, patrol: [{ x: 445, y: 175 }, { x: 445, y: 340 }], lookAngle: Math.PI },
+                    { x: 445, y: 650, hp: 100, visionRange: 175, fov: 1.0, patrol: [{ x: 445, y: 560 }, { x: 445, y: 735 }], lookAngle: Math.PI },
+                    { x: 700, y: 455, hp: 110, visionRange: 180, fov: 1.05, patrol: [{ x: 690, y: 260 }, { x: 690, y: 650 }], lookAngle: Math.PI },
+                    { x: 815, y: 245, hp: 110, visionRange: 170, fov: 1.0, patrol: [{ x: 815, y: 175 }, { x: 815, y: 320 }], lookAngle: Math.PI },
+                    { x: 815, y: 655, hp: 110, visionRange: 170, fov: 1.0, patrol: [{ x: 815, y: 580 }, { x: 815, y: 730 }], lookAngle: Math.PI },
+                    { x: 960, y: 245, hp: 120, visionRange: 165, fov: 1.05, patrol: [{ x: 935, y: 195 }, { x: 935, y: 300 }], lookAngle: 0 },
+                    { x: 960, y: 655, hp: 120, visionRange: 165, fov: 1.05, patrol: [{ x: 935, y: 600 }, { x: 935, y: 710 }], lookAngle: 0 },
+                    { x: 1135, y: 455, hp: 120, visionRange: 185, fov: 1.1, patrol: [{ x: 1030, y: 455 }, { x: 1215, y: 455 }], lookAngle: Math.PI }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÀN 4: CẢNG ĐEN (Bến cảng container trời mưa - đột kích hải quân)
+            // ---------------------------------------------------------------------
+            {
+                id: 3,
+                code: 'OP-04',
+                name: 'CẢNG ĐEN',
+                inspiration: 'Cảm hứng: Đột kích Hải quân / Tình báo',
+                terrain: 'port',
+                terrainLabel: 'Bến cảng container trời mưa',
+                weather: 'rain',
+                difficulty: '★★★★☆',
+                diffColor: 'text-orange-400',
+                briefing: 'Mưa đêm tầm tã tại cảng hàng lậu. Lợi dụng mê cung container che khuất tầm nhìn, đánh cắp Vali mã hạt nhân, đặt C4 phá hủy Kho hóa chất trên cầu cảng và rút cả đội về xuồng cao tốc.',
+                extraction: { x: 145, y: 785, r: 66, label: 'XUỒNG CAO TỐC', type: 'boat' },
+                requireSquadExtract: true,
+                harborWater: { yMin: 0, yMax: 165, pierX: 930, pierW: 360, pierY: 45, pierH: 135 },
+                squadSpawns: [
+                    { x: 110, y: 760 }, { x: 165, y: 745 }, { x: 190, y: 795 }, { x: 135, y: 825 }
+                ],
+                coverZones: [
+                    { x: 295, y: 725, r: 38, style: 'crates' }, { x: 545, y: 710, r: 38, style: 'crates' },
+                    { x: 465, y: 485, r: 36, style: 'crates' }, { x: 815, y: 550, r: 38, style: 'crates' },
+                    { x: 675, y: 295, r: 36, style: 'crates' }, { x: 1190, y: 485, r: 38, style: 'crates' }
+                ],
+                trees: [],
+                containers: [
+                    { x: 250, y: 540, w: 150, h: 52, color: '#8c2d25' },
+                    { x: 250, y: 340, w: 150, h: 52, color: '#264b6e' },
+                    { x: 470, y: 580, w: 54, h: 140, color: '#2d5a42' },
+                    { x: 560, y: 390, w: 160, h: 54, color: '#9a5b25' },
+                    { x: 430, y: 225, w: 165, h: 52, color: '#37485c' },
+                    { x: 760, y: 630, w: 165, h: 54, color: '#7c2d2d' },
+                    { x: 830, y: 360, w: 54, h: 150, color: '#2b5248' },
+                    { x: 710, y: 215, w: 155, h: 52, color: '#475569' },
+                    { x: 1020, y: 560, w: 160, h: 54, color: '#8f4f20' },
+                    { x: 1030, y: 320, w: 155, h: 54, color: '#234663' }
+                ],
+                walls: [
+                    // Container solid walls (generated identically to containers list)
+                    ...boxWalls('c1', 250, 540, 150, 52, [], 'container'),
+                    ...boxWalls('c2', 250, 340, 150, 52, [], 'container'),
+                    ...boxWalls('c3', 470, 580, 54, 140, [], 'container'),
+                    ...boxWalls('c4', 560, 390, 160, 54, [], 'container'),
+                    ...boxWalls('c5', 430, 225, 165, 52, [], 'container'),
+                    ...boxWalls('c6', 760, 630, 165, 54, [], 'container'),
+                    ...boxWalls('c7', 830, 360, 54, 150, [], 'container'),
+                    ...boxWalls('c8', 710, 215, 155, 52, [], 'container'),
+                    ...boxWalls('c9', 1020, 560, 160, 54, [], 'container'),
+                    ...boxWalls('c10', 1030, 320, 155, 54, [], 'container'),
+                    // Harbor Control Office (bottom-right) holding Nuclear Briefcase
+                    ...boxWalls('m4_off', 1120, 665, 215, 175, [
+                        { side: 'left', start: 720, end: 785 },
+                        { side: 'top', start: 1190, end: 1260, weakId: 'weak_m4_off' }
+                    ], 'wall')
+                ],
+                hostages: [],
+                c4Targets: [
+                    { id: 'c4_chem', x: 1110, y: 112, r: 30, label: 'KHO HÓA CHẤT' }
+                ],
+                intels: [
+                    { id: 'intel_nuke', x: 1245, y: 755, r: 24, label: 'VALI MÃ HẠT NHÂN' }
+                ],
+                breakers: [
+                    { id: 'brk_m4', x: 935, y: 235, label: 'CẦU DAO CẢNG' }
+                ],
+                cameras: [
+                    { id: 'cam_m4_1', x: 1122, y: 668, baseAngle: -2.4, sweepArc: 1.2, sweepSpeed: 0.8, range: 210, fov: 0.65 },
+                    { id: 'cam_m4_2', x: 1030, y: 320, baseAngle: -1.6, sweepArc: 1.3, sweepSpeed: 0.75, range: 215, fov: 0.65 },
+                    { id: 'cam_m4_3', x: 560, y: 444, baseAngle: 1.5, sweepArc: 1.2, sweepSpeed: 0.7, range: 195, fov: 0.65 }
+                ],
+                enemies: [
+                    { x: 350, y: 645, hp: 100, visionRange: 170, fov: 1.0, patrol: [{ x: 250, y: 645 }, { x: 430, y: 645 }], lookAngle: Math.PI },
+                    { x: 335, y: 465, hp: 100, visionRange: 175, fov: 1.0, patrol: [{ x: 220, y: 465 }, { x: 440, y: 465 }], lookAngle: 0 },
+                    { x: 645, y: 520, hp: 110, visionRange: 175, fov: 1.05, patrol: [{ x: 565, y: 520 }, { x: 775, y: 520 }], lookAngle: Math.PI },
+                    { x: 640, y: 320, hp: 110, visionRange: 175, fov: 1.05, patrol: [{ x: 530, y: 320 }, { x: 770, y: 320 }], lookAngle: 0 },
+                    { x: 945, y: 465, hp: 110, visionRange: 180, fov: 1.05, patrol: [{ x: 945, y: 310 }, { x: 945, y: 600 }], lookAngle: Math.PI / 2 },
+                    { x: 1015, y: 120, hp: 120, visionRange: 175, fov: 1.1, patrol: [{ x: 980, y: 115 }, { x: 1055, y: 115 }], lookAngle: Math.PI / 2 },
+                    { x: 1210, y: 120, hp: 120, visionRange: 175, fov: 1.1, patrol: [{ x: 1170, y: 115 }, { x: 1245, y: 115 }], lookAngle: Math.PI / 2 },
+                    { x: 1050, y: 745, hp: 120, visionRange: 175, fov: 1.05, patrol: [{ x: 980, y: 745 }, { x: 1085, y: 745 }], lookAngle: Math.PI },
+                    { x: 1200, y: 750, hp: 130, visionRange: 155, fov: 1.1, patrol: [{ x: 1175, y: 715 }, { x: 1175, y: 795 }], lookAngle: Math.PI }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÀN 5: CHIẾN DỊCH ARGO ZERO (Đại sứ quán đô thị - cảm hứng CIA/SAS)
+            // ---------------------------------------------------------------------
+            {
+                id: 4,
+                code: 'OP-05',
+                name: 'CHIẾN DỊCH ARGO ZERO',
+                inspiration: 'Cảm hứng: Giải cứu Đại sứ quán CIA / SAS',
+                terrain: 'urban',
+                terrainLabel: 'Khuôn viên Đại sứ quán đô thị',
+                weather: 'clear',
+                difficulty: '★★★★★',
+                diffColor: 'text-red-400',
+                briefing: 'Nhiệm vụ tối hậu! Khủng bố chiếm giữ Đại sứ quán hai cánh với an ninh dày đặc. Giải cứu CẢ 2 CON TIN ở hai cánh Đông & Tây, tiêu diệt Chỉ huy khủng bố và hộ tống hai con tin về xe đặc chủng ngoài cổng.',
+                extraction: { x: 700, y: 818, r: 68, label: 'XE ĐẶC CHỦNG', type: 'van' },
+                requireSquadExtract: false,
+                fountain: { x: 700, y: 475, r: 52 },
+                squadSpawns: [
+                    { x: 635, y: 810 }, { x: 675, y: 785 }, { x: 725, y: 785 }, { x: 765, y: 810 }
+                ],
+                coverZones: [
+                    { x: 465, y: 615, r: 42, style: 'hedge' }, { x: 935, y: 615, r: 42, style: 'hedge' },
+                    { x: 465, y: 465, r: 40, style: 'hedge' }, { x: 935, y: 465, r: 40, style: 'hedge' },
+                    { x: 545, y: 345, r: 36, style: 'hedge' }, { x: 855, y: 345, r: 36, style: 'hedge' },
+                    { x: 185, y: 585, r: 42, style: 'hedge' }, { x: 1215, y: 585, r: 42, style: 'hedge' }
+                ],
+                trees: [
+                    { x: 75, y: 740, r: 44 }, { x: 195, y: 760, r: 40 },
+                    { x: 1325, y: 740, r: 44 }, { x: 1205, y: 760, r: 40 }
+                ],
+                walls: [
+                    // Embassy Courtyard Iron Fence
+                    ...boxWalls('m5_fen', 90, 65, 1220, 650, [
+                        { side: 'bottom', start: 625, end: 775 }, // Front main gate
+                        { side: 'bottom', start: 230, end: 310 }, // Side service gate west
+                        { side: 'bottom', start: 1090, end: 1170 } // Side service gate east
+                    ], 'fence'),
+                    // West Wing Building (x: 140..420, y: 125..385)
+                    ...boxWalls('m5_west', 140, 125, 280, 260, [
+                        { side: 'bottom', start: 245, end: 315 },
+                        { side: 'right', start: 220, end: 285 },
+                        { side: 'left', start: 210, end: 285, weakId: 'weak_m5_w' }
+                    ], 'wall'),
+                    { id: 'm5_wd1', x1: 275, y1: 125, x2: 275, y2: 225, type: 'wall', blocksSight: true, blocksMove: true },
+                    // East Wing Building (x: 980..1260, y: 125..385)
+                    ...boxWalls('m5_east', 980, 125, 280, 260, [
+                        { side: 'bottom', start: 1085, end: 1155 },
+                        { side: 'left', start: 220, end: 285 },
+                        { side: 'right', start: 210, end: 285, weakId: 'weak_m5_e' }
+                    ], 'wall'),
+                    { id: 'm5_ed1', x1: 1125, y1: 125, x2: 1125, y2: 225, type: 'wall', blocksSight: true, blocksMove: true },
+                    // Central Hall connecting wings (x: 525..875, y: 110..275)
+                    ...boxWalls('m5_cent', 525, 110, 350, 165, [
+                        { side: 'bottom', start: 665, end: 735 },
+                        { side: 'left', start: 165, end: 225 },
+                        { side: 'right', start: 165, end: 225 }
+                    ], 'wall')
+                ],
+                hostages: [
+                    { id: 'h5_w', x: 195, y: 185, label: 'CON TIN TÂY' },
+                    { id: 'h5_e', x: 1205, y: 185, label: 'CON TIN ĐÔNG' }
+                ],
+                c4Targets: [],
+                intels: [],
+                breakers: [
+                    { id: 'brk_m5', x: 700, y: 310, label: 'TỦ ĐIỆN SÂN TRUNG TÂM' }
+                ],
+                cameras: [
+                    { id: 'cam_m5_1', x: 420, y: 382, baseAngle: 0.75, sweepArc: 1.25, sweepSpeed: 0.8, range: 210, fov: 0.65 },
+                    { id: 'cam_m5_2', x: 980, y: 382, baseAngle: 2.38, sweepArc: 1.25, sweepSpeed: 0.8, range: 210, fov: 0.65 },
+                    { id: 'cam_m5_3', x: 700, y: 278, baseAngle: Math.PI / 2, sweepArc: 1.4, sweepSpeed: 0.75, range: 205, fov: 0.65 }
+                ],
+                enemies: [
+                    { x: 565, y: 635, hp: 110, visionRange: 175, fov: 1.05, patrol: [{ x: 495, y: 655 }, { x: 635, y: 655 }], lookAngle: Math.PI / 2 },
+                    { x: 835, y: 635, hp: 110, visionRange: 175, fov: 1.05, patrol: [{ x: 765, y: 655 }, { x: 905, y: 655 }], lookAngle: Math.PI / 2 },
+                    { x: 300, y: 500, hp: 110, visionRange: 175, fov: 1.0, patrol: [{ x: 220, y: 455 }, { x: 390, y: 535 }], lookAngle: Math.PI / 2 },
+                    { x: 1100, y: 500, hp: 110, visionRange: 175, fov: 1.0, patrol: [{ x: 1010, y: 535 }, { x: 1180, y: 455 }], lookAngle: Math.PI / 2 },
+                    { x: 605, y: 425, hp: 110, visionRange: 165, fov: 1.0, patrol: [{ x: 585, y: 390 }, { x: 585, y: 545 }], lookAngle: Math.PI },
+                    { x: 795, y: 425, hp: 110, visionRange: 165, fov: 1.0, patrol: [{ x: 815, y: 390 }, { x: 815, y: 545 }], lookAngle: 0 },
+                    { x: 345, y: 245, hp: 120, visionRange: 155, fov: 1.05, patrol: [{ x: 335, y: 185 }, { x: 335, y: 325 }], lookAngle: Math.PI },
+                    { x: 1055, y: 245, hp: 120, visionRange: 155, fov: 1.05, patrol: [{ x: 1065, y: 185 }, { x: 1065, y: 325 }], lookAngle: 0 },
+                    { x: 610, y: 195, hp: 120, visionRange: 160, fov: 1.05, patrol: [{ x: 580, y: 195 }, { x: 650, y: 195 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_5', isBoss: true, name: 'CHỈ HUY KHỦNG BỐ', x: 755, y: 185, hp: 260, visionRange: 195, fov: 1.2, patrol: [{ x: 710, y: 165 }, { x: 815, y: 215 }], lookAngle: Math.PI / 2 }
+                ]
+            }
+        ];
+
+        // --- RUNTIME GAME STATE ---
+        let state = null;
+        let currentMissionIdx = 0;
+        let mouseWorld = { x: WORLD_W / 2, y: WORLD_H / 2 };
+        let lastFrameTime = 0;
+        let weatherParticles = [];
+        let objCollapsed = false;
+        let mapCollapsed = false;
+
+        // --- VIEWPORT COORDINATE CONVERSIONS ---
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            clampCamera();
+        }
+
+        function resetCamera() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const fitZoom = Math.min(w / WORLD_W, h / WORLD_H) * 0.96;
+            camera.minZoom = Math.min(0.55, fitZoom * 0.85);
+            camera.zoom = clamp(fitZoom, camera.minZoom, camera.maxZoom);
+            camera.x = WORLD_W / 2;
+            camera.y = WORLD_H / 2;
+            clampCamera();
+        }
+
+        function clampCamera() {
+            const halfW = (window.innerWidth / 2) / camera.zoom;
+            const halfH = (window.innerHeight / 2) / camera.zoom;
+            const padX = 140, padY = 120;
+            if (halfW * 2 >= WORLD_W + padX * 2) {
+                camera.x = WORLD_W / 2;
+            } else {
+                camera.x = clamp(camera.x, halfW - padX, WORLD_W + padX - halfW);
+            }
+            if (halfH * 2 >= WORLD_H + padY * 2) {
+                camera.y = WORLD_H / 2;
+            } else {
+                camera.y = clamp(camera.y, halfH - padY, WORLD_H + padY - halfH);
+            }
+        }
+
+        function screenToWorld(sx, sy) {
+            return {
+                x: (sx - window.innerWidth / 2) / camera.zoom + camera.x,
+                y: (sy - window.innerHeight / 2) / camera.zoom + camera.y
+            };
+        }
+
+        function zoomAt(screenX, screenY, factor) {
+            const before = screenToWorld(screenX, screenY);
+            camera.zoom = clamp(camera.zoom * factor, camera.minZoom, camera.maxZoom);
+            const after = screenToWorld(screenX, screenY);
+            camera.x += (before.x - after.x);
+            camera.y += (before.y - after.y);
+            clampCamera();
+        }
+
+        // --- INITIALIZE MISSION ---
+        function loadMission(idx) {
+            currentMissionIdx = idx;
+            const m = MISSIONS[idx];
+
+            // Deep copy dynamic entities
+            state = {
+                mission: m,
+                paused: true,
+                speed: 1,
+                time: 0,
+                gameOver: false,
+                victory: false,
+                selectedId: 'leader',
+                targetingSkill: false,
+                alarmsCount: 0,
+                shakeTimer: 0,
+                shakeIntensity: 0,
+                walls: m.walls.map(w => ({ ...w })),
+                c4Targets: m.c4Targets.map(t => ({ ...t, destroyed: false })),
+                intels: m.intels.map(it => ({ ...it, hacked: false, progress: 0 })),
+                breakers: m.breakers.map(b => ({ ...b, disabled: false })),
+                cameras: m.cameras.map(c => ({
+                    ...c, angle: c.baseAngle, active: true, suspicion: 0, alertTimer: 0
+                })),
+                hostages: m.hostages.map(h => ({
+                    ...h, rescued: false, extracted: false, rescueProgress: 0, followingId: null, angle: Math.PI / 2
+                })),
+                squad: [
+                    {
+                        id: 'leader', key: '1', name: 'VIPER', role: 'Chỉ huy',
+                        x: m.squadSpawns[0].x, y: m.squadSpawns[0].y, angle: -Math.PI / 2,
+                        hp: 150, maxHp: 150, speed: 95, stealthSpeed: 66,
+                        range: 215, damage: 46, fireRate: 0.55, fireCd: 0,
+                        stance: 'stealth', waypoints: [],
+                        skillName: 'Mồi Nhử', skillCd: 0, skillMaxCd: 9,
+                        color: '#fbbf24', inCover: false, alive: true, actionText: 'Sẵn sàng'
+                    },
+                    {
+                        id: 'sniper', key: '2', name: 'GHOST', role: 'Bắn tỉa',
+                        x: m.squadSpawns[1].x, y: m.squadSpawns[1].y, angle: -Math.PI / 2,
+                        hp: 120, maxHp: 120, speed: 88, stealthSpeed: 62,
+                        range: 500, damage: 130, fireRate: 2.1, fireCd: 0,
+                        stance: 'stealth', waypoints: [],
+                        skillName: 'Bắn Tỉa', skillCd: 0, skillMaxCd: 11,
+                        color: '#38bdf8', inCover: false, alive: true, actionText: 'Sẵn sàng'
+                    },
+                    {
+                        id: 'demo', key: '3', name: 'HAMMER', role: 'Công binh',
+                        x: m.squadSpawns[2].x, y: m.squadSpawns[2].y, angle: -Math.PI / 2,
+                        hp: 165, maxHp: 165, speed: 86, stealthSpeed: 60,
+                        range: 185, damage: 52, fireRate: 0.55, fireCd: 0,
+                        stance: 'stealth', waypoints: [],
+                        skillName: 'C4 / Điện', skillCd: 0, skillMaxCd: 5,
+                        color: '#fb923c', inCover: false, alive: true, actionText: 'Sẵn sàng',
+                        pendingDemoTask: null
+                    },
+                    {
+                        id: 'medic', key: '4', name: 'DOC', role: 'Quân y',
+                        x: m.squadSpawns[3].x, y: m.squadSpawns[3].y, angle: -Math.PI / 2,
+                        hp: 140, maxHp: 140, speed: 114, stealthSpeed: 84,
+                        range: 165, damage: 34, fireRate: 0.55, fireCd: 0,
+                        stance: 'stealth', waypoints: [],
+                        skillName: 'Hồi Máu', skillCd: 0, skillMaxCd: 13,
+                        color: '#34d399', inCover: false, alive: true, actionText: 'Sẵn sàng'
+                    }
+                ],
+                enemies: m.enemies.map((e, i) => ({
+                    id: e.id || `en_${i}`,
+                    isBoss: !!e.isBoss,
+                    name: e.name || '',
+                    x: e.x, y: e.y,
+                    angle: e.lookAngle || 0,
+                    targetAngle: e.lookAngle || 0,
+                    hp: e.hp, maxHp: e.hp,
+                    alive: true,
+                    visionRange: e.visionRange,
+                    fov: e.fov,
+                    patrol: e.patrol,
+                    patrolIdx: 0,
+                    waitTimer: 0,
+                    suspicion: 0,
+                    alertState: 'patrol',
+                    investigatePos: null,
+                    investigateTimer: 0,
+                    fireCd: 0,
+                    speed: e.isBoss ? 68 : 54,
+                    chaseSpeed: e.isBoss ? 86 : 74,
+                    damage: e.isBoss ? 28 : 18
+                })),
+                bullets: [],
+                effects: [],
+                c4s: [],
+                decoys: [],
+                floatingTexts: []
+            };
+
+            initWeather(m.weather);
+            renderMissionTerrain(m);
+            resetCamera();
+            buildSquadCards();
+
+            // Auto-collapse minimap on narrow mobile screens for better view
+            if (window.innerWidth < 680) {
+                mapCollapsed = true;
+                objCollapsed = false;
+                applyHudCollapse();
+            }
+
+            document.getElementById('modal-dossier').classList.add('hidden');
+            document.getElementById('modal-end').classList.add('hidden');
+            document.getElementById('modal-end').classList.remove('flex');
+            document.getElementById('game-hud').classList.remove('hidden');
+            document.getElementById('btn-close-dossier').classList.remove('hidden');
+
+            updateHUD();
+            showToast(`📋 ${m.code}: ${m.name} — Kéo từ đặc nhiệm để vẽ đường, bấm THỰC THI để chạy!`, 'amber');
+        }
+
+        function initWeather(type) {
+            weatherParticles = [];
+            if (type === 'snow') {
+                for (let i = 0; i < 95; i++) {
+                    weatherParticles.push({
+                        x: Math.random() * WORLD_W, y: Math.random() * WORLD_H,
+                        r: 1.5 + Math.random() * 2.2, vx: -18 - Math.random() * 18, vy: 28 + Math.random() * 24, alpha: 0.35 + Math.random() * 0.45
+                    });
+                }
+            } else if (type === 'rain') {
+                for (let i = 0; i < 120; i++) {
+                    weatherParticles.push({
+                        x: Math.random() * WORLD_W, y: Math.random() * WORLD_H,
+                        len: 12 + Math.random() * 10, vx: -95, vy: 340 + Math.random() * 90, alpha: 0.22 + Math.random() * 0.25
+                    });
+                }
+            }
+        }
+
+        // --- TERRAIN COLLISION & LOS HELPERS ---
+        function isPointOnBridge(m, x, y) {
+            if (!m.bridge) return false;
+            const b = m.bridge;
+            const dx = x - b.cx, dy = y - b.cy;
+            const c = Math.cos(-b.angle), s = Math.sin(-b.angle);
+            const lx = dx * c - dy * s, ly = dx * s + dy * c;
+            return Math.abs(lx) <= b.length / 2 + 4 && Math.abs(ly) <= b.width / 2 - 4;
+        }
+
+        function isPointInShallowFord(m, x, y) {
+            return m.shallowFord ? dist(x, y, m.shallowFord.x, m.shallowFord.y) <= m.shallowFord.r : false;
+        }
+
+        function isPointInDeepWater(x, y) {
+            const m = state.mission;
+            if (m.riverPoints) {
+                if (isPointOnBridge(m, x, y) || isPointInShallowFord(m, x, y)) return false;
+                for (let i = 0; i < m.riverPoints.length - 1; i++) {
+                    const p1 = m.riverPoints[i], p2 = m.riverPoints[i + 1];
+                    if (pointToSegDist(x, y, p1.x, p1.y, p2.x, p2.y) < (p1.w + p2.w) * 0.25) return true;
+                }
+            }
+            if (m.harborWater) {
+                const hw = m.harborWater;
+                if (y <= hw.yMax) {
+                    const onPier = x >= hw.pierX && x <= hw.pierX + hw.pierW && y >= hw.pierY && y <= hw.pierY + hw.pierH;
+                    if (!onPier) return true;
+                }
+            }
+            if (m.fountain && dist(x, y, m.fountain.x, m.fountain.y) < m.fountain.r + 4) {
+                return true;
+            }
+            return false;
+        }
+
+        function isPointInCover(x, y) {
+            for (const c of state.mission.coverZones) {
+                if (dist(x, y, c.x, c.y) < c.r - 5) return true;
+            }
+            return false;
+        }
+
+        function hasLineOfSight(x1, y1, x2, y2) {
+            for (const w of state.walls) {
+                if (!w.blocksSight) continue;
+                if (segIntersect(x1, y1, x2, y2, w.x1, w.y1, w.x2, w.y2)) return false;
+            }
+            return true;
+        }
+
+        function canMoveTo(x, y, radius = 11) {
+            if (x < radius || x > WORLD_W - radius || y < radius || y > WORLD_H - radius) return false;
+            if (isPointInDeepWater(x, y)) return false;
+            for (const w of state.walls) {
+                if (!w.blocksMove) continue;
+                if (pointToSegDist(x, y, w.x1, w.y1, w.x2, w.y2) < radius + 2) return false;
+            }
+            return true;
+        }
+
+        // =========================================================================
+        // PRE-RENDER STATIC TERRAIN FOR EACH OF THE 5 MISSIONS
+        // =========================================================================
+        function renderMissionTerrain(m) {
+            let seed = 1337 + m.id * 919;
+            const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+            tCtx.clearRect(0, 0, WORLD_W, WORLD_H);
+
+            if (m.terrain === 'jungle') {
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#3a4a2d'); g.addColorStop(0.5, '#465433'); g.addColorStop(1, '#39452a');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                for (let i = 0; i < 360; i++) {
+                    tCtx.fillStyle = rand() > 0.6 ? `rgba(102,86,58,${0.06 + rand() * 0.08})` : `rgba(40,64,28,${0.07 + rand() * 0.09})`;
+                    tCtx.beginPath(); tCtx.arc(rand() * WORLD_W, rand() * WORLD_H, 16 + rand() * 58, 0, Math.PI * 2); tCtx.fill();
+                }
+                // Dirt path
+                tCtx.save(); tCtx.lineCap = 'round'; tCtx.strokeStyle = 'rgba(136,114,78,0.4)'; tCtx.lineWidth = 42;
+                tCtx.beginPath(); tCtx.moveTo(645, 720); tCtx.quadraticCurveTo(560, 560, 645, 448); tCtx.quadraticCurveTo(790, 355, 1180, 415); tCtx.stroke(); tCtx.restore();
+
+                // River
+                const traceRiver = () => {
+                    tCtx.beginPath(); tCtx.moveTo(m.riverPoints[0].x, m.riverPoints[0].y);
+                    for (let i = 1; i < m.riverPoints.length - 1; i++) {
+                        tCtx.quadraticCurveTo(m.riverPoints[i].x, m.riverPoints[i].y, (m.riverPoints[i].x + m.riverPoints[i + 1].x) / 2, (m.riverPoints[i].y + m.riverPoints[i + 1].y) / 2);
+                    }
+                    const last = m.riverPoints[m.riverPoints.length - 1]; tCtx.lineTo(last.x, last.y);
+                };
+                tCtx.save(); tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                traceRiver(); tCtx.strokeStyle = '#6f6246'; tCtx.lineWidth = 94; tCtx.stroke();
+                traceRiver(); tCtx.strokeStyle = '#4c6d5c'; tCtx.lineWidth = 74; tCtx.stroke();
+                traceRiver(); tCtx.strokeStyle = '#2d4b46'; tCtx.lineWidth = 54; tCtx.stroke();
+                tCtx.restore();
+
+                // Shallow ford rocks
+                const sf = m.shallowFord;
+                const fg = tCtx.createRadialGradient(sf.x, sf.y, 6, sf.x, sf.y, sf.r);
+                fg.addColorStop(0, 'rgba(145,172,140,0.82)'); fg.addColorStop(0.7, 'rgba(95,130,108,0.5)'); fg.addColorStop(1, 'rgba(45,75,70,0)');
+                tCtx.fillStyle = fg; tCtx.beginPath(); tCtx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); tCtx.fill();
+                for (let i = 0; i < 20; i++) {
+                    const a = rand() * Math.PI * 2, d = rand() * (sf.r - 12);
+                    tCtx.fillStyle = rand() > 0.5 ? '#8f8c7b' : '#6c6a5c';
+                    tCtx.beginPath(); tCtx.ellipse(sf.x + Math.cos(a) * d, sf.y + Math.sin(a) * d, 4 + rand() * 5, 3 + rand() * 3, rand() * Math.PI, 0, Math.PI * 2); tCtx.fill();
+                }
+
+                // Curved Asphalt Road + Fork
+                tCtx.save(); tCtx.lineJoin = 'round';
+                tCtx.beginPath(); tCtx.moveTo(860, 675); tCtx.quadraticCurveTo(1060, 745, 1145, 920);
+                tCtx.strokeStyle = '#282b2c'; tCtx.lineWidth = 84; tCtx.stroke();
+                tCtx.strokeStyle = '#3b3f41'; tCtx.lineWidth = 72; tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(-20, 745); tCtx.quadraticCurveTo(460, 560, 880, 675); tCtx.quadraticCurveTo(1180, 755, 1420, 735);
+                tCtx.strokeStyle = '#242728'; tCtx.lineWidth = 94; tCtx.stroke();
+                tCtx.strokeStyle = '#3b3f41'; tCtx.lineWidth = 80; tCtx.stroke();
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 4; tCtx.setLineDash([22, 16]); tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(915, 695); tCtx.quadraticCurveTo(1065, 765, 1145, 920); tCtx.stroke();
+                tCtx.restore();
+
+                // Wooden Bridge
+                const b = m.bridge;
+                tCtx.save(); tCtx.translate(b.cx, b.cy); tCtx.rotate(b.angle);
+                tCtx.fillStyle = 'rgba(0,0,0,0.38)'; tCtx.fillRect(-b.length / 2 + 8, -b.width / 2 + 10, b.length, b.width);
+                tCtx.fillStyle = '#4e3620'; tCtx.fillRect(-b.length / 2, -b.width / 2, b.length, b.width);
+                for (let bx = -b.length / 2 + 3; bx < b.length / 2 - 3; bx += 9) {
+                    tCtx.fillStyle = (Math.floor(bx) % 2 === 0) ? '#7c5836' : '#6c4b2c';
+                    tCtx.fillRect(bx, -b.width / 2 + 4, 7, b.width - 8);
+                }
+                tCtx.fillStyle = '#3a2615';
+                tCtx.fillRect(-b.length / 2 - 2, -b.width / 2, b.length + 4, 5);
+                tCtx.fillRect(-b.length / 2 - 2, b.width / 2 - 5, b.length + 4, 5);
+                tCtx.restore();
+
+                // HQ Building & Concrete Pad
+                const hq = m.hqBuilding;
+                tCtx.fillStyle = '#535852'; tCtx.fillRect(hq.x - 18, hq.y - 16, 335, 145);
+                tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(hq.x + 10, hq.y + 10, hq.w, hq.h);
+                tCtx.fillStyle = '#6c7068'; tCtx.fillRect(hq.x, hq.y, hq.w, hq.h);
+                tCtx.strokeStyle = '#3e423b'; tCtx.lineWidth = 4; tCtx.strokeRect(hq.x, hq.y, hq.w, hq.h);
+
+                // Enemy compound floor
+                tCtx.fillStyle = '#5c5342'; tCtx.fillRect(960, 22, 405, 393);
+                tCtx.fillStyle = '#464a44'; tCtx.fillRect(1055, 52, 260, 293);
+                tCtx.fillStyle = 'rgba(234,179,8,0.14)'; tCtx.fillRect(1206, 53, 108, 111);
+            } else if (m.terrain === 'night') {
+                // Dark moonlit desert-urban Abbottabad compound
+                tCtx.fillStyle = '#141c24'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                for (let i = 0; i < 280; i++) {
+                    tCtx.fillStyle = `rgba(38,54,68,${0.08 + rand() * 0.08})`;
+                    tCtx.beginPath(); tCtx.arc(rand() * WORLD_W, rand() * WORLD_H, 20 + rand() * 65, 0, Math.PI * 2); tCtx.fill();
+                }
+                // Dirt road outside south gate
+                tCtx.fillStyle = '#1e2833'; tCtx.fillRect(0, 745, WORLD_W, 90);
+                // Compound courtyard
+                tCtx.fillStyle = '#222e3a'; tCtx.fillRect(410, 120, 790, 580);
+                // Main villa floor
+                tCtx.fillStyle = '#2d3b48'; tCtx.fillRect(560, 190, 550, 350);
+                // Subtle floor grid
+                tCtx.strokeStyle = 'rgba(255,255,255,0.04)'; tCtx.lineWidth = 1;
+                for (let gx = 560; gx <= 1110; gx += 25) { tCtx.beginPath(); tCtx.moveTo(gx, 190); tCtx.lineTo(gx, 540); tCtx.stroke(); }
+                for (let gy = 190; gy <= 540; gy += 25) { tCtx.beginPath(); tCtx.moveTo(560, gy); tCtx.lineTo(1110, gy); tCtx.stroke(); }
+                // Helipad H marking
+                tCtx.save();
+                tCtx.strokeStyle = 'rgba(250,204,21,0.45)'; tCtx.lineWidth = 4;
+                tCtx.beginPath(); tCtx.arc(150, 760, 54, 0, Math.PI * 2); tCtx.stroke();
+                tCtx.fillStyle = 'rgba(250,204,21,0.45)'; tCtx.font = '900 44px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+                tCtx.fillText('H', 150, 762);
+                tCtx.restore();
+            } else if (m.terrain === 'snow') {
+                // Arctic MI6 radar base
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#c8d6e0'); g.addColorStop(0.5, '#b6c7d4'); g.addColorStop(1, '#a5b8c7');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                for (let i = 0; i < 260; i++) {
+                    tCtx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(110,136,158,0.14)';
+                    tCtx.beginPath(); tCtx.arc(rand() * WORLD_W, rand() * WORLD_H, 24 + rand() * 70, 0, Math.PI * 2); tCtx.fill();
+                }
+                // Tire tracks in snow
+                tCtx.strokeStyle = 'rgba(85,105,122,0.28)'; tCtx.lineWidth = 10; tCtx.setLineDash([12, 8]);
+                tCtx.beginPath(); tCtx.moveTo(135, 455); tCtx.lineTo(860, 455); tCtx.stroke();
+                tCtx.setLineDash([]);
+                // Concrete pads for Power & Radar silos
+                tCtx.fillStyle = '#5c6670'; tCtx.fillRect(480, 360, 175, 180);
+                tCtx.fillStyle = '#4e5861'; tCtx.fillRect(880, 140, 310, 210);
+                tCtx.fillStyle = '#4e5861'; tCtx.fillRect(880, 550, 310, 210);
+                // Hazard stripes around silos
+                tCtx.strokeStyle = 'rgba(245,158,11,0.55)'; tCtx.lineWidth = 3; tCtx.setLineDash([10, 6]);
+                tCtx.strokeRect(995, 195, 120, 100); tCtx.strokeRect(995, 605, 120, 100);
+                tCtx.setLineDash([]);
+            } else if (m.terrain === 'port') {
+                // Rainy dark naval container port
+                tCtx.fillStyle = '#252b30'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Concrete asphalt seams & wet puddles
+                tCtx.strokeStyle = 'rgba(255,255,255,0.04)'; tCtx.lineWidth = 1;
+                for (let gx = 0; gx < WORLD_W; gx += 60) { tCtx.beginPath(); tCtx.moveTo(gx, 165); tCtx.lineTo(gx, WORLD_H); tCtx.stroke(); }
+                for (let i = 0; i < 45; i++) {
+                    tCtx.fillStyle = 'rgba(56,189,248,0.05)';
+                    tCtx.beginPath(); tCtx.ellipse(rand() * WORLD_W, 185 + rand() * 680, 30 + rand() * 60, 15 + rand() * 30, 0, 0, Math.PI * 2); tCtx.fill();
+                }
+                // Deep harbor water at top
+                const wg = tCtx.createLinearGradient(0, 0, 0, 165);
+                wg.addColorStop(0, '#0c1c28'); wg.addColorStop(1, '#163142');
+                tCtx.fillStyle = wg; tCtx.fillRect(0, 0, WORLD_W, 165);
+                // Quay edge
+                tCtx.fillStyle = '#4b5563'; tCtx.fillRect(0, 160, WORLD_W, 12);
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 3; tCtx.setLineDash([16, 12]);
+                tCtx.beginPath(); tCtx.moveTo(0, 174); tCtx.lineTo(WORLD_W, 174); tCtx.stroke(); tCtx.setLineDash([]);
+                // Pier extending into harbor
+                const hw = m.harborWater;
+                tCtx.fillStyle = '#3b4248'; tCtx.fillRect(hw.pierX, hw.pierY, hw.pierW, hw.pierH);
+                tCtx.strokeStyle = '#64748b'; tCtx.lineWidth = 3; tCtx.strokeRect(hw.pierX, hw.pierY, hw.pierW, hw.pierH);
+                // Office floor
+                tCtx.fillStyle = '#333b42'; tCtx.fillRect(1120, 665, 215, 175);
+                // Containers visual bodies
+                for (const c of m.containers) {
+                    tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(c.x + 6, c.y + 8, c.w, c.h);
+                    tCtx.fillStyle = c.color; tCtx.fillRect(c.x, c.y, c.w, c.h);
+                    tCtx.strokeStyle = 'rgba(255,255,255,0.16)'; tCtx.lineWidth = 1.5;
+                    if (c.w > c.h) {
+                        for (let rx = c.x + 12; rx < c.x + c.w - 6; rx += 14) {
+                            tCtx.beginPath(); tCtx.moveTo(rx, c.y + 4); tCtx.lineTo(rx, c.y + c.h - 4); tCtx.stroke();
+                        }
+                    } else {
+                        for (let ry = c.y + 12; ry < c.y + c.h - 6; ry += 14) {
+                            tCtx.beginPath(); tCtx.moveTo(c.x + 4, ry); tCtx.lineTo(c.x + c.w - 4, ry); tCtx.stroke();
+                        }
+                    }
+                }
+            } else if (m.terrain === 'urban') {
+                // Embassy urban gardens & marble walkways
+                tCtx.fillStyle = '#2f4531'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Urban street at bottom
+                tCtx.fillStyle = '#2d3135'; tCtx.fillRect(0, 745, WORLD_W, 155);
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 4; tCtx.setLineDash([24, 18]);
+                tCtx.beginPath(); tCtx.moveTo(0, 822); tCtx.lineTo(WORLD_W, 822); tCtx.stroke(); tCtx.setLineDash([]);
+                // Paved Embassy Courtyard
+                tCtx.fillStyle = '#565c58'; tCtx.fillRect(90, 65, 1220, 650);
+                // Lawn patches inside courtyard
+                tCtx.fillStyle = '#375439';
+                tCtx.fillRect(140, 420, 410, 245);
+                tCtx.fillRect(850, 420, 410, 245);
+                // Marble central walkway
+                tCtx.fillStyle = '#6d736f';
+                tCtx.fillRect(640, 275, 120, 445);
+                tCtx.fillRect(390, 440, 620, 70);
+                // Wing & Hall interior floors
+                tCtx.fillStyle = '#474c4a'; tCtx.fillRect(140, 125, 280, 260);
+                tCtx.fillStyle = '#474c4a'; tCtx.fillRect(980, 125, 280, 260);
+                tCtx.fillStyle = '#50524e'; tCtx.fillRect(525, 110, 350, 165);
+                // Central Fountain
+                const f = m.fountain;
+                tCtx.fillStyle = '#7c8480'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#296b85'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r - 8, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#5ab0cc'; tCtx.beginPath(); tCtx.arc(f.x, f.y, 16, 0, Math.PI * 2); tCtx.fill();
+            }
+
+            // Static edge trees
+            for (const tr of (m.trees || [])) {
+                drawCanopy(tCtx, tr.x, tr.y, tr.r, 1.0, m.terrain === 'snow' ? 'snowtree' : (m.terrain === 'night' ? 'darkbush' : 'bush'));
+            }
+        }
+
+        function drawCanopy(c, x, y, r, alpha = 1.0, style = 'bush') {
+            c.save();
+            c.globalAlpha = alpha;
+            c.fillStyle = 'rgba(0,0,0,0.32)';
+            c.beginPath(); c.arc(x + 6, y + 8, r * 0.96, 0, Math.PI * 2); c.fill();
+
+            let c1 = '#1e351a', c2 = '#2c4c23', c3 = '#467334';
+            if (style === 'darkbush') { c1 = '#10211d'; c2 = '#173028'; c3 = '#224538'; }
+            else if (style === 'snowrock') { c1 = '#64748b'; c2 = '#94a3b8'; c3 = '#e2e8f0'; }
+            else if (style === 'snowtree') { c1 = '#1e3a34'; c2 = '#2c5449'; c3 = '#cbd5e1'; }
+            else if (style === 'crates') {
+                c.fillStyle = '#5c4630'; c.fillRect(x - r * 0.75, y - r * 0.75, r * 1.5, r * 1.5);
+                c.strokeStyle = '#2d2116'; c.lineWidth = 2; c.strokeRect(x - r * 0.75, y - r * 0.75, r * 1.5, r * 1.5);
+                c.fillStyle = '#73583c'; c.fillRect(x - r * 0.55, y - r * 0.55, r * 1.1, r * 1.1);
+                c.restore(); return;
+            } else if (style === 'hedge') { c1 = '#193b21'; c2 = '#24522f'; c3 = '#347341'; }
+
+            c.fillStyle = c1; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+            c.fillStyle = c2;
+            for (let i = 0; i < 5; i++) {
+                const a = (i / 5) * Math.PI * 2 + (x % 3);
+                c.beginPath(); c.arc(x + Math.cos(a) * r * 0.34, y + Math.sin(a) * r * 0.34, r * 0.56, 0, Math.PI * 2); c.fill();
+            }
+            c.fillStyle = c3;
+            c.beginPath(); c.arc(x - r * 0.22, y - r * 0.22, r * 0.42, 0, Math.PI * 2); c.fill();
+            c.restore();
+        }
+
+        // =========================================================================
+        // CORE GAME UPDATE LOOP
+        // =========================================================================
+        function update(dt) {
+            if (!state || state.gameOver) return;
+            if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+
+            // Always animate weather lightly
+            updateWeather(dt);
+
+            if (state.paused) return;
+
+            const simDt = dt * state.speed;
+            state.time += simDt;
+
+            updateC4s(simDt);
+            updateDecoys(simDt);
+            updateSquad(simDt);
+            updateHostages(simDt);
+            updateIntels(simDt);
+            updateCameras(simDt);
+            updateEnemies(simDt);
+            updateBullets(simDt);
+            updateEffects(simDt);
+            checkMissionCompletion();
+        }
+
+        function updateWeather(dt) {
+            for (const p of weatherParticles) {
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                if (p.y > WORLD_H) { p.y = -10; p.x = Math.random() * WORLD_W; }
+                if (p.x < 0) p.x += WORLD_W;
+            }
+        }
+
+        function updateC4s(dt) {
+            for (let i = state.c4s.length - 1; i >= 0; i--) {
+                const c4 = state.c4s[i];
+                const prev = Math.ceil(c4.timer);
+                c4.timer -= dt;
+                if (Math.ceil(c4.timer) < prev && Math.ceil(c4.timer) > 0) sfx.c4Beep();
+                if (c4.timer <= 0) {
+                    detonateC4(c4);
+                    state.c4s.splice(i, 1);
+                }
+            }
+        }
+
+        function detonateC4(c4) {
+            sfx.explosion();
+            state.shakeTimer = 0.55;
+            state.shakeIntensity = 12;
+            state.effects.push({ type: 'explosion', x: c4.x, y: c4.y, r: 12, maxR: 135, life: 0.65, maxLife: 0.65 });
+            state.effects.push({ type: 'noise', x: c4.x, y: c4.y, r: 15, maxR: 340, life: 0.9, maxLife: 0.9, color: 'rgba(251,146,60,0.75)' });
+
+            if (c4.kind === 'weak_wall') {
+                state.walls = state.walls.filter(w => w.id !== c4.targetId);
+                showToast('💥 Đã phá sập tường yếu! Mở lối đột nhập!', 'amber');
+            } else if (c4.kind === 'c4_target') {
+                const tgt = state.c4Targets.find(t => t.id === c4.targetId);
+                if (tgt) {
+                    tgt.destroyed = true;
+                    showToast(`💥 Đã phá hủy ${tgt.label}!`, 'emerald');
+                }
+            }
+
+            for (const e of state.enemies) {
+                if (!e.alive) continue;
+                const d = dist(c4.x, c4.y, e.x, e.y);
+                if (d < 115) damageEnemy(e, 260, null);
+                else if (d < 340) alertEnemyToPos(e, c4.x, c4.y, 65);
+            }
+            for (const u of state.squad) {
+                if (!u.alive) continue;
+                if (dist(c4.x, c4.y, u.x, u.y) < 78) {
+                    u.hp = Math.max(10, u.hp - 45);
+                    addFloatingText(u.x, u.y - 18, '-45', '#f87171');
+                }
+            }
+            updateHUD();
+        }
+
+        function updateDecoys(dt) {
+            for (let i = state.decoys.length - 1; i >= 0; i--) {
+                state.decoys[i].life -= dt;
+                if (state.decoys[i].life <= 0) state.decoys.splice(i, 1);
+            }
+        }
+
+        function updateSquad(dt) {
+            for (const u of state.squad) {
+                if (!u.alive) continue;
+                if (u.fireCd > 0) u.fireCd = Math.max(0, u.fireCd - dt);
+                if (u.skillCd > 0) u.skillCd = Math.max(0, u.skillCd - dt);
+                u.inCover = isPointInCover(u.x, u.y);
+
+                if (u.waypoints.length > 0) {
+                    const wp = u.waypoints[0];
+                    const d = dist(u.x, u.y, wp.x, wp.y);
+                    const inWater = isPointInShallowFord(state.mission, u.x, u.y);
+                    const spd = (u.stance === 'stealth' ? u.stealthSpeed : u.speed) * (inWater ? 0.68 : 1);
+
+                    if (d < 7) {
+                        u.waypoints.shift();
+                    } else {
+                        const ang = Math.atan2(wp.y - u.y, wp.x - u.x);
+                        u.angle = ang;
+                        const nx = u.x + Math.cos(ang) * spd * dt;
+                        const ny = u.y + Math.sin(ang) * spd * dt;
+                        if (canMoveTo(nx, ny, 11)) { u.x = nx; u.y = ny; }
+                        else if (canMoveTo(nx, u.y, 11)) { u.x = nx; }
+                        else if (canMoveTo(u.x, ny, 11)) { u.y = ny; }
+                        else { u.waypoints.shift(); }
+                    }
+                    u.actionText = u.stance === 'stealth' ? 'Di chuyển êm' : 'Tiến công';
+                } else {
+                    u.actionText = u.inCover && u.stance === 'stealth' ? 'Ẩn nấp' : (u.stance === 'stealth' ? 'Giữ im lặng' : 'Cảnh giới');
+                }
+
+                // Auto-disable breaker if Hammer or Doc stands right next to it
+                for (const b of state.breakers) {
+                    if (!b.disabled && dist(u.x, u.y, b.x, b.y) < 34 && (u.id === 'demo' || u.id === 'medic')) {
+                        disableBreaker(b, u);
+                    }
+                }
+
+                // Hammer pending C4 or Breaker task
+                if (u.id === 'demo' && u.pendingDemoTask) {
+                    const task = u.pendingDemoTask;
+                    if (dist(u.x, u.y, task.x, task.y) < 42) {
+                        if (task.kind === 'breaker') {
+                            const b = state.breakers.find(br => br.id === task.targetId);
+                            if (b && !b.disabled) disableBreaker(b, u);
+                        } else {
+                            plantC4(u, task);
+                        }
+                        u.pendingDemoTask = null;
+                        u.waypoints = [];
+                    }
+                }
+
+                // Stealth Kill melee when close to enemy
+                for (const e of state.enemies) {
+                    if (!e.alive) continue;
+                    const d = dist(u.x, u.y, e.x, e.y);
+                    if (d < 34 && hasLineOfSight(u.x, u.y, e.x, e.y)) {
+                        const angToU = Math.atan2(u.y - e.y, u.x - e.x);
+                        const diff = Math.abs(normAngle(angToU - e.angle));
+                        if (e.alertState !== 'combat' || diff > 1.15) {
+                            sfx.stealthKill();
+                            damageEnemy(e, 999, u, true);
+                            addFloatingText(e.x, e.y - 20, 'HẠ GỤC LÉN!', '#34d399');
+                            break;
+                        }
+                    }
+                }
+
+                // Auto-fire in Fire stance
+                if (u.stance === 'fire' && u.fireCd <= 0) {
+                    let best = null, bestD = u.range;
+                    for (const e of state.enemies) {
+                        if (!e.alive) continue;
+                        const d = dist(u.x, u.y, e.x, e.y);
+                        if (d <= bestD && hasLineOfSight(u.x, u.y, e.x, e.y)) {
+                            bestD = d; best = e;
+                        }
+                    }
+                    if (best) fireUnitWeapon(u, best, false);
+                }
+            }
+        }
+
+        function disableBreaker(b, u) {
+            b.disabled = true;
+            sfx.powerDown();
+            for (const c of state.cameras) c.active = false;
+            addFloatingText(b.x, b.y - 20, 'ĐÃ CẮT ĐIỆN!', '#38bdf8');
+            showToast(`⚡ ${u.name} đã cắt ${b.label}! Toàn bộ Camera an ninh đã tê liệt!`, 'emerald');
+            updateHUD();
+        }
+
+        function fireUnitWeapon(u, target, isSnipeSkill = false) {
+            u.angle = Math.atan2(target.y - u.y, target.x - u.x);
+            u.fireCd = u.fireRate;
+            const dmg = isSnipeSkill ? 185 : u.damage;
+            if (u.id === 'sniper' || isSnipeSkill) sfx.sniperShot();
+            else sfx.silencedShot();
+
+            state.bullets.push({
+                x: u.x + Math.cos(u.angle) * 14, y: u.y + Math.sin(u.angle) * 14,
+                vx: Math.cos(u.angle) * 980, vy: Math.sin(u.angle) * 980,
+                fromPlayer: true, damage: dmg, shooter: u, life: 0.65,
+                color: isSnipeSkill ? '#38bdf8' : '#fef08a'
+            });
+            state.effects.push({ type: 'muzzle', x: u.x + Math.cos(u.angle) * 16, y: u.y + Math.sin(u.angle) * 16, life: 0.08, maxLife: 0.08 });
+        }
+
+        function updateHostages(dt) {
+            const ex = state.mission.extraction;
+            for (const h of state.hostages) {
+                if (h.extracted) continue;
+                if (!h.rescued) {
+                    let rescuer = null;
+                    for (const u of state.squad) {
+                        if (u.alive && dist(u.x, u.y, h.x, h.y) < 40) { rescuer = u; break; }
+                    }
+                    if (rescuer) {
+                        const rate = rescuer.id === 'medic' ? 0.9 : 0.35;
+                        h.rescueProgress = Math.min(1, h.rescueProgress + dt * rate);
+                        rescuer.actionText = 'Đang mở trói...';
+                        if (h.rescueProgress >= 1) {
+                            h.rescued = true;
+                            h.followingId = rescuer.id;
+                            sfx.heal();
+                            showToast(`💛 Đã giải cứu ${h.label}! Hộ tống về ${ex.label}!`, 'amber');
+                            addFloatingText(h.x, h.y - 22, 'ĐÃ GIẢI CỨU!', '#fbbf24');
+                        }
+                    }
+                } else {
+                    let leader = state.squad.find(u => u.id === h.followingId && u.alive) || state.squad.find(u => u.alive);
+                    if (leader) {
+                        h.followingId = leader.id;
+                        if (dist(h.x, h.y, leader.x, leader.y) > 28) {
+                            const ang = Math.atan2(leader.y - h.y, leader.x - h.x);
+                            h.angle = ang;
+                            const nx = h.x + Math.cos(ang) * 96 * dt;
+                            const ny = h.y + Math.sin(ang) * 96 * dt;
+                            if (canMoveTo(nx, ny, 10)) { h.x = nx; h.y = ny; }
+                            else if (canMoveTo(nx, h.y, 10)) { h.x = nx; }
+                            else if (canMoveTo(h.x, ny, 10)) { h.y = ny; }
+                        }
+                    }
+                    if (dist(h.x, h.y, ex.x, ex.y) < ex.r) {
+                        h.extracted = true;
+                        sfx.hackDone();
+                        showToast(`✅ ${h.label} đã lên ${ex.label} an toàn!`, 'emerald');
+                        updateHUD();
+                    }
+                }
+            }
+        }
+
+        function updateIntels(dt) {
+            for (const it of state.intels) {
+                if (it.hacked) continue;
+                let hacker = null;
+                for (const u of state.squad) {
+                    if (u.alive && dist(u.x, u.y, it.x, it.y) < 38) { hacker = u; break; }
+                }
+                if (hacker) {
+                    const rate = hacker.id === 'medic' ? 0.85 : 0.32;
+                    it.progress = Math.min(1, it.progress + dt * rate);
+                    hacker.actionText = 'Đang Hack dữ liệu...';
+                    if (it.progress >= 1) {
+                        it.hacked = true;
+                        sfx.hackDone();
+                        addFloatingText(it.x, it.y - 22, 'ĐÃ THU THẬP!', '#38bdf8');
+                        showToast(`💾 Đã thu thập ${it.label}!`, 'emerald');
+                        updateHUD();
+                    }
+                }
+            }
+        }
+
+        function updateCameras(dt) {
+            for (const c of state.cameras) {
+                if (!c.active) continue;
+                c.angle = c.baseAngle + Math.sin(state.time * c.sweepSpeed) * (c.sweepArc * 0.5);
+                if (c.alertTimer > 0) c.alertTimer = Math.max(0, c.alertTimer - dt);
+
+                let spotted = null;
+                for (const u of state.squad) {
+                    if (!u.alive) continue;
+                    const d = dist(c.x, c.y, u.x, u.y);
+                    const effR = (u.inCover && u.stance === 'stealth') ? c.range * 0.28 : c.range;
+                    if (d > effR) continue;
+                    const ang = Math.atan2(u.y - c.y, u.x - c.x);
+                    if (Math.abs(normAngle(ang - c.angle)) <= c.fov * 0.5 && hasLineOfSight(c.x, c.y, u.x, u.y)) {
+                        spotted = u; break;
+                    }
+                }
+
+                if (spotted) {
+                    c.suspicion = Math.min(100, c.suspicion + 105 * dt);
+                    if (c.suspicion >= 100 && c.alertTimer <= 0) {
+                        c.alertTimer = 4.5;
+                        state.alarmsCount++;
+                        sfx.alarm();
+                        addFloatingText(c.x, c.y - 20, 'CAMERA BÁO ĐỘNG!', '#ef4444');
+                        showToast('📹 Camera an ninh đã phát hiện đặc nhiệm! Địch gần đó đang kéo tới!', 'red');
+                        for (const e of state.enemies) {
+                            if (e.alive && dist(c.x, c.y, e.x, e.y) < 340) {
+                                alertEnemyToPos(e, spotted.x, spotted.y, 85);
+                            }
+                        }
+                        updateHUD();
+                    }
+                } else {
+                    c.suspicion = Math.max(0, c.suspicion - 35 * dt);
+                }
+            }
+        }
+
+        function alertEnemyToPos(e, x, y, sus = 45) {
+            if (!e.alive) return;
+            e.investigatePos = { x, y };
+            e.investigateTimer = 5.5;
+            e.suspicion = Math.min(100, Math.max(e.suspicion, sus));
+            if (e.alertState !== 'combat') e.alertState = 'investigate';
+        }
+
+        function updateEnemies(dt) {
+            for (const e of state.enemies) {
+                if (!e.alive) continue;
+                if (e.fireCd > 0) e.fireCd = Math.max(0, e.fireCd - dt);
+
+                let spotted = null, closestD = Infinity;
+                for (const u of state.squad) {
+                    if (!u.alive) continue;
+                    const d = dist(e.x, e.y, u.x, u.y);
+                    let effR = e.visionRange;
+                    if (u.stance === 'stealth') {
+                        effR *= u.inCover ? 0.24 : 0.72;
+                        if (u.id === 'medic') effR *= 0.88;
+                    }
+                    if (d > effR) continue;
+                    const ang = Math.atan2(u.y - e.y, u.x - e.x);
+                    if ((Math.abs(normAngle(ang - e.angle)) <= e.fov * 0.5 || d < 28) && hasLineOfSight(e.x, e.y, u.x, u.y)) {
+                        if (d < closestD) { closestD = d; spotted = u; }
+                    }
+                }
+
+                if (spotted) {
+                    const rate = closestD < 85 ? 165 : 85;
+                    e.suspicion = Math.min(100, e.suspicion + rate * dt);
+                    e.targetAngle = Math.atan2(spotted.y - e.y, spotted.x - e.x);
+                    if (e.suspicion >= 100) {
+                        if (e.alertState !== 'combat') {
+                            e.alertState = 'combat';
+                            state.alarmsCount++;
+                            sfx.alarm();
+                            addFloatingText(e.x, e.y - 22, '! BÁO ĐỘNG !', '#ef4444');
+                            for (const ally of state.enemies) {
+                                if (ally.alive && ally !== e && dist(e.x, e.y, ally.x, ally.y) < 195) {
+                                    alertEnemyToPos(ally, spotted.x, spotted.y, 75);
+                                }
+                            }
+                            updateHUD();
+                        }
+                        e.investigatePos = { x: spotted.x, y: spotted.y };
+                        e.investigateTimer = 6;
+                    } else if (e.suspicion > 30 && e.alertState === 'patrol') {
+                        e.alertState = 'investigate';
+                        e.investigatePos = { x: spotted.x, y: spotted.y };
+                        e.investigateTimer = 4;
+                    }
+                } else if (e.alertState !== 'combat') {
+                    e.suspicion = Math.max(0, e.suspicion - 18 * dt);
+                }
+
+                if (e.alertState === 'combat') {
+                    if (spotted) {
+                        e.angle = e.targetAngle;
+                        if (e.fireCd <= 0 && closestD < e.visionRange + 40) {
+                            e.fireCd = e.isBoss ? 0.65 : 0.95;
+                            sfx.enemyShot();
+                            const shotAng = e.angle + (Math.random() - 0.5) * 0.14;
+                            state.bullets.push({
+                                x: e.x + Math.cos(shotAng) * 14, y: e.y + Math.sin(shotAng) * 14,
+                                vx: Math.cos(shotAng) * 680, vy: Math.sin(shotAng) * 680,
+                                fromPlayer: false, damage: e.damage, life: 0.7, color: '#f87171'
+                            });
+                            state.effects.push({ type: 'muzzle', x: e.x + Math.cos(shotAng) * 15, y: e.y + Math.sin(shotAng) * 15, life: 0.08, maxLife: 0.08 });
+                        }
+                    } else if (e.investigatePos) {
+                        moveEnemyToward(e, e.investigatePos.x, e.investigatePos.y, e.chaseSpeed, dt);
+                        e.investigateTimer -= dt;
+                        if (e.investigateTimer <= 0 || dist(e.x, e.y, e.investigatePos.x, e.investigatePos.y) < 16) {
+                            e.alertState = 'patrol'; e.suspicion = 25; e.investigatePos = null;
+                        }
+                    }
+                } else if (e.alertState === 'investigate' && e.investigatePos) {
+                    if (dist(e.x, e.y, e.investigatePos.x, e.investigatePos.y) > 24) {
+                        moveEnemyToward(e, e.investigatePos.x, e.investigatePos.y, e.speed * 1.15, dt);
+                    } else {
+                        e.angle += Math.sin(state.time * 2.6) * 1.15 * dt;
+                    }
+                    e.investigateTimer -= dt;
+                    if (e.investigateTimer <= 0) { e.alertState = 'patrol'; e.investigatePos = null; }
+                } else {
+                    if (e.patrol.length > 1) {
+                        const tgt = e.patrol[e.patrolIdx];
+                        if (dist(e.x, e.y, tgt.x, tgt.y) < 10) {
+                            e.waitTimer += dt;
+                            if (e.waitTimer > 2.0) { e.waitTimer = 0; e.patrolIdx = (e.patrolIdx + 1) % e.patrol.length; }
+                        } else {
+                            moveEnemyToward(e, tgt.x, tgt.y, e.speed, dt);
+                        }
+                    } else {
+                        e.angle = e.targetAngle + Math.sin(state.time * 0.8 + e.x) * 0.42;
+                    }
+                }
+            }
+        }
+
+        function moveEnemyToward(e, tx, ty, spd, dt) {
+            const ang = Math.atan2(ty - e.y, tx - e.x);
+            e.angle = ang;
+            const nx = e.x + Math.cos(ang) * spd * dt, ny = e.y + Math.sin(ang) * spd * dt;
+            if (canMoveTo(nx, ny, 12)) { e.x = nx; e.y = ny; }
+            else if (canMoveTo(nx, e.y, 12)) { e.x = nx; }
+            else if (canMoveTo(e.x, ny, 12)) { e.y = ny; }
+        }
+
+        function damageEnemy(e, dmg, shooter, isStealth = false) {
+            if (!e.alive) return;
+            e.hp -= dmg;
+            state.effects.push({ type: 'hit', x: e.x, y: e.y, life: 0.25, maxLife: 0.25 });
+            if (!isStealth) addFloatingText(e.x, e.y - 16, `-${dmg}`, '#fbbf24');
+            if (e.hp <= 0) {
+                e.alive = false;
+                if (e.isBoss) showToast(`💀 Đã tiêu diệt ${e.name}!`, 'emerald');
+                updateHUD();
+            } else if (shooter) {
+                alertEnemyToPos(e, shooter.x, shooter.y, 100);
+                e.alertState = 'combat';
+            }
+        }
+
+        function updateBullets(dt) {
+            for (let i = state.bullets.length - 1; i >= 0; i--) {
+                const b = state.bullets[i];
+                const nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
+                b.life -= dt;
+                if (!hasLineOfSight(b.x, b.y, nx, ny) || b.life <= 0) {
+                    state.effects.push({ type: 'spark', x: b.x, y: b.y, life: 0.14, maxLife: 0.14 });
+                    state.bullets.splice(i, 1);
+                    continue;
+                }
+                b.x = nx; b.y = ny;
+                if (b.fromPlayer) {
+                    let hit = false;
+                    for (const e of state.enemies) {
+                        if (e.alive && dist(b.x, b.y, e.x, e.y) < 16) { damageEnemy(e, b.damage, b.shooter, false); hit = true; break; }
+                    }
+                    if (hit) state.bullets.splice(i, 1);
+                } else {
+                    let hit = false;
+                    for (const u of state.squad) {
+                        if (u.alive && dist(b.x, b.y, u.x, u.y) < 15) {
+                            u.hp = Math.max(0, u.hp - b.damage);
+                            addFloatingText(u.x, u.y - 18, `-${b.damage}`, '#ef4444');
+                            state.effects.push({ type: 'hit', x: u.x, y: u.y, life: 0.25, maxLife: 0.25 });
+                            if (u.hp <= 0) { u.alive = false; u.waypoints = []; showToast(`⚠ Đặc nhiệm ${u.name} đã hy sinh!`, 'red'); }
+                            updateHUD(); hit = true; break;
+                        }
+                    }
+                    if (hit) state.bullets.splice(i, 1);
+                }
+            }
+        }
+
+        function updateEffects(dt) {
+            for (let i = state.effects.length - 1; i >= 0; i--) {
+                state.effects[i].life -= dt;
+                if (state.effects[i].life <= 0) state.effects.splice(i, 1);
+            }
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+                state.floatingTexts[i].y -= 26 * dt;
+                state.floatingTexts[i].life -= dt;
+                if (state.floatingTexts[i].life <= 0) state.floatingTexts.splice(i, 1);
+            }
+        }
+
+        function addFloatingText(x, y, text, color = '#fff') {
+            state.floatingTexts.push({ x, y, text, color, life: 1.15, maxLife: 1.15 });
+        }
+
+        // --- DYNAMIC OBJECTIVES EVALUATION ---
+        function getObjectivesStatus() {
+            const list = [];
+            // Required Breakers
+            for (const b of state.breakers) {
+                if (b.required) list.push({ text: `Vô hiệu hóa ${b.label}`, done: b.disabled });
+            }
+            // Hostages
+            if (state.hostages.length === 1) {
+                list.push({ text: `Giải cứu Con tin về ${state.mission.extraction.label}`, done: state.hostages[0].extracted });
+            } else if (state.hostages.length > 1) {
+                const doneCount = state.hostages.filter(h => h.extracted).length;
+                list.push({ text: `Giải cứu ${state.hostages.length} Con tin về ${state.mission.extraction.label} (${doneCount}/${state.hostages.length})`, done: doneCount === state.hostages.length });
+            }
+            // Intels
+            for (const it of state.intels) {
+                list.push({ text: `Hack / Thu thập ${it.label}`, done: it.hacked });
+            }
+            // C4 Targets
+            for (const t of state.c4Targets) {
+                list.push({ text: `Đặt C4 phá hủy ${t.label}`, done: t.destroyed });
+            }
+            // Bosses / HVTs
+            for (const e of state.enemies) {
+                if (e.isBoss) list.push({ text: `Tiêu diệt ${e.name}`, done: !e.alive });
+            }
+            // Squad Extraction
+            if (state.mission.requireSquadExtract) {
+                const alive = state.squad.filter(u => u.alive);
+                const ex = state.mission.extraction;
+                const inZone = alive.filter(u => dist(u.x, u.y, ex.x, ex.y) <= ex.r + 14).length;
+                const primaryDone = list.every(o => o.done);
+                list.push({
+                    text: `Rút toàn đội về ${ex.label} (${inZone}/${alive.length})`,
+                    done: primaryDone && alive.length > 0 && inZone === alive.length
+                });
+            }
+            return list;
+        }
+
+        function checkMissionCompletion() {
+            const aliveCount = state.squad.filter(u => u.alive).length;
+            if (aliveCount === 0) { endGame(false); return; }
+            const objs = getObjectivesStatus();
+            if (objs.length > 0 && objs.every(o => o.done)) {
+                endGame(true);
+            }
+        }
+
+        function endGame(isVictory) {
+            state.gameOver = true;
+            state.victory = isVictory;
+            state.paused = true;
+            if (isVictory) sfx.victory();
+
+            const aliveCount = state.squad.filter(u => u.alive).length;
+            const casualties = 4 - aliveCount;
+            document.getElementById('stat-time').textContent = formatTime(state.time);
+            document.getElementById('stat-casualties').textContent = `${casualties}/4`;
+            document.getElementById('stat-alarms').textContent = state.alarmsCount;
+
+            const badge = document.getElementById('end-badge');
+            const title = document.getElementById('end-title');
+            const subtitle = document.getElementById('end-subtitle');
+            const styleBox = document.getElementById('end-style-box');
+            const styleRank = document.getElementById('end-style-rank');
+            const styleDesc = document.getElementById('end-style-desc');
+            const nextBtn = document.getElementById('btn-next-mission');
+
+            if (isVictory) {
+                badge.textContent = `${state.mission.code} // HOÀN THÀNH`;
+                badge.className = 'inline-block px-3 py-1 rounded-full text-[11px] font-mono-tech font-bold uppercase tracking-widest mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                title.textContent = 'NHIỆM VỤ THÀNH CÔNG!';
+                subtitle.textContent = `Đội đặc nhiệm đã hoàn tất xuất sắc ${state.mission.name}.`;
+                styleBox.classList.remove('hidden');
+
+                if (state.alarmsCount === 0 && casualties === 0) {
+                    styleRank.textContent = 'BÓNG MA (GHOST)';
+                    styleRank.className = 'text-2xl sm:text-3xl font-black text-emerald-400 tracking-wide mt-1';
+                    styleDesc.textContent = 'Tuyệt đối hoàn hảo! Không báo động, không thương vong.';
+                } else if (state.alarmsCount <= 2 && casualties <= 1) {
+                    styleRank.textContent = 'CHIẾN THUẬT (TACTICAL)';
+                    styleRank.className = 'text-2xl sm:text-3xl font-black text-amber-400 tracking-wide mt-1';
+                    styleDesc.textContent = 'Phối hợp đội hình sắc bén, kiểm soát tốt chiến trường.';
+                } else {
+                    styleRank.textContent = 'ĐỘT KÍCH (ASSAULT)';
+                    styleRank.className = 'text-2xl sm:text-3xl font-black text-orange-400 tracking-wide mt-1';
+                    styleDesc.textContent = 'Giao tranh quyết liệt và hoàn thành mục tiêu bằng hỏa lực.';
+                }
+
+                if (currentMissionIdx < MISSIONS.length - 1) {
+                    nextBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.classList.add('hidden');
+                }
+            } else {
+                badge.textContent = 'CHIẾN DỊCH THẤT BẠI';
+                badge.className = 'inline-block px-3 py-1 rounded-full text-[11px] font-mono-tech font-bold uppercase tracking-widest mb-2 bg-red-500/20 text-red-300 border border-red-500/40';
+                title.textContent = 'TOÀN ĐỘI HY SINH';
+                subtitle.textContent = 'Hãy tận dụng Chế độ Lên kế hoạch, bụi rậm ẩn nấp và cắt cầu dao camera để thử lại!';
+                styleBox.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('modal-end');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // --- SPECIALIST SKILLS ---
+        function activateSelectedSkill() {
+            const u = getSelectedUnit();
+            if (!u || !u.alive) return;
+            if (u.skillCd > 0) {
+                showToast(`Kỹ năng ${u.skillName} đang hồi (${Math.ceil(u.skillCd)}s)!`, 'amber');
+                return;
+            }
+            if (u.id === 'medic') {
+                u.skillCd = u.skillMaxCd;
+                sfx.heal();
+                state.effects.push({ type: 'heal', x: u.x, y: u.y, r: 10, maxR: 130, life: 0.6, maxLife: 0.6 });
+                for (const ally of state.squad) {
+                    if (ally.alive && dist(u.x, u.y, ally.x, ally.y) <= 130) {
+                        const prev = ally.hp;
+                        ally.hp = Math.min(ally.maxHp, ally.hp + 75);
+                        if (ally.hp > prev) addFloatingText(ally.x, ally.y - 20, `+${Math.round(ally.hp - prev)} HP`, '#34d399');
+                    }
+                }
+                showToast('✚ Doc đã hồi máu cho đồng đội xung quanh!', 'emerald');
+                updateHUD();
+                return;
+            }
+            state.targetingSkill = !state.targetingSkill;
+            sfx.click();
+            if (state.targetingSkill) {
+                if (u.id === 'leader') showToast('🪨 Chạm/click trong vòng tròn vàng để ném Mồi nhử dụ địch.', 'amber');
+                if (u.id === 'sniper') showToast('🎯 Chạm/click vào tên địch trong tầm bắn để tung phát Bắn tỉa!', 'amber');
+                if (u.id === 'demo') showToast('💣 Chạm/click vào Tường yếu, Mục tiêu C4 hoặc Cầu dao điện!', 'amber');
+            }
+            updateHUD();
+        }
+
+        function executeTargetedSkill(u, wx, wy) {
+            if (u.id === 'leader') {
+                if (dist(u.x, u.y, wx, wy) > 275) {
+                    showToast('Ngoài tầm ném mồi nhử!', 'red'); return;
+                }
+                u.skillCd = u.skillMaxCd;
+                state.targetingSkill = false;
+                sfx.decoy();
+                state.decoys.push({ x: wx, y: wy, life: 4.5 });
+                state.effects.push({ type: 'noise', x: wx, y: wy, r: 8, maxR: 190, life: 0.85, maxLife: 0.85, color: 'rgba(251,191,36,0.85)' });
+                addFloatingText(wx, wy - 12, 'MỒI NHỬ!', '#fbbf24');
+                let lured = 0;
+                for (const e of state.enemies) {
+                    if (e.alive && e.alertState !== 'combat' && dist(wx, wy, e.x, e.y) < 200) {
+                        alertEnemyToPos(e, wx, wy, 40); lured++;
+                    }
+                }
+                showToast(lured > 0 ? `🪨 Đã dụ ${lured} tên địch tới kiểm tra!` : '🪨 Đã ném mồi nhử!', 'amber');
+            } else if (u.id === 'sniper') {
+                let target = null;
+                for (const e of state.enemies) {
+                    if (e.alive && dist(wx, wy, e.x, e.y) < 32) { target = e; break; }
+                }
+                if (!target) { showToast('Hãy chạm/click trực tiếp vào tên địch!', 'red'); return; }
+                if (dist(u.x, u.y, target.x, target.y) > u.range + 45) { showToast('Ngoài tầm bắn tỉa!', 'red'); return; }
+                if (!hasLineOfSight(u.x, u.y, target.x, target.y)) { showToast('Bị tường che khuất tầm bắn!', 'red'); return; }
+                u.skillCd = u.skillMaxCd;
+                state.targetingSkill = false;
+                fireUnitWeapon(u, target, true);
+                showToast('🎯 Ghost đã khai hỏa phát bắn chí mạng!', 'emerald');
+            } else if (u.id === 'demo') {
+                let chosen = null;
+                // Check weak walls
+                for (const w of state.walls) {
+                    if (w.type === 'weak_wall') {
+                        const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
+                        if (dist(wx, wy, mx, my) < 58) {
+                            chosen = { kind: 'weak_wall', targetId: w.id, x: mx, y: my }; break;
+                        }
+                    }
+                }
+                // Check C4 targets
+                if (!chosen) {
+                    for (const t of state.c4Targets) {
+                        if (!t.destroyed && dist(wx, wy, t.x, t.y) < 58) {
+                            chosen = { kind: 'c4_target', targetId: t.id, x: t.x, y: t.y }; break;
+                        }
+                    }
+                }
+                // Check Breakers
+                if (!chosen) {
+                    for (const b of state.breakers) {
+                        if (!b.disabled && dist(wx, wy, b.x, b.y) < 54) {
+                            chosen = { kind: 'breaker', targetId: b.id, x: b.x, y: b.y }; break;
+                        }
+                    }
+                }
+                if (!chosen) {
+                    showToast('Hãy chạm vào Tường yếu [C4], Mục tiêu C4 hoặc Cầu dao điện!', 'red'); return;
+                }
+                state.targetingSkill = false;
+                if (dist(u.x, u.y, chosen.x, chosen.y) < 46) {
+                    if (chosen.kind === 'breaker') {
+                        const b = state.breakers.find(br => br.id === chosen.targetId);
+                        if (b) disableBreaker(b, u);
+                    } else {
+                        plantC4(u, chosen);
+                    }
+                } else {
+                    u.pendingDemoTask = chosen;
+                    u.waypoints = [{ x: chosen.x, y: chosen.y }];
+                    showToast(chosen.kind === 'breaker' ? '⚡ Hammer đang tiến tới cắt cầu dao!' : '💣 Hammer đang tiến tới đặt C4!', 'amber');
+                }
+            }
+            updateHUD();
+        }
+
+        function plantC4(u, task) {
+            u.skillCd = u.skillMaxCd;
+            sfx.c4Beep();
+            state.c4s.push({ x: task.x, y: task.y, timer: 3.0, kind: task.kind, targetId: task.targetId });
+            addFloatingText(u.x, u.y - 20, 'ĐÃ ĐẶT C4 (3s)!', '#fb923c');
+            showToast('⚠ C4 kích hoạt! Rời vùng nổ trong 3 giây!', 'amber');
+        }
+
+        // =========================================================================
+        // MAIN 60FPS RENDERING ENGINE
+        // =========================================================================
+        function render() {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            ctx.fillStyle = '#070a08';
+            ctx.fillRect(0, 0, vw, vh);
+
+            if (!state) return;
+
+            ctx.save();
+            // Camera transform
+            ctx.translate(vw / 2, vh / 2);
+            if (state.shakeTimer > 0) {
+                const mag = state.shakeIntensity * (state.shakeTimer / 0.55);
+                ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+            }
+            ctx.scale(camera.zoom, camera.zoom);
+            ctx.translate(-camera.x, -camera.y);
+
+            // 1. Pre-rendered terrain
+            ctx.drawImage(terrainCanvas, 0, 0);
+
+            // 2. Animated water & mission props
+            drawWaterAndProps();
+
+            // 3. Extraction zone & vehicle
+            drawExtractionZone();
+
+            // 4. Walls, weak walls, C4 targets, Intels, Breakers
+            drawStructuresAndObjectives();
+
+            // 5. Raycasted Vision Cones (Enemies & Security Cameras)
+            drawVisionCones();
+
+            // 6. Numbered Waypoints & Drag preview
+            drawWaypoints();
+
+            // 7. Skill targeting rings
+            drawSkillOverlay();
+
+            // 8. Entities: Hostages, Enemies, Cameras, Squad, C4, Decoys
+            drawHostages();
+            drawEnemies();
+            drawCameras();
+            drawSquad();
+            drawC4AndDecoys();
+
+            // 9. Bullets & VFX
+            drawBulletsAndEffects();
+
+            // 10. Interactive Cover (fades when unit hides inside)
+            drawInteractiveCover();
+
+            // 11. Weather & Night tint
+            drawWeatherAndLighting();
+
+            // 12. Floating combat texts
+            drawFloatingTexts();
+
+            // Border frame
+            ctx.strokeStyle = state.paused ? 'rgba(245, 158, 11, 0.5)' : 'rgba(52, 211, 153, 0.25)';
+            ctx.lineWidth = 5 / camera.zoom;
+            ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
+
+            ctx.restore();
+
+            if (!mapCollapsed) renderMinimap();
+        }
+
+        function drawWaterAndProps() {
+            const m = state.mission;
+            const t = performance.now() * 0.0006;
+
+            // River ripples (Mission 1)
+            if (m.riverPoints) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(180, 230, 215, 0.22)';
+                ctx.lineWidth = 2; ctx.lineCap = 'round';
+                for (let i = 0; i < m.riverPoints.length - 1; i++) {
+                    const p1 = m.riverPoints[i], p2 = m.riverPoints[i + 1];
+                    for (let k = 0; k < 2; k++) {
+                        const frac = (t * 0.5 + i * 0.27 + k * 0.5) % 1;
+                        const wx = lerp(p1.x, p2.x, frac);
+                        const wy = lerp(p1.y, p2.y, frac);
+                        if (isPointOnBridge(m, wx, wy)) continue;
+                        const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+                        ctx.beginPath();
+                        ctx.moveTo(wx - Math.cos(ang) * 9, wy - Math.sin(ang) * 9);
+                        ctx.lineTo(wx + Math.cos(ang) * 9, wy + Math.sin(ang) * 9);
+                        ctx.stroke();
+                    }
+                }
+                if (m.shallowFord) {
+                    ctx.fillStyle = 'rgba(207, 250, 254, 0.55)';
+                    ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText('SÔNG CẠN (LỘI QUA)', m.shallowFord.x, m.shallowFord.y + 40);
+                }
+                ctx.restore();
+            }
+
+            // Spinning HQ Radar (Mission 1)
+            if (m.hqBuilding) {
+                const rx = m.hqBuilding.x + 108, ry = m.hqBuilding.y + 28;
+                ctx.save(); ctx.translate(rx, ry);
+                ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+                ctx.rotate(t * 2.5);
+                ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(13, 0); ctx.stroke();
+                ctx.restore();
+            }
+
+            // Harbor wave shimmer (Mission 4)
+            if (m.harborWater) {
+                ctx.save(); ctx.strokeStyle = 'rgba(125,211,252,0.16)'; ctx.lineWidth = 2;
+                for (let i = 0; i < 12; i++) {
+                    const wx = ((i * 130 + t * 55) % WORLD_W);
+                    const wy = 24 + (i % 4) * 32;
+                    if (wx > m.harborWater.pierX && wx < m.harborWater.pierX + m.harborWater.pierW && wy > m.harborWater.pierY) continue;
+                    ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 22, wy); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        function drawExtractionZone() {
+            const ex = state.mission.extraction;
+            const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.005);
+            ctx.save();
+            ctx.strokeStyle = `rgba(52, 211, 153, ${0.42 + pulse * 0.4})`;
+            ctx.lineWidth = 2.5; ctx.setLineDash([8, 6]);
+            ctx.beginPath(); ctx.arc(ex.x, ex.y, ex.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Vehicle icon inside extraction zone
+            ctx.translate(ex.x, ex.y);
+            if (ex.type === 'apc' || ex.type === 'van') {
+                ctx.rotate(ex.type === 'apc' ? -0.15 : 0);
+                ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(-30, -14, 66, 36);
+                ctx.fillStyle = ex.type === 'apc' ? '#4d5c43' : '#1e293b';
+                drawRoundRect(ctx, -32, -18, 64, 34, 6); ctx.fill();
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(14, -12, 9, 22);
+            } else if (ex.type === 'boat') {
+                ctx.fillStyle = '#334155';
+                ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(-26, -15); ctx.lineTo(-32, 0); ctx.lineTo(-26, 15); ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.stroke();
+            }
+            ctx.restore();
+
+            ctx.save();
+            ctx.fillStyle = '#6ee7b7';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(ex.label, ex.x, ex.y + ex.r + 14);
+            ctx.restore();
+        }
+
+        function drawStructuresAndObjectives() {
+            // C4 Targets
+            for (const t of state.c4Targets) {
+                ctx.save();
+                if (!t.destroyed) {
+                    ctx.fillStyle = '#3f3425'; ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2;
+                    ctx.fillRect(t.x - 24, t.y - 18, 48, 36); ctx.strokeRect(t.x - 24, t.y - 18, 48, 36);
+                    const blink = Math.sin(performance.now() * 0.009) > 0;
+                    ctx.fillStyle = blink ? '#ef4444' : '#7f1d1d';
+                    ctx.beginPath(); ctx.arc(t.x + 14, t.y - 10, 3.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#fdba74'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(`[C4] ${t.label}`, t.x, t.y - 24);
+                } else {
+                    ctx.fillStyle = '#1c1917'; ctx.beginPath(); ctx.arc(t.x, t.y, 28, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#44403c'; ctx.beginPath(); ctx.arc(t.x, t.y, 14, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // Hackable Intel
+            for (const it of state.intels) {
+                if (it.hacked) continue;
+                ctx.save();
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.007);
+                ctx.strokeStyle = `rgba(56,189,248,${0.45 + pulse * 0.5})`; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(it.x, it.y, 18, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = '#0ea5e9'; ctx.fillRect(it.x - 10, it.y - 8, 20, 16);
+                ctx.fillStyle = '#e0f2fe'; ctx.fillRect(it.x - 6, it.y - 4, 12, 8);
+                if (it.progress > 0) {
+                    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
+                    ctx.beginPath(); ctx.arc(it.x, it.y, 23, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * it.progress); ctx.stroke();
+                }
+                ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText(it.label, it.x, it.y - 24);
+                ctx.restore();
+            }
+
+            // Power Breakers
+            for (const b of state.breakers) {
+                ctx.save();
+                ctx.fillStyle = b.disabled ? '#374151' : '#1e293b';
+                ctx.strokeStyle = b.disabled ? '#6b7280' : '#facc15';
+                ctx.lineWidth = 2;
+                ctx.fillRect(b.x - 13, b.y - 13, 26, 26); ctx.strokeRect(b.x - 13, b.y - 13, 26, 26);
+                ctx.fillStyle = b.disabled ? '#6b7280' : '#facc15';
+                ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('⚡', b.x, b.y + 1);
+                ctx.font = 'bold 9px "JetBrains Mono", monospace';
+                ctx.fillText(b.disabled ? 'ĐÃ NGẮT ĐIỆN' : b.label, b.x, b.y - 20);
+                ctx.restore();
+            }
+
+            // Walls
+            for (const w of state.walls) {
+                if (w.type === 'hq' || w.type === 'container') continue;
+                ctx.save();
+                ctx.lineCap = 'square';
+                if (w.type === 'wall') {
+                    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 10;
+                    ctx.beginPath(); ctx.moveTo(w.x1 + 3, w.y1 + 3); ctx.lineTo(w.x2 + 3, w.y2 + 3); ctx.stroke();
+                    ctx.strokeStyle = state.mission.terrain === 'snow' ? '#64748b' : '#8b887d'; ctx.lineWidth = 8;
+                    ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
+                    ctx.strokeStyle = '#262925'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
+                } else if (w.type === 'weak_wall') {
+                    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 9; ctx.setLineDash([10, 4]);
+                    ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('TƯỜNG YẾU [C4]', (w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2 - 10);
+                } else if (w.type === 'fence') {
+                    ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+                    ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                ctx.restore();
+            }
+        }
+
+        function drawCone(ox, oy, angle, fov, range, colorStart, colorEnd) {
+            const rays = 24;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            const startAng = angle - fov * 0.5;
+            for (let i = 0; i <= rays; i++) {
+                const a = startAng + (fov * i) / rays;
+                const rx = ox + Math.cos(a) * range;
+                const ry = oy + Math.sin(a) * range;
+                let minT = 1.0;
+                for (const w of state.walls) {
+                    if (!w.blocksSight) continue;
+                    const hit = segIntersect(ox, oy, rx, ry, w.x1, w.y1, w.x2, w.y2);
+                    if (hit && hit.t < minT) minT = hit.t;
+                }
+                ctx.lineTo(ox + (rx - ox) * minT, oy + (ry - oy) * minT);
+            }
+            ctx.closePath();
+            const grad = ctx.createRadialGradient(ox, oy, 8, ox, oy, range);
+            grad.addColorStop(0, colorStart);
+            grad.addColorStop(1, colorEnd);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawVisionCones() {
+            // Security Cameras
+            for (const c of state.cameras) {
+                if (!c.active) continue;
+                const alerting = c.suspicion > 15 || c.alertTimer > 0;
+                drawCone(c.x, c.y, c.angle, c.fov, c.range,
+                    alerting ? 'rgba(239,68,68,0.42)' : 'rgba(56,189,248,0.28)',
+                    alerting ? 'rgba(239,68,68,0.03)' : 'rgba(56,189,248,0.02)');
+            }
+            // Enemies
+            for (const e of state.enemies) {
+                if (!e.alive) continue;
+                let c1 = 'rgba(234, 179, 8, 0.24)', c2 = 'rgba(234, 179, 8, 0.02)';
+                if (e.alertState === 'combat') { c1 = 'rgba(239,68,68,0.44)'; c2 = 'rgba(239,68,68,0.04)'; }
+                else if (e.alertState === 'investigate' || e.suspicion > 15) { c1 = 'rgba(249,115,22,0.36)'; c2 = 'rgba(249,115,22,0.03)'; }
+                drawCone(e.x, e.y, e.angle, e.fov, e.visionRange, c1, c2);
+            }
+        }
+
+        function drawWaypoints() {
+            for (const u of state.squad) {
+                if (!u.alive || u.waypoints.length === 0) continue;
+                const isSel = u.id === state.selectedId;
+                ctx.save();
+                ctx.strokeStyle = isSel ? u.color : 'rgba(56, 189, 248, 0.55)';
+                ctx.lineWidth = isSel ? 2.8 : 1.8;
+                ctx.setLineDash([7, 5]);
+                ctx.beginPath();
+                ctx.moveTo(u.x, u.y);
+                for (const wp of u.waypoints) ctx.lineTo(wp.x, wp.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                let px = u.x, py = u.y;
+                u.waypoints.forEach((wp, idx) => {
+                    const isLast = idx === u.waypoints.length - 1;
+                    if (isLast || idx % 3 === 0 || u.waypoints.length <= 6) {
+                        ctx.fillStyle = isSel ? u.color : '#38bdf8';
+                        ctx.beginPath(); ctx.arc(wp.x, wp.y, isLast ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
+                        if (isSel && (u.waypoints.length <= 8 || isLast)) {
+                            ctx.fillStyle = '#090d0b';
+                            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+                            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                            ctx.fillText(String(idx + 1), wp.x, wp.y + 0.5);
+                        }
+                    }
+                    px = wp.x; py = wp.y;
+                });
+                ctx.restore();
+            }
+        }
+
+        function drawSkillOverlay() {
+            if (!state.targetingSkill) return;
+            const u = getSelectedUnit();
+            if (!u || !u.alive) return;
+            ctx.save();
+            if (u.id === 'leader') {
+                ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.fillStyle = 'rgba(251,191,36,0.08)';
+                ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+                ctx.beginPath(); ctx.arc(u.x, u.y, 275, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            } else if (u.id === 'sniper') {
+                ctx.strokeStyle = 'rgba(56,189,248,0.7)'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+                ctx.beginPath(); ctx.arc(u.x, u.y, u.range + 45, 0, Math.PI * 2); ctx.stroke();
+                const clear = hasLineOfSight(u.x, u.y, mouseWorld.x, mouseWorld.y);
+                ctx.strokeStyle = clear ? 'rgba(56,189,248,0.85)' : 'rgba(239,68,68,0.65)';
+                ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(mouseWorld.x, mouseWorld.y); ctx.stroke();
+            } else if (u.id === 'demo') {
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.01);
+                ctx.strokeStyle = `rgba(251,146,60,${0.5 + pulse * 0.5})`; ctx.lineWidth = 3;
+                for (const w of state.walls) {
+                    if (w.type === 'weak_wall') {
+                        ctx.beginPath(); ctx.arc((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2, 30, 0, Math.PI * 2); ctx.stroke();
+                    }
+                }
+                for (const t of state.c4Targets) {
+                    if (!t.destroyed) { ctx.beginPath(); ctx.arc(t.x, t.y, 34, 0, Math.PI * 2); ctx.stroke(); }
+                }
+                for (const b of state.breakers) {
+                    if (!b.disabled) { ctx.beginPath(); ctx.arc(b.x, b.y, 28, 0, Math.PI * 2); ctx.stroke(); }
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawHostages() {
+            for (const h of state.hostages) {
+                if (h.extracted) continue;
+                ctx.save(); ctx.translate(h.x, h.y);
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.006);
+                ctx.strokeStyle = `rgba(250,204,21,${0.4 + pulse * 0.5})`; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+                if (!h.rescued && h.rescueProgress > 0) {
+                    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
+                    ctx.beginPath(); ctx.arc(0, 0, 21, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * h.rescueProgress); ctx.stroke();
+                }
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center';
+                ctx.fillText(h.rescued ? `${h.label} (ĐI THEO)` : h.label, 0, -21);
+                ctx.restore();
+            }
+        }
+
+        function drawCameras() {
+            for (const c of state.cameras) {
+                ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.angle);
+                ctx.fillStyle = c.active ? '#1e293b' : '#4b5563';
+                ctx.strokeStyle = c.active ? '#38bdf8' : '#6b7280';
+                ctx.lineWidth = 1.5;
+                ctx.fillRect(-7, -5, 14, 10); ctx.strokeRect(-7, -5, 14, 10);
+                ctx.fillStyle = c.active ? (c.suspicion > 15 ? '#ef4444' : '#38bdf8') : '#374151';
+                ctx.beginPath(); ctx.arc(7, 0, 3, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawEnemies() {
+            for (const e of state.enemies) {
+                if (!e.alive) {
+                    ctx.save(); ctx.translate(e.x, e.y);
+                    ctx.fillStyle = 'rgba(127,29,29,0.45)'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(239,68,68,0.5)'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(-5, -5); ctx.lineTo(5, 5); ctx.moveTo(5, -5); ctx.lineTo(-5, 5); ctx.stroke();
+                    ctx.restore(); continue;
+                }
+                ctx.save(); ctx.translate(e.x, e.y);
+                ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.arc(2, 3, e.isBoss ? 14 : 11, 0, Math.PI * 2); ctx.fill();
+                ctx.rotate(e.angle);
+                ctx.fillStyle = '#1f2937'; ctx.fillRect(4, 2, e.isBoss ? 18 : 15, 3.5);
+                ctx.fillStyle = e.isBoss ? '#991b1b' : '#b91c1c';
+                ctx.beginPath(); ctx.ellipse(0, 0, e.isBoss ? 11 : 9, e.isBoss ? 14 : 11, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = e.isBoss ? '#fbbf24' : '#450a0a'; ctx.lineWidth = e.isBoss ? 2 : 1.5; ctx.stroke();
+                ctx.fillStyle = e.isBoss ? '#111827' : '#3f1d1d'; ctx.beginPath(); ctx.arc(1, 0, e.isBoss ? 6.5 : 5.5, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                if (e.isBoss) {
+                    ctx.save(); ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText(`★ ${e.name}`, e.x, e.y - 23); ctx.restore();
+                }
+                if (e.hp < e.maxHp) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(e.x - 13, e.y - 18, 26, 4);
+                    ctx.fillStyle = '#ef4444'; ctx.fillRect(e.x - 13, e.y - 18, 26 * (e.hp / e.maxHp), 4);
+                }
+                if (e.suspicion > 5 || e.alertState === 'combat') {
+                    ctx.save(); ctx.font = 'bold 14px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    if (e.alertState === 'combat') {
+                        ctx.fillStyle = '#ef4444'; ctx.fillText('!', e.x, e.y - 25);
+                    } else {
+                        ctx.fillStyle = '#fbbf24'; ctx.fillText('?', e.x, e.y - 25);
+                        ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(e.x - 12, e.y - 22, 24, 3);
+                        ctx.fillStyle = '#f59e0b'; ctx.fillRect(e.x - 12, e.y - 22, 24 * (e.suspicion / 100), 3);
+                    }
+                    ctx.restore();
+                }
+            }
+        }
+
+        function drawSquad() {
+            for (const u of state.squad) {
+                if (!u.alive) continue;
+                const isSel = u.id === state.selectedId;
+                ctx.save(); ctx.translate(u.x, u.y);
+                if (isSel && state.paused && !state.targetingSkill) {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+                    ctx.beginPath(); ctx.arc(0, 0, u.range, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                }
+                if (isSel) {
+                    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.stroke();
+                }
+                ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.arc(2, 3, 11, 0, Math.PI * 2); ctx.fill();
+                ctx.rotate(u.angle);
+                ctx.fillStyle = '#111827'; ctx.fillRect(4, 2, u.id === 'sniper' ? 21 : 15, 3.5);
+                ctx.fillStyle = u.stance === 'stealth' ? '#1e3a2f' : '#2d4f3c';
+                ctx.beginPath(); ctx.ellipse(0, 0, 9, 11.5, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = u.color; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#111c16'; ctx.beginPath(); ctx.arc(1, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                ctx.save(); ctx.fillStyle = u.color; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText((u.inCover && u.stance === 'stealth') ? `${u.key} [ẨN]` : u.key, u.x, u.y - 21);
+                ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(u.x - 12, u.y + 15, 24, 3.5);
+                ctx.fillStyle = u.hp > u.maxHp * 0.4 ? '#22c55e' : '#ef4444';
+                ctx.fillRect(u.x - 12, u.y + 15, 24 * (u.hp / u.maxHp), 3.5);
+                ctx.restore();
+            }
+        }
+
+        function drawC4AndDecoys() {
+            for (const c4 of state.c4s) {
+                ctx.save();
+                const blink = Math.sin(performance.now() * 0.025) > 0;
+                ctx.fillStyle = '#1f2937'; ctx.fillRect(c4.x - 7, c4.y - 5, 14, 10);
+                ctx.fillStyle = blink ? '#ef4444' : '#7f1d1d'; ctx.beginPath(); ctx.arc(c4.x, c4.y, 3.5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fb923c'; ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText(`C4 ${c4.timer.toFixed(1)}s`, c4.x, c4.y - 12);
+                ctx.restore();
+            }
+            for (const d of state.decoys) {
+                ctx.save(); ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(d.x, d.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            }
+        }
+
+        function drawBulletsAndEffects() {
+            for (const b of state.bullets) {
+                ctx.save(); ctx.strokeStyle = b.color; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * 0.02, b.y - b.vy * 0.02); ctx.stroke(); ctx.restore();
+            }
+            for (const fx of state.effects) {
+                const prog = 1 - fx.life / fx.maxLife;
+                ctx.save();
+                if (fx.type === 'explosion') {
+                    const r = lerp(fx.r, fx.maxR, prog);
+                    const grad = ctx.createRadialGradient(fx.x, fx.y, 4, fx.x, fx.y, r);
+                    grad.addColorStop(0, `rgba(254,240,138,${1 - prog})`);
+                    grad.addColorStop(0.45, `rgba(249,115,22,${(1 - prog) * 0.85})`);
+                    grad.addColorStop(1, 'rgba(28,25,23,0)');
+                    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(fx.x, fx.y, r, 0, Math.PI * 2); ctx.fill();
+                } else if (fx.type === 'noise' || fx.type === 'heal') {
+                    const r = lerp(fx.r, fx.maxR, prog);
+                    ctx.strokeStyle = fx.type === 'heal' ? `rgba(52,211,153,${1 - prog})` : (fx.color || `rgba(251,191,36,${1 - prog})`);
+                    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(fx.x, fx.y, r, 0, Math.PI * 2); ctx.stroke();
+                } else if (fx.type === 'muzzle') {
+                    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(fx.x, fx.y, 6, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillStyle = fx.type === 'hit' ? `rgba(239,68,68,${1 - prog})` : `rgba(253,224,71,${1 - prog})`;
+                    ctx.beginPath(); ctx.arc(fx.x, fx.y, 7 * (1 - prog), 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function drawInteractiveCover() {
+            for (const c of state.mission.coverZones) {
+                let inside = false;
+                for (const u of state.squad) {
+                    if (u.alive && dist(u.x, u.y, c.x, c.y) < c.r + 4) { inside = true; break; }
+                }
+                drawCanopy(ctx, c.x, c.y, c.r, inside ? 0.42 : 0.94, c.style);
+            }
+        }
+
+        function drawWeatherAndLighting() {
+            const w = state.mission.weather;
+            if (w === 'night') {
+                ctx.fillStyle = 'rgba(8, 18, 28, 0.24)';
+                ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+            } else if (w === 'snow') {
+                ctx.save();
+                for (const p of weatherParticles) {
+                    ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            } else if (w === 'rain') {
+                ctx.save();
+                ctx.lineWidth = 1.2;
+                for (const p of weatherParticles) {
+                    ctx.strokeStyle = `rgba(186,230,253,${p.alpha})`;
+                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + p.len); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        function drawFloatingTexts() {
+            ctx.save(); ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+            for (const ft of state.floatingTexts) {
+                ctx.globalAlpha = clamp(ft.life / ft.maxLife, 0, 1);
+                ctx.fillStyle = '#000'; ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+                ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y);
+            }
+            ctx.restore();
+        }
+
+        function renderMinimap() {
+            const mw = miniCanvas.width, mh = miniCanvas.height;
+            const sx = mw / WORLD_W, sy = mh / WORLD_H;
+            miniCtx.fillStyle = '#111913'; miniCtx.fillRect(0, 0, mw, mh);
+
+            // Walls outline
+            miniCtx.strokeStyle = 'rgba(148,163,184,0.45)'; miniCtx.lineWidth = 1.2;
+            for (const w of state.walls) {
+                if (w.type === 'hq') continue;
+                miniCtx.beginPath(); miniCtx.moveTo(w.x1 * sx, w.y1 * sy); miniCtx.lineTo(w.x2 * sx, w.y2 * sy); miniCtx.stroke();
+            }
+            // Extraction
+            const ex = state.mission.extraction;
+            miniCtx.fillStyle = '#34d399'; miniCtx.fillRect(ex.x * sx - 3, ex.y * sy - 3, 6, 6);
+            // Hostages & Intels
+            for (const h of state.hostages) {
+                if (!h.extracted) { miniCtx.fillStyle = '#facc15'; miniCtx.beginPath(); miniCtx.arc(h.x * sx, h.y * sy, 3, 0, Math.PI * 2); miniCtx.fill(); }
+            }
+            for (const it of state.intels) {
+                if (!it.hacked) { miniCtx.fillStyle = '#38bdf8'; miniCtx.fillRect(it.x * sx - 2.5, it.y * sy - 2.5, 5, 5); }
+            }
+            // Enemies
+            for (const e of state.enemies) {
+                if (!e.alive) continue;
+                miniCtx.fillStyle = e.isBoss ? '#f97316' : '#ef4444';
+                miniCtx.beginPath(); miniCtx.arc(e.x * sx, e.y * sy, e.isBoss ? 3.5 : 2.2, 0, Math.PI * 2); miniCtx.fill();
+            }
+            // Squad
+            for (const u of state.squad) {
+                if (!u.alive) continue;
+                miniCtx.fillStyle = u.id === state.selectedId ? '#fbbf24' : '#38bdf8';
+                miniCtx.beginPath(); miniCtx.arc(u.x * sx, u.y * sy, 3, 0, Math.PI * 2); miniCtx.fill();
+            }
+            // Current camera viewport box on radar
+            const tl = screenToWorld(0, 0);
+            const br = screenToWorld(window.innerWidth, window.innerHeight);
+            miniCtx.strokeStyle = 'rgba(251,191,36,0.7)'; miniCtx.lineWidth = 1;
+            miniCtx.strokeRect(tl.x * sx, tl.y * sy, (br.x - tl.x) * sx, (br.y - tl.y) * sy);
+        }
+
+        // =========================================================================
+        // UNIFIED TOUCH & MOUSE INPUT (DRAG-TO-DRAW + PINCH-TO-ZOOM + PAN)
+        // =========================================================================
+        const input = {
+            mode: 'none', // 'draw' | 'pan' | 'pinch'
+            startScreen: { x: 0, y: 0 },
+            lastScreen: { x: 0, y: 0 },
+            moved: false,
+            drawUnit: null,
+            pinchStartDist: 0,
+            pinchStartZoom: 1,
+            pinchLastCenter: { x: 0, y: 0 }
+        };
+
+        function findUnitAt(wx, wy, rad = 26) {
+            for (const u of state.squad) {
+                if (u.alive && dist(wx, wy, u.x, u.y) <= rad) return u;
+            }
+            return null;
+        }
+
+        function appendSmoothWaypoint(u, wx, wy) {
+            if (isPointInDeepWater(wx, wy)) return;
+            const last = u.waypoints.length > 0 ? u.waypoints[u.waypoints.length - 1] : { x: u.x, y: u.y };
+            if (dist(last.x, last.y, wx, wy) >= 28) {
+                u.waypoints.push({ x: clamp(wx, 18, WORLD_W - 18), y: clamp(wy, 18, WORLD_H - 18) });
+            }
+        }
+
+        function handleQuickTap(wx, wy) {
+            if (!state || state.gameOver) return;
+            sfx.init();
+            const u = getSelectedUnit();
+            if (state.targetingSkill && u && u.alive) {
+                executeTargetedSkill(u, wx, wy);
+                return;
+            }
+            const hitUnit = findUnitAt(wx, wy, 24);
+            if (hitUnit) {
+                selectUnit(hitUnit.id);
+                return;
+            }
+            if (u && u.alive) {
+                if (isPointInDeepWater(wx, wy)) {
+                    showToast('🌊 Không thể đi vào vùng nước sâu!', 'red'); return;
+                }
+                u.waypoints.push({ x: clamp(wx, 18, WORLD_W - 18), y: clamp(wy, 18, WORLD_H - 18) });
+                sfx.waypoint();
+                updateHUD();
+            }
+        }
+
+        // --- MOUSE EVENTS ---
+        canvas.addEventListener('mousedown', (e) => {
+            if (!state || state.gameOver) return;
+            sfx.init();
+            const w = screenToWorld(e.clientX, e.clientY);
+            mouseWorld = w;
+            input.startScreen = { x: e.clientX, y: e.clientY };
+            input.lastScreen = { x: e.clientX, y: e.clientY };
+            input.moved = false;
+
+            if (e.button === 2) {
+                input.mode = 'pan';
+                return;
+            }
+            if (e.button === 0) {
+                if (state.targetingSkill) {
+                    executeTargetedSkill(getSelectedUnit(), w.x, w.y);
+                    input.mode = 'none';
+                    return;
+                }
+                const hitUnit = findUnitAt(w.x, w.y, 26);
+                if (hitUnit) {
+                    selectUnit(hitUnit.id);
+                    input.mode = 'draw';
+                    input.drawUnit = hitUnit;
+                    if (!e.shiftKey) hitUnit.waypoints = [];
+                } else {
+                    input.mode = 'pan';
+                }
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!state) return;
+            const w = screenToWorld(e.clientX, e.clientY);
+            mouseWorld = w;
+            if (input.mode === 'none') return;
+
+            const dx = e.clientX - input.lastScreen.x;
+            const dy = e.clientY - input.lastScreen.y;
+            if (dist(e.clientX, e.clientY, input.startScreen.x, input.startScreen.y) > 8) {
+                input.moved = true;
+            }
+
+            if (input.mode === 'draw' && input.drawUnit && input.moved) {
+                appendSmoothWaypoint(input.drawUnit, w.x, w.y);
+            } else if (input.mode === 'pan' && input.moved) {
+                camera.x -= dx / camera.zoom;
+                camera.y -= dy / camera.zoom;
+                clampCamera();
+            }
+            input.lastScreen = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (!state || input.mode === 'none') return;
+            const w = screenToWorld(e.clientX, e.clientY);
+            if (!input.moved) {
+                if (e.button === 2) {
+                    if (state.targetingSkill) { state.targetingSkill = false; sfx.click(); updateHUD(); }
+                    else {
+                        const u = getSelectedUnit();
+                        if (u && u.waypoints.length > 0) { u.waypoints.pop(); sfx.click(); }
+                    }
+                } else if (e.button === 0 && input.mode === 'pan') {
+                    handleQuickTap(w.x, w.y);
+                }
+            } else if (input.mode === 'draw') {
+                sfx.waypoint();
+            }
+            input.mode = 'none';
+            input.drawUnit = null;
+        });
+
+        canvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.12 : 0.89;
+            zoomAt(e.clientX, e.clientY, factor);
+        }, { passive: false });
+
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        // --- MULTI-TOUCH EVENTS (MOBILE) ---
+        canvas.addEventListener('touchstart', (e) => {
+            if (!state || state.gameOver) return;
+            e.preventDefault();
+            sfx.init();
+
+            if (e.touches.length === 2) {
+                // Pinch-to-Zoom & 2-Finger Pan
+                const t1 = e.touches[0], t2 = e.touches[1];
+                input.mode = 'pinch';
+                input.pinchStartDist = dist(t1.clientX, t1.clientY, t2.clientX, t2.clientY);
+                input.pinchStartZoom = camera.zoom;
+                input.pinchLastCenter = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
+                return;
+            }
+
+            if (e.touches.length === 1) {
+                const t = e.touches[0];
+                const w = screenToWorld(t.clientX, t.clientY);
+                mouseWorld = w;
+                input.startScreen = { x: t.clientX, y: t.clientY };
+                input.lastScreen = { x: t.clientX, y: t.clientY };
+                input.moved = false;
+
+                if (state.targetingSkill) {
+                    executeTargetedSkill(getSelectedUnit(), w.x, w.y);
+                    input.mode = 'none';
+                    return;
+                }
+                const hitUnit = findUnitAt(w.x, w.y, 32 / Math.max(0.7, camera.zoom));
+                if (hitUnit) {
+                    selectUnit(hitUnit.id);
+                    input.mode = 'draw';
+                    input.drawUnit = hitUnit;
+                    hitUnit.waypoints = [];
+                } else {
+                    input.mode = 'pan';
+                }
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!state) return;
+            e.preventDefault();
+
+            if (e.touches.length === 2 && input.mode === 'pinch') {
+                const t1 = e.touches[0], t2 = e.touches[1];
+                const curDist = dist(t1.clientX, t1.clientY, t2.clientX, t2.clientY);
+                const center = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
+                if (input.pinchStartDist > 10) {
+                    const targetZoom = clamp(input.pinchStartZoom * (curDist / input.pinchStartDist), camera.minZoom, camera.maxZoom);
+                    const factor = targetZoom / camera.zoom;
+                    zoomAt(center.x, center.y, factor);
+                }
+                camera.x -= (center.x - input.pinchLastCenter.x) / camera.zoom;
+                camera.y -= (center.y - input.pinchLastCenter.y) / camera.zoom;
+                clampCamera();
+                input.pinchLastCenter = center;
+                return;
+            }
+
+            if (e.touches.length === 1 && (input.mode === 'draw' || input.mode === 'pan')) {
+                const t = e.touches[0];
+                const w = screenToWorld(t.clientX, t.clientY);
+                mouseWorld = w;
+                const dx = t.clientX - input.lastScreen.x;
+                const dy = t.clientY - input.lastScreen.y;
+                if (dist(t.clientX, t.clientY, input.startScreen.x, input.startScreen.y) > 10) {
+                    input.moved = true;
+                }
+                if (input.mode === 'draw' && input.drawUnit && input.moved) {
+                    appendSmoothWaypoint(input.drawUnit, w.x, w.y);
+                } else if (input.mode === 'pan' && input.moved) {
+                    camera.x -= dx / camera.zoom;
+                    camera.y -= dy / camera.zoom;
+                    clampCamera();
+                }
+                input.lastScreen = { x: t.clientX, y: t.clientY };
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', (e) => {
+            if (!state) return;
+            if (e.touches.length === 0) {
+                if (!input.moved && input.mode === 'pan') {
+                    const w = screenToWorld(input.startScreen.x, input.startScreen.y);
+                    handleQuickTap(w.x, w.y);
+                } else if (input.mode === 'draw' && input.moved) {
+                    sfx.waypoint();
+                }
+                input.mode = 'none';
+                input.drawUnit = null;
+            }
+        }, { passive: false });
+
+        // Tap minimap to jump camera
+        miniCanvas.addEventListener('pointerdown', (e) => {
+            if (!state) return;
+            const rect = miniCanvas.getBoundingClientRect();
+            camera.x = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+            camera.y = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+            clampCamera();
+        });
+
+        // --- KEYBOARD SHORTCUTS ---
+        window.addEventListener('keydown', (e) => {
+            if (!state || !document.getElementById('modal-dossier').classList.contains('hidden')) return;
+            if (e.code === 'Space') { e.preventDefault(); togglePause(); }
+            else if (e.key === '1') selectUnit('leader');
+            else if (e.key === '2') selectUnit('sniper');
+            else if (e.key === '3') selectUnit('demo');
+            else if (e.key === '4') selectUnit('medic');
+            else if (e.key.toLowerCase() === 'q') setSelectedStance('stealth');
+            else if (e.key.toLowerCase() === 'e') setSelectedStance('fire');
+            else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
+            else if (e.key.toLowerCase() === 'c') clearSelectedPath();
+            else if (e.key === 'Escape') { state.targetingSkill = false; updateHUD(); }
+        });
+
+        // =========================================================================
+        // HUD & CAMPAIGN DOSSIER UI
+        // =========================================================================
+        function getSelectedUnit() {
+            return state ? (state.squad.find(u => u.id === state.selectedId) || state.squad[0]) : null;
+        }
+
+        function selectUnit(id) {
+            state.selectedId = id;
+            state.targetingSkill = false;
+            sfx.click();
+            updateHUD();
+        }
+
+        function togglePause() {
+            if (!state || state.gameOver) return;
+            state.paused = !state.paused;
+            sfx.click();
+            updateHUD();
+        }
+
+        function setSelectedStance(st) {
+            const u = getSelectedUnit();
+            if (!u || !u.alive) return;
+            u.stance = st;
+            sfx.click();
+            updateHUD();
+        }
+
+        function clearSelectedPath() {
+            const u = getSelectedUnit();
+            if (!u) return;
+            u.waypoints = [];
+            u.pendingDemoTask = null;
+            sfx.click();
+            updateHUD();
+        }
+
+        function applyHudCollapse() {
+            document.getElementById('obj-panel-body').classList.toggle('hidden', objCollapsed);
+            document.getElementById('obj-chevron').textContent = objCollapsed ? '▼' : '▲';
+            document.getElementById('minimap-box').classList.toggle('hidden', mapCollapsed);
+        }
+
+        function buildSquadCards() {
+            const box = document.getElementById('squad-cards');
+            box.innerHTML = '';
+            for (const u of state.squad) {
+                const card = document.createElement('div');
+                card.id = `card-${u.id}`;
+                card.className = 'unit-card rounded-xl p-1.5 sm:p-2 w-24 sm:w-28 shrink-0 cursor-pointer';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[9px] font-mono-tech font-bold px-1 rounded bg-black/50" style="color:${u.color}">[${u.key}]</span>
+                        <span id="card-stance-${u.id}" class="text-[9px] font-bold uppercase text-sky-300">Ẩn</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-8 h-8 rounded-lg overflow-hidden border border-white/15 shrink-0">${UNIT_SVGS[u.id]}</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] sm:text-[11px] font-extrabold text-white truncate">${u.name}</div>
+                            <div id="card-hp-text-${u.id}" class="text-[9px] font-mono-tech text-emerald-300">${u.hp}/${u.maxHp}</div>
+                        </div>
+                    </div>
+                    <div class="w-full h-1.5 bg-black/60 rounded-full overflow-hidden mt-1">
+                        <div id="card-hp-bar-${u.id}" class="h-full bg-emerald-500 transition-all duration-150" style="width:100%"></div>
+                    </div>
+                `;
+                card.addEventListener('click', () => selectUnit(u.id));
+                box.appendChild(card);
+            }
+        }
+
+        function buildCampaignDossier() {
+            const grid = document.getElementById('mission-grid');
+            grid.innerHTML = '';
+            MISSIONS.forEach((m, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-black/45 hover:bg-emerald-950/35 border border-emerald-800/50 hover:border-amber-400/70 rounded-2xl p-4 flex flex-col justify-between transition cursor-pointer group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">${m.code}</span>
+                            <span class="text-xs font-mono-tech ${m.diffColor}">${m.difficulty}</span>
+                        </div>
+                        <h3 class="text-base font-black text-white group-hover:text-amber-300 transition">${m.name}</h3>
+                        <div class="text-[11px] text-emerald-400 font-semibold mt-0.5">${m.terrainLabel}</div>
+                        <div class="text-[10px] text-gray-400 italic mb-2">${m.inspiration}</div>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">${m.briefing}</p>
+                    </div>
+                    <button class="w-full py-2 rounded-xl bg-gradient-to-r from-emerald-700/80 to-emerald-600/80 group-hover:from-amber-500 group-hover:to-amber-400 text-white group-hover:text-black font-extrabold text-xs tracking-wide transition">
+                        TRIỂN KHAI NHIỆM VỤ ➔
+                    </button>
+                `;
+                card.addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(idx); });
+                grid.appendChild(card);
+            });
+        }
+
+        function updateHUD() {
+            if (!state) return;
+            document.getElementById('hud-timer').textContent = formatTime(state.time);
+            document.getElementById('hud-mission-title').textContent = `${state.mission.code} // ${state.mission.name}`;
+            document.getElementById('hud-enemies').textContent = state.enemies.filter(e => e.alive).length;
+            document.getElementById('hud-cams').textContent = state.cameras.filter(c => c.active).length;
+            document.getElementById('hud-alarms').textContent = state.alarmsCount;
+
+            // Objectives list
+            const objs = getObjectivesStatus();
+            const doneCount = objs.filter(o => o.done).length;
+            document.getElementById('obj-summary-text').textContent = `Mục Tiêu (${doneCount}/${objs.length})`;
+            const ul = document.getElementById('obj-list');
+            ul.innerHTML = objs.map(o => `
+                <li class="flex items-start gap-1.5 ${o.done ? 'line-through text-emerald-400' : 'text-gray-200'}">
+                    <span class="mt-0.5 ${o.done ? 'text-emerald-400' : 'text-amber-400'}">${o.done ? '☑' : '☐'}</span>
+                    <span>${o.text}</span>
+                </li>
+            `).join('');
+
+            // Mode indicator & FAB button
+            const fab = document.getElementById('btn-fab-play');
+            const fabIcon = document.getElementById('fab-icon');
+            const fabText = document.getElementById('fab-text');
+            const modeDot = document.getElementById('mode-dot');
+            const modeLabel = document.getElementById('mode-label');
+
+            if (state.paused) {
+                fab.className = 'play-fab fab-planning rounded-2xl w-20 h-20 sm:w-24 sm:h-20 flex flex-col items-center justify-center shadow-2xl';
+                fabIcon.textContent = '▶'; fabText.textContent = 'THỰC THI';
+                modeDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                modeLabel.textContent = 'LÊN KẾ HOẠCH';
+                modeLabel.className = 'text-[11px] sm:text-xs font-extrabold tracking-wider text-amber-300 uppercase whitespace-nowrap';
+            } else {
+                fab.className = 'play-fab fab-executing rounded-2xl w-20 h-20 sm:w-24 sm:h-20 flex flex-col items-center justify-center shadow-2xl';
+                fabIcon.textContent = '❚❚'; fabText.textContent = 'TẠM DỪNG';
+                modeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                modeLabel.textContent = 'ĐANG THỰC THI';
+                modeLabel.className = 'text-[11px] sm:text-xs font-extrabold tracking-wider text-emerald-300 uppercase whitespace-nowrap';
+            }
+
+            // Squad cards
+            for (const u of state.squad) {
+                const card = document.getElementById(`card-${u.id}`);
+                if (!card) continue;
+                card.classList.toggle('selected', u.id === state.selectedId);
+                card.classList.toggle('dead', !u.alive);
+                const pct = (u.hp / u.maxHp) * 100;
+                document.getElementById(`card-hp-text-${u.id}`).textContent = `${Math.ceil(u.hp)}/${u.maxHp}`;
+                const bar = document.getElementById(`card-hp-bar-${u.id}`);
+                bar.style.width = `${pct}%`;
+                bar.className = `h-full transition-all duration-150 ${pct > 45 ? 'bg-emerald-500' : pct > 20 ? 'bg-amber-500' : 'bg-red-500'}`;
+                const st = document.getElementById(`card-stance-${u.id}`);
+                st.textContent = u.stance === 'stealth' ? 'Ẩn' : 'Bắn';
+                st.className = `text-[9px] font-bold uppercase ${u.stance === 'stealth' ? 'text-sky-300' : 'text-red-400'}`;
+            }
+
+            // Contextual skill bar
+            const sel = getSelectedUnit();
+            if (sel) {
+                document.getElementById('ctx-unit-badge').textContent = sel.name;
+                document.getElementById('btn-stance-stealth').classList.toggle('active-blue', sel.stance === 'stealth');
+                document.getElementById('btn-stance-fire').classList.toggle('active-red', sel.stance === 'fire');
+                const btnSkill = document.getElementById('btn-skill');
+                document.getElementById('btn-skill-label').textContent = `⚡ ${sel.skillName}`;
+                document.getElementById('btn-skill-cd').textContent = sel.skillCd > 0 ? `${Math.ceil(sel.skillCd)}s` : 'OK';
+                btnSkill.disabled = !sel.alive || sel.skillCd > 0;
+                btnSkill.classList.toggle('active-amber', state.targetingSkill);
+            }
+        }
+
+        function formatTime(sec) {
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+        }
+
+        function showToast(msg, tone = 'amber') {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const map = {
+                amber: 'border-amber-500/60 text-amber-200 bg-amber-950/92',
+                emerald: 'border-emerald-500/60 text-emerald-200 bg-emerald-950/92',
+                red: 'border-red-500/60 text-red-200 bg-red-950/92'
+            };
+            el.className = `toast-msg px-3 py-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold shadow-xl text-center ${map[tone] || map.amber}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
+        }
+
+        // --- WIRE UI BUTTONS ---
+        document.getElementById('btn-fab-play').addEventListener('click', togglePause);
+        document.getElementById('btn-toggle-obj').addEventListener('click', () => { objCollapsed = !objCollapsed; applyHudCollapse(); sfx.click(); });
+        document.getElementById('btn-toggle-map').addEventListener('click', () => { mapCollapsed = !mapCollapsed; applyHudCollapse(); sfx.click(); });
+        document.getElementById('btn-zoom-in').addEventListener('click', () => { zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1.22); sfx.click(); });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => { zoomAt(window.innerWidth / 2, window.innerHeight / 2, 0.82); sfx.click(); });
+        document.getElementById('btn-zoom-reset').addEventListener('click', () => { resetCamera(); sfx.click(); });
+        document.getElementById('btn-speed').addEventListener('click', () => {
+            if (!state) return;
+            state.speed = state.speed === 1 ? 2 : 1;
+            document.getElementById('btn-speed').textContent = `${state.speed}x`;
+            sfx.click();
+        });
+        document.getElementById('btn-sound').addEventListener('click', (e) => {
+            sfx.enabled = !sfx.enabled;
+            e.currentTarget.textContent = sfx.enabled ? '🔊' : '🔇';
+        });
+        document.getElementById('btn-restart').addEventListener('click', () => { sfx.click(); loadMission(currentMissionIdx); });
+        document.getElementById('btn-campaign-menu').addEventListener('click', () => {
+            if (state) state.paused = true;
+            updateHUD();
+            document.getElementById('modal-dossier').classList.remove('hidden');
+            sfx.click();
+        });
+        document.getElementById('btn-close-dossier').addEventListener('click', () => {
+            document.getElementById('modal-dossier').classList.add('hidden');
+            sfx.click();
+        });
+        document.getElementById('btn-show-controls').addEventListener('click', () => {
+            document.getElementById('controls-guide-box').classList.toggle('hidden');
+            sfx.click();
+        });
+
+        document.getElementById('btn-stance-stealth').addEventListener('click', () => setSelectedStance('stealth'));
+        document.getElementById('btn-stance-fire').addEventListener('click', () => setSelectedStance('fire'));
+        document.getElementById('btn-skill').addEventListener('click', activateSelectedSkill);
+        document.getElementById('btn-clear-path').addEventListener('click', clearSelectedPath);
+
+        document.getElementById('btn-next-mission').addEventListener('click', () => {
+            if (currentMissionIdx < MISSIONS.length - 1) loadMission(currentMissionIdx + 1);
+        });
+        document.getElementById('btn-replay-mission').addEventListener('click', () => loadMission(currentMissionIdx));
+        document.getElementById('btn-end-dossier').addEventListener('click', () => {
+            document.getElementById('modal-end').classList.add('hidden');
+            document.getElementById('modal-end').classList.remove('flex');
+            document.getElementById('modal-dossier').classList.remove('hidden');
+        });
+
+        // --- MAIN ANIMATION LOOP ---
+        let hudTimer = 0;
+        function gameLoop(ts) {
+            if (!lastFrameTime) lastFrameTime = ts;
+            const dt = Math.min(0.05, (ts - lastFrameTime) / 1000);
+            lastFrameTime = ts;
+
+            update(dt);
+            render();
+
+            hudTimer += dt;
+            if (hudTimer >= 0.14) { hudTimer = 0; updateHUD(); }
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            buildCampaignDossier();
+            // Load Mission 1 silently in background behind Dossier so canvas looks alive
+            loadMission(0);
+            document.getElementById('modal-dossier').classList.remove('hidden');
+            requestAnimationFrame(gameLoop);
+        };
+    })();
+    </script>
+</body>
+</html>
