@@ -5293,6 +5293,7 @@
             drawWeatherAndLighting();
             if (state.fogEnabled) drawFogOfWar();
             drawActiveSupports();
+            drawUnitLocatorOverlay();
             drawTutorialBeacon();
             drawFloatingTexts();
 
@@ -6040,10 +6041,7 @@
                 const isSel = u.id === state.selectedId;
                 const effRange = u.onVantage ? u.range * 1.3 : u.range;
                 ctx.save(); ctx.translate(u.x, u.y);
-                if (isSel && state.paused && !state.targetingSkill && !state.targetingSupport) {
-                    ctx.strokeStyle = u.onVantage ? 'rgba(56,189,248,0.28)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
-                    ctx.beginPath(); ctx.arc(0, 0, effRange, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-                }
+
                 if (isSel) { ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, u.isVehicle ? 30 : 17, 0, Math.PI * 2); ctx.stroke(); }
                 if (u.isVehicle) {
                     ctx.restore();
@@ -6144,6 +6142,105 @@
                 ctx.save(); for (const p of weatherParticles) { ctx.fillStyle = `rgba(255,255,255,${p.alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
             } else if (w === 'rain') {
                 ctx.save(); ctx.lineWidth = 1.2; for (const p of weatherParticles) { ctx.strokeStyle = `rgba(186,230,253,${p.alpha})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + p.len); ctx.stroke(); } ctx.restore();
+            }
+        }
+
+        function drawUnitLocatorOverlay() {
+            const u = getSelectedUnit();
+            if (!u || !u.alive) return;
+            const now = performance.now();
+            const effRange = u.onVantage ? u.range * 1.3 : u.range;
+            const isPinging = !!(state.unitPing && state.unitPing.id === u.id && (now - state.unitPing.startedAt) < state.unitPing.duration);
+
+            // Firing range circle for selected operator (visible both live & paused, highlighted on 1-9/0 select)
+            if (!state.targetingSkill && !state.targetingSupport && !state.targetingGrenade) {
+                ctx.save(); ctx.translate(u.x, u.y);
+                ctx.fillStyle = u.onVantage ? 'rgba(56, 189, 248, 0.045)' : (isPinging ? 'rgba(251, 191, 36, 0.055)' : 'rgba(255, 255, 255, 0.025)');
+                ctx.beginPath(); ctx.arc(0, 0, effRange, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = u.onVantage ? 'rgba(56, 189, 248, 0.55)' : (isPinging ? u.color : 'rgba(255, 255, 255, 0.28)');
+                ctx.globalAlpha = isPinging ? 0.72 : 0.45;
+                ctx.lineWidth = isPinging ? 2.0 : 1.35;
+                ctx.setLineDash([7, 5]);
+                ctx.beginPath(); ctx.arc(0, 0, effRange, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([]);
+                // Crisp range badge at top of range ring
+                ctx.globalAlpha = isPinging ? 0.95 : 0.65;
+                const rLbl = u.onVantage ? `TẦM BẮN ${Math.round(effRange)}m ▲CAO` : `TẦM BẮN ${Math.round(effRange)}m`;
+                ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+                const rw = ctx.measureText(rLbl).width + 12;
+                ctx.fillStyle = 'rgba(9, 13, 11, 0.78)';
+                drawRoundRect(ctx, -rw / 2, -effRange - 10, rw, 16, 4); ctx.fill();
+                ctx.fillStyle = u.onVantage ? '#7dd3fc' : '#fef08a';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(rLbl, 0, -effRange - 2);
+                ctx.restore();
+            }
+
+            // Always-on-top subtle X-ray beacon when selected operator is hidden under trees/bushes
+            if (u.inCover && !u.isVehicle) {
+                const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+                ctx.save(); ctx.translate(u.x, u.y);
+                ctx.strokeStyle = u.color; ctx.lineWidth = 2.2; ctx.setLineDash([4, 3]);
+                ctx.beginPath(); ctx.arc(0, 0, 17 + pulse * 2.5, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(9, 13, 11, 0.82)';
+                drawRoundRect(ctx, -22, -35, 44, 15, 4); ctx.fill();
+                ctx.strokeStyle = u.color; ctx.lineWidth = 1.2; ctx.stroke();
+                ctx.fillStyle = u.color; ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(`[${u.key}] ẨN`, 0, -27.5);
+                ctx.restore();
+            }
+
+            // High-visibility Radar Ping + Bouncing Overhead Pointer on key 1-9/0 selection (works even while Paused!)
+            if (state.unitPing && state.unitPing.id === u.id) {
+                const elapsed = now - state.unitPing.startedAt;
+                if (elapsed < state.unitPing.duration) {
+                    const t = elapsed / state.unitPing.duration;
+                    const fade = t < 0.72 ? 1 : (1 - (t - 0.72) / 0.28);
+                    ctx.save(); ctx.translate(u.x, u.y);
+
+                    // 2 staggered expanding radar rings above all foliage
+                    for (let k = 0; k < 2; k++) {
+                        const kt = (t * 1.6 + k * 0.45) % 1;
+                        const r = (u.isVehicle ? 26 : 16) + kt * 72;
+                        ctx.globalAlpha = (1 - kt) * fade * 0.92;
+                        ctx.strokeStyle = k === 0 ? '#fbbf24' : u.color;
+                        ctx.lineWidth = 3.2 - kt * 1.6;
+                        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+                    }
+
+                    // Crisp 4-way target crosshair brackets
+                    const br = (u.isVehicle ? 34 : 24) + Math.sin(elapsed * 0.015) * 3;
+                    ctx.globalAlpha = fade;
+                    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.6;
+                    for (let i = 0; i < 4; i++) {
+                        const a = i * Math.PI / 2;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(a) * (br - 6), Math.sin(a) * (br - 6));
+                        ctx.lineTo(Math.cos(a) * (br + 7), Math.sin(a) * (br + 7));
+                        ctx.stroke();
+                    }
+
+                    // Bouncing overhead locator pill + arrow (never hidden by trees!)
+                    const bob = Math.sin(elapsed * 0.014) * 5;
+                    const py = (u.isVehicle ? -50 : -42) + bob;
+                    ctx.fillStyle = 'rgba(9, 13, 11, 0.92)';
+                    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+                    const label = `[${u.key}] ${u.name}`;
+                    ctx.font = '900 11px "JetBrains Mono", monospace';
+                    const tw = Math.max(76, ctx.measureText(label).width + 18);
+                    drawRoundRect(ctx, -tw / 2, py - 18, tw, 20, 6); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(label, 0, py - 8);
+                    // Downward pointer triangle
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath(); ctx.moveTo(-6, py + 2); ctx.lineTo(6, py + 2); ctx.lineTo(0, py + 10); ctx.closePath(); ctx.fill();
+
+                    ctx.restore();
+                } else {
+                    state.unitPing = null;
+                }
             }
         }
 
@@ -6615,7 +6712,24 @@
 
         // --- HUD HELPERS ---
         function getSelectedUnit() { return state ? (state.squad.find(u => u.id === state.selectedId) || state.squad[0]) : null; }
-        function selectUnit(id) { state.selectedId = id; state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null; sfx.click(); updateHUD(); }
+        function selectUnit(id) {
+            if (!state) return;
+            const wasSelected = state.selectedId === id;
+            state.selectedId = id;
+            state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null;
+            const u = state.squad.find(s => s.id === id);
+            if (u) {
+                state.unitPing = { id: u.id, startedAt: performance.now(), duration: 1550 };
+                const halfW = (window.innerWidth / (2 * camera.zoom)) * 0.84;
+                const halfH = (window.innerHeight / (2 * camera.zoom)) * 0.80;
+                const offScreen = Math.abs(u.x - camera.x) > halfW || Math.abs(u.y - camera.y) > halfH;
+                if (wasSelected || offScreen) {
+                    camera.x = u.x; camera.y = u.y;
+                    clampCamera();
+                }
+            }
+            sfx.click(); updateHUD();
+        }
         function selectUnitByKey(k) { const u = state.squad.find(s => s.key === k); if (u) selectUnit(u.id); }
         function togglePause() { if (!state || state.gameOver) return; state.paused = !state.paused; sfx.click(); updateHUD(); }
         function setSelectedStance(st) { const u = getSelectedUnit(); if (!u || !u.alive) return; u.stance = st; sfx.click(); updateHUD(); }
