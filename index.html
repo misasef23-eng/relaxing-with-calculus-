@@ -487,6 +487,43 @@
                         </div>
                     </div>
 
+                    <!-- Quick-Start Basic Controls Guide (visible on game start) -->
+                    <div id="quickstart-guide" class="mb-4 rounded-2xl bg-black/45 border border-cyan-500/35 p-3 sm:p-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">HƯỚNG DẪN NHANH</span>
+                                <h3 class="text-xs sm:text-sm font-black text-white tracking-wide">🎮 THAO TÁC CƠ BẢN CHO TÂN BINH</h3>
+                            </div>
+                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-gray-300">Thu gọn ▲</button>
+                        </div>
+                        <div id="quickstart-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
+                            <div class="bg-emerald-950/35 rounded-xl p-2.5 border border-emerald-800/40 space-y-1">
+                                <div class="font-bold text-emerald-300">🚶 Đội Hình &amp; Di Chuyển</div>
+                                <div>• Phím <b class="text-white">1–9</b> (Xe Bọc Thép <b class="text-white">0</b>) chọn đặc nhiệm.</div>
+                                <div>• <b class="text-white">Click bản đồ</b> đi thẳng tới điểm mới (<b class="text-white">Shift+Click</b> nối lộ trình).</div>
+                                <div>• Lính tự vòng tránh vật cản &amp; né tầm nhìn địch.</div>
+                            </div>
+                            <div class="bg-amber-950/30 rounded-xl p-2.5 border border-amber-700/40 space-y-1">
+                                <div class="font-bold text-amber-300">🎯 Bắn, Ẩn &amp; Kỹ Năng</div>
+                                <div>• Phím <b class="text-amber-200">E</b> bật/tắt <b class="text-white">Bắn ↔ Ẩn</b> (<b class="text-white">Q</b> về Ẩn nhanh).</div>
+                                <div>• <b class="text-white">Click vào địch / Camera</b> để chọn thứ tự bắn <b class="text-amber-300">#1→#2→#3</b>.</div>
+                                <div>• <b class="text-white">F</b> dùng kỹ năng (<b class="text-white">Esc</b> hủy) • <b class="text-white">G</b> ném lựu đạn.</div>
+                            </div>
+                            <div class="bg-cyan-950/30 rounded-xl p-2.5 border border-cyan-800/40 space-y-1">
+                                <div class="font-bold text-cyan-300">🗺️ Bản Đồ &amp; Lập Kế Hoạch</div>
+                                <div>• <b class="text-white">Space</b>: Tạm dừng lập kế hoạch / Thực thi.</div>
+                                <div>• <b class="text-white">Chuột phải</b> hoặc <b class="text-white">Vuốt 2 ngón Trackpad</b>: Lia bản đồ.</div>
+                                <div>• <b class="text-white">Lăn chuột</b> hoặc <b class="text-white">Chụm/Mở 2 ngón</b>: Phóng to / thu nhỏ.</div>
+                            </div>
+                            <div class="bg-rose-950/30 rounded-xl p-2.5 border border-rose-800/40 space-y-1">
+                                <div class="font-bold text-rose-300">✈️ Chi Viện &amp; Sinh Tồn</div>
+                                <div>• <b class="text-white">Z</b> UAV • <b class="text-white">X</b> Pháo binh • <b class="text-white">V</b> Không kích A-10.</div>
+                                <div>• Nấp bụi cây/bao cát để khó bị địch định vị tiếng súng.</div>
+                                <div>• Có thể bắn hỏng <b class="text-white">Camera</b> &amp; cõng đồng đội về LZ!</div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="text-xs text-gray-400 mb-3 flex flex-wrap items-center justify-between gap-2">
                         <span>19 Chiến dịch tác chiến (mới: <strong class="text-rose-300">Chế độ Phòng Thủ 9 người</strong> — OP-17 Đảo Ngọc, OP-18 Đồn Biên Phòng, OP-19 Căn Cứ Al-Asad!):</span>
                         <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
@@ -6378,7 +6415,10 @@
             else if (e.key === '9') selectUnitByKey('9');
             else if (e.key === '0') selectUnitByKey('0');
             else if (e.key.toLowerCase() === 'q') setSelectedStance('stealth');
-            else if (e.key.toLowerCase() === 'e') setSelectedStance('fire');
+            else if (e.key.toLowerCase() === 'e') {
+                const u = getSelectedUnit();
+                if (u && u.alive) setSelectedStance(u.stance === 'fire' ? 'stealth' : 'fire');
+            }
             else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
             else if (e.key.toLowerCase() === 'g') toggleGrenadeTargeting();
             else if (e.key.toLowerCase() === 'c') clearSelectedPath();
@@ -6850,6 +6890,13 @@
         document.getElementById('btn-campaign-menu').addEventListener('click', () => { if (state) state.paused = true; updateHUD(); document.getElementById('modal-dossier').classList.remove('hidden'); sfx.click(); });
         document.getElementById('btn-close-dossier').addEventListener('click', () => { document.getElementById('modal-dossier').classList.add('hidden'); sfx.click(); });
         document.getElementById('btn-show-controls').addEventListener('click', () => { document.getElementById('controls-guide-box').classList.toggle('hidden'); sfx.click(); });
+        document.getElementById('btn-toggle-quickstart').addEventListener('click', () => {
+            const body = document.getElementById('quickstart-body');
+            const btn = document.getElementById('btn-toggle-quickstart');
+            const hidden = body.classList.toggle('hidden');
+            btn.textContent = hidden ? 'Xem hướng dẫn ▼' : 'Thu gọn ▲';
+            sfx.click();
+        });
         document.getElementById('btn-start-bootcamp').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(0); });
         document.getElementById('btn-skip-to-op01').addEventListener('click', () => { sfx.init(); sfx.click(); openDeployModal(1); });
         document.getElementById('btn-toggle-inst').addEventListener('click', () => { instCollapsed = !instCollapsed; document.getElementById('inst-body').classList.toggle('hidden', instCollapsed); document.getElementById('btn-toggle-inst').textContent = instCollapsed ? '▼' : '▲'; sfx.click(); });
