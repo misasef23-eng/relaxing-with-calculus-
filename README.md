@@ -2,6 +2,8 @@
 
 Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Time with Tactical Pause**) lấy cảm hứng từ *Door Kickers 2*, *Commandos* và *Shadow Tactics*. Chạy trực tiếp trên trình duyệt (Desktop & Mobile/iPhone), không cần backend hay build phức tạp.
 
+![Demo Chiến Dịch Bóng Ma](./demo.png)
+
 ## ✨ Tính Năng Nổi Bật
 
 * **20 Chiến Dịch Đa Dạng (OP-00 → OP-19)**: Từ Trại Huấn Luyện, đột kích rừng sâu, giải cứu con tin ban đêm, đột nhập Nhà Trắng, chiến tuyến cơ giới, đổ bộ đảo cho đến **Chế độ Phòng Thủ** quy mô lớn.
@@ -12,7 +14,7 @@ Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Tim
 
 * **Chiến Thuật & Tương Tác Địa Hình Sâu**:
 
-  * **Tìm đường A* né tầm nhìn địch*\*: Nhân vật tự vòng qua vật cản và ưu tiên tránh nón tầm nhìn địch.
+  * **Tìm đường A\* né tầm nhìn địch**: Nhân vật tự vòng qua vật cản và ưu tiên tránh nón tầm nhìn địch.
 
   * **Xếp hàng ưu tiên mục tiêu (`#1 → #2 → #3`)**: Click trực tiếp vào địch hoặc Camera an ninh để chọn thứ tự tiêu diệt, tránh bắn nhầm mục tiêu đang đứng trước mắt lính khác.
 
