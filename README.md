@@ -6,7 +6,7 @@ Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Tim
 
 ## ✨ Tính Năng Nổi Bật
 
-* **20 Chiến Dịch Đa Dạng (OP-00 → OP-19)**: Từ Trại Huấn Luyện, đột kích rừng sâu, giải cứu con tin ban đêm, đột nhập Nhà Trắng, chiến tuyến cơ giới, đổ bộ đảo cho đến **Chế độ Phòng Thủ** quy mô lớn.
+* **21 Chiến Dịch Đa Dạng (OP-00 → OP-20)**: Từ Trại Huấn Luyện, đột kích rừng sâu, giải cứu con tin ban đêm, đột nhập Nhà Trắng, chiến tuyến cơ giới, đổ bộ đảo cho đến **Chế độ Phòng Thủ** quy mô lớn.
 
 * **Chế Độ Phòng Thủ Tối Đa 9 Đặc Nhiệm**: Triển khai đội hình mở rộng tới 9 chiến sĩ (cùng Xe Bọc Thép chi viện ở một số map) để bảo vệ Yếu nhân hoặc cầm cự 3 / 5 / 7 phút chờ quân tiếp viện.
 
@@ -69,7 +69,7 @@ Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Tim
 
 * **`H`**: Thu gọn / mở rộng thanh điều khiển dưới (tiện trên màn hình nhỏ & điện thoại).
 
-## 🗺️ Danh Sách 20 Chiến Dịch
+## 🗺️ Danh Sách 21 Chiến Dịch
 
 ### Chiến Dịch Đột Kích & Giải Cứu (OP-00 → OP-16)
 
@@ -87,7 +87,8 @@ Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Tim
 
 * **OP-18 — Đồn Biên Phòng Số 7** (`2400×1500`): Phòng thủ đồn biên giới giữa núi rừng trước phiến quân kéo tới không giới hạn. Chọn thời gian cầm cự **3 / 5 / 7 phút** trước khi xuất trận để nhân thưởng.
 
-* **OP-19 — Căn Cứ Trung Đông Al-Asad** (`2400×1500`): Phòng thủ căn cứ quân sự sa mạc cùng Xe Bọc Thép `[0]` trước **Lính Ôm Bom Cảm Tử**, **Lính Chống Tăng RPG phá cửa/tường yếu** và **3 Cảnh sát địa phương nội gián** phản bội từ bên trong.
+* **OP-20 — Gọng Kìm Hai Hướng (A & B) (`2400×1600`): Tác chiến 2 mũi tiến công từ Đồi B (Tây Bắc) và Núi Cao 1000m A (Tây Nam) — nghi binh kéo địch về phía Cầu Gỗ & Tháp Canh để cánh còn lại đột nhập Tòa nhà 25m×7.15m giải cứu Con tin, hủy Tài liệu mật & phá Kho vũ khí.
+- **OP-19 — Căn Cứ Trung Đông Al-Asad** (`2400×1500`): Phòng thủ căn cứ quân sự sa mạc cùng Xe Bọc Thép `[0]` trước **Lính Ôm Bom Cảm Tử**, **Lính Chống Tăng RPG phá cửa/tường yếu** và **3 Cảnh sát địa phương nội gián** phản bội từ bên trong.
 
 ## 🚀 Hướng Dẫn Deploy Nhanh
 

@@ -525,7 +525,7 @@
                     </div>
 
                     <div class="text-xs text-gray-400 mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <span>19 Chiến dịch tác chiến (mới: <strong class="text-rose-300">Chế độ Phòng Thủ 9 người</strong> — OP-17 Đảo Ngọc, OP-18 Đồn Biên Phòng, OP-19 Căn Cứ Al-Asad!):</span>
+                        <span>20 Chiến dịch tác chiến (mới: <strong class="text-cyan-300">OP-20 Gọng Kìm Hai Hướng A &amp; B</strong> + Toàn bộ map mở rộng bụi cây, điểm cao &amp; vị trí ẩn nấp!):</span>
                         <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
                     </div>
                     <div id="mission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -2763,8 +2763,248 @@
                     { id: 'e19_init2', role: 'bomber', x: 210, y: 750, hp: 85, visionRange: 280, fov: 1.4, patrol: [{ x: 210, y: 750 }, { x: 950, y: 750 }], lookAngle: 0 },
                     { id: 'e19_init3', role: 'at', x: 2180, y: 750, hp: 125, visionRange: 290, fov: 1.2, patrol: [{ x: 2180, y: 750 }, { x: 1600, y: 750 }], lookAngle: Math.PI }
                 ]
+            },
+
+            // OP-20 GỌNG KÌM HAI HƯỚNG (A & B) — TÁI HIỆN BẢN ĐỒ CHIẾN THUẬT PHÂN TÁN & NGHI BINH
+            {
+                id: 20, code: 'OP-20', baseReward: 1680, fogOfWar: false,
+                worldW: 2400, worldH: 1600,
+                name: 'GỌNG KÌM HAI HƯỚNG (A & B)',
+                inspiration: '⚔️ Tiếp cận 2 hướng A (Núi Cao 1000m) & B (Đồi Trực Thăng) • 🎭 Nghi binh kéo địch • 👨‍💼 Cứu Con tin + Tài liệu mật + Kho vũ khí',
+                terrain: 'jungle', terrainLabel: 'Thung lũng sông uốn lượn, Núi A & Đồi B (2400×1600)',
+                weather: 'none', difficulty: '★★★★★ (TỰ DO CHIẾN THUẬT)', diffColor: 'text-cyan-300',
+                briefing: 'Đội hình đổ bộ cùng lúc từ HAI HƯỚNG ĐỘC LẬP: Nhóm B (Chỉ huy, Công binh, Quân Y) đáp trực thăng tại Đồi Tây Bắc (B), còn Nhóm A (Bắn tỉa, Liên lạc) chiếm đỉnh Núi Cao 1000m phía Tây Nam (A). Bạn có thể để 1 cánh nổ súng/ném mồi nhử gây chiến quanh Cầu Gỗ & Tháp Canh để kéo quân đồn trú xuống phía Nam, mở toang đường cho cánh còn lại luồn vào Tòa nhà 25m×7.15m giải cứu Con tin, hủy Tài liệu mật, đặt C4 phá Kho vũ khí rồi rút về Bãi đáp [H]!',
+                extraction: { x: 185, y: 1465, r: 85, label: 'BÃI ĐÁP [H] — NÚI A', type: 'heli' },
+                requireSquadExtract: false,
+                isDualFlankAB: true,
+                riverPoints: [
+                    { x: -30, y: 545, w: 82 }, { x: 260, y: 555, w: 80 }, { x: 540, y: 610, w: 78 },
+                    { x: 790, y: 755, w: 82 }, { x: 960, y: 970, w: 82 }, { x: 1220, y: 1085, w: 80 },
+                    { x: 1580, y: 1125, w: 80 }, { x: 1960, y: 1150, w: 82 }, { x: 2440, y: 1175, w: 84 }
+                ],
+                shallowFord: { x: 1960, y: 1148, r: 72 },
+                bridge: { cx: 795, cy: 760, angle: -0.62, length: 185, width: 64 },
+                // Split insertion: [1] Leader, [3] Demo, [5] Medic at Hill B (NW); [2] Sniper, [4] Comms at Mountain A (SW)
+                squadSpawns: [
+                    { x: 250, y: 165 },  // [1] Chỉ huy -> Hướng B (Đồi Trực Thăng)
+                    { x: 375, y: 1425 }, // [2] Bắn tỉa -> Hướng A (Núi Cao 1000m)
+                    { x: 165, y: 235 },  // [3] Công binh -> Hướng B
+                    { x: 465, y: 1460 }, // [4] Liên lạc -> Hướng A
+                    { x: 320, y: 120 }   // [5] Quân Y -> Hướng B
+                ],
+                floors: [
+                    { x: 1320, y: 95, w: 295, h: 470, color: '#3b362e', label: 'TÒA NHÀ 25m × 7.15m' },
+                    { x: 1350, y: 585, w: 235, h: 145, color: '#472b28', label: 'SÂN GÁC TRƯỚC' },
+                    { x: 1420, y: 895, w: 92, h: 92, color: '#2b2e2a', label: 'CHÂN THÁP CANH' }
+                ],
+                mountains: [
+                    { x: 135, y: 1190, rx: 115, ry: 78, label: 'VÁCH NÚI 500m' },
+                    { x: 655, y: 1495, rx: 130, ry: 82, label: 'ĐỈNH NÚI 1000m' }
+                ],
+                vantagePoints: [
+                    { x: 265, y: 245, r: 52, label: '⛰️ ĐỒI B (ĐỔ BỘ)' },
+                    { x: 335, y: 1225, r: 48, label: '⛰️ NÚI A — 500m' },
+                    { x: 525, y: 1335, r: 50, label: '⛰️ NÚI A — 600m' },
+                    { x: 390, y: 1455, r: 52, label: '⛰️ NÚI A — 1000m' },
+                    { x: 1466, y: 940, r: 42, label: '🗼 THÁP CANH CAO' },
+                    { x: 1965, y: 420, r: 46, label: '⛰️ ĐỒI QUAN SÁT ĐÔNG' }
+                ],
+                walls: [
+                    // Main 25m x 7.15m target compound with multiple entry doors + breachable rear wall
+                    ...boxWalls('b20', 1320, 95, 295, 470, [
+                        { side: 'top', start: 115, end: 185 },
+                        { side: 'bottom', start: 110, end: 190 },
+                        { side: 'left', start: 175, end: 235 },
+                        { side: 'right', start: 290, end: 360 }
+                    ]),
+                    // Breachable weak wall on East side of building (creative flank entry!)
+                    { id: 'weak20_e', x1: 1615, y1: 180, x2: 1615, y2: 265, type: 'weak_wall' },
+                    // Interior partitions matching the sketch's 3-room layout
+                    { id: 'int20_1', x1: 1320, y1: 235, x2: 1525, y2: 235, type: 'wall' },
+                    { id: 'int20_2', x1: 1320, y1: 390, x2: 1525, y2: 390, type: 'wall' },
+                    // Courtyard sandbags & tactical cover around bridge/watchtower
+                    { id: 'sb20_1', x1: 1350, y1: 730, x2: 1585, y2: 730, type: 'sandbag' },
+                    { id: 'sb20_2', x1: 965, y1: 715, x2: 1015, y2: 815, type: 'sandbag' },
+                    { id: 'sb20_3', x1: 1210, y1: 905, x2: 1325, y2: 905, type: 'sandbag' },
+                    { id: 'sb20_4', x1: 1730, y1: 690, x2: 1850, y2: 690, type: 'sandbag' },
+                    { id: 'sb20_5', x1: 580, y1: 1220, x2: 710, y2: 1220, type: 'sandbag' }
+                ],
+                coverZones: [
+                    // Northwest woods near Hill B
+                    { x: 565, y: 415, r: 62 }, { x: 855, y: 295, r: 58 }, { x: 965, y: 475, r: 52 },
+                    // Green hedge right alongside the West wall of the 25m building (from sketch!)
+                    { x: 1278, y: 310, r: 34, style: 'hedge' }, { x: 1278, y: 385, r: 34, style: 'hedge' }, { x: 1278, y: 465, r: 34, style: 'hedge' },
+                    // Central grove between river & building
+                    { x: 1120, y: 565, r: 64 }, { x: 1250, y: 845, r: 46 }, { x: 1625, y: 825, r: 58 },
+                    // East dense forest (for wide stealth flanking!)
+                    { x: 1995, y: 585, r: 68 }, { x: 2045, y: 895, r: 72 }, { x: 1845, y: 255, r: 56 },
+                    // Riverbank & South Mountain A dense bushes (from sketch!)
+                    { x: 340, y: 785, r: 68 }, { x: 705, y: 1030, r: 54 }, { x: 1485, y: 1265, r: 58 }, { x: 2060, y: 1315, r: 56 },
+                    { x: 350, y: 1170, r: 52 }, { x: 760, y: 1265, r: 60 }, { x: 990, y: 1415, r: 66 }, { x: 210, y: 1300, r: 50 }
+                ],
+                barrels: [
+                    { id: 'brl20_1', x: 1380, y: 660 }, { id: 'brl20_2', x: 1140, y: 770 },
+                    { id: 'brl20_3', x: 1540, y: 940 }, { id: 'brl20_4', x: 1750, y: 465 },
+                    { id: 'brl20_5', x: 930, y: 240 }
+                ],
+                tunnels: [
+                    { id: 'tun20_a', pairId: 'tun20_b', x: 640, y: 1150, label: 'CỬA HANG NAM SÔNG' },
+                    { id: 'tun20_b', pairId: 'tun20_a', x: 1775, y: 765, label: 'HẦM RỪNG ĐÔNG' }
+                ],
+                cameras: [
+                    { id: 'cam20_1', x: 1320, y: 565, baseAngle: Math.PI * 0.72, sweep: 0.7, range: 235, fov: 0.9, speed: 0.55 },
+                    { id: 'cam20_2', x: 1615, y: 95, baseAngle: Math.PI * 0.2, sweep: 0.65, range: 230, fov: 0.9, speed: 0.6 }
+                ],
+                lasers: [], breakers: [],
+                hostages: [
+                    { id: 'h20_1', name: 'CON TIN QUAN TRỌNG', x: 1455, y: 312 }
+                ],
+                intels: [
+                    { id: 'int20_1', label: 'TÀI LIỆU MẬT', x: 1455, y: 160 }
+                ],
+                c4Targets: [
+                    { id: 'c4_20_1', label: 'KHO VŨ KHÍ', x: 1455, y: 480 }
+                ],
+                enemies: [
+                    // Northern flank patrol (blocking Hill B approach)
+                    { id: 'e20_n1', role: 'rifle', x: 1060, y: 135, hp: 95, visionRange: 235, fov: 1.15, patrol: [{ x: 1000, y: 135 }, { x: 1240, y: 175 }], lookAngle: Math.PI },
+                    { id: 'e20_n2', role: 'rifle', x: 1085, y: 265, hp: 95, visionRange: 230, fov: 1.15, patrol: [{ x: 1050, y: 245 }, { x: 1160, y: 380 }], lookAngle: Math.PI },
+                    { id: 'e20_n3', role: 'officer', x: 1155, y: 415, hp: 110, visionRange: 240, fov: 1.2, patrol: [{ x: 1120, y: 365 }, { x: 1190, y: 470 }], lookAngle: Math.PI },
+                    // East flank guards
+                    { id: 'e20_e1', role: 'rifle', x: 1790, y: 155, hp: 95, visionRange: 235, fov: 1.15, patrol: [{ x: 1740, y: 155 }, { x: 1960, y: 230 }], lookAngle: 0.4 },
+                    { id: 'e20_e2', role: 'heavy', x: 1865, y: 345, hp: 190, visionRange: 225, fov: 1.1, patrol: [{ x: 1820, y: 320 }, { x: 2050, y: 375 }], lookAngle: Math.PI / 2 },
+                    { id: 'e20_e3', role: 'rifle', x: 1935, y: 745, hp: 95, visionRange: 235, fov: 1.15, patrol: [{ x: 1860, y: 720 }, { x: 2140, y: 790 }], lookAngle: Math.PI },
+                    // Front Red Courtyard Garrison (3 guards — pullable via diversion!)
+                    { id: 'e20_c1', role: 'rifle', x: 1410, y: 625, hp: 100, visionRange: 235, fov: 1.2, patrol: [{ x: 1390, y: 620 }, { x: 1525, y: 620 }], lookAngle: Math.PI / 2 },
+                    { id: 'e20_c2', role: 'heavy', x: 1495, y: 675, hp: 195, visionRange: 225, fov: 1.15, patrol: [{ x: 1405, y: 685 }, { x: 1545, y: 685 }], lookAngle: Math.PI / 2 },
+                    { id: 'e20_c3', role: 'rifle', x: 1445, y: 655, hp: 100, visionRange: 235, fov: 1.2, patrol: [{ x: 1445, y: 655 }, { x: 1445, y: 750 }], lookAngle: Math.PI / 2 },
+                    // Bridge & Mid-Valley patrols (ideal targets for Team A diversion!)
+                    { id: 'e20_m1', role: 'rifle', x: 1045, y: 725, hp: 95, visionRange: 240, fov: 1.15, patrol: [{ x: 960, y: 710 }, { x: 1185, y: 785 }], lookAngle: Math.PI },
+                    { id: 'e20_m2', role: 'rifle', x: 1185, y: 845, hp: 95, visionRange: 235, fov: 1.15, patrol: [{ x: 1060, y: 830 }, { x: 1290, y: 895 }], lookAngle: Math.PI },
+                    // Watchtower Sniper + 2 Base Guards (from sketch!)
+                    { id: 'e20_wt_sn', role: 'sniper', x: 1466, y: 940, hp: 105, visionRange: 420, fov: 0.95, patrol: [{ x: 1466, y: 940 }], lookAngle: Math.PI * 0.85 },
+                    { id: 'e20_wt1', role: 'rifle', x: 1535, y: 995, hp: 95, visionRange: 230, fov: 1.15, patrol: [{ x: 1510, y: 970 }, { x: 1650, y: 1015 }], lookAngle: Math.PI / 2 },
+                    { id: 'e20_wt2', role: 'rifle', x: 1615, y: 920, hp: 95, visionRange: 230, fov: 1.15, patrol: [{ x: 1580, y: 880 }, { x: 1715, y: 955 }], lookAngle: 0 },
+                    // Building Boss / Commander guarding inner rooms
+                    { id: 'boss_20', role: 'boss', isBoss: true, name: 'CHỈ HUY CĂN CỨ', x: 1545, y: 465, hp: 280, visionRange: 255, fov: 1.25, patrol: [{ x: 1545, y: 465 }, { x: 1545, y: 280 }], lookAngle: Math.PI }
+                ]
             }
         ];
+
+        // --- CREATIVE NON-LINEAR MAP ENRICHER (OP-01..OP-19, skipping OP-00 Bootcamp) ---
+        // Adds rich flanking bushes, extra elevated vantage points, sandbag emplacements & explosive barrels
+        // so every campaign supports multiple creative tactical approaches rather than a single scripted route.
+        (function enrichTacticalMaps() {
+            const ptSegDist = (px, py, x1, y1, x2, y2) => {
+                const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+                if (l2 < 1e-6) return Math.hypot(px - x1, py - y1);
+                const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+                return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+            };
+            for (const m of MISSIONS) {
+                if (m.isTutorial || m.id === 0 || m.id === 20) continue;
+                let seed = 9187 + m.id * 1741;
+                const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+                const W = m.worldW || 2000, H = m.worldH || 1300;
+                m.coverZones = m.coverZones || [];
+                m.vantagePoints = m.vantagePoints || [];
+                m.walls = m.walls || [];
+                m.barrels = m.barrels || [];
+
+                const isSafeSpot = (x, y, clearance = 62) => {
+                    if (x < 95 || x > W - 95 || y < 95 || y > H - 95) return false;
+                    if (m.extraction && Math.hypot(x - m.extraction.x, y - m.extraction.y) < (m.extraction.r || 80) + 45) return false;
+                    if (m.defenseVip && Math.hypot(x - m.defenseVip.x, y - m.defenseVip.y) < 110) return false;
+                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(x - sp.x, y - sp.y) < 68) return false;
+                    for (const fl of (m.floors || [])) {
+                        if (x > fl.x - 24 && x < fl.x + fl.w + 24 && y > fl.y - 24 && y < fl.y + fl.h + 24) return false;
+                    }
+                    if (m.hqBuilding) {
+                        const b = m.hqBuilding;
+                        if (x > b.x - 28 && x < b.x + b.w + 28 && y > b.y - 28 && y < b.y + b.h + 28) return false;
+                    }
+                    for (const mt of (m.mountains || [])) {
+                        const mr = mt.r || ((mt.rx + mt.ry) * 0.5) || 70;
+                        if (Math.hypot(x - mt.x, y - mt.y) < mr + 38) return false;
+                    }
+                    if (m.riverPoints && m.riverPoints.length > 1) {
+                        for (let i = 0; i < m.riverPoints.length - 1; i++) {
+                            const p1 = m.riverPoints[i], p2 = m.riverPoints[i + 1];
+                            if (ptSegDist(x, y, p1.x, p1.y, p2.x, p2.y) < ((p1.w + p2.w) * 0.5) * 0.65 + 32) return false;
+                        }
+                    }
+                    if (m.harborWater && x > m.harborWater.x - 20 && x < m.harborWater.x + m.harborWater.w + 20 && y > m.harborWater.y - 20 && y < m.harborWater.y + m.harborWater.h + 20) return false;
+                    if (m.islandZone) {
+                        const iz = m.islandZone;
+                        const norm = ((x - iz.cx) / (iz.rx - 75)) ** 2 + ((y - iz.cy) / (iz.ry - 75)) ** 2;
+                        if (norm > 0.92) return false;
+                    }
+                    for (const w of m.walls) if (ptSegDist(x, y, w.x1, w.y1, w.x2, w.y2) < 42) return false;
+                    for (const c of m.coverZones) if (Math.hypot(x - c.x, y - c.y) < c.r + clearance * 0.68) return false;
+                    for (const v of m.vantagePoints) if (Math.hypot(x - v.x, y - v.y) < v.r + 58) return false;
+                    return true;
+                };
+
+                const coverStyle = m.terrain === 'snow' ? 'snowrock'
+                    : (m.terrain === 'night' ? 'darkbush'
+                        : (m.terrain === 'desert' ? 'crates'
+                            : (m.terrain === 'whitehouse' ? 'hedge' : 'bush')));
+
+                // 1. Add +12 to +15 rich flanking cover zones (bushes / rocks / crates / hedges)
+                const targetCovers = 14;
+                let addedC = 0;
+                for (let tries = 0; tries < 240 && addedC < targetCovers; tries++) {
+                    const cx = Math.round(120 + rand() * (W - 240));
+                    const cy = Math.round(120 + rand() * (H - 240));
+                    const cr = Math.round(34 + rand() * 24);
+                    if (isSafeSpot(cx, cy, cr + 18)) {
+                        m.coverZones.push({ x: cx, y: cy, r: cr, style: coverStyle });
+                        addedC++;
+                    }
+                }
+
+                // 2. Add +2 to +3 extra elevated Vantage Points on alternate tactical flanks
+                const targetVps = m.vantagePoints.length < 4 ? 3 : 2;
+                let addedV = 0;
+                const vpLabels = ['⛰️ MỎM ĐÁ ĐIỂM CAO', '🗼 ĐIỂM QUAN SÁT SƯỜN', '⛰️ ĐỒI CAO CHIẾN THUẬT'];
+                for (let tries = 0; tries < 180 && addedV < targetVps; tries++) {
+                    const vx = Math.round(180 + rand() * (W - 360));
+                    const vy = Math.round(160 + rand() * (H - 320));
+                    if (isSafeSpot(vx, vy, 95)) {
+                        m.vantagePoints.push({ x: vx, y: vy, r: 44, label: vpLabels[addedV % vpLabels.length] });
+                        addedV++;
+                    }
+                }
+
+                // 3. Add +3 tactical Sandbag Cover emplacements for creative firefights & diversions
+                let addedSb = 0;
+                for (let tries = 0; tries < 160 && addedSb < 3; tries++) {
+                    const sx = Math.round(200 + rand() * (W - 400));
+                    const sy = Math.round(180 + rand() * (H - 360));
+                    if (isSafeSpot(sx, sy, 82)) {
+                        const horiz = rand() > 0.5;
+                        m.walls.push({
+                            id: `en_sb_${m.id}_${addedSb}`,
+                            x1: horiz ? sx - 42 : sx, y1: horiz ? sy : sy - 42,
+                            x2: horiz ? sx + 42 : sx, y2: horiz ? sy : sy + 42,
+                            type: 'sandbag'
+                        });
+                        addedSb++;
+                    }
+                }
+
+                // 4. Add +2 extra Explosive Barrels for ambush / distraction chains
+                let addedB = 0;
+                for (let tries = 0; tries < 120 && addedB < 2; tries++) {
+                    const bx = Math.round(220 + rand() * (W - 440));
+                    const by = Math.round(200 + rand() * (H - 400));
+                    if (isSafeSpot(bx, by, 72)) {
+                        m.barrels.push({ id: `en_brl_${m.id}_${addedB}`, x: bx, y: by });
+                        addedB++;
+                    }
+                }
+            }
+        })();
 
         // --- RUNTIME GAME STATE ---
         let state = null;
@@ -3791,6 +4031,30 @@
                     tCtx.font = 'bold 10px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
                     tCtx.fillText(mt.label, mt.x, mt.y + ry * 0.72);
                 }
+                tCtx.restore();
+            }
+
+            if (m.isDualFlankAB) {
+                tCtx.save();
+                // Topographic contour lines for Hill B (NW) and Mountain A 500m / 600m / 1000m (SW)
+                tCtx.strokeStyle = 'rgba(217, 155, 78, 0.45)'; tCtx.lineWidth = 2.4;
+                for (let i = 0; i < 4; i++) {
+                    tCtx.beginPath();
+                    tCtx.arc(140, 120, 145 + i * 78, 0, Math.PI * 0.56);
+                    tCtx.stroke();
+                }
+                for (let i = 0; i < 4; i++) {
+                    tCtx.beginPath();
+                    tCtx.arc(150, 1560, 210 + i * 115, -Math.PI * 0.55, 0.05);
+                    tCtx.stroke();
+                }
+                tCtx.fillStyle = 'rgba(134, 239, 172, 0.82)'; tCtx.font = '900 32px "JetBrains Mono", monospace';
+                tCtx.fillText('HƯỚNG B', 190, 200);
+                tCtx.fillText('HƯỚNG A', 355, 1385);
+                tCtx.fillStyle = 'rgba(253, 224, 71, 0.72)'; tCtx.font = 'bold 13px "JetBrains Mono", monospace';
+                tCtx.fillText('NÚI CAO • 500m', 245, 1170);
+                tCtx.fillText('600m', 495, 1290);
+                tCtx.fillText('1000m', 340, 1490);
                 tCtx.restore();
             }
 
@@ -5203,7 +5467,7 @@
                 state.effects.push({ type: 'noise', x: wx, y: wy, r: 8, maxR: 210, life: 0.85, maxLife: 0.85, color: 'rgba(251,191,36,0.85)' });
                 addFloatingText(wx, wy - 12, 'MỒI NHỬ!', '#fbbf24');
                 let lured = 0;
-                for (const e of state.enemies) { if (e.alive && e.alertState !== 'combat' && dist(wx, wy, e.x, e.y) < 220) { alertEnemyToPos(e, wx, wy, 42); lured++; } }
+                for (const e of state.enemies) { if (e.alive && !e.moleDisguised && e.alertState !== 'combat' && dist(wx, wy, e.x, e.y) < 310) { alertEnemyToPos(e, wx, wy, 52); lured++; } }
                 showToast(lured > 0 ? `🪨 Đã dụ ${lured} tên địch tới kiểm tra!` : '🪨 Đã ném mồi nhử!', 'amber');
             } else if (u.id === 'sniper' || u.id === 'sniper2') {
                 const maxRange = (u.onVantage ? u.range * 1.3 : u.range) + 55;
