@@ -551,7 +551,7 @@
                     </div>
 
                     <div class="text-xs text-gray-400 mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <span>20 Chiến dịch tác chiến (mới: <strong class="text-cyan-300">OP-20 Gọng Kìm Hai Hướng A &amp; B</strong> + Toàn bộ map mở rộng bụi cây, điểm cao &amp; vị trí ẩn nấp!):</span>
+                        <span>28 Chiến dịch tác chiến (mới: <strong class="text-cyan-300">OP-28 Cape Canaveral SpaceX (3600×2300)</strong> • <strong class="text-cyan-300">OP-27 Chiến Dịch A2</strong> • <strong class="text-cyan-300">OP-26 Công Viên X</strong>!):</span>
                         <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
                     </div>
                     <div id="mission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -584,6 +584,9 @@
                 </div>
 
                 <div class="p-3.5 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0 space-y-3.5">
+                    <!-- Historical Event / Fictional Scenario Dossier -->
+                    <div id="dep-history-box" class="rounded-xl p-3 text-[11px] leading-relaxed border"></div>
+
                     <p id="dep-briefing" class="text-xs text-gray-300 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5"></p>
 
                     <!-- Pre-Mission Tactical Intel Dossier (Terrain, Enemy Weapons & Squad Tips) -->
@@ -2673,12 +2676,12 @@
                 id: 18, code: 'OP-18', baseReward: 1500, fogOfWar: false,
                 isDefense: true, defenseType: 'survive', waveInterval: 22,
                 worldW: 2400, worldH: 1500,
-                name: 'ĐỒN BIÊN PHÒNG SỐ 7',
+                name: 'ĐỒN BIÊN PHÒNG BELARUS-223',
                 inspiration: '🛡️ PHÒNG THỦ BIÊN GIỚI (9 người) • ⏱️ Cầm cự 3 / 5 / 7 phút • ♾️ Phiến quân tràn tới không giới hạn',
                 terrain: 'highland', terrainLabel: 'Đồn Biên phòng núi rừng (2400×1500)',
                 weather: 'rain', difficulty: '★★★★★ (CẦM CỰ)', diffColor: 'text-amber-400',
-                briefing: 'Hàng trăm phiến quân vũ trang từ bên kia biên giới đang tổng tấn công Đồn Biên Phòng Số 7 không ngừng nghỉ! Triển khai đội hình tối đa 9 chiến sĩ, bám trụ các chòi canh Điểm cao, chiến hào bao cát và khe núi — cầm cự đủ thời gian (3 / 5 / 7 phút) cho tới khi Quân Tiếp Viện & Không quân tới giải vây!',
-                extraction: { x: 1200, y: 1020, r: 95, label: 'ĐỒN BIÊN PHÒNG SỐ 7', type: 'heli' },
+                briefing: 'Hàng trăm phiến quân vũ trang từ bên kia biên giới đang tổng tấn công Đồn Biên Phòng Belarus-223 không ngừng nghỉ! Triển khai đội hình tối đa 9 chiến sĩ, bám trụ các chòi canh Điểm cao, chiến hào bao cát và khe núi — cầm cự đủ thời gian (3 / 5 / 7 phút) cho tới khi Quân Tiếp Viện & Không quân tới giải vây!',
+                extraction: { x: 1200, y: 1020, r: 95, label: 'ĐỒN BIÊN PHÒNG BELARUS-223', type: 'heli' },
                 requireSquadExtract: false,
                 waveSpawns: [
                     { x: 420, y: 110, dir: 'TÂY BẮC' },
@@ -2693,7 +2696,7 @@
                     { x: 960, y: 1180 }, { x: 1440, y: 1180 }, { x: 1200, y: 800 }
                 ],
                 floors: [
-                    { x: 960, y: 860, w: 480, h: 360, color: '#272a23', label: 'DOANH TRẠI ĐỒN BIÊN PHÒNG' },
+                    { x: 960, y: 860, w: 480, h: 360, color: '#272a23', label: 'DOANH TRẠI BELARUS-223' },
                     { x: 740, y: 940, w: 150, h: 180, color: '#242720', label: 'KHO VŨ KHÍ' },
                     { x: 1510, y: 940, w: 150, h: 180, color: '#242720', label: 'TRẠM QUÂN Y' }
                 ],
@@ -2947,6 +2950,947 @@
                     // Building Boss / Commander guarding inner rooms
                     { id: 'boss_20', role: 'boss', isBoss: true, name: 'CHỈ HUY CĂN CỨ', x: 1545, y: 465, hp: 280, visionRange: 255, fov: 1.25, patrol: [{ x: 1545, y: 465 }, { x: 1545, y: 280 }], lookAngle: Math.PI }
                 ]
+            },
+
+            // OP-21 ĐẶC CÔNG HÀ GIANG 1979 — PHÁ HỦY RADAR PHẢN PHÁO (ASYMMETRIC HISTORICAL STEALTH)
+            {
+                id: 21, code: 'OP-21', baseReward: 1950, fogOfWar: true,
+                historical1979: true,
+                worldW: 2600, worldH: 1600,
+                name: 'PHÁ RADAR PHẢN PHÁO CỦA QUÂN PLB',
+                inspiration: '🎬 Kịch bản hư cấu • ⛰️ Cao nguyên đá tai mèo ban đêm • 📡 Phá 2 Radar phản pháo quân PLB • ⚠️ Trang bị ta yếu hơn địch (Không UAV/CAS/NVG)',
+                terrain: 'karst1979', terrainLabel: 'Cao nguyên đá tai mèo biên giới (3000×1850)',
+                weather: 'night', difficulty: '★★★★★ (BẤT ĐỐI XỨNG)', diffColor: 'text-red-400',
+                briefing: 'KỊCH BẢN HƯ CẤU: Trong đêm sương mù trên cao nguyên đá tai mèo, phân đội đặc nhiệm được lệnh bí mật vượt suối biên giới luồn sâu vào trận địa quân PLB để phá hủy 2 TRẠM RADAR PHẢN PHÁO đang chỉ điểm nã pháo. LƯU Ý BẤT ĐỐI XỨNG: Trang bị của ta yếu hơn địch (không có UAV, Không kích A-10 hay Kính nhìn đêm, giáp mỏng và tầm bắn ngắn hơn) nhưng đội luồn rừng cực nhanh — hãy tận dụng bóng đêm, hang đá ngầm, bụi rậm, hạ gục lén, nhặt súng địch, đặt C4 phá 2 Radar rồi rút toàn đội về Điểm Tập Kết Biên Giới!',
+                extraction: { x: 260, y: 1440, r: 90, label: 'ĐIỂM TẬP KẾT BIÊN GIỚI', type: 'apc' },
+                requireSquadExtract: true,
+                riverPoints: [
+                    { x: -30, y: 1090, w: 72 }, { x: 380, y: 1120, w: 70 }, { x: 820, y: 1040, w: 72 },
+                    { x: 1280, y: 1110, w: 74 }, { x: 1760, y: 1030, w: 72 }, { x: 2220, y: 1080, w: 74 }, { x: 2640, y: 1060, w: 76 }
+                ],
+                shallowFord: { x: 1760, y: 1035, r: 74 },
+                bridge: { cx: 1280, cy: 1108, angle: 0.08, length: 165, width: 58 },
+                squadSpawns: [
+                    { x: 220, y: 1410 }, { x: 280, y: 1400 }, { x: 335, y: 1435 },
+                    { x: 255, y: 1475 }, { x: 315, y: 1485 }
+                ],
+                floors: [
+                    { x: 520, y: 210, w: 360, h: 270, color: '#2b2c25', label: 'TRẬN ĐỊA RADAR TÂY' },
+                    { x: 1720, y: 210, w: 360, h: 270, color: '#2b2c25', label: 'TRẬN ĐỊA RADAR ĐÔNG' },
+                    { x: 1110, y: 310, w: 380, h: 240, color: '#262520', label: 'HẦM CHỈ HUY PHÁO BINH PLB' },
+                    { x: 1160, y: 740, w: 280, h: 150, color: '#292922', label: 'TRẠM GÁC CẦU SUỐI' }
+                ],
+                mountains: [
+                    { x: 240, y: 690, rx: 145, ry: 95, r: 120, label: 'NÚI ĐÁ TAI MÈO TÂY' },
+                    { x: 960, y: 610, rx: 115, ry: 80, r: 96, label: 'VÁCH ĐÁ GIỮA' },
+                    { x: 1640, y: 610, rx: 115, ry: 80, r: 96, label: 'VÁCH ĐÁ ĐÔNG' },
+                    { x: 2360, y: 680, rx: 145, ry: 95, r: 120, label: 'ĐỈNH ĐÁ BIÊN GIỚI' }
+                ],
+                vantagePoints: [
+                    { x: 430, y: 840, r: 46, label: '⛰️ MỎM ĐÁ TAI MÈO NAM' },
+                    { x: 960, y: 470, r: 44, label: '🗼 CHÒI CANH TÂY' },
+                    { x: 1640, y: 470, r: 44, label: '🗼 CHÒI CANH ĐÔNG' },
+                    { x: 2150, y: 820, r: 46, label: '⛰️ ĐỈNH 1509 QUAN SÁT' }
+                ],
+                walls: [
+                    ...boxWalls('rad21_w', 520, 210, 360, 270, [
+                        { side: 'bottom', start: 130, end: 230 },
+                        { side: 'right', start: 95, end: 175 }
+                    ]),
+                    { id: 'weak21_w', x1: 520, y1: 300, x2: 520, y2: 390, type: 'weak_wall' },
+                    ...boxWalls('rad21_e', 1720, 210, 360, 270, [
+                        { side: 'bottom', start: 130, end: 230 },
+                        { side: 'left', start: 95, end: 175 }
+                    ]),
+                    { id: 'weak21_e', x1: 2080, y1: 300, x2: 2080, y2: 390, type: 'weak_wall' },
+                    ...boxWalls('hq21', 1110, 310, 380, 240, [
+                        { side: 'bottom', start: 140, end: 240 },
+                        { side: 'left', start: 80, end: 160 },
+                        { side: 'right', start: 80, end: 160 }
+                    ]),
+                    // Trenches & sandbag emplacements
+                    { id: 'sb21_1', x1: 1180, y1: 930, x2: 1380, y2: 930, type: 'sandbag' },
+                    { id: 'sb21_2', x1: 620, y1: 560, x2: 780, y2: 560, type: 'sandbag' },
+                    { id: 'sb21_3', x1: 1820, y1: 560, x2: 1980, y2: 560, type: 'sandbag' },
+                    { id: 'sb21_4', x1: 1210, y1: 630, x2: 1390, y2: 630, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 460, y: 1320, r: 58, style: 'darkbush' }, { x: 760, y: 1280, r: 62, style: 'darkbush' },
+                    { x: 1040, y: 1300, r: 58, style: 'darkbush' }, { x: 1560, y: 1270, r: 64, style: 'darkbush' },
+                    { x: 1960, y: 1240, r: 62, style: 'darkbush' }, { x: 640, y: 860, r: 60, style: 'darkbush' },
+                    { x: 880, y: 830, r: 56, style: 'darkbush' }, { x: 1580, y: 840, r: 60, style: 'darkbush' },
+                    { x: 1920, y: 850, r: 62, style: 'darkbush' }, { x: 390, y: 470, r: 56, style: 'darkbush' },
+                    { x: 2210, y: 470, r: 56, style: 'darkbush' }, { x: 1300, y: 170, r: 54, style: 'darkbush' }
+                ],
+                tunnels: [
+                    { id: 'tun21_w', ax: 560, ay: 1210, bx: 450, by: 540, label: 'HANG ĐÁ XUYÊN NÚI TÂY' },
+                    { id: 'tun21_e', ax: 2040, ay: 1210, bx: 2180, by: 540, label: 'HANG ĐÁ XUYÊN NÚI ĐÔNG' }
+                ],
+                barrels: [
+                    { id: 'brl21_1', x: 700, y: 440 }, { id: 'brl21_2', x: 1900, y: 440 },
+                    { id: 'brl21_3', x: 1300, y: 810 }, { id: 'brl21_4', x: 1200, y: 470 },
+                    { id: 'brl21_5', x: 1400, y: 470 }
+                ],
+                cameras: [], lasers: [],
+                breakers: [
+                    { id: 'brk21_1', x: 1300, y: 380, label: 'MÁY PHÁT ĐIỆN TRẬN ĐỊA', required: false }
+                ],
+                hostages: [],
+                intels: [
+                    { id: 'int21_1', label: 'BẢN ĐỒ TỌA ĐỘ PHÁO BINH', x: 1300, y: 430 }
+                ],
+                c4Targets: [
+                    { id: 'c4_21_w', label: 'RADAR PHẢN PHÁO TÂY', x: 700, y: 325 },
+                    { id: 'c4_21_e', label: 'RADAR PHẢN PHÁO ĐÔNG', x: 1900, y: 325 }
+                ],
+                enemies: [
+                    // Bridge & Riverbank outpost guards
+                    { id: 'e21_b1', role: 'rifle', x: 1220, y: 900, hp: 110, visionRange: 245, fov: 1.2, patrol: [{ x: 1180, y: 900 }, { x: 1380, y: 900 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_b2', role: 'heavy', x: 1340, y: 820, hp: 215, visionRange: 235, fov: 1.15, patrol: [{ x: 1240, y: 820 }, { x: 1410, y: 820 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_b3', role: 'rifle', x: 1760, y: 900, hp: 110, visionRange: 245, fov: 1.2, patrol: [{ x: 1680, y: 890 }, { x: 1880, y: 910 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_b4', role: 'rifle', x: 780, y: 900, hp: 110, visionRange: 245, fov: 1.2, patrol: [{ x: 680, y: 900 }, { x: 920, y: 900 }], lookAngle: Math.PI / 2 },
+                    // Watchtower snipers
+                    { id: 'e21_sn1', role: 'sniper', x: 960, y: 470, hp: 110, visionRange: 420, fov: 1.0, patrol: [{ x: 960, y: 470 }], lookAngle: Math.PI * 0.72 },
+                    { id: 'e21_sn2', role: 'sniper', x: 1640, y: 470, hp: 110, visionRange: 420, fov: 1.0, patrol: [{ x: 1640, y: 470 }], lookAngle: Math.PI * 0.28 },
+                    // West Counter-Battery Radar Garrison
+                    { id: 'e21_w1', role: 'heavy', x: 660, y: 520, hp: 215, visionRange: 240, fov: 1.15, patrol: [{ x: 580, y: 520 }, { x: 820, y: 520 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_w2', role: 'rifle', x: 620, y: 340, hp: 115, visionRange: 240, fov: 1.2, patrol: [{ x: 580, y: 280 }, { x: 810, y: 410 }], lookAngle: 0 },
+                    { id: 'e21_w3', role: 'officer', x: 790, y: 285, hp: 125, visionRange: 250, fov: 1.2, patrol: [{ x: 760, y: 265 }, { x: 820, y: 380 }], lookAngle: Math.PI },
+                    { id: 'e21_w4', role: 'at', x: 455, y: 345, hp: 135, visionRange: 270, fov: 1.15, patrol: [{ x: 455, y: 260 }, { x: 455, y: 440 }], lookAngle: Math.PI },
+                    // East Counter-Battery Radar Garrison
+                    { id: 'e21_e1', role: 'heavy', x: 1940, y: 520, hp: 215, visionRange: 240, fov: 1.15, patrol: [{ x: 1780, y: 520 }, { x: 2020, y: 520 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_e2', role: 'rifle', x: 1830, y: 340, hp: 115, visionRange: 240, fov: 1.2, patrol: [{ x: 1790, y: 280 }, { x: 2010, y: 410 }], lookAngle: Math.PI },
+                    { id: 'e21_e3', role: 'officer', x: 1990, y: 285, hp: 125, visionRange: 250, fov: 1.2, patrol: [{ x: 1960, y: 265 }, { x: 2020, y: 380 }], lookAngle: 0 },
+                    { id: 'e21_e4', role: 'at', x: 2145, y: 345, hp: 135, visionRange: 270, fov: 1.15, patrol: [{ x: 2145, y: 260 }, { x: 2145, y: 440 }], lookAngle: 0 },
+                    // Artillery Command Bunker Garrison & Commander
+                    { id: 'e21_h1', role: 'rifle', x: 1200, y: 600, hp: 115, visionRange: 245, fov: 1.2, patrol: [{ x: 1140, y: 600 }, { x: 1460, y: 600 }], lookAngle: Math.PI / 2 },
+                    { id: 'e21_h2', role: 'heavy', x: 1380, y: 495, hp: 220, visionRange: 240, fov: 1.15, patrol: [{ x: 1180, y: 495 }, { x: 1420, y: 495 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_21', role: 'boss', isBoss: true, name: 'CHỈ HUY TRẬN ĐỊA PHÁO', x: 1300, y: 350, hp: 340, visionRange: 265, fov: 1.25, patrol: [{ x: 1200, y: 350 }, { x: 1400, y: 350 }], lookAngle: Math.PI / 2 }
+                ]
+            },
+
+            // OP-22 ANTONOV 2022 — ĐỔ BỘ TỪ BELARUS (PHE NGA / VDV TẤN CÔNG SÂN BAY)
+            {
+                id: 22, code: 'OP-22', baseReward: 1850, fogOfWar: false,
+                alliedApcSpawn: { x: 340, y: 230 },
+                worldW: 2800, worldH: 1700,
+                name: 'ANTONOV 2022: ĐỔ BỘ TỪ BELARUS',
+                inspiration: '🚁 Phe Nga (VDV) tiếp cận từ hướng Belarus • ✈️ Sân bay Antonov siêu rộng (2800×1700) • 🚙 Có Xe Bọc Thép BMD-4 • 🗼 Chiếm Đài ATC & Phá Phòng không',
+                terrain: 'airfield', terrainLabel: 'Sân bay Quốc tế Antonov / Hostomel (2800×1700)',
+                weather: 'none', difficulty: '★★★★★ (TỔNG LỰC)', diffColor: 'text-red-400',
+                briefing: 'Ngày 24/02/2022 — Vào vai lực lượng đổ bộ đường không Nga (VDV) tiếp cận Sân bay Antonov (Hostomel) từ hướng Bắc Belarus cùng Xe Bọc Thép BMD-4 [6]. Sân bay rộng lớn được phòng thủ chặt chẽ dọc Nhà chứa An-225, Nhà ga hàng hóa, Đài không lưu ATC và đường băng chính! Nhiệm vụ: Chiếm quyền kiểm soát Đài không lưu ATC, đặt C4 phá hủy 2 Trận địa Phòng không sân bay, hạ Chỉ huy phòng thủ rồi tập kết kiểm soát Đường băng chính!',
+                extraction: { x: 1430, y: 1160, r: 105, label: 'ĐƯỜNG BĂNG CHÍNH ANTONOV', type: 'heli' },
+                requireSquadExtract: false,
+                squadSpawns: [
+                    { x: 180, y: 190 }, { x: 245, y: 170 }, { x: 260, y: 240 },
+                    { x: 195, y: 265 }, { x: 145, y: 230 }
+                ],
+                floors: [
+                    { x: 640, y: 260, w: 460, h: 320, color: '#34393e', label: 'NHÀ CHỨA MÁY BAY AN-225 MRIYA' },
+                    { x: 1320, y: 270, w: 380, h: 270, color: '#33363b', label: 'NHÀ GA HÀNG HÓA' },
+                    { x: 1860, y: 290, w: 280, h: 240, color: '#2f343a', label: 'KHU ĐÀI KHÔNG LƯU (ATC)' },
+                    { x: 680, y: 660, w: 240, h: 145, color: '#38342e', label: 'KHO NHIÊN LIỆU SÂN BAY' },
+                    { x: 1860, y: 650, w: 260, h: 155, color: '#323632', label: 'DOANH TRẠI VỆ BINH' }
+                ],
+                mountains: [
+                    { x: 240, y: 820, rx: 120, ry: 80, r: 98, label: 'GÒ ĐẤT RỪNG TÂY' },
+                    { x: 2560, y: 780, rx: 125, ry: 85, r: 102, label: 'GÒ ĐẤT ĐÔNG' }
+                ],
+                vantagePoints: [
+                    { x: 2000, y: 410, r: 46, label: '🗼 ĐÀI KHÔNG LƯU ATC' },
+                    { x: 470, y: 440, r: 46, label: '🗼 CHÒI CANH TÂY BẮC' },
+                    { x: 2360, y: 440, r: 46, label: '🗼 CHÒI CANH ĐÔNG BẮC' },
+                    { x: 1430, y: 1450, r: 48, label: '⛰️ ĐỒI QUAN SÁT NAM ĐƯỜNG BĂNG' }
+                ],
+                walls: [
+                    ...boxWalls('h225_22', 640, 260, 460, 320, [
+                        { side: 'bottom', start: 160, end: 300 },
+                        { side: 'left', start: 110, end: 210 },
+                        { side: 'right', start: 110, end: 210 }
+                    ]),
+                    { id: 'weak22_h', x1: 800, y1: 260, x2: 920, y2: 260, type: 'weak_wall' },
+                    ...boxWalls('term_22', 1320, 270, 380, 270, [
+                        { side: 'bottom', start: 130, end: 250 },
+                        { side: 'left', start: 90, end: 180 },
+                        { side: 'right', start: 90, end: 180 }
+                    ]),
+                    ...boxWalls('atc_22', 1860, 290, 280, 240, [
+                        { side: 'bottom', start: 95, end: 185 },
+                        { side: 'left', start: 80, end: 160 }
+                    ]),
+                    // Perimeter barbed-wire fences & HESCO sandbag barricades along taxiways
+                    { id: 'f22_n1', x1: 540, y1: 185, x2: 1220, y2: 185, type: 'fence' },
+                    { id: 'f22_n2', x1: 1580, y1: 185, x2: 2320, y2: 185, type: 'fence' },
+                    { id: 'sb22_1', x1: 720, y1: 890, x2: 880, y2: 890, type: 'sandbag' },
+                    { id: 'sb22_2', x1: 1340, y1: 890, x2: 1520, y2: 890, type: 'sandbag' },
+                    { id: 'sb22_3', x1: 1960, y1: 890, x2: 2120, y2: 890, type: 'sandbag' },
+                    { id: 'sb22_4', x1: 1150, y1: 420, x2: 1150, y2: 540, type: 'sandbag' },
+                    { id: 'sb22_5', x1: 1760, y1: 420, x2: 1760, y2: 540, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 420, y: 260, r: 58 }, { x: 350, y: 580, r: 64 }, { x: 480, y: 740, r: 58 },
+                    { x: 1180, y: 220, r: 54 }, { x: 1740, y: 220, r: 54 }, { x: 2440, y: 280, r: 64 },
+                    { x: 2480, y: 600, r: 62 }, { x: 360, y: 1410, r: 66 }, { x: 960, y: 1440, r: 62 },
+                    { x: 1920, y: 1440, r: 64 }, { x: 2420, y: 1410, r: 66 }, { x: 1140, y: 740, r: 48, style: 'crates' },
+                    { x: 1620, y: 740, r: 48, style: 'crates' }
+                ],
+                tunnels: [
+                    { id: 'tun22_1', ax: 520, ay: 680, bx: 1020, by: 740, label: 'HẦM KỸ THUẬT NHIÊN LIỆU' },
+                    { id: 'tun22_2', ax: 1680, ay: 720, bx: 2040, by: 560, label: 'HẦM CÁP ĐÀI ATC' }
+                ],
+                barrels: [
+                    { id: 'brl22_1', x: 740, y: 720 }, { id: 'brl22_2', x: 860, y: 720 },
+                    { id: 'brl22_3', x: 1240, y: 580 }, { id: 'brl22_4', x: 1780, y: 610 },
+                    { id: 'brl22_5', x: 1430, y: 980 }, { id: 'brl22_6', x: 2180, y: 740 }
+                ],
+                cameras: [
+                    { id: 'cam22_1', x: 640, y: 580, baseAngle: Math.PI * 0.75, sweep: 0.75, range: 240, fov: 0.9, speed: 0.55 },
+                    { id: 'cam22_2', x: 1860, y: 530, baseAngle: Math.PI * 0.65, sweep: 0.75, range: 245, fov: 0.9, speed: 0.6 }
+                ],
+                lasers: [], breakers: [], hostages: [],
+                intels: [
+                    { id: 'int22_atc', label: 'HỆ THỐNG ĐÀI KHÔNG LƯU ATC', x: 2000, y: 380 }
+                ],
+                c4Targets: [
+                    { id: 'c4_22_aa1', label: 'TRẬN ĐỊA PHÒNG KHÔNG TÂY', x: 870, y: 420 },
+                    { id: 'c4_22_aa2', label: 'TRẬN ĐỊA PHÒNG KHÔNG NAM', x: 1430, y: 1380 }
+                ],
+                enemies: [
+                    // Hangar An-225 defenders
+                    { id: 'e22_h1', role: 'heavy', x: 820, y: 510, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 720, y: 510 }, { x: 1020, y: 510 }], lookAngle: Math.PI / 2 },
+                    { id: 'e22_h2', role: 'rifle', x: 960, y: 360, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 740, y: 340 }, { x: 1030, y: 380 }], lookAngle: Math.PI },
+                    { id: 'e22_h3', role: 'at', x: 615, y: 635, hp: 130, visionRange: 280, fov: 1.15, patrol: [{ x: 580, y: 635 }, { x: 710, y: 635 }], lookAngle: Math.PI },
+                    // Cargo Terminal & Central Apron defenders
+                    { id: 'e22_t1', role: 'rifle', x: 1440, y: 410, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 1380, y: 360 }, { x: 1620, y: 460 }], lookAngle: Math.PI / 2 },
+                    { id: 'e22_t2', role: 'officer', x: 1580, y: 340, hp: 120, visionRange: 250, fov: 1.2, patrol: [{ x: 1520, y: 340 }, { x: 1640, y: 340 }], lookAngle: Math.PI },
+                    { id: 'e22_t3', role: 'heavy', x: 1430, y: 840, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 1320, y: 840 }, { x: 1540, y: 840 }], lookAngle: -Math.PI / 2 },
+                    // ATC Tower & East Barracks defenders
+                    { id: 'e22_a1', role: 'sniper', x: 2000, y: 410, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 2000, y: 410 }], lookAngle: Math.PI * 0.8 },
+                    { id: 'e22_a2', role: 'rifle', x: 1940, y: 600, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 1860, y: 600 }, { x: 2120, y: 600 }], lookAngle: Math.PI },
+                    { id: 'e22_a3', role: 'at', x: 2180, y: 520, hp: 130, visionRange: 280, fov: 1.2, patrol: [{ x: 2180, y: 420 }, { x: 2180, y: 660 }], lookAngle: 0 },
+                    // Runway Patrol + Enemy APC + Commander
+                    { id: 'e22_apc1', role: 'apc', x: 1520, y: 1160, hp: 520, visionRange: 300, fov: 1.2, patrol: [{ x: 860, y: 1160 }, { x: 2060, y: 1160 }], lookAngle: Math.PI },
+                    { id: 'e22_r1', role: 'rifle', x: 1340, y: 1340, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 1220, y: 1340 }, { x: 1580, y: 1340 }], lookAngle: -Math.PI / 2 },
+                    { id: 'e22_r2', role: 'sniper', x: 1430, y: 1450, hp: 105, visionRange: 430, fov: 1.0, patrol: [{ x: 1430, y: 1450 }], lookAngle: -Math.PI / 2 },
+                    { id: 'boss_22', role: 'boss', isBoss: true, name: 'CHỈ HUY PHÒNG THỦ SÂN BAY', x: 1990, y: 720, hp: 350, visionRange: 265, fov: 1.25, patrol: [{ x: 1900, y: 720 }, { x: 2080, y: 720 }], lookAngle: Math.PI }
+                ]
+            },
+
+            // OP-23 ANTONOV 2022 — PHÒNG THỦ SÂN BAY (PHE UKRAINE — CHẾ ĐỘ PHÒNG THỦ 9 NGƯỜI + BỌC THÉP)
+            {
+                id: 23, code: 'OP-23', baseReward: 1900, fogOfWar: false,
+                isDefense: true, defenseType: 'survive', waveInterval: 21, hasBreachAt: true,
+                alliedApcSpawn: { x: 1430, y: 810 },
+                worldW: 2800, worldH: 1700,
+                name: 'ANTONOV 2022: PHÒNG THỦ SÂN BAY',
+                inspiration: '🛡️ Phe Ukraine cố thủ Sân bay Antonov (9 người + Bọc thép [0]) • ⏱️ Cầm cự 3 / 5 / 7 phút • 🚁 Đẩy lùi các đợt đổ bộ VDV Nga không giới hạn',
+                terrain: 'airfield', terrainLabel: 'Sân bay Quốc tế Antonov / Hostomel (2800×1700)',
+                weather: 'none', difficulty: '★★★★★ (PHÒNG THỦ)', diffColor: 'text-amber-400',
+                briefing: 'Ngày 24/02/2022 — Vào vai lực lượng Vệ binh & Đặc nhiệm Ukraine cố thủ Sân bay Antonov trước các đợt đổ bộ đường không VDV dồn dập từ hướng Bắc Belarus! Triển khai tối đa 9 chiến sĩ cùng Xe Bọc Thép BTR-4 [0], chiếm Đài không lưu ATC, Nhà chứa An-225, Nhà ga hàng hóa và tuyến bao cát đường băng — cầm cự đủ 3 / 5 / 7 phút cho tới khi Lữ đoàn Phản công Ukraine tiến tới giải vây!',
+                extraction: { x: 1430, y: 660, r: 105, label: 'TRUNG TÂM SÂN BAY ANTONOV', type: 'heli' },
+                requireSquadExtract: false,
+                waveSpawns: [
+                    { x: 220, y: 140, dir: 'BELARUS TÂY BẮC' },
+                    { x: 1430, y: 95, dir: 'BELARUS CHÍNH BẮC' },
+                    { x: 2580, y: 140, dir: 'BELARUS ĐÔNG BẮC' },
+                    { x: 160, y: 1160, dir: 'ĐẦU ĐƯỜNG BĂNG TÂY' },
+                    { x: 2640, y: 1160, dir: 'ĐẦU ĐƯỜNG BĂNG ĐÔNG' }
+                ],
+                squadSpawns: [
+                    { x: 1430, y: 580 }, { x: 870, y: 510 }, { x: 2000, y: 410 },
+                    { x: 1180, y: 660 }, { x: 1680, y: 660 }, { x: 820, y: 840 },
+                    { x: 1430, y: 940 }, { x: 2040, y: 840 }, { x: 1500, y: 420 }
+                ],
+                floors: [
+                    { x: 640, y: 260, w: 460, h: 320, color: '#34393e', label: 'NHÀ CHỨA MÁY BAY AN-225 MRIYA' },
+                    { x: 1320, y: 270, w: 380, h: 270, color: '#33363b', label: 'NHÀ GA HÀNG HÓA' },
+                    { x: 1860, y: 290, w: 280, h: 240, color: '#2f343a', label: 'KHU ĐÀI KHÔNG LƯU (ATC)' },
+                    { x: 680, y: 660, w: 240, h: 145, color: '#38342e', label: 'KHO NHIÊN LIỆU SÂN BAY' },
+                    { x: 1860, y: 650, w: 260, h: 155, color: '#323632', label: 'DOANH TRẠI VỆ BINH' }
+                ],
+                mountains: [
+                    { x: 240, y: 820, rx: 120, ry: 80, r: 98, label: 'GÒ ĐẤT RỪNG TÂY' },
+                    { x: 2560, y: 780, rx: 125, ry: 85, r: 102, label: 'GÒ ĐẤT ĐÔNG' }
+                ],
+                vantagePoints: [
+                    { x: 2000, y: 410, r: 46, label: '🗼 ĐÀI KHÔNG LƯU ATC' },
+                    { x: 470, y: 440, r: 46, label: '🗼 CHÒI CANH TÂY BẮC' },
+                    { x: 2360, y: 440, r: 46, label: '🗼 CHÒI CANH ĐÔNG BẮC' },
+                    { x: 1430, y: 1450, r: 48, label: '⛰️ ĐỒI QUAN SÁT NAM' }
+                ],
+                walls: [
+                    ...boxWalls('h225_23', 640, 260, 460, 320, [
+                        { side: 'bottom', start: 160, end: 300 },
+                        { side: 'left', start: 110, end: 210 },
+                        { side: 'right', start: 110, end: 210 }
+                    ]),
+                    { id: 'weak23_h', x1: 800, y1: 260, x2: 920, y2: 260, type: 'weak_wall' },
+                    ...boxWalls('term_23', 1320, 270, 380, 270, [
+                        { side: 'bottom', start: 130, end: 250 },
+                        { side: 'left', start: 90, end: 180 },
+                        { side: 'right', start: 90, end: 180 }
+                    ]),
+                    { id: 'weak23_t', x1: 1450, y1: 270, x2: 1570, y2: 270, type: 'weak_wall' },
+                    ...boxWalls('atc_23', 1860, 290, 280, 240, [
+                        { side: 'bottom', start: 95, end: 185 },
+                        { side: 'left', start: 80, end: 160 }
+                    ]),
+                    { id: 'sb23_1', x1: 720, y1: 890, x2: 880, y2: 890, type: 'sandbag' },
+                    { id: 'sb23_2', x1: 1340, y1: 890, x2: 1520, y2: 890, type: 'sandbag' },
+                    { id: 'sb23_3', x1: 1960, y1: 890, x2: 2120, y2: 890, type: 'sandbag' },
+                    { id: 'sb23_4', x1: 1150, y1: 420, x2: 1150, y2: 540, type: 'sandbag' },
+                    { id: 'sb23_5', x1: 1760, y1: 420, x2: 1760, y2: 540, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 420, y: 260, r: 58 }, { x: 350, y: 580, r: 64 }, { x: 480, y: 740, r: 58 },
+                    { x: 1180, y: 220, r: 54 }, { x: 1740, y: 220, r: 54 }, { x: 2440, y: 280, r: 64 },
+                    { x: 2480, y: 600, r: 62 }, { x: 360, y: 1410, r: 66 }, { x: 960, y: 1440, r: 62 },
+                    { x: 1920, y: 1440, r: 64 }, { x: 2420, y: 1410, r: 66 }
+                ],
+                tunnels: [
+                    { id: 'tun23_1', ax: 520, ay: 680, bx: 1020, by: 740, label: 'HẦM KỸ THUẬT NHIÊN LIỆU' },
+                    { id: 'tun23_2', ax: 1680, ay: 720, bx: 2040, by: 560, label: 'HẦM CÁP ĐÀI ATC' }
+                ],
+                barrels: [
+                    { id: 'brl23_1', x: 740, y: 720 }, { id: 'brl23_2', x: 860, y: 720 },
+                    { id: 'brl23_3', x: 1240, y: 580 }, { id: 'brl23_4', x: 1780, y: 610 },
+                    { id: 'brl23_5', x: 1430, y: 980 }, { id: 'brl23_6', x: 2180, y: 740 }
+                ],
+                cameras: [], lasers: [], breakers: [], hostages: [], intels: [], c4Targets: [],
+                enemies: [
+                    // First VDV air-assault vanguard approaching from Belarus (North & Runway ends)
+                    { id: 'e23_v1', role: 'rifle', x: 280, y: 160, hp: 105, visionRange: 250, fov: 1.2, patrol: [{ x: 280, y: 160 }, { x: 820, y: 420 }], lookAngle: 0.4 },
+                    { id: 'e23_v2', role: 'at', x: 1430, y: 110, hp: 130, visionRange: 290, fov: 1.2, patrol: [{ x: 1430, y: 110 }, { x: 1430, y: 340 }], lookAngle: Math.PI / 2 },
+                    { id: 'e23_v3', role: 'heavy', x: 2520, y: 160, hp: 205, visionRange: 240, fov: 1.2, patrol: [{ x: 2520, y: 160 }, { x: 2040, y: 420 }], lookAngle: Math.PI - 0.4 },
+                    { id: 'e23_v4', role: 'rifle', x: 240, y: 1160, hp: 105, visionRange: 250, fov: 1.2, patrol: [{ x: 240, y: 1160 }, { x: 1200, y: 900 }], lookAngle: 0 }
+                ]
+            },
+
+            // OP-24 ĐỘI X LÀM NHIỆM VỤ QUỐC TẾ — GIẢI CỨU NHÀ NGOẠI GIAO & QUAN CHỨC
+            {
+                id: 24, code: 'OP-24', baseReward: 2050, fogOfWar: false,
+                historical1979: true,
+                worldW: 2700, worldH: 1650,
+                name: 'ĐỘI X LÀM NHIỆM VỤ QUỐC TẾ',
+                inspiration: '🌍 Đội X làm nhiệm vụ quốc tế • 🛕 Rừng rậm & Quần thể Chùa cổ • 👨‍💼 Giải cứu 3 Nhà ngoại giao & Quan chức • ⚠️ Quân địch cực đông',
+                terrain: 'cambodia', terrainLabel: 'Rừng đất đỏ & Quần thể Chùa cổ (2950×1800)',
+                weather: 'rain', difficulty: '★★★★★ (NHIỆM VỤ QUỐC TẾ)', diffColor: 'text-amber-400',
+                briefing: 'Trong chiến dịch làm nhiệm vụ quốc tế, Đội X nhận lệnh hành quân đường rừng xuyên qua địa hình lầy lội, không có đường lớn để tập kích quần thể Chùa cổ bị lực lượng vũ trang cực đoan chiếm làm trại giam. Địch rất đông (28+ tay súng)! Hãy luồn rừng, tận dụng hang rễ cây cổ thụ & bụi rậm, giải cứu cả 3 NHÀ NGOẠI GIAO & QUAN CHỨC, phá Kho đạn địch và hộ tống tất cả về Điểm tập kết Đội X!',
+                extraction: { x: 250, y: 1470, r: 95, label: 'ĐIỂM TẬP KẾT ĐỘI X', type: 'apc' },
+                requireSquadExtract: false,
+                riverPoints: [
+                    { x: -30, y: 960, w: 68 }, { x: 480, y: 990, w: 70 }, { x: 980, y: 910, w: 72 },
+                    { x: 1480, y: 980, w: 70 }, { x: 2020, y: 920, w: 72 }, { x: 2740, y: 950, w: 74 }
+                ],
+                shallowFord: { x: 1480, y: 978, r: 78 },
+                bridge: { cx: 820, cy: 938, angle: -0.14, length: 155, width: 46 },
+                squadSpawns: [
+                    { x: 195, y: 1440 }, { x: 265, y: 1425 }, { x: 325, y: 1455 },
+                    { x: 230, y: 1505 }, { x: 295, y: 1515 }
+                ],
+                floors: [
+                    { x: 1080, y: 180, w: 460, h: 320, color: '#3b3326', label: 'CHÁNH ĐIỆN CHÙA CỔ (TRẠI GIAM)' },
+                    { x: 460, y: 270, w: 280, h: 230, color: '#383024', label: 'THÁP CHÙA TÂY (NGOẠI GIAO)' },
+                    { x: 1860, y: 260, w: 300, h: 240, color: '#383024', label: 'THÁP CHÙA ĐÔNG (QUAN CHỨC)' },
+                    { x: 1180, y: 620, w: 260, h: 150, color: '#302b22', label: 'SÂN CHÙA & KHO ĐẠN' }
+                ],
+                mountains: [
+                    { x: 220, y: 660, rx: 120, ry: 82, r: 100, label: 'ĐỒI RỪNG RẬM TÂY' },
+                    { x: 2460, y: 640, rx: 130, ry: 86, r: 106, label: 'NÚI ĐÁ RỪNG ĐÔNG' },
+                    { x: 960, y: 1280, rx: 110, ry: 72, r: 90, label: 'GÒ ĐÁ RỪNG NAM' }
+                ],
+                vantagePoints: [
+                    { x: 1310, y: 155, r: 44, label: '🛕 ĐỈNH THÁP CHÙA BẮC' },
+                    { x: 600, y: 650, r: 44, label: '⛰️ MỎM ĐÁ RỪNG TÂY' },
+                    { x: 2010, y: 660, r: 44, label: '⛰️ MỎM ĐÁ RỪNG ĐÔNG' },
+                    { x: 1820, y: 1260, r: 46, label: '⛰️ ĐỒI RỪNG NAM SUỐI' }
+                ],
+                walls: [
+                    ...boxWalls('pag24_c', 1080, 180, 460, 320, [
+                        { side: 'bottom', start: 170, end: 290 },
+                        { side: 'left', start: 110, end: 210 },
+                        { side: 'right', start: 110, end: 210 }
+                    ]),
+                    { id: 'weak24_c', x1: 1250, y1: 180, x2: 1370, y2: 180, type: 'weak_wall' },
+                    ...boxWalls('pag24_w', 460, 270, 280, 230, [
+                        { side: 'bottom', start: 95, end: 185 },
+                        { side: 'right', start: 75, end: 155 }
+                    ]),
+                    { id: 'weak24_w', x1: 460, y1: 340, x2: 460, y2: 430, type: 'weak_wall' },
+                    ...boxWalls('pag24_e', 1860, 260, 300, 240, [
+                        { side: 'bottom', start: 100, end: 200 },
+                        { side: 'left', start: 75, end: 165 }
+                    ]),
+                    { id: 'sb24_1', x1: 1180, y1: 810, x2: 1440, y2: 810, type: 'sandbag' },
+                    { id: 'sb24_2', x1: 740, y1: 840, x2: 900, y2: 840, type: 'sandbag' },
+                    { id: 'sb24_3', x1: 1400, y1: 880, x2: 1560, y2: 880, type: 'sandbag' },
+                    { id: 'sb24_4', x1: 840, y1: 460, x2: 980, y2: 460, type: 'sandbag' },
+                    { id: 'sb24_5', x1: 1640, y1: 460, x2: 1780, y2: 460, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 520, y: 1360, r: 64 }, { x: 740, y: 1220, r: 62 }, { x: 1180, y: 1260, r: 66 },
+                    { x: 1480, y: 1210, r: 64 }, { x: 2120, y: 1280, r: 66 }, { x: 2380, y: 1180, r: 62 },
+                    { x: 420, y: 810, r: 64 }, { x: 1020, y: 740, r: 58 }, { x: 1660, y: 740, r: 60 },
+                    { x: 2240, y: 800, r: 64 }, { x: 350, y: 420, r: 60 }, { x: 860, y: 240, r: 58 },
+                    { x: 1720, y: 240, r: 58 }, { x: 2320, y: 380, r: 62 }
+                ],
+                tunnels: [
+                    { id: 'tun24_w', ax: 560, ay: 1120, bx: 410, by: 540, label: 'LỐI MÒN RỄ CÂY TÂY' },
+                    { id: 'tun24_e', ax: 2180, ay: 1120, bx: 2220, by: 540, label: 'HANG CỔ THỤ ĐÔNG' }
+                ],
+                barrels: [
+                    { id: 'brl24_1', x: 1310, y: 740 }, { id: 'brl24_2', x: 920, y: 520 },
+                    { id: 'brl24_3', x: 1700, y: 520 }, { id: 'brl24_4', x: 820, y: 810 },
+                    { id: 'brl24_5', x: 1480, y: 850 }
+                ],
+                cameras: [], lasers: [], breakers: [], intels: [],
+                hostages: [
+                    { id: 'h24_1', label: 'NHÀ NGOẠI GIAO #1', x: 590, y: 365 },
+                    { id: 'h24_2', label: 'NHÀ NGOẠI GIAO #2', x: 1310, y: 295 },
+                    { id: 'h24_3', label: 'QUAN CHỨC QUỐC TẾ', x: 2010, y: 365 }
+                ],
+                c4Targets: [
+                    { id: 'c4_24_1', label: 'KHO ĐẠN TRẠI GIAM', x: 1310, y: 695 }
+                ],
+                enemies: [
+                    // Heavy jungle patrols along river & bamboo bridge
+                    { id: 'e24_1', role: 'rifle', x: 780, y: 820, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 700, y: 820 }, { x: 920, y: 820 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_2', role: 'rifle', x: 890, y: 760, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 820, y: 760 }, { x: 1020, y: 780 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_3', role: 'rifle', x: 1420, y: 840, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 1340, y: 840 }, { x: 1580, y: 840 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_4', role: 'heavy', x: 1520, y: 790, hp: 185, visionRange: 225, fov: 1.15, patrol: [{ x: 1440, y: 790 }, { x: 1620, y: 790 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_5', role: 'rifle', x: 1960, y: 830, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 1840, y: 830 }, { x: 2140, y: 830 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_6', role: 'rifle', x: 1180, y: 1140, hp: 95, visionRange: 230, fov: 1.15, patrol: [{ x: 1080, y: 1140 }, { x: 1360, y: 1160 }], lookAngle: Math.PI },
+                    { id: 'e24_7', role: 'rifle', x: 1780, y: 1160, hp: 95, visionRange: 230, fov: 1.15, patrol: [{ x: 1640, y: 1160 }, { x: 1980, y: 1140 }], lookAngle: Math.PI },
+                    // Courtyard & Ammo Depot Guards
+                    { id: 'e24_8', role: 'heavy', x: 1250, y: 760, hp: 190, visionRange: 230, fov: 1.15, patrol: [{ x: 1190, y: 760 }, { x: 1410, y: 760 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_9', role: 'rifle', x: 1370, y: 650, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 1200, y: 650 }, { x: 1420, y: 650 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_10', role: 'officer', x: 1310, y: 560, hp: 115, visionRange: 245, fov: 1.2, patrol: [{ x: 1180, y: 560 }, { x: 1440, y: 560 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_11', role: 'at', x: 1120, y: 580, hp: 125, visionRange: 270, fov: 1.15, patrol: [{ x: 1040, y: 580 }, { x: 1160, y: 680 }], lookAngle: Math.PI },
+                    // West Pagoda (Diplomat #1) Garrison
+                    { id: 'e24_w1', role: 'rifle', x: 560, y: 530, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 480, y: 530 }, { x: 720, y: 530 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_w2', role: 'heavy', x: 640, y: 420, hp: 185, visionRange: 225, fov: 1.15, patrol: [{ x: 520, y: 440 }, { x: 700, y: 440 }], lookAngle: Math.PI },
+                    { id: 'e24_w3', role: 'rifle', x: 820, y: 380, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 780, y: 310 }, { x: 960, y: 430 }], lookAngle: 0 },
+                    // Main Pagoda (Diplomat #2) Garrison + Boss
+                    { id: 'e24_c1', role: 'rifle', x: 1160, y: 390, hp: 100, visionRange: 235, fov: 1.2, patrol: [{ x: 1120, y: 280 }, { x: 1180, y: 450 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_c2', role: 'rifle', x: 1460, y: 390, hp: 100, visionRange: 235, fov: 1.2, patrol: [{ x: 1440, y: 280 }, { x: 1490, y: 450 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_c3', role: 'sniper', x: 1310, y: 155, hp: 95, visionRange: 410, fov: 1.0, patrol: [{ x: 1310, y: 155 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_24', role: 'boss', isBoss: true, name: 'CHỈ HUY TRẠI GIAM', x: 1310, y: 425, hp: 310, visionRange: 255, fov: 1.25, patrol: [{ x: 1210, y: 425 }, { x: 1410, y: 425 }], lookAngle: Math.PI / 2 },
+                    // East Pagoda (Cambodian Official) Garrison
+                    { id: 'e24_e1', role: 'rifle', x: 1960, y: 530, hp: 95, visionRange: 235, fov: 1.2, patrol: [{ x: 1860, y: 530 }, { x: 2140, y: 530 }], lookAngle: Math.PI / 2 },
+                    { id: 'e24_e2', role: 'heavy', x: 1930, y: 420, hp: 185, visionRange: 225, fov: 1.15, patrol: [{ x: 1900, y: 440 }, { x: 2110, y: 440 }], lookAngle: Math.PI },
+                    { id: 'e24_e3', role: 'officer', x: 1740, y: 380, hp: 115, visionRange: 245, fov: 1.2, patrol: [{ x: 1640, y: 310 }, { x: 1820, y: 430 }], lookAngle: Math.PI },
+                    { id: 'e24_e4', role: 'at', x: 2220, y: 420, hp: 125, visionRange: 270, fov: 1.15, patrol: [{ x: 2220, y: 310 }, { x: 2220, y: 530 }], lookAngle: 0 }
+                ]
+            },
+
+            // OP-25 ĐẶC CÔNG ĐÁNH SÂN BAY U-TAPAO 1972 — PHÁ HỦY 4 PHÁO ĐÀI BAY B-52 (3000x1850)
+            {
+                id: 25, code: 'OP-25', baseReward: 2250, fogOfWar: false,
+                historical1979: true,
+                worldW: 3000, worldH: 1850,
+                name: 'U-TAPAO 1972: ĐÁNH BOM PHÁO ĐÀI BAY B-52',
+                inspiration: '🇻🇳 Đặc công VN tập kích sân bay U-Tapao (Thái Lan) • ✈️ Phá hủy 4 Pháo đài bay B-52 • 🌙 Đêm đột nhập cống ngầm & cắt hàng rào an ninh',
+                terrain: 'utapao', terrainLabel: 'Căn cứ Không quân Chiến lược U-Tapao, Thái Lan (3000×1850)',
+                weather: 'night', difficulty: '★★★★★ (LỊCH SỬ 1972)', diffColor: 'text-red-400',
+                briefing: 'Đêm 10/01/1972 — Căn cứ Không quân U-Tapao (Thái Lan) rộng lớn, nơi đậu hàng loạt Pháo đài bay chiến lược B-52 được canh phòng dày đặc bởi lực lượng Mỹ & Thái cùng hàng rào dây thép gai, đèn pha tháp canh và cảm biến an ninh! Phân đội Đặc công Việt Nam (chuẩn trang bị gọn nhẹ 1972 — không UAV/CAS/NVG) phải cắt điện vành đai, luồn qua cống thoát nước hoặc rừng dừa ven biển, bí mật đặt bộc phá C4 phá hủy cả 4 CHIẾC B-52 STRATOFORTRESS rồi rút toàn đội về Rừng dừa ven biển an toàn!',
+                extraction: { x: 250, y: 1640, r: 95, label: 'RỪNG DỪA VEN BIỂN (RÚT QUÂN)', type: 'apc' },
+                requireSquadExtract: true,
+                squadSpawns: [
+                    { x: 190, y: 1610 }, { x: 255, y: 1590 }, { x: 315, y: 1620 },
+                    { x: 225, y: 1675 }, { x: 295, y: 1685 }
+                ],
+                floors: [
+                    { x: 460, y: 240, w: 2080, h: 520, color: '#3b3f42', label: 'SÂN ĐỖ CHIẾN LƯỢC PHÁO ĐÀI BAY B-52 (4 Ụ BÊ TÔNG)' },
+                    { x: 1220, y: 840, w: 560, h: 170, color: '#333638', label: 'TRUNG TÂM AN NINH & TRẠM ĐIỆN VÀNH ĐAI' },
+                    { x: 480, y: 860, w: 320, h: 150, color: '#36322b', label: 'KHO NHIÊN LIỆU PHẢN LỰC JP-4' },
+                    { x: 2200, y: 860, w: 320, h: 150, color: '#313633', label: 'DOANH TRẠI CẢNH VỆ SÂN BAY' }
+                ],
+                mountains: [],
+                vantagePoints: [
+                    { x: 420, y: 220, r: 44, label: '🗼 THÁP CANH TÂY BẮC' },
+                    { x: 2580, y: 220, r: 44, label: '🗼 THÁP CANH ĐÔNG BẮC' },
+                    { x: 1080, y: 1030, r: 44, label: '🗼 THÁP CANH TRUNG TÂM TÂY' },
+                    { x: 1920, y: 1030, r: 44, label: '🗼 THÁP CANH TRUNG TÂM ĐÔNG' }
+                ],
+                walls: [
+                    // Blast revetment walls separating the 4 giant B-52 parking bays
+                    { id: 'rev25_1', x1: 980, y1: 240, x2: 980, y2: 720, type: 'wall' },
+                    { id: 'rev25_2', x1: 1500, y1: 240, x2: 1500, y2: 720, type: 'wall' },
+                    { id: 'rev25_3', x1: 2020, y1: 240, x2: 2020, y2: 720, type: 'wall' },
+                    { id: 'rev25_back', x1: 460, y1: 240, x2: 2540, y2: 240, type: 'wall' },
+                    // Security & Power Station walls
+                    ...boxWalls('sec25', 1220, 840, 560, 170, [
+                        { side: 'top', start: 220, end: 340 },
+                        { side: 'bottom', start: 220, end: 340 },
+                        { side: 'left', start: 50, end: 120 },
+                        { side: 'right', start: 50, end: 120 }
+                    ]),
+                    // Outer barbed-wire perimeter fence with breachable weak gates
+                    { id: 'f25_s1', x1: 380, y1: 1470, x2: 1180, y2: 1470, type: 'fence' },
+                    { id: 'weak25_g1', x1: 1180, y1: 1470, x2: 1320, y2: 1470, type: 'weak_wall' },
+                    { id: 'f25_s2', x1: 1320, y1: 1470, x2: 2060, y2: 1470, type: 'fence' },
+                    { id: 'weak25_g2', x1: 2060, y1: 1470, x2: 2200, y2: 1470, type: 'weak_wall' },
+                    { id: 'f25_s3', x1: 2200, y1: 1470, x2: 2660, y2: 1470, type: 'fence' },
+                    // Sandbag guard posts along tarmac
+                    { id: 'sb25_1', x1: 680, y1: 790, x2: 820, y2: 790, type: 'sandbag' },
+                    { id: 'sb25_2', x1: 1220, y1: 790, x2: 1360, y2: 790, type: 'sandbag' },
+                    { id: 'sb25_3', x1: 1640, y1: 790, x2: 1780, y2: 790, type: 'sandbag' },
+                    { id: 'sb25_4', x1: 2180, y1: 790, x2: 2320, y2: 790, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 460, y: 1580, r: 62 }, { x: 760, y: 1600, r: 64 }, { x: 1060, y: 1580, r: 58 },
+                    { x: 1560, y: 1600, r: 64 }, { x: 1920, y: 1580, r: 60 }, { x: 2420, y: 1600, r: 66 },
+                    { x: 280, y: 1180, r: 62 }, { x: 280, y: 780, r: 60 }, { x: 2740, y: 1160, r: 64 },
+                    { x: 2740, y: 760, r: 62 }, { x: 960, y: 940, r: 44, style: 'crates' }, { x: 2040, y: 940, r: 44, style: 'crates' }
+                ],
+                tunnels: [
+                    { id: 'tun25_w', ax: 560, ay: 1540, bx: 540, by: 1020, label: 'CỐNG THOÁT NƯỚC TÂY' },
+                    { id: 'tun25_e', ax: 2460, ay: 1540, bx: 2480, by: 1020, label: 'CỐNG THOÁT NƯỚC ĐÔNG' }
+                ],
+                barrels: [
+                    { id: 'brl25_1', x: 560, y: 930 }, { id: 'brl25_2', x: 710, y: 930 },
+                    { id: 'brl25_3', x: 1120, y: 810 }, { id: 'brl25_4', x: 1880, y: 810 },
+                    { id: 'brl25_5', x: 2320, y: 930 }, { id: 'brl25_6', x: 1500, y: 1160 }
+                ],
+                cameras: [
+                    { id: 'cam25_1', x: 980, y: 720, baseAngle: Math.PI * 0.5, sweep: 0.8, range: 245, fov: 0.9, speed: 0.55 },
+                    { id: 'cam25_2', x: 1500, y: 720, baseAngle: Math.PI * 0.5, sweep: 0.8, range: 245, fov: 0.9, speed: 0.6 },
+                    { id: 'cam25_3', x: 2020, y: 720, baseAngle: Math.PI * 0.5, sweep: 0.8, range: 245, fov: 0.9, speed: 0.55 }
+                ],
+                lasers: [
+                    { id: 'las25_1', x1: 660, y1: 745, x2: 780, y2: 745, zone: 'apron' },
+                    { id: 'las25_2', x1: 1180, y1: 745, x2: 1300, y2: 745, zone: 'apron' },
+                    { id: 'las25_3', x1: 1700, y1: 745, x2: 1820, y2: 745, zone: 'apron' },
+                    { id: 'las25_4', x1: 2220, y1: 745, x2: 2340, y2: 745, zone: 'apron' }
+                ],
+                breakers: [
+                    { id: 'brk25_1', x: 1500, y: 925, label: 'TRẠM ĐIỆN CẢM BIẾN SÂN ĐỖ B-52', zone: 'apron', required: true }
+                ],
+                hostages: [], intels: [],
+                // 4 GIANT B-52 STRATOFORTRESS BOMBERS TO DESTROY WITH C4!
+                c4Targets: [
+                    { id: 'b52_1', label: 'PHÁO ĐÀI BAY B-52 #1', isB52: true, x: 720, y: 490 },
+                    { id: 'b52_2', label: 'PHÁO ĐÀI BAY B-52 #2', isB52: true, x: 1240, y: 490 },
+                    { id: 'b52_3', label: 'PHÁO ĐÀI BAY B-52 #3', isB52: true, x: 1760, y: 490 },
+                    { id: 'b52_4', label: 'PHÁO ĐÀI BAY B-52 #4', isB52: true, x: 2280, y: 490 }
+                ],
+                enemies: [
+                    // Runway & Perimeter Patrols
+                    { id: 'e25_p1', role: 'rifle', x: 840, y: 1360, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 620, y: 1360 }, { x: 1180, y: 1360 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_p2', role: 'rifle', x: 1740, y: 1360, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 1460, y: 1360 }, { x: 2140, y: 1360 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_p3', role: 'apc', x: 1500, y: 1220, hp: 480, visionRange: 290, fov: 1.2, patrol: [{ x: 640, y: 1220 }, { x: 2360, y: 1220 }], lookAngle: Math.PI },
+                    // Watchtower Snipers
+                    { id: 'e25_sn1', role: 'sniper', x: 1080, y: 1030, hp: 100, visionRange: 420, fov: 1.0, patrol: [{ x: 1080, y: 1030 }], lookAngle: Math.PI * 0.65 },
+                    { id: 'e25_sn2', role: 'sniper', x: 1920, y: 1030, hp: 100, visionRange: 420, fov: 1.0, patrol: [{ x: 1920, y: 1030 }], lookAngle: Math.PI * 0.35 },
+                    // Security & Power Station Guards
+                    { id: 'e25_s1', role: 'heavy', x: 1360, y: 925, hp: 195, visionRange: 230, fov: 1.15, patrol: [{ x: 1280, y: 925 }, { x: 1460, y: 925 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_s2', role: 'officer', x: 1640, y: 925, hp: 120, visionRange: 245, fov: 1.2, patrol: [{ x: 1560, y: 925 }, { x: 1720, y: 925 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_f1', role: 'rifle', x: 640, y: 930, hp: 100, visionRange: 235, fov: 1.2, patrol: [{ x: 520, y: 930 }, { x: 760, y: 930 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_b1', role: 'heavy', x: 2360, y: 930, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 2240, y: 930 }, { x: 2480, y: 930 }], lookAngle: Math.PI / 2 },
+                    // B-52 Bay Direct Sentries (1-2 guards per bomber bay)
+                    { id: 'e25_bay1', role: 'rifle', x: 720, y: 690, hp: 105, visionRange: 235, fov: 1.2, patrol: [{ x: 580, y: 690 }, { x: 860, y: 690 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_bay2', role: 'heavy', x: 1240, y: 690, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 1100, y: 690 }, { x: 1380, y: 690 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_bay3', role: 'rifle', x: 1760, y: 690, hp: 105, visionRange: 235, fov: 1.2, patrol: [{ x: 1620, y: 690 }, { x: 1900, y: 690 }], lookAngle: Math.PI / 2 },
+                    { id: 'e25_bay4', role: 'officer', x: 2280, y: 690, hp: 120, visionRange: 245, fov: 1.2, patrol: [{ x: 2140, y: 690 }, { x: 2420, y: 690 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_25', role: 'boss', isBoss: true, name: 'CHỈ HUY AN NINH U-TAPAO', x: 1500, y: 805, hp: 310, visionRange: 255, fov: 1.25, patrol: [{ x: 1340, y: 805 }, { x: 1660, y: 805 }], lookAngle: Math.PI / 2 }
+                ]
+            },
+
+            // OP-26 GIẢI CỨU KHUÔN VIÊN BÁCH KHOA HÀ NỘI (HƯ CẤU — SIÊU BẢN ĐỒ LỚN NHẤT 3400x2400!)
+            {
+                id: 26, code: 'OP-26', baseReward: 2400, fogOfWar: false,
+                alliedApcSpawn: { x: 350, y: 1340 },
+                worldW: 3400, worldH: 2400,
+                name: 'CÔNG VIÊN X',
+                inspiration: '🌳 Siêu bản đồ Khu Phức Hợp Công Viên X lớn nhất game (3400×2400) • ⛲ Đài phun nước, Hồ Trung Tâm X, Thư viện & 18 khu nhà • 👨‍💼 Cứu 4 nhóm Học sinh, Sinh viên & Giáo viên',
+                terrain: 'hust', terrainLabel: 'Khu Phức Hợp Công Viên X (3400×2400)',
+                weather: 'none', difficulty: '★★★★★ (SIÊU CHIẾN DỊCH)', diffColor: 'text-cyan-300',
+                briefing: 'KỊCH BẢN HƯ CẤU: Một tổ chức khủng bố vũ trang đã đột nhập chiếm giữ Khu Phức Hợp Công Viên X rộng lớn và bắt cóc Học sinh, Sinh viên cùng Giáo viên tại Hội trường X1, Thư viện Trung tâm X, Tòa nhà X7 và Trung tâm Triển lãm X! Triển khai đội đặc nhiệm cùng Xe Bọc Thép [6] từ Cổng Tây Công Viên X — tận dụng hàng chục hàng cây xanh rợp bóng, Hầm gửi xe X7, Đài phun nước và mái nhà Điểm cao để cắt Trạm điện khu X4, tiêu diệt toàn bộ khủng bố & Thủ lĩnh, giải cứu cả 4 nhóm con tin về Cổng Tây!',
+                extraction: { x: 240, y: 1340, r: 105, label: 'CỔNG TÂY CÔNG VIÊN X (RÚT QUÂN)', type: 'apc' },
+                requireSquadExtract: false,
+                lakeRect: { x: 1290, y: 1860, w: 460, h: 430 },
+                squadSpawns: [
+                    { x: 180, y: 1290 }, { x: 245, y: 1275 }, { x: 295, y: 1320 },
+                    { x: 210, y: 1385 }, { x: 275, y: 1400 }
+                ],
+                floors: [
+                    // Exact HUST Campus Buildings matching user's map!
+                    { x: 760, y: 270, w: 1240, h: 140, color: '#243447', label: 'HỘI TRƯỜNG X1' },
+                    { x: 2070, y: 310, w: 200, h: 120, color: '#2b394a', label: 'C1B' },
+                    { x: 610, y: 540, w: 230, h: 390, color: '#243447', label: 'TÒA C2' },
+                    { x: 310, y: 1010, w: 660, h: 105, color: '#2b394a', label: 'TÒA C9' },
+                    { x: 1670, y: 560, w: 700, h: 105, color: '#243447', label: 'TÒA C3' },
+                    { x: 2040, y: 700, w: 440, h: 95, color: '#2b394a', label: 'C4B' },
+                    { x: 1670, y: 825, w: 780, h: 105, color: '#243447', label: 'TÒA C4' },
+                    { x: 1670, y: 1050, w: 780, h: 105, color: '#243447', label: 'TÒA C5' },
+                    { x: 1670, y: 1280, w: 780, h: 115, color: '#243447', label: 'NHÀ NGHIÊN CỨU X10' },
+                    { x: 2590, y: 950, w: 460, h: 520, color: '#203042', label: 'TÒA NHÀ X7 (TRUNG TÂM)' },
+                    { x: 800, y: 1660, w: 240, h: 110, color: '#2b394a', label: 'D2A' },
+                    { x: 1300, y: 1660, w: 430, h: 145, color: '#27384a', label: 'TRUNG TÂM TRIỂN LÃM X' },
+                    { x: 780, y: 1940, w: 440, h: 95, color: '#243447', label: 'D6' },
+                    { x: 780, y: 2140, w: 440, h: 130, color: '#243447', label: 'D8' },
+                    { x: 1880, y: 1790, w: 610, h: 250, color: '#1f2f40', label: 'THƯ VIỆN TRUNG TÂM X' },
+                    { x: 1880, y: 2170, w: 610, h: 120, color: '#243447', label: 'TÒA D9' },
+                    { x: 2630, y: 1670, w: 460, h: 115, color: '#243447', label: 'D3' },
+                    { x: 2630, y: 1920, w: 430, h: 115, color: '#243447', label: 'D5' }
+                ],
+                mountains: [],
+                vantagePoints: [
+                    { x: 1380, y: 340, r: 46, label: '🗼 MÁI HỘI TRƯỜNG X1' },
+                    { x: 725, y: 730, r: 44, label: '🗼 MÁI KHU X2' },
+                    { x: 2820, y: 1210, r: 48, label: '🗼 MÁI TÒA X7' },
+                    { x: 2185, y: 1915, r: 48, label: '🗼 MÁI THƯ VIỆN TRUNG TÂM X' },
+                    { x: 1515, y: 1730, r: 44, label: '🗼 MÁI TRUNG TÂM TRIỂN LÃM X' }
+                ],
+                walls: [
+                    // Open-campus architecture: only compact tactical lobbies & short structural walls — NO long blocking walls across campus!
+                    ...boxWalls('c1_26', 1180, 270, 400, 140, [
+                        { side: 'bottom', start: 130, end: 270 },
+                        { side: 'top', start: 140, end: 260 },
+                        { side: 'left', start: 25, end: 115 },
+                        { side: 'right', start: 25, end: 115 }
+                    ]),
+                    ...boxWalls('c7_26', 2680, 1090, 280, 240, [
+                        { side: 'left', start: 70, end: 170 },
+                        { side: 'top', start: 85, end: 195 },
+                        { side: 'bottom', start: 85, end: 195 },
+                        { side: 'right', start: 70, end: 170 }
+                    ]),
+                    ...boxWalls('lib_26', 2010, 1810, 350, 210, [
+                        { side: 'top', start: 110, end: 240 },
+                        { side: 'bottom', start: 110, end: 240 },
+                        { side: 'left', start: 60, end: 150 },
+                        { side: 'right', start: 60, end: 150 }
+                    ]),
+                    // Short tactical sandbag barricades around squares & entrances (easy to flank & walk around!)
+                    { id: 'sb26_1', x1: 1300, y1: 1120, x2: 1410, y2: 1120, type: 'sandbag' },
+                    { id: 'sb26_2', x1: 1300, y1: 470, x2: 1410, y2: 470, type: 'sandbag' },
+                    { id: 'sb26_3', x1: 1800, y1: 1580, x2: 1910, y2: 1580, type: 'sandbag' },
+                    { id: 'sb26_4', x1: 2520, y1: 1160, x2: 2520, y2: 1260, type: 'sandbag' }
+                ],
+                coverZones: [
+                    // Dense green campus gardens & park hedges everywhere
+                    { x: 420, y: 660, r: 58 }, { x: 420, y: 880, r: 58 }, { x: 960, y: 680, r: 54 },
+                    { x: 1180, y: 600, r: 52 }, { x: 1520, y: 600, r: 52 }, { x: 1180, y: 980, r: 52 },
+                    { x: 1520, y: 980, r: 52 }, { x: 540, y: 1240, r: 58 }, { x: 820, y: 1240, r: 58 },
+                    { x: 1160, y: 1380, r: 62 }, { x: 1540, y: 1420, r: 56 }, { x: 1960, y: 1440, r: 56 },
+                    { x: 2380, y: 1440, r: 58 }, { x: 1160, y: 1780, r: 56 }, { x: 1960, y: 1680, r: 54 },
+                    { x: 2380, y: 1680, r: 54 }, { x: 1520, y: 2330, r: 52 }, { x: 2680, y: 660, r: 62 },
+                    { x: 2980, y: 740, r: 60 }, { x: 3120, y: 1320, r: 56 }, { x: 2840, y: 1850, r: 54 }
+                ],
+                trees: [
+                    // Iconic lush green tree-lined boulevards of Bách Khoa Hà Nội!
+                    { x: 320, y: 210, r: 44 }, { x: 560, y: 200, r: 42 }, { x: 1120, y: 190, r: 44 }, { x: 1620, y: 190, r: 44 },
+                    { x: 2360, y: 260, r: 46 }, { x: 2680, y: 420, r: 46 }, { x: 3020, y: 640, r: 44 },
+                    { x: 340, y: 520, r: 44 }, { x: 340, y: 760, r: 44 }, { x: 960, y: 540, r: 40 }, { x: 960, y: 880, r: 42 },
+                    { x: 1160, y: 790, r: 38 }, { x: 1550, y: 790, r: 38 },
+                    { x: 360, y: 1190, r: 40 }, { x: 680, y: 1190, r: 40 }, { x: 960, y: 1190, r: 40 },
+                    { x: 460, y: 1480, r: 44 }, { x: 760, y: 1480, r: 44 }, { x: 1060, y: 1480, r: 42 },
+                    { x: 1640, y: 1480, r: 44 }, { x: 2120, y: 1480, r: 44 }, { x: 2520, y: 1520, r: 44 },
+                    { x: 1210, y: 1980, r: 42 }, { x: 1210, y: 2220, r: 42 }, { x: 1810, y: 2020, r: 42 }, { x: 1810, y: 2240, r: 42 },
+                    { x: 2550, y: 1840, r: 42 }, { x: 2550, y: 2140, r: 42 }, { x: 3140, y: 1740, r: 44 }, { x: 3140, y: 2040, r: 44 }
+                ],
+                tunnels: [
+                    { id: 'tun26_c7', ax: 2520, ay: 940, bx: 2180, by: 1740, label: 'HẦM GỬI XE X7 ↔ THƯ VIỆN X' },
+                    { id: 'tun26_c1', ax: 520, ay: 1140, bx: 940, by: 450, label: 'HẦM KỸ THUẬT X9 ↔ X1' }
+                ],
+                barrels: [
+                    { id: 'brl26_1', x: 1355, y: 1080 }, { id: 'brl26_2', x: 1355, y: 450 },
+                    { id: 'brl26_3', x: 2490, y: 1210 }, { id: 'brl26_4', x: 1830, y: 1880 },
+                    { id: 'brl26_5', x: 1520, y: 1610 }, { id: 'brl26_6', x: 2060, y: 980 }
+                ],
+                cameras: [
+                    { id: 'cam26_1', x: 1380, y: 410, baseAngle: Math.PI / 2, sweep: 0.8, range: 250, fov: 0.9, speed: 0.55 },
+                    { id: 'cam26_2', x: 2590, y: 1210, baseAngle: Math.PI, sweep: 0.8, range: 250, fov: 0.9, speed: 0.55 },
+                    { id: 'cam26_3', x: 2185, y: 1790, baseAngle: -Math.PI / 2, sweep: 0.8, range: 250, fov: 0.9, speed: 0.6 }
+                ],
+                lasers: [
+                    { id: 'las26_1', x1: 1300, y1: 410, x2: 1460, y2: 410, zone: 'campus' },
+                    { id: 'las26_2', x1: 2120, y1: 1790, x2: 2250, y2: 1790, zone: 'campus' }
+                ],
+                breakers: [
+                    { id: 'brk26_1', x: 2060, y: 875, label: 'TRẠM ĐIỆN KHU X4', zone: 'campus', required: true }
+                ],
+                hostages: [
+                    { id: 'h26_c1', name: 'GIÁO VIÊN (HỘI TRƯỜNG X1)', x: 1380, y: 335 },
+                    { id: 'h26_lib', name: 'SINH VIÊN (THƯ VIỆN TRUNG TÂM X)', x: 2185, y: 1935 },
+                    { id: 'h26_c7', name: 'HỌC SINH & SINH VIÊN (TÒA X7)', x: 2820, y: 1210 },
+                    { id: 'h26_vd', name: 'GIẢNG VIÊN (TRUNG TÂM TRIỂN LÃM X)', x: 1515, y: 1730 }
+                ],
+                intels: [], c4Targets: [],
+                enemies: [
+                    // Đài Phun Nước & Quảng trường Ngã 5 patrols
+                    { id: 'e26_1', role: 'rifle', x: 1220, y: 1160, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 1120, y: 1160 }, { x: 1540, y: 1160 }], lookAngle: Math.PI },
+                    { id: 'e26_2', role: 'heavy', x: 1440, y: 1080, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 1260, y: 1080 }, { x: 1520, y: 1080 }], lookAngle: Math.PI / 2 },
+                    { id: 'e26_3', role: 'rifle', x: 1020, y: 780, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 1020, y: 600 }, { x: 1020, y: 980 }], lookAngle: Math.PI },
+                    { id: 'e26_4', role: 'officer', x: 1610, y: 780, hp: 120, visionRange: 250, fov: 1.2, patrol: [{ x: 1610, y: 600 }, { x: 1610, y: 980 }], lookAngle: Math.PI },
+                    // Hội trường C1 Garrison
+                    { id: 'e26_c1a', role: 'heavy', x: 1240, y: 340, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 1080, y: 340 }, { x: 1320, y: 340 }], lookAngle: Math.PI / 2 },
+                    { id: 'e26_c1b', role: 'rifle', x: 1560, y: 340, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 1440, y: 340 }, { x: 1740, y: 340 }], lookAngle: Math.PI / 2 },
+                    { id: 'e26_c1sn', role: 'sniper', x: 1380, y: 340, hp: 100, visionRange: 440, fov: 1.0, patrol: [{ x: 1380, y: 340 }], lookAngle: Math.PI / 2 },
+                    // Cụm C3-C4-C5-C10 & Trạm điện C4
+                    { id: 'e26_c4a', role: 'rifle', x: 1920, y: 875, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 1760, y: 875 }, { x: 2040, y: 875 }], lookAngle: Math.PI },
+                    { id: 'e26_c4b', role: 'heavy', x: 2220, y: 875, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 2100, y: 875 }, { x: 2380, y: 875 }], lookAngle: 0 },
+                    { id: 'e26_c5', role: 'rifle', x: 2040, y: 1210, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 1780, y: 1210 }, { x: 2340, y: 1210 }], lookAngle: Math.PI },
+                    // Tòa C7 Garrison
+                    { id: 'e26_c7a', role: 'heavy', x: 2680, y: 1120, hp: 200, visionRange: 235, fov: 1.15, patrol: [{ x: 2650, y: 1040 }, { x: 2740, y: 1320 }], lookAngle: Math.PI },
+                    { id: 'e26_c7b', role: 'rifle', x: 2920, y: 1210, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 2840, y: 1060 }, { x: 2960, y: 1360 }], lookAngle: Math.PI },
+                    { id: 'e26_c7at', role: 'at', x: 2470, y: 1210, hp: 130, visionRange: 280, fov: 1.2, patrol: [{ x: 2470, y: 1080 }, { x: 2470, y: 1340 }], lookAngle: Math.PI },
+                    // Trung tâm Việt Đức & Hồ Tiền
+                    { id: 'e26_vd1', role: 'rifle', x: 1420, y: 1730, hp: 105, visionRange: 240, fov: 1.2, patrol: [{ x: 1340, y: 1730 }, { x: 1640, y: 1730 }], lookAngle: -Math.PI / 2 },
+                    { id: 'e26_vd2', role: 'heavy', x: 1180, y: 1610, hp: 195, visionRange: 235, fov: 1.15, patrol: [{ x: 1040, y: 1610 }, { x: 1420, y: 1610 }], lookAngle: -Math.PI / 2 },
+                    // Thư viện Tạ Quang Bửu Garrison + Terrorist Leader Boss!
+                    { id: 'e26_lib1', role: 'heavy', x: 2020, y: 1910, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 1940, y: 1860 }, { x: 2080, y: 1980 }], lookAngle: Math.PI },
+                    { id: 'e26_lib2', role: 'officer', x: 2340, y: 1910, hp: 120, visionRange: 250, fov: 1.2, patrol: [{ x: 2260, y: 1850 }, { x: 2420, y: 1980 }], lookAngle: Math.PI },
+                    { id: 'e26_libsn', role: 'sniper', x: 2185, y: 1830, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 2185, y: 1830 }], lookAngle: -Math.PI / 2 },
+                    { id: 'e26_d5', role: 'rifle', x: 2580, y: 1860, hp: 100, visionRange: 240, fov: 1.2, patrol: [{ x: 2560, y: 1720 }, { x: 2560, y: 2060 }], lookAngle: Math.PI },
+                    { id: 'boss_26', role: 'boss', isBoss: true, name: 'THỦ LĨNH KHỦNG BỐ', x: 2185, y: 1995, hp: 380, visionRange: 270, fov: 1.25, patrol: [{ x: 2060, y: 1995 }, { x: 2320, y: 1995 }], lookAngle: -Math.PI / 2 }
+                ]
+            },
+
+            // OP-27 ĐỔ BỘ QUẦN ĐẢO HOÀNG SA — 2 MŨI A & B (HƯ CẤU — SIÊU ĐẢO ĐA GIÁC 4000x2500!)
+            {
+                id: 27, code: 'OP-27', baseReward: 2700, fogOfWar: false,
+                worldW: 4000, worldH: 2500,
+                name: 'CHIẾN DỊCH A2',
+                inspiration: '🏝️ Siêu đảo quân sự A2 cực đại (4000×2500, dáng đảo cải tạo góc cạnh) • ⚔️ 2 Mũi A & B • ✈️ Đường băng 3000m, Sân bóng, Nhà ăn, Khu nhà ở & Hầm hào',
+                terrain: 'hoangsa', terrainLabel: 'Đảo Quân Sự Cải Tạo A2 — Đa giác (4000×2500)',
+                weather: 'none', difficulty: '★★★★★ (SIÊU ĐỔ BỘ)', diffColor: 'text-cyan-300',
+                briefing: 'KỊCH BẢN HƯ CẤU: Chiến dịch A2 diễn ra trên bản đồ siêu rộng 4000×2500 mô phỏng hòn đảo quân sự cải tạo góc cạnh với bán đảo Đường băng 05/23 vươn dài phía Bắc, Vịnh Cầu cảng khoét sâu phía Tây Nam, Sân bóng đá, Khu nhà ở, Nhà ăn, Sở chỉ huy, Kho tên lửa và hệ thống hầm hào dày đặc! Đội hình tách 2 MŨI ĐỔ BỘ: Mũi A (Chỉ huy, Công binh, Quân Y) đánh từ Cầu cảng Tây Nam; Mũi B (Bắn tỉa, Liên lạc) đánh từ Đê chắn sóng Đông Bắc. Tự do phối hợp nghi binh, hầm ngầm, cắt điện, phá Radar & Kho tên lửa, lấy tài liệu Sở chỉ huy và hạ Tư lệnh đảo!',
+                extraction: { x: 2020, y: 1360, r: 110, label: 'BÃI ĐÁP TRỰC THĂNG TRUNG TÂM ĐẢO', type: 'heli' },
+                requireSquadExtract: false,
+                // Authentic angular reclaimed island polygon (NOT an ellipse! Features NE runway cape & recessed SW harbor basin)
+                islandPoly: [
+                    { x: 520, y: 420 }, { x: 1180, y: 260 }, { x: 2450, y: 240 }, { x: 3680, y: 340 },
+                    { x: 3760, y: 740 }, { x: 3420, y: 980 }, { x: 3320, y: 1580 }, { x: 2980, y: 2140 },
+                    { x: 2240, y: 2240 }, { x: 1220, y: 2180 }, { x: 860, y: 1960 },
+                    // Recessed SW Military Harbor Basin + Concrete Pier A
+                    { x: 860, y: 1840 }, { x: 460, y: 1840 }, { x: 460, y: 1640 }, { x: 740, y: 1640 },
+                    { x: 740, y: 1460 }, { x: 380, y: 1240 }, { x: 320, y: 760 }
+                ],
+                islandZone: { cx: 2000, cy: 1250, rx: 1680, ry: 980 },
+                // Split insertion: Mũi A on SW Concrete Pier; Mũi B on NE Runway Breakwater
+                squadSpawns: [
+                    { x: 540, y: 1730 },  // [1] Chỉ huy -> Mũi A (Cầu cảng Tây Nam)
+                    { x: 3560, y: 560 },  // [2] Bắn tỉa -> Mũi B (Đê Đông Bắc)
+                    { x: 610, y: 1710 },  // [3] Công binh -> Mũi A
+                    { x: 3490, y: 615 },  // [4] Liên lạc -> Mũi B
+                    { x: 580, y: 1775 }   // [5] Quân Y -> Mũi A
+                ],
+                floors: [
+                    { x: 1820, y: 840, w: 420, h: 270, color: '#2b333a', label: 'SỞ CHỈ HUY ĐẢO (HQ)' },
+                    { x: 1120, y: 820, w: 420, h: 230, color: '#33362f', label: 'KHU NHÀ Ở SĨ QUAN & LÍNH' },
+                    { x: 1180, y: 1620, w: 390, h: 180, color: '#38342a', label: 'NHÀ ĂN & HẬU CẦN DOANH TRẠI' },
+                    { x: 2480, y: 830, w: 410, h: 240, color: '#2e3538', label: 'KHO TÊN LỬA PHÒNG KHÔNG' },
+                    { x: 2420, y: 1320, w: 380, h: 230, color: '#303430', label: 'TRẠM ĐIỆN & KỸ THUẬT ĐẢO' },
+                    { x: 760, y: 780, w: 220, h: 200, color: '#2c3135', label: 'NHÀ CHỨA MÁY BAY' },
+                    { x: 2940, y: 1220, w: 260, h: 220, color: '#32362e', label: 'DOANH TRẠI CẢNH VỆ ĐÔNG' }
+                ],
+                mountains: [],
+                vantagePoints: [
+                    { x: 2030, y: 760, r: 48, label: '🗼 THÁP KHÔNG LƯU SÂN BAY' },
+                    { x: 860, y: 1260, r: 48, label: '🗼 Ụ PHÁO PHÒNG THỦ TÂY' },
+                    { x: 3120, y: 1120, r: 48, label: '🗼 Ụ PHÁO PHÒNG THỦ ĐÔNG' },
+                    { x: 2020, y: 2090, r: 48, label: '⛰️ ĐÀI QUAN SÁT BỜ NAM' },
+                    { x: 3060, y: 360, r: 46, label: '🗼 THÁP CANH ĐẦU ĐƯỜNG BĂNG' }
+                ],
+                walls: [
+                    ...boxWalls('hq27', 1820, 840, 420, 270, [
+                        { side: 'bottom', start: 145, end: 275 },
+                        { side: 'top', start: 145, end: 275 },
+                        { side: 'left', start: 80, end: 190 },
+                        { side: 'right', start: 80, end: 190 }
+                    ]),
+                    ...boxWalls('sam27', 2480, 830, 410, 240, [
+                        { side: 'bottom', start: 135, end: 275 },
+                        { side: 'left', start: 70, end: 170 }
+                    ]),
+                    { id: 'weak27_sam', x1: 2890, y1: 900, x2: 2890, y2: 995, type: 'weak_wall' },
+                    ...boxWalls('pwr27', 2420, 1320, 380, 230, [
+                        { side: 'top', start: 125, end: 255 },
+                        { side: 'bottom', start: 125, end: 255 },
+                        { side: 'left', start: 65, end: 165 }
+                    ]),
+                    { id: 'sb27_1', x1: 1140, y1: 1960, x2: 1320, y2: 1960, type: 'sandbag' },
+                    { id: 'sb27_2', x1: 1840, y1: 2020, x2: 2040, y2: 2020, type: 'sandbag' },
+                    { id: 'sb27_3', x1: 2560, y1: 1940, x2: 2740, y2: 1940, type: 'sandbag' },
+                    { id: 'sb27_4', x1: 1680, y1: 1280, x2: 1680, y2: 1440, type: 'sandbag' },
+                    { id: 'sb27_5', x1: 2320, y1: 920, x2: 2320, y2: 1060, type: 'sandbag' },
+                    { id: 'sb27_6', x1: 3040, y1: 780, x2: 3040, y2: 920, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 960, y: 1640, r: 62 }, { x: 940, y: 1460, r: 60 }, { x: 640, y: 1080, r: 64 },
+                    { x: 1720, y: 1640, r: 62 }, { x: 2220, y: 1640, r: 62 }, { x: 2920, y: 1620, r: 64 },
+                    { x: 3180, y: 1460, r: 62 }, { x: 3260, y: 880, r: 58 }, { x: 2740, y: 340, r: 58 },
+                    { x: 1840, y: 340, r: 58 }, { x: 1040, y: 340, r: 58 }, { x: 560, y: 780, r: 62 },
+                    { x: 1660, y: 980, r: 48, style: 'crates' }, { x: 2320, y: 1220, r: 48, style: 'crates' }
+                ],
+                tunnels: [
+                    { id: 'tun27_w', ax: 1020, ay: 1860, bx: 1380, by: 1080, label: 'HẦM HÀO BỜ NAM ↔ KHU NHÀ Ở' },
+                    { id: 'tun27_e', ax: 3060, ay: 1020, bx: 2220, by: 1180, label: 'HẦM NGẦM ĐÔNG ↔ SỞ CHỈ HUY' }
+                ],
+                barrels: [
+                    { id: 'brl27_1', x: 1340, y: 1720 }, { id: 'brl27_2', x: 1740, y: 1380 },
+                    { id: 'brl27_3', x: 2380, y: 960 }, { id: 'brl27_4', x: 2020, y: 1180 },
+                    { id: 'brl27_5', x: 2840, y: 1440 }, { id: 'brl27_6', x: 1420, y: 740 }
+                ],
+                cameras: [
+                    { id: 'cam27_1', x: 1820, y: 1110, baseAngle: Math.PI * 0.72, sweep: 0.8, range: 260, fov: 0.9, speed: 0.55 },
+                    { id: 'cam27_2', x: 2480, y: 1070, baseAngle: Math.PI * 0.5, sweep: 0.8, range: 260, fov: 0.9, speed: 0.6 },
+                    { id: 'cam27_3', x: 2420, y: 1320, baseAngle: -Math.PI * 0.5, sweep: 0.75, range: 255, fov: 0.9, speed: 0.55 }
+                ],
+                lasers: [
+                    { id: 'las27_1', x1: 2615, y1: 1070, x2: 2755, y2: 1070, zone: 'island' },
+                    { id: 'las27_2', x1: 1965, y1: 1110, x2: 2095, y2: 1110, zone: 'island' }
+                ],
+                breakers: [
+                    { id: 'brk27_1', x: 2610, y: 1435, label: 'TRẠM ĐIỆN TRUNG TÂM ĐẢO', zone: 'island', required: true }
+                ],
+                hostages: [],
+                intels: [
+                    { id: 'int27_hq', label: 'TÀI LIỆU MẬT SỞ CHỈ HUY ĐẢO', x: 2030, y: 970 }
+                ],
+                c4Targets: [
+                    { id: 'c4_27_rad', label: 'TRẠM RADAR ĐẢO A2', x: 1380, y: 365 },
+                    { id: 'c4_27_sam', label: 'KHO TÊN LỬA PHÒNG KHÔNG', x: 2685, y: 950 }
+                ],
+                enemies: [
+                    { id: 'e27_apc', role: 'apc', x: 2020, y: 535, hp: 540, visionRange: 310, fov: 1.2, patrol: [{ x: 1080, y: 535 }, { x: 2880, y: 535 }], lookAngle: 0 },
+                    { id: 'e27_r1', role: 'rifle', x: 1380, y: 420, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 1220, y: 420 }, { x: 1560, y: 420 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_r2', role: 'sniper', x: 2030, y: 760, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 2030, y: 760 }], lookAngle: Math.PI * 0.65 },
+                    { id: 'e27_r3', role: 'at', x: 2880, y: 700, hp: 130, visionRange: 285, fov: 1.2, patrol: [{ x: 2740, y: 700 }, { x: 3020, y: 700 }], lookAngle: 0 },
+                    { id: 'e27_f1', role: 'rifle', x: 1380, y: 1360, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 1180, y: 1360 }, { x: 1580, y: 1360 }], lookAngle: Math.PI },
+                    { id: 'e27_f2', role: 'heavy', x: 1360, y: 1710, hp: 200, visionRange: 235, fov: 1.15, patrol: [{ x: 1220, y: 1710 }, { x: 1540, y: 1710 }], lookAngle: Math.PI },
+                    { id: 'e27_f3', role: 'rifle', x: 1320, y: 940, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 1160, y: 940 }, { x: 1500, y: 940 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_f4', role: 'officer', x: 1690, y: 1420, hp: 120, visionRange: 250, fov: 1.2, patrol: [{ x: 1650, y: 1260 }, { x: 1740, y: 1560 }], lookAngle: Math.PI },
+                    { id: 'e27_s1', role: 'heavy', x: 2640, y: 950, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 2520, y: 950 }, { x: 2820, y: 950 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_s2', role: 'rifle', x: 2620, y: 1190, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 2460, y: 1190 }, { x: 2820, y: 1190 }], lookAngle: 0 },
+                    { id: 'e27_s3', role: 'heavy', x: 2610, y: 1450, hp: 200, visionRange: 235, fov: 1.15, patrol: [{ x: 2460, y: 1450 }, { x: 2760, y: 1450 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_s4', role: 'sniper', x: 3120, y: 1120, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 3120, y: 1120 }], lookAngle: Math.PI },
+                    { id: 'e27_t1', role: 'rifle', x: 1920, y: 1980, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 1640, y: 1980 }, { x: 2240, y: 1980 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_t2', role: 'at', x: 2620, y: 1900, hp: 130, visionRange: 285, fov: 1.2, patrol: [{ x: 2440, y: 1900 }, { x: 2840, y: 1900 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_hq1', role: 'heavy', x: 1920, y: 990, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 1860, y: 920 }, { x: 1980, y: 1060 }], lookAngle: Math.PI / 2 },
+                    { id: 'e27_hq2', role: 'officer', x: 2140, y: 990, hp: 120, visionRange: 250, fov: 1.2, patrol: [{ x: 2080, y: 920 }, { x: 2200, y: 1060 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_27', role: 'boss', isBoss: true, name: 'TƯ LỆNH ĐẢO', x: 2030, y: 900, hp: 390, visionRange: 275, fov: 1.25, patrol: [{ x: 1900, y: 900 }, { x: 2160, y: 900 }], lookAngle: Math.PI / 2 }
+                ]
+            },
+
+            // OP-28 TRUNG TÂM VŨ TRỤ CAPE CANAVERAL — SPACEX (HƯ CẤU — 2 GIAI ĐOẠN LẬT MẶT NỘI GIÁN!)
+            {
+                id: 28, code: 'OP-28', baseReward: 2850, fogOfWar: false,
+                alliedApcSpawn: { x: 495, y: 1940 },
+                hasTraitorRevealTwist: true,
+                worldW: 3600, worldH: 2300,
+                name: 'CAPE CANAVERAL: GIẢI CỨU TRUNG TÂM VŨ TRỤ',
+                inspiration: '🚀 Khu phóng tàu vũ trụ & vệ tinh SpaceX (3600×2300) • 👨‍💼 Giải cứu Elon Musk & các Nhà khoa học • 🕵️ Cú twist: Elon Musk chỉ điểm 3 Nhà khoa học bị mua chuộc để truy lùng tiêu diệt!',
+                terrain: 'spaceport', terrainLabel: 'Trung tâm Phóng Tàu Vũ trụ Cape Canaveral (3600×2300)',
+                weather: 'none', difficulty: '★★★★★ (SIÊU TÌNH BÁO)', diffColor: 'text-cyan-300',
+                briefing: 'KỊCH BẢN HƯ CẤU: Liên minh đặc vụ tình báo đối địch đã bất ngờ đánh chiếm Trung tâm phóng tên lửa & vệ tinh SpaceX tại Mũi Canaveral, bắt giữ Elon Musk và các nhà khoa học đầu ngành! Xuất phát từ Bãi hạ cánh LZ-1 cùng Xe Bọc Thép [6]: (1) Giải cứu ELON MUSK tại Trung tâm Điều khiển Phóng cùng 2 Nhà khoa học trung thành; (2) Ngay khi tiếp cận được Elon Musk, ông sẽ cung cấp danh tính 3 NHÀ KHOA HỌC BỊ MUA CHUỘC đang cải trang lẩn trốn trong Nhà lắp ráp VAB, Lab Starlink & Bệ phóng LC-39A — hãy truy lùng và tiêu diệt cả 3 kẻ phản bội để ngăn công nghệ tên lửa bị đánh cắp, rồi hộ tống con tin về LZ-1!',
+                extraction: { x: 340, y: 1940, r: 115, label: 'BÃI HẠ CÁNH LZ-1 (RÚT QUÂN)', type: 'heli' },
+                requireSquadExtract: false,
+                squadSpawns: [
+                    { x: 255, y: 1890 }, { x: 310, y: 1855 }, { x: 380, y: 1875 },
+                    { x: 270, y: 1995 }, { x: 350, y: 2020 }
+                ],
+                floors: [
+                    { x: 760, y: 340, w: 560, h: 380, color: '#27313b', label: 'NHÀ LẮP RÁP TÊN LỬA (VAB)' },
+                    { x: 1520, y: 960, w: 520, h: 340, color: '#25323d', label: 'TRUNG TÂM ĐIỀU KHIỂN PHÓNG (MCC)' },
+                    { x: 2260, y: 1280, w: 520, h: 320, color: '#24303a', label: 'PHÒNG LAB VỆ TINH STARLINK' },
+                    { x: 1460, y: 1640, w: 420, h: 220, color: '#2b3336', label: 'TRẠM ĐIỆN & MÁY CHỦ DỮ LIỆU' },
+                    { x: 780, y: 1120, w: 360, h: 240, color: '#2e3438', label: 'KHU HÀNH CHÍNH & AN NINH' }
+                ],
+                mountains: [],
+                vantagePoints: [
+                    { x: 2780, y: 365, r: 46, label: '🗼 THÁP PHÓNG LC-39A' },
+                    { x: 1040, y: 340, r: 46, label: '🗼 MÁI NHÀ LẮP RÁP VAB' },
+                    { x: 1780, y: 960, r: 46, label: '🗼 MÁI TRUNG TÂM ĐIỀU KHIỂN' },
+                    { x: 2520, y: 1280, r: 46, label: '🗼 MÁI LAB STARLINK' },
+                    { x: 3060, y: 1180, r: 46, label: '🗼 ĐÀI QUAN SÁT BỜ BIỂN' }
+                ],
+                walls: [
+                    ...boxWalls('vab28', 760, 340, 560, 380, [
+                        { side: 'bottom', start: 210, end: 350 },
+                        { side: 'right', start: 130, end: 250 },
+                        { side: 'left', start: 130, end: 250 }
+                    ]),
+                    ...boxWalls('mcc28', 1520, 960, 520, 340, [
+                        { side: 'bottom', start: 190, end: 330 },
+                        { side: 'top', start: 190, end: 330 },
+                        { side: 'left', start: 110, end: 230 },
+                        { side: 'right', start: 110, end: 230 }
+                    ]),
+                    ...boxWalls('lab28', 2260, 1280, 520, 320, [
+                        { side: 'left', start: 100, end: 220 },
+                        { side: 'top', start: 190, end: 330 },
+                        { side: 'bottom', start: 190, end: 330 }
+                    ]),
+                    { id: 'weak28_lab', x1: 2780, y1: 1390, x2: 2780, y2: 1490, type: 'weak_wall' },
+                    ...boxWalls('srv28', 1460, 1640, 420, 220, [
+                        { side: 'left', start: 60, end: 160 },
+                        { side: 'right', start: 60, end: 160 },
+                        { side: 'top', start: 150, end: 270 }
+                    ]),
+                    { id: 'sb28_1', x1: 1220, y1: 1520, x2: 1380, y2: 1520, type: 'sandbag' },
+                    { id: 'sb28_2', x1: 1700, y1: 1420, x2: 1860, y2: 1420, type: 'sandbag' },
+                    { id: 'sb28_3', x1: 2120, y1: 1080, x2: 2120, y2: 1240, type: 'sandbag' },
+                    { id: 'sb28_4', x1: 2380, y1: 680, x2: 2540, y2: 680, type: 'sandbag' },
+                    { id: 'sb28_5', x1: 1380, y1: 620, x2: 1540, y2: 620, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 640, y: 1580, r: 62 }, { x: 980, y: 1640, r: 62 }, { x: 1280, y: 1840, r: 60 },
+                    { x: 2040, y: 1820, r: 62 }, { x: 2620, y: 1840, r: 64 }, { x: 2940, y: 1560, r: 62 },
+                    { x: 2980, y: 920, r: 62 }, { x: 2120, y: 760, r: 58 }, { x: 1520, y: 740, r: 58 },
+                    { x: 560, y: 860, r: 62 }, { x: 560, y: 520, r: 60 }, { x: 1620, y: 320, r: 58 },
+                    { x: 1240, y: 1080, r: 48, style: 'crates' }, { x: 2160, y: 1440, r: 48, style: 'crates' }
+                ],
+                tunnels: [
+                    { id: 'tun28_1', ax: 1240, ay: 680, bx: 2540, by: 640, label: 'HẦM CÁP BỆ PHÓNG VAB ↔ LC-39A' },
+                    { id: 'tun28_2', ax: 1680, ay: 1560, bx: 2340, by: 1560, label: 'HẦM KỸ THUẬT MÁY CHỦ ↔ STARLINK' }
+                ],
+                barrels: [
+                    { id: 'brl28_1', x: 1420, y: 1120 }, { id: 'brl28_2', x: 2180, y: 1360 },
+                    { id: 'brl28_3', x: 2620, y: 535 }, { id: 'brl28_4', x: 1060, y: 780 },
+                    { id: 'brl28_5', x: 1960, y: 1720 }, { id: 'brl28_6', x: 1840, y: 535 }
+                ],
+                cameras: [
+                    { id: 'cam28_1', x: 1520, y: 1300, baseAngle: Math.PI * 0.72, sweep: 0.8, range: 260, fov: 0.9, speed: 0.55 },
+                    { id: 'cam28_2', x: 2260, y: 1280, baseAngle: Math.PI, sweep: 0.8, range: 260, fov: 0.9, speed: 0.6 },
+                    { id: 'cam28_3', x: 1320, y: 340, baseAngle: Math.PI * 0.2, sweep: 0.75, range: 255, fov: 0.9, speed: 0.55 }
+                ],
+                lasers: [
+                    { id: 'las28_1', x1: 1710, y1: 1300, x2: 1850, y2: 1300, zone: 'spacex' },
+                    { id: 'las28_2', x1: 2260, y1: 1380, x2: 2260, y2: 1500, zone: 'spacex' }
+                ],
+                breakers: [
+                    { id: 'brk28_1', x: 1670, y: 1750, label: 'TRẠM ĐIỆN AN NINH SPACEX', zone: 'spacex', required: true }
+                ],
+                // Rescuing Elon Musk (isElonMusk: true) reveals the 3 bribed traitor scientists!
+                hostages: [
+                    { id: 'h28_elon', isElonMusk: true, label: 'ELON MUSK (CEO SPACEX)', x: 1780, y: 1125 },
+                    { id: 'h28_sci1', label: 'NHÀ KHOA HỌC TRƯỞNG (VAB)', x: 960, y: 520 },
+                    { id: 'h28_sci2', label: 'KỸ SƯ VỆ TINH (STARLINK)', x: 2560, y: 1460 }
+                ],
+                intels: [], c4Targets: [],
+                enemies: [
+                    // 3 Bribed Traitor Scientists (disguised until Elon Musk is reached & reveals their names!)
+                    { id: 'traitor28_1', role: 'traitor_sci', isTraitorSci: true, moleDisguised: true, name: 'DR. VOLKOV (PHẢN BỘI)', x: 1160, y: 470, hp: 140, visionRange: 245, fov: 1.25, patrol: [{ x: 1080, y: 440 }, { x: 1240, y: 580 }], lookAngle: Math.PI / 2 },
+                    { id: 'traitor28_2', role: 'traitor_sci', isTraitorSci: true, moleDisguised: true, name: 'DR. CHEN (PHẢN BỘI)', x: 2420, y: 1380, hp: 140, visionRange: 245, fov: 1.25, patrol: [{ x: 2350, y: 1360 }, { x: 2660, y: 1380 }], lookAngle: Math.PI },
+                    { id: 'traitor28_3', role: 'traitor_sci', isTraitorSci: true, moleDisguised: true, name: 'DR. KIROV (PHẢN BỘI)', x: 2780, y: 635, hp: 150, visionRange: 255, fov: 1.25, patrol: [{ x: 2640, y: 635 }, { x: 2920, y: 635 }], lookAngle: Math.PI },
+                    // Hostile Intelligence Commandos, Snipers, APC & Commander
+                    { id: 'e28_apc', role: 'apc', x: 1840, y: 535, hp: 540, visionRange: 310, fov: 1.2, patrol: [{ x: 1360, y: 535 }, { x: 2480, y: 535 }], lookAngle: 0 },
+                    { id: 'e28_1', role: 'rifle', x: 960, y: 1240, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 820, y: 1240 }, { x: 1120, y: 1240 }], lookAngle: Math.PI },
+                    { id: 'e28_2', role: 'heavy', x: 1620, y: 1750, hp: 200, visionRange: 235, fov: 1.15, patrol: [{ x: 1520, y: 1750 }, { x: 1820, y: 1750 }], lookAngle: Math.PI },
+                    { id: 'e28_3', role: 'officer', x: 1640, y: 1125, hp: 125, visionRange: 250, fov: 1.2, patrol: [{ x: 1580, y: 1040 }, { x: 1680, y: 1220 }], lookAngle: Math.PI },
+                    { id: 'e28_4', role: 'heavy', x: 1920, y: 1125, hp: 205, visionRange: 235, fov: 1.15, patrol: [{ x: 1860, y: 1040 }, { x: 1980, y: 1220 }], lookAngle: 0 },
+                    { id: 'e28_5', role: 'sniper', x: 1780, y: 960, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 1780, y: 960 }], lookAngle: Math.PI / 2 },
+                    { id: 'e28_6', role: 'rifle', x: 860, y: 610, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 810, y: 440 }, { x: 920, y: 660 }], lookAngle: Math.PI / 2 },
+                    { id: 'e28_7', role: 'heavy', x: 1040, y: 650, hp: 200, visionRange: 235, fov: 1.15, patrol: [{ x: 860, y: 650 }, { x: 1240, y: 650 }], lookAngle: Math.PI / 2 },
+                    { id: 'e28_8', role: 'rifle', x: 2480, y: 1520, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 2320, y: 1520 }, { x: 2700, y: 1520 }], lookAngle: Math.PI },
+                    { id: 'e28_9', role: 'at', x: 2180, y: 1180, hp: 130, visionRange: 285, fov: 1.2, patrol: [{ x: 2180, y: 1060 }, { x: 2180, y: 1320 }], lookAngle: Math.PI },
+                    { id: 'e28_10', role: 'sniper', x: 2780, y: 365, hp: 105, visionRange: 440, fov: 1.0, patrol: [{ x: 2780, y: 365 }], lookAngle: Math.PI * 0.75 },
+                    { id: 'e28_11', role: 'rifle', x: 2660, y: 740, hp: 105, visionRange: 245, fov: 1.2, patrol: [{ x: 2540, y: 740 }, { x: 2880, y: 740 }], lookAngle: Math.PI / 2 },
+                    { id: 'boss_28', role: 'boss', isBoss: true, name: 'ĐẶC VỤ TRƯỞNG CHIẾN DỊCH', x: 1780, y: 1240, hp: 380, visionRange: 270, fov: 1.25, patrol: [{ x: 1640, y: 1240 }, { x: 1920, y: 1240 }], lookAngle: Math.PI / 2 }
+                ]
             }
         ];
 
@@ -2964,43 +3908,76 @@
                 if (m.isTutorial || m.id === 0) continue;
                 let seed = 9187 + m.id * 1741;
                 const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-                const W = m.worldW || 2000, H = m.worldH || 1300;
+
+                // Expand maps (OP-02..OP-24) to HUGE sprawling 2850x1750 - 3000x1850 tactical theaters!
+                if (m.id !== 1) {
+                    const targetW = (m.id >= 21 || m.isDefense) ? 3000 : 2850;
+                    const targetH = (m.id >= 21 || m.isDefense) ? 1850 : 1750;
+                    if ((m.worldW || 2000) < targetW) m.worldW = targetW;
+                    if ((m.worldH || 1300) < targetH) m.worldH = targetH;
+                    if (m.terrainLabel) {
+                        m.terrainLabel = m.terrainLabel.replace(/\(\d+×\d+\)/, `(${m.worldW}×${m.worldH})`);
+                    }
+                    if (m.riverPoints && m.riverPoints.length >= 2) {
+                        const last = m.riverPoints[m.riverPoints.length - 1];
+                        if (last.x > 1600 && last.x < m.worldW + 20) {
+                            m.riverPoints.push({ x: m.worldW + 50, y: Math.min(m.worldH - 140, last.y + 50), w: last.w || 78 });
+                        }
+                    }
+                }
+
+                const W = m.worldW || 2400, H = m.worldH || 1500;
                 m.coverZones = m.coverZones || [];
                 m.vantagePoints = m.vantagePoints || [];
                 m.walls = m.walls || [];
                 m.barrels = m.barrels || [];
+                m.trees = m.trees || [];
+                m.mountains = m.mountains || [];
 
                 const isSafeSpot = (x, y, clearance = 62) => {
                     if (x < 95 || x > W - 95 || y < 95 || y > H - 95) return false;
-                    if (m.extraction && Math.hypot(x - m.extraction.x, y - m.extraction.y) < (m.extraction.r || 80) + 45) return false;
-                    if (m.defenseVip && Math.hypot(x - m.defenseVip.x, y - m.defenseVip.y) < 110) return false;
-                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(x - sp.x, y - sp.y) < 68) return false;
+                    if (m.extraction && Math.hypot(x - m.extraction.x, y - m.extraction.y) < (m.extraction.r || 80) + 52) return false;
+                    if (m.defenseVip && Math.hypot(x - m.defenseVip.x, y - m.defenseVip.y) < 120) return false;
+                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(x - sp.x, y - sp.y) < 76) return false;
                     for (const fl of (m.floors || [])) {
-                        if (x > fl.x - 24 && x < fl.x + fl.w + 24 && y > fl.y - 24 && y < fl.y + fl.h + 24) return false;
+                        if (x > fl.x - 28 && x < fl.x + fl.w + 28 && y > fl.y - 28 && y < fl.y + fl.h + 28) return false;
                     }
                     if (m.hqBuilding) {
                         const b = m.hqBuilding;
-                        if (x > b.x - 28 && x < b.x + b.w + 28 && y > b.y - 28 && y < b.y + b.h + 28) return false;
+                        if (x > b.x - 32 && x < b.x + b.w + 32 && y > b.y - 32 && y < b.y + b.h + 32) return false;
                     }
-                    for (const mt of (m.mountains || [])) {
+                    for (const mt of m.mountains) {
                         const mr = mt.r || ((mt.rx + mt.ry) * 0.5) || 70;
-                        if (Math.hypot(x - mt.x, y - mt.y) < mr + 38) return false;
+                        if (Math.hypot(x - mt.x, y - mt.y) < mr + 42) return false;
                     }
                     if (m.riverPoints && m.riverPoints.length > 1) {
                         for (let i = 0; i < m.riverPoints.length - 1; i++) {
                             const p1 = m.riverPoints[i], p2 = m.riverPoints[i + 1];
-                            if (ptSegDist(x, y, p1.x, p1.y, p2.x, p2.y) < ((p1.w + p2.w) * 0.5) * 0.65 + 32) return false;
+                            if (ptSegDist(x, y, p1.x, p1.y, p2.x, p2.y) < ((p1.w + p2.w) * 0.5) * 0.68 + 34) return false;
                         }
                     }
-                    if (m.harborWater && x > m.harborWater.x - 20 && x < m.harborWater.x + m.harborWater.w + 20 && y > m.harborWater.y - 20 && y < m.harborWater.y + m.harborWater.h + 20) return false;
-                    if (m.islandZone) {
+                    if (m.harborWater && x > m.harborWater.x - 22 && x < m.harborWater.x + m.harborWater.w + 22 && y > m.harborWater.y - 22 && y < m.harborWater.y + m.harborWater.h + 22) return false;
+                    if (m.lakeRect && x > m.lakeRect.x - 26 && x < m.lakeRect.x + m.lakeRect.w + 26 && y > m.lakeRect.y - 26 && y < m.lakeRect.y + m.lakeRect.h + 26) return false;
+                    if (m.islandPoly) {
+                        const inPoly = (px, py) => {
+                            let ins = false;
+                            const poly = m.islandPoly;
+                            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                                const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+                                if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-9) + xi)) ins = !ins;
+                            }
+                            return ins;
+                        };
+                        if (!inPoly(x, y) || !inPoly(x + 55, y) || !inPoly(x - 55, y) || !inPoly(x, y + 55) || !inPoly(x, y - 55)) return false;
+                    } else if (m.islandZone) {
                         const iz = m.islandZone;
-                        const norm = ((x - iz.cx) / (iz.rx - 75)) ** 2 + ((y - iz.cy) / (iz.ry - 75)) ** 2;
-                        if (norm > 0.92) return false;
+                        const norm = ((x - iz.cx) / (iz.rx - 80)) ** 2 + ((y - iz.cy) / (iz.ry - 80)) ** 2;
+                        if (norm > 0.90) return false;
                     }
-                    for (const w of m.walls) if (ptSegDist(x, y, w.x1, w.y1, w.x2, w.y2) < 42) return false;
-                    for (const c of m.coverZones) if (Math.hypot(x - c.x, y - c.y) < c.r + clearance * 0.68) return false;
-                    for (const v of m.vantagePoints) if (Math.hypot(x - v.x, y - v.y) < v.r + 58) return false;
+                    for (const w of m.walls) if (ptSegDist(x, y, w.x1, w.y1, w.x2, w.y2) < 44) return false;
+                    for (const c of m.coverZones) if (Math.hypot(x - c.x, y - c.y) < c.r + clearance * 0.62) return false;
+                    for (const tr of m.trees) if (Math.hypot(x - tr.x, y - tr.y) < tr.r + clearance * 0.55) return false;
+                    for (const v of m.vantagePoints) if (Math.hypot(x - v.x, y - v.y) < v.r + 60) return false;
                     return true;
                 };
 
@@ -3009,75 +3986,122 @@
                         : (m.terrain === 'desert' ? 'crates'
                             : (m.terrain === 'whitehouse' ? 'hedge' : 'bush')));
 
-                // 1. Add +12 to +15 rich flanking cover zones (bushes / rocks / crates / hedges)
-                const targetCovers = 14;
+                // 0. Add 3-4 craggy rocky mountain outcrops on outer flanks (for natural verticality & non-linear cover!)
+                if (m.id !== 1 && m.id !== 20 && m.mountains.length < 5) {
+                    const wantMt = m.terrain === 'whitehouse' ? 1 : 3;
+                    let addedMt = 0;
+                    const mtLabels = ['VÁCH ĐÁ SƯỜN TÂY', 'ĐỒI ĐÁ ĐÔNG', 'MỎM NÚI BẮC', 'VÁCH NÚI NAM'];
+                    for (let tries = 0; tries < 200 && addedMt < wantMt; tries++) {
+                        const mx = Math.round(170 + rand() * (W - 340));
+                        const my = Math.round(160 + rand() * (H - 320));
+                        const rx = Math.round(72 + rand() * 38), ry = Math.round(58 + rand() * 30);
+                        if (isSafeSpot(mx, my, rx + 40) && (m.enemies || []).every(e => Math.hypot(mx - e.x, my - e.y) > rx + 35)) {
+                            m.mountains.push({ x: mx, y: my, rx, ry, r: Math.round((rx + ry) * 0.5), label: mtLabels[addedMt % mtLabels.length] });
+                            addedMt++;
+                        }
+                    }
+                }
+
+                // 1. Add lush natural Tree Groves (+22..28 dense multi-layered trees clustered organically!)
+                const targetTrees = m.id === 20 ? 10 : (m.terrain === 'desert' ? 12 : 24);
+                let addedTr = 0;
+                for (let tries = 0; tries < 360 && addedTr < targetTrees; tries++) {
+                    const cx = Math.round(115 + rand() * (W - 230));
+                    const cy = Math.round(115 + rand() * (H - 230));
+                    const cr = Math.round(30 + rand() * 20);
+                    if (isSafeSpot(cx, cy, cr + 14)) {
+                        m.trees.push({ x: cx, y: cy, r: cr });
+                        addedTr++;
+                        // Add a companion tree right nearby to form an organic forest grove!
+                        if (addedTr < targetTrees && rand() > 0.35) {
+                            const ang = rand() * Math.PI * 2;
+                            const gx = Math.round(cx + Math.cos(ang) * (cr + 34));
+                            const gy = Math.round(cy + Math.sin(ang) * (cr + 34));
+                            const gr = Math.round(24 + rand() * 16);
+                            if (isSafeSpot(gx, gy, gr + 10)) {
+                                m.trees.push({ x: gx, y: gy, r: gr });
+                                addedTr++;
+                            }
+                        }
+                    }
+                }
+
+                // 2. Add +20..24 rich flanking Cover Zones (bushes, palm clusters, rocks, crates, hedges)
+                const targetCovers = m.id === 20 ? 10 : 22;
                 let addedC = 0;
-                for (let tries = 0; tries < 240 && addedC < targetCovers; tries++) {
-                    const cx = Math.round(120 + rand() * (W - 240));
-                    const cy = Math.round(120 + rand() * (H - 240));
-                    const cr = Math.round(34 + rand() * 24);
-                    if (isSafeSpot(cx, cy, cr + 18)) {
+                for (let tries = 0; tries < 380 && addedC < targetCovers; tries++) {
+                    const cx = Math.round(115 + rand() * (W - 230));
+                    const cy = Math.round(115 + rand() * (H - 230));
+                    const cr = Math.round(32 + rand() * 26);
+                    if (isSafeSpot(cx, cy, cr + 14)) {
                         m.coverZones.push({ x: cx, y: cy, r: cr, style: coverStyle });
                         addedC++;
                     }
                 }
 
-                // 2. Add +2 to +3 extra elevated Vantage Points on alternate tactical flanks
-                const targetVps = m.vantagePoints.length < 4 ? 3 : 2;
+                // 3. Add +3..4 extra elevated jagged Vantage Points on varied flanking angles
+                const targetVps = m.vantagePoints.length < 5 ? 4 : 2;
                 let addedV = 0;
-                const vpLabels = ['⛰️ MỎM ĐÁ ĐIỂM CAO', '🗼 ĐIỂM QUAN SÁT SƯỜN', '⛰️ ĐỒI CAO CHIẾN THUẬT'];
-                for (let tries = 0; tries < 180 && addedV < targetVps; tries++) {
+                const vpLabels = ['⛰️ MỎM ĐÁ ĐIỂM CAO', '🗼 ĐIỂM QUAN SÁT SƯỜN', '⛰️ ĐỒI CAO CHIẾN THUẬT', '⛰️ ĐỈNH DỐC PHỤC KÍCH'];
+                for (let tries = 0; tries < 220 && addedV < targetVps; tries++) {
                     const vx = Math.round(180 + rand() * (W - 360));
                     const vy = Math.round(160 + rand() * (H - 320));
-                    if (isSafeSpot(vx, vy, 95)) {
+                    if (isSafeSpot(vx, vy, 90)) {
                         m.vantagePoints.push({ x: vx, y: vy, r: 44, label: vpLabels[addedV % vpLabels.length] });
                         addedV++;
                     }
                 }
 
-                // 3. Add +3 tactical Sandbag Cover emplacements for creative firefights & diversions
+                // 4. Add +4..5 tactical Sandbag Bunkers for creative firefights & diversions
+                const targetSb = m.id === 20 ? 2 : 5;
                 let addedSb = 0;
-                for (let tries = 0; tries < 160 && addedSb < 3; tries++) {
-                    const sx = Math.round(200 + rand() * (W - 400));
-                    const sy = Math.round(180 + rand() * (H - 360));
-                    if (isSafeSpot(sx, sy, 82)) {
+                for (let tries = 0; tries < 200 && addedSb < targetSb; tries++) {
+                    const sx = Math.round(190 + rand() * (W - 380));
+                    const sy = Math.round(170 + rand() * (H - 340));
+                    if (isSafeSpot(sx, sy, 76)) {
                         const horiz = rand() > 0.5;
                         m.walls.push({
                             id: `en_sb_${m.id}_${addedSb}`,
-                            x1: horiz ? sx - 42 : sx, y1: horiz ? sy : sy - 42,
-                            x2: horiz ? sx + 42 : sx, y2: horiz ? sy : sy + 42,
+                            x1: horiz ? sx - 44 : sx, y1: horiz ? sy : sy - 44,
+                            x2: horiz ? sx + 44 : sx, y2: horiz ? sy : sy + 44,
                             type: 'sandbag'
                         });
                         addedSb++;
                     }
                 }
 
-                // 4. Add +2 extra Explosive Barrels for ambush / distraction chains
+                // 5. Add +3 extra Explosive Barrels for ambush / distraction chains
                 if (m.id !== 20) {
                     let addedB = 0;
-                    for (let tries = 0; tries < 120 && addedB < 2; tries++) {
-                        const bx = Math.round(220 + rand() * (W - 440));
-                        const by = Math.round(200 + rand() * (H - 400));
-                        if (isSafeSpot(bx, by, 72)) {
+                    for (let tries = 0; tries < 150 && addedB < 3; tries++) {
+                        const bx = Math.round(210 + rand() * (W - 420));
+                        const by = Math.round(190 + rand() * (H - 380));
+                        if (isSafeSpot(bx, by, 68)) {
                             m.barrels.push({ id: `en_brl_${m.id}_${addedB}`, x: bx, y: by });
                             addedB++;
                         }
                     }
                 }
 
-                // 5. Reinforce enemy garrison (+5..7 extra patrolling enemies per map, safely away from squadSpawns)
-                const farFromSquad = (x, y) => (m.squadSpawns || []).every(sp => Math.hypot(x - sp.x, y - sp.y) >= 260);
-                const extraEnemies = m.isDefense ? 4 : (m.id >= 10 ? 6 : 5);
+                // 6. Reinforce enemy garrison (+5..7 extra patrolling enemies per map, strictly >= 480px away from squadSpawns & >= 560px for snipers!)
+                const farFromSquad = (x, y, minD = 490) => {
+                    if (!(m.squadSpawns || []).every(sp => Math.hypot(x - sp.x, y - sp.y) >= minD)) return false;
+                    if (!m.isDefense && m.extraction && Math.hypot(x - m.extraction.x, y - m.extraction.y) < minD - 60) return false;
+                    return true;
+                };
+                const extraEnemies = m.isDefense ? 4 : (m.id >= 10 ? 7 : 6);
                 let addedE = 0;
-                for (let tries = 0; tries < 240 && addedE < extraEnemies; tries++) {
+                for (let tries = 0; tries < 360 && addedE < extraEnemies; tries++) {
                     const ex = Math.round(180 + rand() * (W - 360));
                     const ey = Math.round(150 + rand() * (H - 300));
-                    if (isSafeSpot(ex, ey, 60) && farFromSquad(ex, ey)) {
-                        const r = rand();
-                        const role = (m.id >= 6 && r < 0.18) ? 'heavy' : (r < 0.34 ? 'sniper' : (r < 0.46 ? 'officer' : 'rifle'));
-                        const hp = role === 'heavy' ? 190 : (role === 'sniper' ? 95 : (role === 'officer' ? 110 : 95));
+                    const r = rand();
+                    const role = (m.id >= 6 && r < 0.18) ? 'heavy' : (r < 0.34 ? 'sniper' : (r < 0.46 ? 'officer' : 'rifle'));
+                    const safeD = role === 'sniper' ? 580 : 490;
+                    if (isSafeSpot(ex, ey, 58) && farFromSquad(ex, ey, safeD)) {
                         const px2 = Math.max(120, Math.min(W - 120, ex + Math.round((rand() - 0.5) * 220)));
                         const py2 = Math.max(120, Math.min(H - 120, ey + Math.round((rand() - 0.5) * 180)));
+                        if (!farFromSquad(px2, py2, safeD - 40)) continue;
+                        const hp = role === 'heavy' ? 190 : (role === 'sniper' ? 95 : (role === 'officer' ? 110 : 95));
                         m.enemies.push({
                             id: `en_reinf_${m.id}_${addedE}`,
                             role, x: ex, y: ey, hp,
@@ -3089,16 +4113,17 @@
                     }
                 }
 
-                // 6. Add 1-2 Patrolling Robot Dogs (role: 'robodog') on maps OP-01..OP-20
-                if (m.id >= 1 && !m.isDefense) {
+                // 7. Add 1-2 Patrolling Robot Dogs (role: 'robodog') strictly >= 500px away from squadSpawns
+                if (m.id >= 1 && !m.isDefense && !m.historical1979) {
                     const wantDogs = m.id >= 10 ? 2 : 1;
                     let addedD = 0;
-                    for (let tries = 0; tries < 180 && addedD < wantDogs; tries++) {
+                    for (let tries = 0; tries < 240 && addedD < wantDogs; tries++) {
                         const dx = Math.round(240 + rand() * (W - 480));
                         const dy = Math.round(180 + rand() * (H - 360));
-                        if (isSafeSpot(dx, dy, 65) && farFromSquad(dx, dy)) {
-                            const px2 = Math.max(140, Math.min(W - 140, dx + Math.round((rand() - 0.5) * 260)));
-                            const py2 = Math.max(140, Math.min(H - 140, dy + Math.round((rand() - 0.5) * 220)));
+                        if (isSafeSpot(dx, dy, 65) && farFromSquad(dx, dy, 510)) {
+                            const px2 = Math.max(140, Math.min(W - 140, dx + Math.round((rand() - 0.5) * 240)));
+                            const py2 = Math.max(140, Math.min(H - 140, dy + Math.round((rand() - 0.5) * 200)));
+                            if (!farFromSquad(px2, py2, 470)) continue;
                             m.enemies.push({
                                 id: `robodog_${m.id}_${addedD}`,
                                 role: 'robodog', name: 'CHÓ ROBOT TUẦN TRA',
@@ -3226,13 +4251,13 @@
             const deployedSquad = activeIds.map((uid, slotIdx) => {
                 const tpl = SQUAD_TEMPLATES.find(t => t.id === uid);
                 const sp = m.squadSpawns[slotIdx] || { x: m.squadSpawns[0].x + 28, y: m.squadSpawns[0].y + 38 };
-                const maxHp = tpl.hp + (m.isTutorial ? 0 : hpBonus);
+                const maxHp = Math.round((tpl.hp + (m.isTutorial ? 0 : hpBonus)) * (m.historical1979 ? 0.85 : 1.0));
                 return {
                     ...tpl,
                     x: sp.x, y: sp.y, angle: -Math.PI / 2,
                     hp: maxHp, maxHp,
                     speed: Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult)),
-                    stealthSpeed: Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult)),
+                    stealthSpeed: Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult) * (m.historical1979 ? 1.16 : 1.0)),
                     ...(() => {
                         const lo = profile.loadout || { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false };
                         const perUnitChoice = (lo.perUnit && lo.perUnit[tpl.id]) ? lo.perUnit[tpl.id] : lo.weapon;
@@ -3248,8 +4273,8 @@
                             name: wSpec ? wSpec.name : tpl.weapon,
                             short: wSpec ? wSpec.short : tpl.weapon.split(' ').slice(-1)[0],
                             key: wSpec ? wSpec.key : tpl.id,
-                            range: Math.round(baseRange * (m.isTutorial ? 1 : rngMult) * acogMult),
-                            damage: Math.round(baseDmg * (m.isTutorial ? 1 : dmgMult)),
+                            range: Math.round(baseRange * (m.isTutorial ? 1 : rngMult) * acogMult * (m.historical1979 ? 0.84 : 1.0)),
+                            damage: Math.round(baseDmg * (m.isTutorial ? 1 : dmgMult) * (m.historical1979 ? 0.86 : 1.0)),
                             fireRate: baseRate,
                             armorPiercing: !!(wSpec && wSpec.armorPiercing),
                             isRocket: false,
@@ -3317,6 +4342,7 @@
                 gameOver: false,
                 victory: false,
                 selectedId: deployedSquad[0].id,
+                selectedIds: [deployedSquad[0].id],
                 targetingSkill: false,
                 targetingGrenade: false,
                 targetingSupport: null, // 'uav' | 'artillery' | 'cas'
@@ -3331,6 +4357,7 @@
                 defenseSurviveTarget: (m.defenseType === 'survive') ? (defenseSurviveMins * 60) : 0,
                 defenseVip: m.defenseVip ? { ...m.defenseVip, captureProgress: 0, maxCapture: 6.5, abducted: false } : null,
                 defenseSpawnSeq: 1,
+                traitorsRevealed: false,
                 shakeTimer: 0,
                 shakeIntensity: 0,
                 walls: m.walls.map(w => ({ ...w })),
@@ -3403,7 +4430,7 @@
                 })(),
                 sharks: (() => {
                     const list = [];
-                    if (m.riverPoints && m.riverPoints.length >= 2) {
+                    if (!m.historical1979 && m.riverPoints && m.riverPoints.length >= 2) {
                         // Keep strictly interior river points inside map bounds so sharks never leave the map or get stuck on borders
                         let pts = m.riverPoints.filter(p => p.x >= 45 && p.x <= WORLD_W - 45 && p.y >= 45 && p.y <= WORLD_H - 45);
                         if (pts.length < 2) {
@@ -3499,7 +4526,7 @@
             return {
                 id: e.id || `en_${idx}_${Math.floor(Math.random() * 9999)}`,
                 role, nvg: !!e.nvg, isBoss: !!e.isBoss || role === 'boss', name: e.name || '',
-                moleDisguised: !!e.moleDisguised, betrayAt: e.betrayAt || 0, isBomber: role === 'bomber',
+                moleDisguised: !!e.moleDisguised, isTraitorSci: !!e.isTraitorSci, betrayAt: e.betrayAt || 0, isBomber: role === 'bomber',
                 x: e.x, y: e.y, angle: e.lookAngle || 0, targetAngle: e.lookAngle || 0,
                 hp: e.hp, maxHp: e.hp, alive: true, corpseFound: false,
                 intelTimer: 0,
@@ -3549,11 +4576,27 @@
             return m.shallowFord ? dist(x, y, m.shallowFord.x, m.shallowFord.y) <= m.shallowFord.r : false;
         }
 
+        function pointInPoly(x, y, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+                if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi)) inside = !inside;
+            }
+            return inside;
+        }
+
         function isPointInDeepWater(x, y) {
             const m = state.mission;
+            if (m.islandPoly) {
+                return !pointInPoly(x, y, m.islandPoly);
+            }
             if (m.trenchWater) {
                 const tw = m.trenchWater;
                 if (x >= tw.x && x <= tw.x + tw.w && y >= tw.y && y <= tw.y + tw.h) return true;
+            }
+            if (m.lakeRect) {
+                const lk = m.lakeRect;
+                if (x >= lk.x && x <= lk.x + lk.w && y >= lk.y && y <= lk.y + lk.h) return true;
             }
             if (m.riverPoints) {
                 if (isPointOnBridge(m, x, y) || isPointInShallowFord(m, x, y)) return false;
@@ -4179,7 +5222,409 @@
                 tCtx.beginPath(); tCtx.arc(ex.x, ex.y, 68, 0, Math.PI * 2); tCtx.stroke();
                 tCtx.fillStyle = 'rgba(52,211,153,0.55)'; tCtx.font = '900 46px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
                 tCtx.fillText('H', ex.x, ex.y + 2); tCtx.restore();
+            } else if (m.terrain === 'airfield') {
+                // Late-winter Eastern European airfield grassland + concrete tarmac (Antonov / Hostomel 2022)
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#384031'); g.addColorStop(0.5, '#414737'); g.addColorStop(1, '#31382b');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                // Main Concrete Apron & Hangar Tarmac (North-Central)
+                tCtx.fillStyle = '#474c4f';
+                tCtx.fillRect(580, 220, 1680, 620);
+                tCtx.strokeStyle = 'rgba(255,255,255,0.06)'; tCtx.lineWidth = 1.2;
+                for (let gx = 580; gx <= 2260; gx += 60) { tCtx.beginPath(); tCtx.moveTo(gx, 220); tCtx.lineTo(gx, 840); tCtx.stroke(); }
+                for (let gy = 220; gy <= 840; gy += 60) { tCtx.beginPath(); tCtx.moveTo(580, gy); tCtx.lineTo(2260, gy); tCtx.stroke(); }
+
+                // Connecting Taxiways from Apron to Main Runway
+                tCtx.fillStyle = '#3f4448';
+                tCtx.fillRect(740, 840, 120, 220);
+                tCtx.fillRect(1360, 840, 140, 220);
+                tCtx.fillRect(1980, 840, 120, 220);
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 3; tCtx.setLineDash([14, 10]);
+                [800, 1430, 2040].forEach(tx => { tCtx.beginPath(); tCtx.moveTo(tx, 840); tCtx.lineTo(tx, 1070); tCtx.stroke(); });
+                tCtx.setLineDash([]);
+
+                // Massive Main Concrete Runway (East-West across lower half)
+                const ry = 1040, rh = 240;
+                tCtx.fillStyle = '#2d3236';
+                tCtx.fillRect(120, ry, WORLD_W - 240, rh);
+                tCtx.strokeStyle = 'rgba(255,255,255,0.45)'; tCtx.lineWidth = 4;
+                tCtx.strokeRect(126, ry + 6, WORLD_W - 252, rh - 12);
+                // White runway threshold piano keys (both ends)
+                tCtx.fillStyle = 'rgba(241,245,249,0.65)';
+                for (let k = 0; k < 7; k++) {
+                    tCtx.fillRect(150, ry + 22 + k * 30, 62, 14);
+                    tCtx.fillRect(WORLD_W - 212, ry + 22 + k * 30, 62, 14);
+                }
+                // Runway centerline dashes & designation numbers
+                tCtx.strokeStyle = 'rgba(248,250,252,0.72)'; tCtx.lineWidth = 5; tCtx.setLineDash([42, 34]);
+                tCtx.beginPath(); tCtx.moveTo(260, ry + rh / 2); tCtx.lineTo(WORLD_W - 260, ry + rh / 2); tCtx.stroke();
+                tCtx.setLineDash([]);
+                tCtx.save();
+                tCtx.fillStyle = 'rgba(248,250,252,0.34)'; tCtx.font = '900 42px "JetBrains Mono", monospace';
+                tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+                tCtx.fillText('15', 310, ry + rh / 2);
+                tCtx.fillText('33', WORLD_W - 310, ry + rh / 2);
+                tCtx.font = '800 16px "JetBrains Mono", monospace';
+                tCtx.fillText('ANTONOV INTERNATIONAL AIRPORT (GML) // ĐƯỜNG BĂNG 3500M', WORLD_W / 2, ry + rh - 24);
+                tCtx.restore();
+            } else if (m.terrain === 'cambodia') {
+                // Distinct Cambodian reddish-ochre laterite jungle soil, muddy forest trails & sandstone temple plazas!
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#3e3222'); g.addColorStop(0.5, '#4c3825'); g.addColorStop(1, '#2f3521');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Reddish laterite earth clearings & winding muddy trails (no paved roads!)
+                for (let i = 0; i < 45; i++) {
+                    tCtx.fillStyle = i % 2 === 0 ? 'rgba(138, 76, 42, 0.22)' : 'rgba(34, 62, 30, 0.26)';
+                    tCtx.beginPath();
+                    tCtx.ellipse(rand() * WORLD_W, rand() * WORLD_H, 80 + rand() * 140, 45 + rand() * 85, rand() * Math.PI, 0, Math.PI * 2);
+                    tCtx.fill();
+                }
+                // Winding muddy forest footpath connecting South-West jungle to the Ancient Pagodas
+                tCtx.save();
+                tCtx.strokeStyle = 'rgba(122, 74, 44, 0.55)'; tCtx.lineWidth = 28; tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                tCtx.beginPath(); tCtx.moveTo(250, 1470); tCtx.quadraticCurveTo(640, 1220, 820, 940); tCtx.quadraticCurveTo(1100, 740, 1310, 520); tCtx.stroke();
+                tCtx.strokeStyle = 'rgba(72, 44, 24, 0.42)'; tCtx.lineWidth = 10; tCtx.setLineDash([14, 12]); tCtx.stroke(); tCtx.setLineDash([]);
+                tCtx.restore();
+                // River & Bamboo Bridge & Shallow Ford
+                if (m.riverPoints) {
+                    tCtx.save(); tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                    tCtx.strokeStyle = '#5c462e'; tCtx.lineWidth = 96;
+                    tCtx.beginPath(); m.riverPoints.forEach((p, idx) => idx === 0 ? tCtx.moveTo(p.x, p.y) : tCtx.lineTo(p.x, p.y)); tCtx.stroke();
+                    tCtx.strokeStyle = '#25423d'; tCtx.lineWidth = 74; tCtx.stroke();
+                    tCtx.strokeStyle = '#315950'; tCtx.lineWidth = 42; tCtx.stroke();
+                    tCtx.restore();
+                }
+                if (m.shallowFord) {
+                    tCtx.save(); tCtx.fillStyle = 'rgba(138, 120, 82, 0.42)';
+                    tCtx.beginPath(); tCtx.arc(m.shallowFord.x, m.shallowFord.y, m.shallowFord.r, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.restore();
+                }
+                if (m.bridge) {
+                    const br = m.bridge;
+                    tCtx.save(); tCtx.translate(br.cx, br.cy); tCtx.rotate(br.angle);
+                    tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(-br.length / 2 + 5, -br.width / 2 + 6, br.length, br.width);
+                    tCtx.fillStyle = '#6b4c28'; tCtx.strokeStyle = '#2e1e0d'; tCtx.lineWidth = 2.5;
+                    tCtx.fillRect(-br.length / 2, -br.width / 2, br.length, br.width); tCtx.strokeRect(-br.length / 2, -br.width / 2, br.length, br.width);
+                    tCtx.strokeStyle = '#3d2811'; tCtx.lineWidth = 1.6;
+                    for (let x = -br.length / 2 + 8; x < br.length / 2; x += 9) { tCtx.beginPath(); tCtx.moveTo(x, -br.width / 2); tCtx.lineTo(x, br.width / 2); tCtx.stroke(); }
+                    tCtx.restore();
+                }
+            } else if (m.terrain === 'karst1979') {
+                // Distinct Ha Giang 1979 cold misty limestone karst highland, terraced rock contours & red-clay trails!
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#27302d'); g.addColorStop(0.5, '#333d38'); g.addColorStop(1, '#222b28');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Topographic karst elevation contour bands across the mountain slope
+                tCtx.save();
+                tCtx.strokeStyle = 'rgba(180, 195, 185, 0.12)'; tCtx.lineWidth = 2;
+                for (let gy = 180; gy < WORLD_H; gy += 150) {
+                    tCtx.beginPath(); tCtx.moveTo(0, gy);
+                    for (let gx = 0; gx <= WORLD_W; gx += 160) tCtx.lineTo(gx, gy + Math.sin(gx * 0.004 + gy * 0.01) * 34);
+                    tCtx.stroke();
+                }
+                tCtx.restore();
+                // Rocky limestone scree patches
+                for (let i = 0; i < 40; i++) {
+                    tCtx.fillStyle = i % 2 === 0 ? 'rgba(100, 114, 108, 0.22)' : 'rgba(42, 54, 48, 0.28)';
+                    tCtx.beginPath(); tCtx.ellipse(rand() * WORLD_W, rand() * WORLD_H, 60 + rand() * 110, 35 + rand() * 70, rand() * Math.PI, 0, Math.PI * 2); tCtx.fill();
+                }
+                if (m.riverPoints) {
+                    tCtx.save(); tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                    tCtx.strokeStyle = '#474f4c'; tCtx.lineWidth = 92;
+                    tCtx.beginPath(); m.riverPoints.forEach((p, idx) => idx === 0 ? tCtx.moveTo(p.x, p.y) : tCtx.lineTo(p.x, p.y)); tCtx.stroke();
+                    tCtx.strokeStyle = '#1b3842'; tCtx.lineWidth = 70; tCtx.stroke();
+                    tCtx.restore();
+                }
+                if (m.shallowFord) {
+                    tCtx.save(); tCtx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+                    tCtx.beginPath(); tCtx.arc(m.shallowFord.x, m.shallowFord.y, m.shallowFord.r, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.restore();
+                }
+                if (m.bridge) {
+                    const br = m.bridge;
+                    tCtx.save(); tCtx.translate(br.cx, br.cy); tCtx.rotate(br.angle);
+                    tCtx.fillStyle = '#5c4328'; tCtx.strokeStyle = '#1f160d'; tCtx.lineWidth = 2.5;
+                    tCtx.fillRect(-br.length / 2, -br.width / 2, br.length, br.width); tCtx.strokeRect(-br.length / 2, -br.width / 2, br.length, br.width);
+                    tCtx.restore();
+                }
+            } else if (m.terrain === 'utapao') {
+                // U-Tapao Royal Thai Airfield (1972): Tropical coastal grass, giant B-52 concrete tarmac & Runway 18/36!
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#273524'); g.addColorStop(0.5, '#2f3d29'); g.addColorStop(1, '#202d20');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Connecting Taxiways
+                tCtx.fillStyle = '#3b4044';
+                [720, 1240, 1760, 2280].forEach(tx => { tCtx.fillRect(tx - 48, 750, 96, 380); });
+                // Giant Concrete Runway 18/36 across lower mid-map
+                const ry = 1120, rh = 230;
+                tCtx.fillStyle = '#262b2f';
+                tCtx.fillRect(140, ry, WORLD_W - 280, rh);
+                tCtx.strokeStyle = 'rgba(255,255,255,0.42)'; tCtx.lineWidth = 4;
+                tCtx.strokeRect(146, ry + 6, WORLD_W - 292, rh - 12);
+                tCtx.fillStyle = 'rgba(241,245,249,0.62)';
+                for (let k = 0; k < 6; k++) {
+                    tCtx.fillRect(170, ry + 26 + k * 32, 58, 14);
+                    tCtx.fillRect(WORLD_W - 228, ry + 26 + k * 32, 58, 14);
+                }
+                tCtx.strokeStyle = 'rgba(253,224,71,0.55)'; tCtx.lineWidth = 4; tCtx.setLineDash([42, 34]);
+                tCtx.beginPath(); tCtx.moveTo(280, ry + rh / 2); tCtx.lineTo(WORLD_W - 280, ry + rh / 2); tCtx.stroke();
+                tCtx.setLineDash([]);
+                tCtx.save();
+                tCtx.fillStyle = 'rgba(248,250,252,0.32)'; tCtx.font = '900 38px "JetBrains Mono", monospace';
+                tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+                tCtx.fillText('18', 330, ry + rh / 2);
+                tCtx.fillText('36', WORLD_W - 330, ry + rh / 2);
+                tCtx.font = '800 15px "JetBrains Mono", monospace';
+                tCtx.fillText('U-TAPAO ROYAL THAI AIRFIELD (1972) // STRATEGIC B-52 RUNWAY', WORLD_W / 2, ry + rh - 24);
+                tCtx.restore();
+            } else if (m.terrain === 'hust') {
+                // HUST (Đại học Bách Khoa Hà Nội) Mega Campus (3400x2400): Warm paved avenues, lush green lawns, Fountain Plaza & Hồ Tiền!
+                tCtx.fillStyle = '#d6caa8'; // Warm campus paved walkway / stone plaza base
+                tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Soften walkway tone into rich tactical daylight/olive-sand diorama palette
+                tCtx.fillStyle = 'rgba(42, 48, 38, 0.62)';
+                tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                // Lush Green Campus Park Lawns (Quảng trường Trần Đại Nghĩa, Đài Phun Nước, Bãi xe C9, Khu D & Thư viện)
+                const lawns = [
+                    { x: 260, y: 150, w: 680, h: 140 },   // Bãi xe C2
+                    { x: 1020, y: 140, w: 660, h: 100 },  // Bãi xe C1
+                    { x: 280, y: 520, w: 740, h: 630 },   // Quảng trường Trần Đại Nghĩa & C2/C9
+                    { x: 1120, y: 510, w: 470, h: 580 },  // Đài Phun Nước Bách Khoa
+                    { x: 260, y: 1180, w: 720, h: 310 },  // Bãi xe C9
+                    { x: 1020, y: 1260, w: 460, h: 210 }, // Vườn hoa Quảng trường Ngã 5
+                    { x: 1620, y: 1220, w: 820, h: 270 }, // Vườn cây C10 & Nhà xe C5
+                    { x: 2560, y: 920, w: 580, h: 590 },  // Khuôn viên C7
+                    { x: 760, y: 1610, w: 1020, h: 710 }, // Khu D2-D6-D8-Việt Đức-Hồ Tiền
+                    { x: 1860, y: 1610, w: 660, h: 710 }, // Khuôn viên Thư viện Tạ Quang Bửu & D9
+                    { x: 2600, y: 1610, w: 560, h: 660 }  // Khuôn viên D3-D5-D7
+                ];
+                lawns.forEach(ln => {
+                    tCtx.fillStyle = '#294a2f';
+                    drawRoundRect(tCtx, ln.x, ln.y, ln.w, ln.h, 16); tCtx.fill();
+                    tCtx.strokeStyle = 'rgba(134, 239, 172, 0.22)'; tCtx.lineWidth = 2; tCtx.stroke();
+                });
+
+                // 3 Iconic Perimeter Streets: Đại Cồ Việt (North), Giải Phóng (West), Trần Đại Nghĩa (East-SE)
+                tCtx.save();
+                tCtx.fillStyle = '#2a2e30';
+                tCtx.fillRect(0, 20, WORLD_W, 88);          // Đường Đại Cồ Việt
+                tCtx.fillRect(20, 20, 96, WORLD_H - 40);    // Đường Giải Phóng
+                // Đường Trần Đại Nghĩa curving down the East & SE edge
+                tCtx.strokeStyle = '#2a2e30'; tCtx.lineWidth = 86; tCtx.lineCap = 'round';
+                tCtx.beginPath(); tCtx.moveTo(2120, 80); tCtx.lineTo(3280, 820); tCtx.lineTo(3260, 1850); tCtx.lineTo(2680, 2360); tCtx.stroke();
+                // Yellow street lane dashes
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 3; tCtx.setLineDash([24, 20]);
+                tCtx.beginPath(); tCtx.moveTo(100, 64); tCtx.lineTo(2120, 64); tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(68, 100); tCtx.lineTo(68, WORLD_H - 40); tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(2140, 92); tCtx.lineTo(3280, 820); tCtx.lineTo(3260, 1850); tCtx.lineTo(2680, 2360); tCtx.stroke();
+                tCtx.setLineDash([]);
+                // Street names
+                tCtx.fillStyle = 'rgba(254, 240, 138, 0.65)'; tCtx.font = '800 18px "JetBrains Mono", monospace';
+                tCtx.fillText('ĐẠI LỘ BẮC CÔNG VIÊN X', 1120, 56);
+                tCtx.save(); tCtx.translate(58, 1180); tCtx.rotate(-Math.PI / 2); tCtx.fillText('ĐẠI LỘ TÂY CÔNG VIÊN X', 0, 0); tCtx.restore();
+                tCtx.save(); tCtx.translate(3252, 1380); tCtx.rotate(-Math.PI / 2); tCtx.fillText('ĐẠI LỘ ĐÔNG CÔNG VIÊN X', 0, 0); tCtx.restore();
+                tCtx.restore();
+
+                // Iconic Đài Phun Nước Bách Khoa (Central Fountain Plaza)
+                tCtx.save();
+                tCtx.fillStyle = '#38bdf8'; tCtx.strokeStyle = '#bae6fd'; tCtx.lineWidth = 3;
+                tCtx.beginPath(); tCtx.arc(1355, 800, 58, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#e0f2fe'; tCtx.beginPath(); tCtx.arc(1355, 800, 22, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = 'rgba(255,255,255,0.72)'; tCtx.font = '800 14px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('ĐÀI PHUN NƯỚC CÔNG VIÊN X', 1355, 885);
+                tCtx.fillText('QUẢNG TRƯỜNG NGÃ 5', 1320, 1215);
+                tCtx.fillText('QUẢNG TRƯỜNG TÂY CÔNG VIÊN X', 540, 820);
+                tCtx.restore();
+
+                // Iconic Hồ Tiền (Large Scenic Lake South-Center!)
+                if (m.lakeRect) {
+                    const lk = m.lakeRect;
+                    tCtx.save();
+                    tCtx.fillStyle = '#5c594c';
+                    drawRoundRect(tCtx, lk.x - 10, lk.y - 10, lk.w + 20, lk.h + 20, 34); tCtx.fill();
+                    const lg = tCtx.createLinearGradient(lk.x, lk.y, lk.x + lk.w, lk.y + lk.h);
+                    lg.addColorStop(0, '#1d5d7a'); lg.addColorStop(0.5, '#174963'); lg.addColorStop(1, '#12394f');
+                    tCtx.fillStyle = lg;
+                    drawRoundRect(tCtx, lk.x, lk.y, lk.w, lk.h, 28); tCtx.fill();
+                    tCtx.strokeStyle = 'rgba(125, 211, 252, 0.4)'; tCtx.lineWidth = 2.5; tCtx.stroke();
+                    tCtx.fillStyle = 'rgba(224, 242, 254, 0.72)'; tCtx.font = '900 22px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText('HỒ TRUNG TÂM X', lk.x + lk.w / 2, lk.y + lk.h / 2 + 6);
+                    tCtx.restore();
+                }
+            } else if (m.terrain === 'hoangsa') {
+                // Reclaimed Polygonal Island Military Base (Hoàng Sa — 4000x2500): Authentic angular seawall, protruding Runway Peninsula & recessed Harbor Basin!
+                const og = tCtx.createRadialGradient(WORLD_W * 0.5, WORLD_H * 0.5, 800, WORLD_W * 0.5, WORLD_H * 0.5, WORLD_W * 0.65);
+                og.addColorStop(0, '#0f627a'); og.addColorStop(0.55, '#0a3f59'); og.addColorStop(1, '#062236');
+                tCtx.fillStyle = og; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                const poly = m.islandPoly;
+                const tracePoly = (scale = 1.0) => {
+                    tCtx.beginPath();
+                    poly.forEach((p, idx) => {
+                        const px = WORLD_W * 0.5 + (p.x - WORLD_W * 0.5) * scale;
+                        const py = WORLD_H * 0.5 + (p.y - WORLD_H * 0.5) * scale;
+                        if (idx === 0) tCtx.moveTo(px, py); else tCtx.lineTo(px, py);
+                    });
+                    tCtx.closePath();
+                };
+
+                tCtx.save();
+                // Outer turquoise coral reef shelf & foaming surf contour (non-elliptical, follows angular island!)
+                tracePoly(1.06);
+                tCtx.fillStyle = 'rgba(45, 212, 191, 0.22)'; tCtx.fill();
+                tracePoly(1.028);
+                tCtx.strokeStyle = 'rgba(224, 242, 254, 0.42)'; tCtx.lineWidth = 5; tCtx.setLineDash([24, 18]); tCtx.stroke();
+                tCtx.setLineDash([]);
+
+                // Concrete seawall breakwater & coral sand apron
+                tracePoly(1.008);
+                tCtx.fillStyle = '#b9a984'; tCtx.fill();
+                tCtx.strokeStyle = '#52525b'; tCtx.lineWidth = 10; tCtx.stroke();
+
+                // Main reclaimed island landmass
+                tracePoly(0.992);
+                const ig = tCtx.createLinearGradient(400, 300, 3600, 2200);
+                ig.addColorStop(0, '#3b4b35'); ig.addColorStop(0.5, '#484f3b'); ig.addColorStop(1, '#324030');
+                tCtx.fillStyle = ig; tCtx.fill();
+
+                // Concrete Road Network connecting Harbor -> Mess/Barracks -> HQ -> Runway -> East Breakwater
+                tCtx.strokeStyle = '#474c50'; tCtx.lineWidth = 42; tCtx.lineJoin = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(640, 1740); tCtx.lineTo(1240, 1740); tCtx.lineTo(1240, 1080);
+                tCtx.lineTo(2780, 1080); tCtx.lineTo(3420, 680);
+                tCtx.moveTo(1980, 1080); tCtx.lineTo(1980, 1860);
+                tCtx.stroke();
+                tCtx.strokeStyle = 'rgba(253, 224, 71, 0.42)'; tCtx.lineWidth = 2.5; tCtx.setLineDash([18, 16]); tCtx.stroke();
+                tCtx.setLineDash([]);
+
+                // Massive Military Runway 05/23 stretching across the Northern reclaimed peninsula!
+                const ry = 430, rh = 215;
+                tCtx.fillStyle = '#292e33';
+                tCtx.fillRect(680, ry, 2680, rh);
+                tCtx.strokeStyle = 'rgba(255,255,255,0.48)'; tCtx.lineWidth = 4;
+                tCtx.strokeRect(686, ry + 6, 2668, rh - 12);
+                tCtx.fillStyle = 'rgba(241,245,249,0.62)';
+                for (let k = 0; k < 6; k++) {
+                    tCtx.fillRect(715, ry + 22 + k * 30, 56, 13);
+                    tCtx.fillRect(3290, ry + 22 + k * 30, 56, 13);
+                }
+                tCtx.strokeStyle = 'rgba(248,250,252,0.72)'; tCtx.lineWidth = 4.5; tCtx.setLineDash([42, 32]);
+                tCtx.beginPath(); tCtx.moveTo(810, ry + rh / 2); tCtx.lineTo(3240, ry + rh / 2); tCtx.stroke();
+                tCtx.setLineDash([]);
+                tCtx.fillStyle = 'rgba(248,250,252,0.34)'; tCtx.font = '900 34px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('05', 860, ry + rh / 2 + 11); tCtx.fillText('23', 3180, ry + rh / 2 + 11);
+                tCtx.font = '800 15px "JetBrains Mono", monospace';
+                tCtx.fillText('ĐƯỜNG BĂNG QUÂN SỰ ĐẢO A2 (3000M)', 2020, ry + rh - 22);
+
+                // Garrison Football Pitch (Sân Bóng Đá Quân Nhân)
+                const fx = 1140, fy = 1220, fw = 480, fh = 290;
+                tCtx.fillStyle = '#1f6e3c'; tCtx.fillRect(fx, fy, fw, fh);
+                for (let s = 0; s < 8; s += 2) { tCtx.fillStyle = 'rgba(255,255,255,0.05)'; tCtx.fillRect(fx + s * (fw / 8), fy, fw / 8, fh); }
+                tCtx.strokeStyle = 'rgba(255,255,255,0.72)'; tCtx.lineWidth = 2.5;
+                tCtx.strokeRect(fx + 8, fy + 8, fw - 16, fh - 16);
+                tCtx.beginPath(); tCtx.moveTo(fx + fw / 2, fy + 8); tCtx.lineTo(fx + fw / 2, fy + fh - 8); tCtx.stroke();
+                tCtx.beginPath(); tCtx.arc(fx + fw / 2, fy + fh / 2, 42, 0, Math.PI * 2); tCtx.stroke();
+                tCtx.strokeRect(fx + 8, fy + fh / 2 - 64, 58, 128);
+                tCtx.strokeRect(fx + fw - 66, fy + fh / 2 - 64, 58, 128);
+                tCtx.fillStyle = 'rgba(255,255,255,0.58)'; tCtx.font = 'bold 13px "JetBrains Mono", monospace';
+                tCtx.fillText('⚽ SÂN BÓNG ĐÁ DOANH TRẠI', fx + fw / 2, fy + fh - 18);
+
+                // Coastal Trench Network (Hầm hào phòng thủ dọc bờ Nam & Đông Nam)
+                tCtx.strokeStyle = '#3b2f21'; tCtx.lineWidth = 15; tCtx.lineCap = 'round';
+                tCtx.beginPath(); tCtx.moveTo(1080, 1980); tCtx.lineTo(1920, 2060); tCtx.lineTo(2860, 1940); tCtx.stroke();
+                tCtx.strokeStyle = '#241c13'; tCtx.lineWidth = 6.5; tCtx.stroke();
+
+                // Flank A & B Insertion Labels
+                tCtx.fillStyle = 'rgba(134, 239, 172, 0.88)'; tCtx.font = '900 22px "JetBrains Mono", monospace';
+                tCtx.fillText('⚓ MŨI A (CẦU CẢNG TÂY NAM)', 660, 1890);
+                tCtx.fillText('🚤 MŨI B (ĐÊ ĐÔNG BẮC SÂN BAY)', 3460, 485);
+                tCtx.restore();
+            } else if (m.terrain === 'spaceport') {
+                // Cape Canaveral SpaceX Launch Complex (3600x2300): Coastal Florida scrub, Atlantic Ocean East, Crawlerway, LC-39A Pad & LZ-1!
+                const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                g.addColorStop(0, '#2d3b2d'); g.addColorStop(0.65, '#344132'); g.addColorStop(1, '#2a372a');
+                tCtx.fillStyle = g; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                // Atlantic Ocean coastline along the far East edge
+                tCtx.save();
+                tCtx.fillStyle = '#b9a67e';
+                tCtx.beginPath(); tCtx.moveTo(3180, 0); tCtx.quadraticCurveTo(3110, 1150, 3220, WORLD_H); tCtx.lineTo(WORLD_W, WORLD_H); tCtx.lineTo(WORLD_W, 0); tCtx.closePath(); tCtx.fill();
+                tCtx.fillStyle = '#0c4a6e';
+                tCtx.beginPath(); tCtx.moveTo(3270, 0); tCtx.quadraticCurveTo(3200, 1150, 3310, WORLD_H); tCtx.lineTo(WORLD_W, WORLD_H); tCtx.lineTo(WORLD_W, 0); tCtx.closePath(); tCtx.fill();
+                tCtx.strokeStyle = 'rgba(224,242,254,0.38)'; tCtx.lineWidth = 4; tCtx.setLineDash([18, 14]); tCtx.stroke(); tCtx.setLineDash([]);
+
+                // Giant Crawlerway dual-track gravel road connecting VAB -> Launch Pad LC-39A
+                tCtx.fillStyle = '#52525b';
+                tCtx.fillRect(1020, 460, 1780, 150);
+                tCtx.fillStyle = '#3f3f46';
+                tCtx.fillRect(1020, 482, 1780, 38);
+                tCtx.fillRect(1020, 550, 1780, 38);
+
+                // Concrete Campus Access Roads
+                tCtx.strokeStyle = '#3b4046'; tCtx.lineWidth = 52; tCtx.lineJoin = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(320, 1940); tCtx.lineTo(1760, 1940); tCtx.lineTo(1760, 1180); tCtx.lineTo(2760, 1180);
+                tCtx.moveTo(1060, 1940); tCtx.lineTo(1060, 540);
+                tCtx.stroke();
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.45)'; tCtx.lineWidth = 2.5; tCtx.setLineDash([18, 16]); tCtx.stroke(); tCtx.setLineDash([]);
+
+                // Launch Pad LC-39A Octagonal Concrete Apron & Flame Trench (North-East)
+                const px = 2780, py = 535;
+                tCtx.fillStyle = '#474d54'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 3;
+                drawRoundRect(tCtx, px - 220, py - 210, 440, 420, 36); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#18181b'; tCtx.fillRect(px - 110, py - 34, 220, 68); // Flame trench
+                // Top-down Starship / Falcon Heavy Launch Vehicle on Pad!
+                tCtx.fillStyle = '#e2e8f0'; tCtx.strokeStyle = '#0f172a'; tCtx.lineWidth = 2.5;
+                tCtx.beginPath(); tCtx.arc(px, py, 32, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#38bdf8'; tCtx.beginPath(); tCtx.arc(px, py, 14, 0, Math.PI * 2); tCtx.fill();
+                // Cryogenic LOX / Methane White Storage Spheres
+                [[2480, 320], [2480, 740], [2980, 320]].forEach(([tx, ty]) => {
+                    tCtx.fillStyle = 'rgba(0,0,0,0.4)'; tCtx.beginPath(); tCtx.arc(tx + 6, ty + 8, 32, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#cbd5e1'; tCtx.strokeStyle = '#475569'; tCtx.lineWidth = 2;
+                    tCtx.beginPath(); tCtx.arc(tx, ty, 30, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                });
+                tCtx.fillStyle = 'rgba(226, 232, 240, 0.55)'; tCtx.font = '900 15px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('🚀 BỆ PHÓNG LC-39A // STARSHIP & FALCON', px, py + 195);
+
+                // SpaceX Landing Zone LZ-1 Concrete Pad with Giant X (South-West Insertion/Extraction)
+                const lx = 340, ly = 1940;
+                tCtx.fillStyle = '#374151'; tCtx.strokeStyle = 'rgba(255,255,255,0.55)'; tCtx.lineWidth = 4;
+                tCtx.beginPath(); tCtx.arc(lx, ly, 120, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.strokeStyle = 'rgba(255,255,255,0.38)'; tCtx.lineWidth = 10;
+                tCtx.beginPath(); tCtx.moveTo(lx - 52, ly - 52); tCtx.lineTo(lx + 52, ly + 52); tCtx.moveTo(lx + 52, ly - 52); tCtx.lineTo(lx - 52, ly + 52); tCtx.stroke();
+                tCtx.fillStyle = 'rgba(186, 230, 253, 0.72)'; tCtx.font = '800 13px "JetBrains Mono", monospace';
+                tCtx.fillText('SPACEX LANDING ZONE LZ-1', lx, ly + 140);
+                tCtx.restore();
             }
+
+            // Biome-specific signature landforms so every map looks unmistakably distinct!
+            tCtx.save();
+            if (m.terrain === 'desert') {
+                // Sweeping golden desert sand dune waves
+                tCtx.strokeStyle = 'rgba(217, 179, 118, 0.18)'; tCtx.lineWidth = 18;
+                for (let dy = 90; dy < WORLD_H; dy += 130) {
+                    tCtx.beginPath(); tCtx.moveTo(0, dy);
+                    for (let dx = 0; dx <= WORLD_W; dx += 180) tCtx.lineTo(dx, dy + Math.sin(dx * 0.003 + dy * 0.01) * 32);
+                    tCtx.stroke();
+                }
+            } else if (m.terrain === 'highland' || m.terrain === 'village') {
+                // Warm golden-olive terraced highland paddies & dirt paths
+                tCtx.strokeStyle = 'rgba(182, 165, 96, 0.15)'; tCtx.lineWidth = 3;
+                for (let py = 120; py < WORLD_H; py += 160) {
+                    tCtx.beginPath(); tCtx.moveTo(0, py);
+                    for (let px = 0; px <= WORLD_W; px += 140) tCtx.lineTo(px, py + Math.cos(px * 0.005 + m.id) * 26);
+                    tCtx.stroke();
+                }
+            } else if (m.terrain === 'snow') {
+                // Frozen glacial blue ice patches across the tundra
+                for (let i = 0; i < 18; i++) {
+                    tCtx.fillStyle = 'rgba(125, 211, 252, 0.14)';
+                    tCtx.beginPath(); tCtx.ellipse(rand() * WORLD_W, rand() * WORLD_H, 70 + rand() * 110, 35 + rand() * 65, rand() * Math.PI, 0, Math.PI * 2); tCtx.fill();
+                }
+            }
+            tCtx.restore();
 
             // Organic miniature diorama ground texture pass (mottled dirt, moss, sunlit grain)
             tCtx.save();
@@ -4230,10 +5675,14 @@
                 for (let gy = fl.y + 28; gy < fl.y + fl.h; gy += 28) {
                     tCtx.beginPath(); tCtx.moveTo(fl.x, gy); tCtx.lineTo(fl.x + fl.w, gy); tCtx.stroke();
                 }
-                // Interior ambient occlusion bevel
-                tCtx.strokeStyle = 'rgba(0,0,0,0.48)';
-                tCtx.lineWidth = 10;
+                // Interior ambient occlusion bevel (+ golden Khmer stepped temple trim on Cambodia map!)
+                tCtx.strokeStyle = m.terrain === 'cambodia' ? 'rgba(217, 165, 65, 0.55)' : 'rgba(0,0,0,0.48)';
+                tCtx.lineWidth = m.terrain === 'cambodia' ? 7 : 10;
                 tCtx.strokeRect(fl.x + 5, fl.y + 5, fl.w - 10, fl.h - 10);
+                if (m.terrain === 'cambodia') {
+                    tCtx.strokeStyle = 'rgba(180, 120, 40, 0.42)'; tCtx.lineWidth = 3;
+                    tCtx.strokeRect(fl.x + 15, fl.y + 15, fl.w - 30, fl.h - 30);
+                }
                 // Decorative interior tactical furniture / crates / corrugated roof strip
                 if (fl.w >= 140 && fl.h >= 120) {
                     tCtx.fillStyle = 'rgba(130,96,60,0.45)';
@@ -4943,8 +6392,23 @@
                         h.rescueProgress = Math.min(1, h.rescueProgress + dt * (rescuer.id === 'medic' ? 0.9 : 0.38));
                         if (h.rescueProgress >= 1) {
                             h.rescued = true; h.followingId = rescuer.id; sfx.heal();
-                            showToast(`💛 Đã giải cứu ${h.label}! Hộ tống về ${ex.label}!`, 'amber');
-                            addFloatingText(h.x, h.y - 22, 'ĐÃ GIẢI CỨU!', '#fbbf24');
+                            if (h.isElonMusk && state.mission.hasTraitorRevealTwist && !state.traitorsRevealed) {
+                                state.traitorsRevealed = true;
+                                const traitors = state.enemies.filter(e => e.alive && e.isTraitorSci);
+                                traitors.forEach(tr => {
+                                    tr.moleDisguised = false;
+                                    tr.intelTimer = 999;
+                                    tr.alertState = 'investigate';
+                                    addFloatingText(tr.x, tr.y - 28, `🕵️ LỘ DIỆN: ${tr.name}!`, '#ef4444');
+                                });
+                                sfx.alarm();
+                                addFloatingText(h.x, h.y - 26, '🚀 ELON MUSK CHỈ ĐIỂM 3 NỘI GIÁN!', '#fbbf24');
+                                showToast(`🕵️ ELON MUSK báo khẩn: ${traitors.map(t => t.name.split(' (')[0]).join(', ')} đã bị mua chuộc! Hãy truy lùng & tiêu diệt cả 3 kẻ phản bội!`, 'red');
+                            } else {
+                                showToast(`💛 Đã giải cứu ${h.label}! Hộ tống về ${ex.label}!`, 'amber');
+                                addFloatingText(h.x, h.y - 22, 'ĐÃ GIẢI CỨU!', '#fbbf24');
+                            }
+                            updateHUD();
                         }
                     }
                 } else {
@@ -5731,6 +7195,15 @@
             }
             const list = [];
             for (const b of state.breakers) { if (b.required) list.push({ text: `Vô hiệu hóa ${b.label}`, done: b.disabled }); }
+            if (state.mission.hasTraitorRevealTwist) {
+                const traitors = state.enemies.filter(e => e.isTraitorSci);
+                const deadTr = traitors.filter(e => !e.alive).length;
+                if (!state.traitorsRevealed) {
+                    list.push({ text: '🕵️ Tiếp cận Elon Musk để lấy danh sách Nhà khoa học phản bội', done: false });
+                } else {
+                    list.push({ text: `🎯 Tiêu diệt 3 Nhà khoa học bị mua chuộc (${deadTr}/${traitors.length})`, done: deadTr >= traitors.length });
+                }
+            }
             if (state.hostages.length === 1) list.push({ text: `Giải cứu Con tin về ${state.mission.extraction.label}`, done: state.hostages[0].extracted });
             else if (state.hostages.length > 1) {
                 const dc = state.hostages.filter(h => h.extracted).length;
@@ -5852,6 +7325,10 @@
         // --- SUPPORT CALLS (UAV, ARTILLERY, CAS) ---
         function toggleSupportTargeting(type) {
             if (!state || state.gameOver) return;
+            if (state.mission.historical1979 && (type === 'uav' || type === 'cas')) {
+                showToast('📜 Nhiệm vụ 1979: Không có UAV hay Không kích A-10 — chỉ có Pháo binh [X] yểm trợ từ biên giới!', 'amber');
+                return;
+            }
             if ((profile.supports[type] || 0) <= 0) {
                 showToast('⚠ Hết lượt hỗ trợ này! Hãy mua thêm trong 🛒 Kho Vũ Khí.', 'red');
                 return;
@@ -6107,6 +7584,21 @@
             if (state.fogEnabled) drawFogOfWar();
             drawActiveSupports();
             drawUnitLocatorOverlay();
+            if (input.mode === 'marquee' && input.moved && input.marqueeStart && input.marqueeEnd) {
+                const mx = Math.min(input.marqueeStart.x, input.marqueeEnd.x);
+                const my = Math.min(input.marqueeStart.y, input.marqueeEnd.y);
+                const mw = Math.abs(input.marqueeEnd.x - input.marqueeStart.x);
+                const mh = Math.abs(input.marqueeEnd.y - input.marqueeStart.y);
+                ctx.save();
+                ctx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 2 / camera.zoom;
+                ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
+                ctx.fillRect(mx, my, mw, mh);
+                ctx.strokeRect(mx, my, mw, mh);
+                ctx.setLineDash([]);
+                ctx.restore();
+            }
             drawTutorialBeacon();
             drawFloatingTexts();
 
@@ -6604,7 +8096,46 @@
             for (const t of state.c4Targets) {
                 if (!t.destroyed && !isPointRevealed(t.x, t.y)) continue;
                 ctx.save();
-                if (!t.destroyed) {
+                if (t.isB52) {
+                    ctx.translate(t.x, t.y);
+                    if (!t.destroyed) {
+                        // Massive top-down B-52 Stratofortress strategic bomber (8 engines, swept wings!)
+                        ctx.fillStyle = 'rgba(0,0,0,0.48)';
+                        ctx.beginPath(); ctx.ellipse(10, 12, 130, 88, 0, 0, Math.PI * 2); ctx.fill();
+                        // Swept main wings (olive-drab SEA camo)
+                        ctx.fillStyle = '#3f4a36'; ctx.strokeStyle = '#141812'; ctx.lineWidth = 2.4;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -18); ctx.lineTo(-145, -62); ctx.lineTo(-140, -82); ctx.lineTo(0, -48);
+                        ctx.lineTo(140, -82); ctx.lineTo(145, -62); ctx.closePath();
+                        ctx.fill(); ctx.stroke();
+                        // 4 Twin-Engine Pods (8 engines total!)
+                        ctx.fillStyle = '#1f2428';
+                        [-105, -55, 55, 105].forEach(ex => { ctx.fillRect(ex - 7, -42, 14, 24); });
+                        // Tail stabilizers
+                        ctx.fillStyle = '#36402e';
+                        ctx.beginPath();
+                        ctx.moveTo(0, -108); ctx.lineTo(-54, -126); ctx.lineTo(-50, -138); ctx.lineTo(0, -122);
+                        ctx.lineTo(50, -138); ctx.lineTo(54, -126); ctx.closePath();
+                        ctx.fill(); ctx.stroke();
+                        // Long narrow strategic fuselage
+                        ctx.fillStyle = '#4b5542';
+                        drawRoundRect(ctx, -14, -134, 28, 225, 12); ctx.fill(); ctx.stroke();
+                        // Cockpit glass & C4 bomb-bay highlight
+                        ctx.fillStyle = '#0f172a'; ctx.fillRect(-7, 68, 14, 9);
+                        const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
+                        ctx.strokeStyle = `rgba(249, 115, 22, ${0.5 + pulse * 0.45})`; ctx.lineWidth = 2.2;
+                        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+                        ctx.fillStyle = '#fdba74'; ctx.font = 'bold 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                        ctx.fillText(`[C4] ✈️ ${t.label}`, 0, 108);
+                    } else {
+                        // Scorched B-52 wreckage crater
+                        ctx.fillStyle = 'rgba(18, 14, 12, 0.9)'; ctx.beginPath(); ctx.ellipse(0, 0, 115, 78, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#292524'; ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = 'rgba(234, 88, 12, 0.55)'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#86efac'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                        ctx.fillText(`✓ ĐÃ PHÁ HỦY ${t.label}`, 0, 96);
+                    }
+                } else if (!t.destroyed) {
                     ctx.fillStyle = '#3f3425'; ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2;
                     ctx.fillRect(t.x - 24, t.y - 18, 48, 36); ctx.strokeRect(t.x - 24, t.y - 18, 48, 36);
                     const blink = Math.sin(performance.now() * 0.009) > 0;
@@ -6761,7 +8292,7 @@
         function drawWaypoints() {
             for (const u of state.squad) {
                 if (!u.alive || u.waypoints.length === 0) continue;
-                const isSel = u.id === state.selectedId;
+                const isSel = u.id === state.selectedId || (state.selectedIds && state.selectedIds.includes(u.id));
                 ctx.save();
                 // Dark halo under dashed line for high readability on any terrain
                 ctx.strokeStyle = 'rgba(0,0,0,0.52)'; ctx.lineWidth = isSel ? 5.2 : 3.6; ctx.setLineDash([9, 6]); ctx.lineCap = 'round';
@@ -6980,6 +8511,27 @@
                     drawTacticalVehicle(e.x, e.y, e.angle, false);
                     ctx.save(); ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                     ctx.fillText('🚙 XE BỌC THÉP', e.x, e.y - 26); ctx.restore();
+                } else if (e.isTraitorSci && e.moleDisguised) {
+                    // Disguised SpaceX scientist in white lab coat (until Elon Musk reveals them!)
+                    ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.arc(2, 3, 10, 0, Math.PI * 2); ctx.fill();
+                    ctx.rotate(e.angle);
+                    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.ellipse(0, 0, 8.5, 10.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = '#d9a077'; ctx.beginPath(); ctx.arc(1.5, 0, 5, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                    ctx.save(); ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('🥼 KỸ SƯ SPACEX', e.x, e.y - 16); ctx.restore();
+                    continue;
+                } else if (e.isTraitorSci && !e.moleDisguised) {
+                    // REVEALED Bribed Traitor Scientist with pulsing red target ring!
+                    const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.012);
+                    ctx.strokeStyle = `rgba(239,68,68,${0.55 + pulse * 0.45})`; ctx.lineWidth = 2.4;
+                    ctx.beginPath(); ctx.arc(0, 0, 17 + pulse * 3, 0, Math.PI * 2); ctx.stroke();
+                    drawTacticalSoldier(e.angle, { vestColor: '#e2e8f0', helmetColor: '#991b1b', accentColor: '#ef4444', weaponKind: 'rifle', scale: 1.05 });
+                    ctx.restore();
+                    ctx.save(); ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(`🕵️ ${e.name}`, e.x, e.y - 22); ctx.restore();
+                    continue;
                 } else if (isMole && e.moleDisguised) {
                     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.arc(2, 3, 11, 0, Math.PI * 2); ctx.fill();
                     ctx.rotate(e.angle);
@@ -7081,7 +8633,7 @@
             }
             for (const u of state.squad) {
                 if (!u.alive) continue;
-                const isSel = u.id === state.selectedId;
+                const isSel = u.id === state.selectedId || (state.selectedIds && state.selectedIds.includes(u.id));
                 const effRange = u.onVantage ? u.range * 1.3 : u.range;
                 ctx.save(); ctx.translate(u.x, u.y);
 
@@ -7518,13 +9070,32 @@
                     updateHUD();
                     return;
                 }
-                u.pendingDemoTask = null;
-                const gx = clamp(wx, 18, WORLD_W - 18), gy = clamp(wy, 18, WORLD_H - 18);
-                if (!append || u.waypoints.length === 0) {
-                    u.waypoints = findSmartPath(u, u.x, u.y, gx, gy);
+                                const group = getSelectedUnits();
+                const gx = clamp(wx, 22, WORLD_W - 22), gy = clamp(wy, 22, WORLD_H - 22);
+                if (group.length > 1) {
+                    const cols = Math.ceil(Math.sqrt(group.length));
+                    const spacing = 30;
+                    group.forEach((gu, idx) => {
+                        gu.pendingDemoTask = null;
+                        const row = Math.floor(idx / cols), col = idx % cols;
+                        const ox = (col - (cols - 1) / 2) * spacing;
+                        const oy = (row - (Math.ceil(group.length / cols) - 1) / 2) * spacing;
+                        const tx = clamp(gx + ox, 22, WORLD_W - 22);
+                        const ty = clamp(gy + oy, 22, WORLD_H - 22);
+                        if (!append || gu.waypoints.length === 0) gu.waypoints = findSmartPath(gu, gu.x, gu.y, tx, ty);
+                        else {
+                            const last = gu.waypoints[gu.waypoints.length - 1];
+                            gu.waypoints.push(...findSmartPath(gu, last.x, last.y, tx, ty));
+                        }
+                    });
                 } else {
-                    const last = u.waypoints[u.waypoints.length - 1];
-                    u.waypoints = u.waypoints.concat(findSmartPath(u, last.x, last.y, gx, gy));
+                    u.pendingDemoTask = null;
+                    if (!append || u.waypoints.length === 0) {
+                        u.waypoints = findSmartPath(u, u.x, u.y, gx, gy);
+                    } else {
+                        const last = u.waypoints[u.waypoints.length - 1];
+                        u.waypoints.push(...findSmartPath(u, last.x, last.y, gx, gy));
+                    }
                 }
                 sfx.waypoint(); updateHUD();
             }
@@ -7541,8 +9112,14 @@
                 if (state.targetingGrenade) { executeGrenadeThrow(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 if (state.targetingSkill) { executeTargetedSkill(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 const hitUnit = findUnitAt(w.x, w.y, 26);
-                if (hitUnit) { selectUnit(hitUnit.id); input.mode = 'draw'; input.drawUnit = hitUnit; if (!e.shiftKey) hitUnit.waypoints = []; }
-                else input.mode = 'pan';
+                if (hitUnit) {
+                    if (e.shiftKey) { toggleUnitInSelection(hitUnit.id); input.mode = 'none'; }
+                    else { selectUnit(hitUnit.id); input.mode = 'draw'; input.drawUnit = hitUnit; hitUnit.waypoints = []; }
+                } else {
+                    input.mode = 'marquee';
+                    input.marqueeStart = { x: w.x, y: w.y };
+                    input.marqueeEnd = { x: w.x, y: w.y };
+                }
             }
         });
 
@@ -7553,6 +9130,7 @@
             const dx = e.clientX - input.lastScreen.x, dy = e.clientY - input.lastScreen.y;
             if (dist(e.clientX, e.clientY, input.startScreen.x, input.startScreen.y) > 8) input.moved = true;
             if (input.mode === 'draw' && input.drawUnit && input.moved) appendSmoothWaypoint(input.drawUnit, w.x, w.y);
+            else if (input.mode === 'marquee') { input.marqueeEnd = { x: w.x, y: w.y }; }
             else if (input.mode === 'pan' && input.moved) { camera.x -= dx / camera.zoom; camera.y -= dy / camera.zoom; clampCamera(); }
             input.lastScreen = { x: e.clientX, y: e.clientY };
         });
@@ -7564,7 +9142,21 @@
                 if (e.button === 2) {
                     if (state.targetingSkill || state.targetingSupport || state.targetingGrenade) { state.targetingSkill = false; state.targetingSupport = null; state.targetingGrenade = false; sfx.click(); updateHUD(); }
                     else { const u = getSelectedUnit(); if (u && u.waypoints.length > 0) { u.waypoints.pop(); sfx.click(); } }
-                } else if (e.button === 0 && input.mode === 'pan') handleQuickTap(w.x, w.y, e.shiftKey);
+                } else if (e.button === 0 && (input.mode === 'pan' || input.mode === 'marquee')) handleQuickTap(w.x, w.y, e.shiftKey);
+            } else if (input.mode === 'marquee' && input.marqueeStart && input.marqueeEnd) {
+                const minX = Math.min(input.marqueeStart.x, input.marqueeEnd.x);
+                const maxX = Math.max(input.marqueeStart.x, input.marqueeEnd.x);
+                const minY = Math.min(input.marqueeStart.y, input.marqueeEnd.y);
+                const maxY = Math.max(input.marqueeStart.y, input.marqueeEnd.y);
+                const picked = state.squad.filter(u => u.alive && u.x >= minX && u.x <= maxX && u.y >= minY && u.y <= maxY);
+                if (picked.length > 0) {
+                    state.selectedIds = picked.map(u => u.id);
+                    state.selectedId = picked[0].id;
+                    state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null;
+                    sfx.click();
+                    if (picked.length > 1) showToast(`👥 Đã gom nhóm ${picked.length} đặc nhiệm — Click bản đồ để di chuyển cùng hướng!`, 'emerald');
+                    updateHUD();
+                }
             } else if (input.mode === 'draw') sfx.waypoint();
             input.mode = 'none'; input.drawUnit = null;
         });
@@ -7604,6 +9196,7 @@
         canvas.addEventListener('touchstart', (e) => {
             if (!state || state.gameOver) return;
             e.preventDefault(); hideUnitTooltip(); sfx.init();
+            if (input.longPressTimer) { clearTimeout(input.longPressTimer); input.longPressTimer = null; }
             if (e.touches.length === 2) {
                 const t1 = e.touches[0], t2 = e.touches[1];
                 input.mode = 'pinch'; input.pinchStartDist = dist(t1.clientX, t1.clientY, t2.clientX, t2.clientY);
@@ -7617,7 +9210,22 @@
                 if (state.targetingSkill) { executeTargetedSkill(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 const hitUnit = findUnitAt(w.x, w.y, 32 / Math.max(0.7, camera.zoom));
                 if (hitUnit) { selectUnit(hitUnit.id); input.mode = 'draw'; input.drawUnit = hitUnit; hitUnit.waypoints = []; }
-                else input.mode = 'pan';
+                else {
+                    input.mode = 'pan';
+                    // Long-press (320ms) on empty ground activates Touch Marquee Box Selection!
+                    input.longPressTimer = setTimeout(() => {
+                        if (input.mode === 'pan' && !input.moved) {
+                            const sw = screenToWorld(input.startScreen.x, input.startScreen.y);
+                            input.mode = 'marquee';
+                            input.moved = true;
+                            input.marqueeStart = { x: sw.x, y: sw.y };
+                            input.marqueeEnd = { x: sw.x, y: sw.y };
+                            if (navigator.vibrate) try { navigator.vibrate(18); } catch (_) {}
+                            sfx.click();
+                            addFloatingText(sw.x, sw.y - 16, '👥 KÉO KHUNG CHỌN NHÓM', '#34d399');
+                        }
+                    }, 320);
+                }
             }
         }, { passive: false });
 
@@ -7630,11 +9238,15 @@
                 camera.x -= (center.x - input.pinchLastCenter.x) / camera.zoom; camera.y -= (center.y - input.pinchLastCenter.y) / camera.zoom; clampCamera();
                 input.pinchLastCenter = center; return;
             }
-            if (e.touches.length === 1 && (input.mode === 'draw' || input.mode === 'pan')) {
+            if (e.touches.length === 1 && (input.mode === 'draw' || input.mode === 'pan' || input.mode === 'marquee')) {
                 const t = e.touches[0], w = screenToWorld(t.clientX, t.clientY); mouseWorld = w;
                 const dx = t.clientX - input.lastScreen.x, dy = t.clientY - input.lastScreen.y;
-                if (dist(t.clientX, t.clientY, input.startScreen.x, input.startScreen.y) > 10) input.moved = true;
+                if (dist(t.clientX, t.clientY, input.startScreen.x, input.startScreen.y) > 10) {
+                    input.moved = true;
+                    if (input.longPressTimer) { clearTimeout(input.longPressTimer); input.longPressTimer = null; }
+                }
                 if (input.mode === 'draw' && input.drawUnit && input.moved) appendSmoothWaypoint(input.drawUnit, w.x, w.y);
+                else if (input.mode === 'marquee') { input.marqueeEnd = { x: w.x, y: w.y }; }
                 else if (input.mode === 'pan' && input.moved) { camera.x -= dx / camera.zoom; camera.y -= dy / camera.zoom; clampCamera(); }
                 input.lastScreen = { x: t.clientX, y: t.clientY };
             }
@@ -7642,8 +9254,23 @@
 
         canvas.addEventListener('touchend', (e) => {
             if (!state) return;
+            if (input.longPressTimer) { clearTimeout(input.longPressTimer); input.longPressTimer = null; }
             if (e.touches.length === 0) {
-                if (!input.moved && input.mode === 'pan') handleQuickTap(screenToWorld(input.startScreen.x, input.startScreen.y).x, screenToWorld(input.startScreen.x, input.startScreen.y).y);
+                if (input.mode === 'marquee' && input.marqueeStart && input.marqueeEnd) {
+                    const minX = Math.min(input.marqueeStart.x, input.marqueeEnd.x);
+                    const maxX = Math.max(input.marqueeStart.x, input.marqueeEnd.x);
+                    const minY = Math.min(input.marqueeStart.y, input.marqueeEnd.y);
+                    const maxY = Math.max(input.marqueeStart.y, input.marqueeEnd.y);
+                    const picked = state.squad.filter(u => u.alive && u.x >= minX && u.x <= maxX && u.y >= minY && u.y <= maxY);
+                    if (picked.length > 0) {
+                        state.selectedIds = picked.map(u => u.id);
+                        state.selectedId = picked[0].id;
+                        state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null;
+                        sfx.click();
+                        if (picked.length > 1) showToast(`👥 Đã gom nhóm ${picked.length} đặc nhiệm — Chạm bản đồ để di chuyển cùng hướng!`, 'emerald');
+                        updateHUD();
+                    }
+                } else if (!input.moved && input.mode === 'pan') handleQuickTap(screenToWorld(input.startScreen.x, input.startScreen.y).x, screenToWorld(input.startScreen.x, input.startScreen.y).y);
                 else if (input.mode === 'draw' && input.moved) sfx.waypoint();
                 input.mode = 'none'; input.drawUnit = null;
             }
@@ -7676,6 +9303,7 @@
             }
             else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
             else if (e.key.toLowerCase() === 'g') toggleGrenadeTargeting();
+            else if (e.key.toLowerCase() === 'a') selectAllUnits();
             else if (e.key.toLowerCase() === 'n') toggleNvg();
             else if (e.key.toLowerCase() === 'b') {
                 const u = getSelectedUnit();
@@ -7739,8 +9367,63 @@
             modal.classList.remove('hidden'); modal.classList.add('flex');
         }
 
+        const HISTORICAL_DOSSIER = {
+            2: {
+                title: 'Chiến dịch Neptune Spear (02/05/2011 — Abbottabad, Pakistan)',
+                summary: 'Đêm 02/05/2011, lực lượng đặc nhiệm SEAL Team Six (DEVGRU) sử dụng trực thăng tàng hình MH-60 vượt qua hệ thống radar để đột kích khu phức hợp tường cao có dây thép gai tại Abbottabad, tiêu diệt mục tiêu cấp cao và thu giữ lượng lớn ổ cứng, tài liệu tình báo trước khi rút lui.'
+            },
+            5: {
+                title: 'Cảm hứng lịch sử: Khủng hoảng Con tin & Chiến dịch Giải cứu (1979–1980)',
+                summary: 'Lấy cảm hứng từ các chiến dịch đột nhập giải cứu con tin ngoại giao thời Chiến tranh Lạnh (như Chiến dịch Eagle Claw / Canadian Caper), nhấn mạnh yếu tố bí mật, vô hiệu hóa liên lạc và rút con tin đúng khung thời gian.'
+            },
+            6: {
+                title: 'Chiến trường Kandahar, Afghanistan (2001–2014)',
+                summary: 'Kandahar nằm ở miền Nam Afghanistan với địa hình bán sa mạc, làng tường đất và các tiền đồn hẻo lánh. Trong hơn một thập kỷ, các lực lượng đặc nhiệm phải tác chiến trong điều kiện thiếu tình báo trực tiếp, dựa nhiều vào UAV trinh sát và yểm trợ hỏa lực tầm xa.'
+            },
+            13: {
+                title: 'Cảm hứng lịch sử: Chiến dịch CSAR — Giải cứu Phi công (Bosnia 1995 & Hiện đại)',
+                summary: 'Lấy cảm hứng từ các nhiệm vụ Tìm kiếm Cứu nạn Chiến đấu (Combat Search and Rescue — CSAR), tiêu biểu như cuộc giải cứu phi công F-16 Scott O\'Grady sau khi bị bắn rơi năm 1995: đội cứu hộ phải xâm nhập sâu sau phòng tuyến địch để đưa phi công về trực thăng an toàn.'
+            },
+            19: {
+                title: 'Căn cứ Không quân Al-Asad (Tỉnh Anbar, Iraq — 2003–2020)',
+                summary: 'Al-Asad là một trong những căn cứ quân sự lớn nhất của liên quân tại miền Tây Iraq giữa sa mạc Anbar. Căn cứ này nhiều lần đối mặt với các mối đe dọa phi đối xứng như xe/lính đánh bom cảm tử, súng chống tăng RPG, tập kích hỏa lực và nguy cơ mất an ninh nội bộ.'
+            },
+            22: {
+                title: 'Trận Sân bay Antonov / Hostomel (24–25/02/2022 — Ngoại ô Kyiv, Ukraine)',
+                summary: 'Ngày 24/02/2022, ngay giờ đầu xung đột Nga–Ukraine, lực lượng đổ bộ đường không Nga (VDV) xuất phát bằng trực thăng từ hướng Belarus tiến đánh Sân bay Quốc tế Antonov (đường băng dài 3.500m) nhằm thiết lập cầu hàng không đưa quân chủ lực áp sát thủ đô Kyiv.'
+            },
+            23: {
+                title: 'Trận Sân bay Antonov / Hostomel — Góc nhìn Phòng thủ (24–25/02/2022)',
+                summary: 'Đối mặt với cuộc đổ bộ bất ngờ của VDV Nga, lực lượng Vệ binh Quốc gia và quân đội Ukraine tại Hostomel đã tổ chức phòng thủ quyết liệt quanh Nhà chứa An-225 Mriya, Đài không lưu ATC và đường băng, sau đó phối hợp pháo binh & Lữ đoàn phản công làm hư hại đường băng khiến kế hoạch lập cầu hàng không thất bại.'
+            },
+            25: {
+                title: 'Trận tập kích Căn cứ Không quân U-Tapao (10/01/1972 — Rayong, Thái Lan)',
+                summary: 'U-Tapao là căn cứ không quân chiến lược trọng yếu tại Thái Lan nơi Không quân Mỹ bố trí hàng chục pháo đài bay ném bom B-52 xuất kích đánh phá Việt Nam và Đông Dương. Đêm 10/01/1972, lực lượng đặc công đã bí mật vượt hàng rào bảo vệ nhiều lớp, đèn pha và các trạm gác dày đặc để xâm nhập tận sân đỗ, đặt mìn hẹn giờ đánh trúng các máy bay B-52 ngay trong lòng căn cứ.'
+            }
+        };
+
         function renderDeployModal() {
             const m = MISSIONS[pendingMissionIdx];
+            const histBox = document.getElementById('dep-history-box');
+            if (histBox) {
+                const h = HISTORICAL_DOSSIER[m.id];
+                if (h) {
+                    histBox.className = 'rounded-xl p-3 text-[11px] leading-relaxed border bg-amber-950/30 border-amber-500/40 text-amber-100/90 space-y-1';
+                    histBox.innerHTML = `
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">📜 SỰ KIỆN LỊCH SỬ CÓ THẬT</span>
+                            <span class="font-bold text-amber-200">${h.title}</span>
+                        </div>
+                        <p class="text-gray-300">${h.summary}</p>
+                    `;
+                } else {
+                    histBox.className = 'rounded-xl px-3 py-2 text-[11px] leading-snug border bg-black/40 border-white/10 text-gray-300 flex flex-wrap items-center gap-2';
+                    histBox.innerHTML = `
+                        <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-white/10 text-gray-300 border border-white/15">🎬 KỊCH BẢN HƯ CẤU</span>
+                        <span>Bản đồ &amp; tình huống giả định được thiết kế riêng cho game nhằm rèn luyện tư duy chiến thuật, không dựa trên sự kiện có thật.</span>
+                    `;
+                }
+            }
             const intelBox = document.getElementById('dep-intel-box');
             if (intelBox) {
                 const weatherMap = { none: '☀️ Ban ngày', night: '🌙 Ban đêm', rain: '🌧️ Mưa rừng', snow: '❄️ Bão tuyết', sand: '🏜️ Bão cát' };
@@ -8022,10 +9705,41 @@
 
         // --- HUD HELPERS ---
         function getSelectedUnit() { return state ? (state.squad.find(u => u.id === state.selectedId) || state.squad[0]) : null; }
+        function getSelectedUnits() {
+            if (!state) return [];
+            const ids = (state.selectedIds && state.selectedIds.length > 0) ? state.selectedIds : (state.selectedId ? [state.selectedId] : []);
+            const alive = state.squad.filter(u => u.alive && ids.includes(u.id));
+            if (alive.length > 0) return alive;
+            const u = getSelectedUnit();
+            return (u && u.alive) ? [u] : [];
+        }
+        function toggleUnitInSelection(id) {
+            if (!state) return;
+            const u = state.squad.find(s => s.id === id && s.alive);
+            if (!u) return;
+            if (!state.selectedIds || state.selectedIds.length === 0) state.selectedIds = state.selectedId ? [state.selectedId] : [];
+            const idx = state.selectedIds.indexOf(id);
+            if (idx >= 0 && state.selectedIds.length > 1) state.selectedIds.splice(idx, 1);
+            else if (idx < 0) state.selectedIds.push(id);
+            state.selectedId = state.selectedIds[0];
+            sfx.click(); updateHUD();
+        }
+        function selectAllUnits() {
+            if (!state) return;
+            const alive = state.squad.filter(u => u.alive);
+            if (alive.length === 0) return;
+            state.selectedIds = alive.map(u => u.id);
+            state.selectedId = alive[0].id;
+            state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null;
+            sfx.click();
+            showToast(`👥 Đã chọn toàn đội (${alive.length} đặc nhiệm) — Click bản đồ để di chuyển cùng hướng!`, 'emerald');
+            updateHUD();
+        }
         function selectUnit(id) {
             if (!state) return;
-            const wasSelected = state.selectedId === id;
+            const wasSelected = state.selectedId === id && (!state.selectedIds || state.selectedIds.length <= 1);
             state.selectedId = id;
+            state.selectedIds = [id];
             state.targetingSkill = false; state.targetingGrenade = false; state.targetingSupport = null;
             const u = state.squad.find(s => s.id === id);
             if (u) {
@@ -8042,7 +9756,12 @@
         }
         function selectUnitByKey(k) { const u = state.squad.find(s => s.key === k); if (u) selectUnit(u.id); }
         function togglePause() { if (!state || state.gameOver) return; state.paused = !state.paused; sfx.click(); updateHUD(); }
-        function setSelectedStance(st) { const u = getSelectedUnit(); if (!u || !u.alive) return; u.stance = st; sfx.click(); updateHUD(); }
+        function setSelectedStance(st) {
+            const units = getSelectedUnits();
+            if (units.length === 0) return;
+            units.forEach(u => { u.stance = st; });
+            sfx.click(); updateHUD();
+        }
         function clearSelectedPath() { const u = getSelectedUnit(); if (!u) return; u.waypoints = []; u.pendingDemoTask = null; sfx.click(); updateHUD(); }
 
         function setDifficulty(diffKey) {
@@ -8164,6 +9883,7 @@
                             <div class="flex items-center gap-1.5">
                                 <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">${m.code}</span>
                                 ${m.isDefense ? '<span class="text-[9.5px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">🛡️ PHÒNG THỦ (9 NGƯỜI)</span>' : ''}
+                                ${HISTORICAL_DOSSIER[m.id] ? '<span class="text-[9.5px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/35">📜 LỊCH SỬ</span>' : '<span class="text-[9.5px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10">🎬 HƯ CẤU</span>'}
                                 ${m.fogOfWar ? '<span class="text-[9.5px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">🌫️ MÙ TIN</span>' : ''}
                             </div>
                             <span class="text-[11px] font-mono-tech font-bold text-amber-300">$${m.baseReward}+</span>
@@ -8231,7 +9951,7 @@
 
             for (const u of state.squad) {
                 const card = document.getElementById(`card-${u.id}`); if (!card) continue;
-                card.classList.toggle('selected', u.id === state.selectedId); card.classList.toggle('dead', !u.alive);
+                card.classList.toggle('selected', u.id === state.selectedId || (state.selectedIds && state.selectedIds.includes(u.id))); card.classList.toggle('dead', !u.alive);
                 const pct = (u.hp / u.maxHp) * 100;
                 document.getElementById(`card-hp-text-${u.id}`).textContent = `${Math.ceil(u.hp)}/${u.maxHp}`;
                 const bar = document.getElementById(`card-hp-bar-${u.id}`);
@@ -8243,7 +9963,8 @@
 
             const sel = getSelectedUnit();
             if (sel) {
-                document.getElementById('ctx-unit-badge').textContent = sel.name;
+                const grpCnt = getSelectedUnits().length;
+                document.getElementById('ctx-unit-badge').textContent = grpCnt > 1 ? `NHÓM ${grpCnt} NGƯỜI` : sel.name;
                 document.getElementById('btn-stance-stealth').classList.toggle('active-blue', sel.stance === 'stealth');
                 document.getElementById('btn-stance-fire').classList.toggle('active-red', sel.stance === 'fire');
                 const btnSkill = document.getElementById('btn-skill');
@@ -8400,6 +10121,10 @@
         document.getElementById('btn-grenade').addEventListener('click', toggleGrenadeTargeting);
         function toggleNvg() {
             if (!state || state.gameOver) return;
+            if (state.mission.historical1979) {
+                showToast('📜 Nhiệm vụ 1979: Đội Đặc công không có Kính nhìn đêm (NVG) — hãy luồn rừng theo ánh đèn địch!', 'amber');
+                return;
+            }
             state.nvgOn = !state.nvgOn;
             sfx.powerDown();
             showToast(state.nvgOn ? '🟢 Đã BẬT Kính Nhìn Đêm (NVG) — tăng +35% tầm nhìn trong đêm!' : '🌑 Đã TẮT Kính Nhìn Đêm (NVG).', state.nvgOn ? 'emerald' : 'amber');

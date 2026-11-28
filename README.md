@@ -85,7 +85,7 @@ Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Tim
 
 * **OP-17 — Phòng Thủ Đảo Ngọc** (`2600×1600`): Đảo nhiệt đới lớn có núi Điểm cao, rừng rậm và Dinh thự trung tâm. Đẩy lùi 5 đợt đổ bộ từ tứ phía và ngăn địch bắt cóc **Yếu nhân**.
 
-* **OP-18 — Đồn Biên Phòng Số 7** (`2400×1500`): Phòng thủ đồn biên giới giữa núi rừng trước phiến quân kéo tới không giới hạn. Chọn thời gian cầm cự **3 / 5 / 7 phút** trước khi xuất trận để nhân thưởng.
+* **OP-18 — Đồn Biên Phòng Belarus-223** (`2400×1500`): Phòng thủ đồn biên giới giữa núi rừng trước phiến quân kéo tới không giới hạn. Chọn thời gian cầm cự **3 / 5 / 7 phút** trước khi xuất trận để nhân thưởng.
 
 * **OP-20 — Gọng Kìm Hai Hướng (A & B) (`2400×1600`): Tác chiến 2 mũi tiến công từ Đồi B (Tây Bắc) và Núi Cao 1000m A (Tây Nam) — nghi binh kéo địch về phía Cầu Gỗ & Tháp Canh để cánh còn lại đột nhập Tòa nhà 25m×7.15m giải cứu Con tin, hủy Tài liệu mật & phá Kho vũ khí.
 - **OP-19 — Căn Cứ Trung Đông Al-Asad** (`2400×1500`): Phòng thủ căn cứ quân sự sa mạc cùng Xe Bọc Thép `[0]` trước **Lính Ôm Bom Cảm Tử**, **Lính Chống Tăng RPG phá cửa/tường yếu** và **3 Cảnh sát địa phương nội gián** phản bội từ bên trong.
