@@ -285,7 +285,7 @@
                         </div>
 
                         <!-- Tactical Toast Stack -->
-                        <div id="toast-container" class="flex flex-col items-center gap-1 max-w-[88vw]"></div>
+                        <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1 max-w-[86vw]"></div>
                     </div>
 
                     <!-- Right-side Zoom + Collapsible Minimap -->
@@ -367,6 +367,9 @@
                         </button>
                         <button id="btn-grenade" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-bold text-orange-200 border-orange-500/40 flex items-center gap-1 shrink-0" title="Phím G: Ném Lựu đạn">
                             <span>💣</span><span id="btn-grenade-cnt" class="font-mono-tech text-[9.5px] text-orange-300">x2</span>
+                        </button>
+                        <button id="btn-swap-weapon" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-bold text-amber-200 border-amber-500/40 flex items-center gap-1 shrink-0" title="Phím T: Đổi súng (tối đa 2 khẩu khi nhặt súng địch)">
+                            <span>🔫</span><span id="btn-swap-weapon-lbl" class="font-mono-tech text-[9.5px] text-amber-300">60</span>
                         </button>
                         <div class="w-px h-4 bg-emerald-800/70 mx-0.5 shrink-0"></div>
                         <!-- Inline Fire Support & UAV -->
@@ -521,6 +524,23 @@
                                 <div>• Nấp bụi cây/bao cát để khó bị địch định vị tiếng súng.</div>
                                 <div>• Có thể bắn hỏng <b class="text-white">Camera</b> &amp; cõng đồng đội về LZ!</div>
                             </div>
+                            <div class="sm:col-span-2 lg:col-span-4 bg-slate-950/60 rounded-xl p-2.5 border border-emerald-700/40 space-y-1.5">
+                                <div class="font-bold text-amber-300">⚡ Kỹ Năng Từng Thành Viên (Nhấn phím <span class="text-white">F</span> khi đang chọn)</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5 text-[10.5px]">
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-amber-300">[1] Chỉ huy:</b> Ném <b>Mồi nhử</b> dụ địch rời vị trí; hạ gục lén cả Giáp nặng từ sau.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-sky-300">[2] Bắn tỉa:</b> Phát bắn <b>Xuyên giáp</b> diệt địch/Camera/Thùng nổ từ xa (+30% tầm trên Điểm cao).</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-orange-300">[3] Công binh:</b> <b>Đặt C4</b> phá Tường yếu &amp; Kho mục tiêu; cắt Cầu dao điện nhanh.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-cyan-300">[4] Liên lạc:</b> <b>Xung nhiễu EMP</b> tắt Camera/Laser/Sĩ quan điện đài 12s; tăng tốc Pháo/CAS.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-pink-300">[5] Quân Y:</b> <b>Hồi +65 HP</b> diện rộng 140m; chạy nhanh nhất đội &amp; cứu Con tin nhanh ×2.5.</div>
+                                </div>
+                                <div class="text-[10px] text-gray-400 pt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
+                                    <span><b class="text-emerald-300">[6] Đột kích (Phòng thủ):</b> Xung kích hồi +30 HP &amp; bắn loạt 3 địch.</span>
+                                    <span><b class="text-blue-300">[7] Xạ thủ 2:</b> Bắn tỉa xuyên giáp.</span>
+                                    <span><b class="text-rose-300">[8] Đại liên:</b> Bão đạn áp chế 5 địch.</span>
+                                    <span><b class="text-amber-400">[9] Công binh 2:</b> Đặt bẫy C4.</span>
+                                    <span><b class="text-lime-300">[0]/[6] Xe Bọc Thép:</b> Tên lửa Chống tăng AT.</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -559,6 +579,25 @@
 
                 <div class="p-3.5 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0 space-y-3.5">
                     <p id="dep-briefing" class="text-xs text-gray-300 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5"></p>
+
+                    <!-- Pre-Mission Tactical Intel Dossier (Terrain, Enemy Weapons & Squad Tips) -->
+                    <div id="dep-intel-box" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]"></div>
+
+                    <!-- Custom Weapon & Attachments Loadout (AK-47M, AK-74M, M4A1, SCAR-H, SVD + Suppressor/ACOG/ExtMag) -->
+                    <div id="dep-loadout-box" class="bg-slate-950/65 p-3 rounded-xl border border-amber-500/35 space-y-2 text-[11px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-amber-300">🔫 TRANG BỊ SÚNG &amp; PHỤ KIỆN ĐỘI HÌNH</span>
+                            <span class="text-[10px] text-gray-400">Có thể nhặt thêm súng &amp; đạn từ xác địch trong trận (Phím R / Click)</span>
+                        </div>
+                        <div id="dep-weapon-btns" class="flex flex-wrap gap-1.5"></div>
+                        <div id="dep-weapon-desc" class="text-[10.5px] text-emerald-300/90 font-mono-tech"></div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+                            <span class="text-[10.5px] text-gray-400 font-semibold">Phụ kiện:</span>
+                            <button type="button" id="att-suppressor" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">🔇 Giảm thanh (-45% ồn)</button>
+                            <button type="button" id="att-acog" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">🔭 Ống ngắm ACOG (+18% tầm)</button>
+                            <button type="button" id="att-extmag" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">📦 Băng đạn mở rộng (+50% đạn)</button>
+                        </div>
+                    </div>
 
                     <!-- Defense Survival Duration Selector (OP-18 / OP-19) -->
                     <div id="dep-survive-box" class="hidden bg-rose-950/35 p-3 rounded-xl border border-rose-500/45 space-y-2">
@@ -749,10 +788,20 @@
         let currentDifficulty = 'hard';
 
         // --- PERSISTENT COMMANDER ECONOMY & UPGRADES ---
+        const WEAPON_CATALOG = {
+            default: { key: 'default', name: 'Mặc định theo vai trò', short: 'Mặc định', desc: 'Giữ nguyên súng đặc trưng của từng vị trí', ammo: 60 },
+            ak47: { key: 'ak47', name: 'AK-47M (7.62mm)', short: 'AK-47M', damage: 58, range: 235, fireRate: 0.54, ammo: 60, desc: 'Sát thương cao 58 DMG • Tầm 235m • Đanh & uy lực' },
+            ak74: { key: 'ak74', name: 'AK-74M (5.45mm)', short: 'AK-74M', damage: 48, range: 245, fireRate: 0.45, ammo: 72, desc: 'Cân bằng 48 DMG • Tầm 245m • Tốc độ bắn nhanh' },
+            m4a1: { key: 'm4a1', name: 'M4A1-S (5.56mm)', short: 'M4A1-S', damage: 45, range: 230, fireRate: 0.46, ammo: 72, desc: 'Ổn định 45 DMG • Giảm thanh êm • Tầm 230m' },
+            scarh: { key: 'scarh', name: 'SCAR-H (7.62 NATO)', short: 'SCAR-H', damage: 64, range: 265, fireRate: 0.60, ammo: 48, armorPiercing: true, desc: 'Xuyên giáp nhẹ 64 DMG • Tầm 265m • Chuẩn xác' },
+            mp7: { key: 'mp7', name: 'MP7-S (SMG)', short: 'MP7-S', damage: 38, range: 195, fireRate: 0.33, ammo: 90, desc: 'Xả đạn siêu tốc 0.33s • Cận chiến cực mạnh' },
+            svd: { key: 'svd', name: 'SVD Dragunov', short: 'SVD', damage: 118, range: 445, fireRate: 1.85, ammo: 30, armorPiercing: true, desc: 'Bắn tỉa 118 DMG • Tầm 445m • Xuyên giáp' }
+        };
         const DEFAULT_PROFILE = {
             credits: 600,
             supports: { uav: 3, artillery: 2, cas: 2 },
-            upgrades: { armor: 0, firepower: 0, suppressor: 0, mobility: 0, optics: 0, tacticalCd: 0 }
+            upgrades: { armor: 0, firepower: 0, suppressor: 0, mobility: 0, optics: 0, tacticalCd: 0 },
+            loadout: { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false }
         };
         let profile = loadProfile();
 
@@ -2594,10 +2643,8 @@
                     { id: 'b17_5', x: 560, y: 800 }, { id: 'b17_6', x: 2040, y: 800 }
                 ],
                 tunnels: [
-                    { id: 'tun17_a', pairId: 'tun17_b', x: 1220, y: 740, label: 'HẦM ĐỊA ĐẠO TÂY' },
-                    { id: 'tun17_b', pairId: 'tun17_a', x: 720, y: 800, label: 'CỬA HẦM TRẠM TÂY' },
-                    { id: 'tun17_c', pairId: 'tun17_d', x: 1380, y: 860, label: 'HẦM ĐỊA ĐẠO ĐÔNG' },
-                    { id: 'tun17_d', pairId: 'tun17_c', x: 1880, y: 800, label: 'CỬA HẦM TRẠM ĐÔNG' }
+                    { id: 'tun17_w', ax: 1220, ay: 740, bx: 720, by: 800, label: 'HẦM ĐỊA ĐẠO TÂY' },
+                    { id: 'tun17_e', ax: 1380, ay: 860, bx: 1880, by: 800, label: 'HẦM ĐỊA ĐẠO ĐÔNG' }
                 ],
                 cameras: [], lasers: [], breakers: [], hostages: [], intels: [], c4Targets: [],
                 enemies: [
@@ -2848,8 +2895,7 @@
                     { id: 'brl20_5', x: 930, y: 240 }
                 ],
                 tunnels: [
-                    { id: 'tun20_a', pairId: 'tun20_b', x: 640, y: 1150, label: 'CỬA HANG NAM SÔNG' },
-                    { id: 'tun20_b', pairId: 'tun20_a', x: 1775, y: 765, label: 'HẦM RỪNG ĐÔNG' }
+                    { id: 'tun20_1', ax: 640, ay: 1150, bx: 1775, by: 765, label: 'HANG XUYÊN SÔNG' }
                 ],
                 cameras: [
                     { id: 'cam20_1', x: 1320, y: 565, baseAngle: Math.PI * 0.72, sweep: 0.7, range: 235, fov: 0.9, speed: 0.55 },
@@ -2902,7 +2948,7 @@
                 return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
             };
             for (const m of MISSIONS) {
-                if (m.isTutorial || m.id === 0 || m.id === 20) continue;
+                if (m.isTutorial || m.id === 0) continue;
                 let seed = 9187 + m.id * 1741;
                 const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
                 const W = m.worldW || 2000, H = m.worldH || 1300;
@@ -2994,13 +3040,62 @@
                 }
 
                 // 4. Add +2 extra Explosive Barrels for ambush / distraction chains
-                let addedB = 0;
-                for (let tries = 0; tries < 120 && addedB < 2; tries++) {
-                    const bx = Math.round(220 + rand() * (W - 440));
-                    const by = Math.round(200 + rand() * (H - 400));
-                    if (isSafeSpot(bx, by, 72)) {
-                        m.barrels.push({ id: `en_brl_${m.id}_${addedB}`, x: bx, y: by });
-                        addedB++;
+                if (m.id !== 20) {
+                    let addedB = 0;
+                    for (let tries = 0; tries < 120 && addedB < 2; tries++) {
+                        const bx = Math.round(220 + rand() * (W - 440));
+                        const by = Math.round(200 + rand() * (H - 400));
+                        if (isSafeSpot(bx, by, 72)) {
+                            m.barrels.push({ id: `en_brl_${m.id}_${addedB}`, x: bx, y: by });
+                            addedB++;
+                        }
+                    }
+                }
+
+                // 5. Reinforce enemy garrison (+5..7 extra patrolling enemies per map, safely away from squadSpawns)
+                const farFromSquad = (x, y) => (m.squadSpawns || []).every(sp => Math.hypot(x - sp.x, y - sp.y) >= 260);
+                const extraEnemies = m.isDefense ? 4 : (m.id >= 10 ? 6 : 5);
+                let addedE = 0;
+                for (let tries = 0; tries < 240 && addedE < extraEnemies; tries++) {
+                    const ex = Math.round(180 + rand() * (W - 360));
+                    const ey = Math.round(150 + rand() * (H - 300));
+                    if (isSafeSpot(ex, ey, 60) && farFromSquad(ex, ey)) {
+                        const r = rand();
+                        const role = (m.id >= 6 && r < 0.18) ? 'heavy' : (r < 0.34 ? 'sniper' : (r < 0.46 ? 'officer' : 'rifle'));
+                        const hp = role === 'heavy' ? 190 : (role === 'sniper' ? 95 : (role === 'officer' ? 110 : 95));
+                        const px2 = Math.max(120, Math.min(W - 120, ex + Math.round((rand() - 0.5) * 220)));
+                        const py2 = Math.max(120, Math.min(H - 120, ey + Math.round((rand() - 0.5) * 180)));
+                        m.enemies.push({
+                            id: `en_reinf_${m.id}_${addedE}`,
+                            role, x: ex, y: ey, hp,
+                            visionRange: role === 'sniper' ? 360 : 230, fov: 1.15,
+                            patrol: [{ x: ex, y: ey }, { x: px2, y: py2 }],
+                            lookAngle: rand() * Math.PI * 2
+                        });
+                        addedE++;
+                    }
+                }
+
+                // 6. Add 1-2 Patrolling Robot Dogs (role: 'robodog') on tactical/high-tech maps (OP-02..OP-20)
+                if (m.id >= 2 && !m.isDefense) {
+                    const wantDogs = m.id >= 10 ? 2 : 1;
+                    let addedD = 0;
+                    for (let tries = 0; tries < 180 && addedD < wantDogs; tries++) {
+                        const dx = Math.round(240 + rand() * (W - 480));
+                        const dy = Math.round(180 + rand() * (H - 360));
+                        if (isSafeSpot(dx, dy, 65) && farFromSquad(dx, dy)) {
+                            const px2 = Math.max(140, Math.min(W - 140, dx + Math.round((rand() - 0.5) * 260)));
+                            const py2 = Math.max(140, Math.min(H - 140, dy + Math.round((rand() - 0.5) * 220)));
+                            m.enemies.push({
+                                id: `robodog_${m.id}_${addedD}`,
+                                role: 'robodog', name: 'CHÓ ROBOT TUẦN TRA',
+                                x: dx, y: dy, hp: 130,
+                                visionRange: 255, fov: 1.25,
+                                patrol: [{ x: dx, y: dy }, { x: px2, y: py2 }],
+                                lookAngle: rand() * Math.PI * 2
+                            });
+                            addedD++;
+                        }
                     }
                 }
             }
@@ -3123,12 +3218,46 @@
                     hp: maxHp, maxHp,
                     speed: Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult)),
                     stealthSpeed: Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult)),
-                    range: Math.round(tpl.range * (m.isTutorial ? 1 : rngMult)),
-                    damage: Math.round(tpl.damage * (m.isTutorial ? 1 : dmgMult)),
+                    ...(() => {
+                        const lo = profile.loadout || { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false };
+                        const perUnitChoice = (lo.perUnit && lo.perUnit[tpl.id]) ? lo.perUnit[tpl.id] : lo.weapon;
+                        const wSpec = (!m.isTutorial && perUnitChoice && perUnitChoice !== 'default' && WEAPON_CATALOG[perUnitChoice]) ? WEAPON_CATALOG[perUnitChoice] : null;
+                        const baseRange = wSpec ? wSpec.range : tpl.range;
+                        const baseDmg = wSpec ? wSpec.damage : tpl.damage;
+                        const baseRate = wSpec ? wSpec.fireRate : tpl.fireRate;
+                        const baseAmmo = wSpec ? wSpec.ammo : (tpl.id === 'mg' ? 120 : (tpl.id === 'sniper' || tpl.id === 'sniper2' ? 32 : 64));
+                        const acogMult = (!m.isTutorial && lo.acog) ? 1.18 : 1.0;
+                        const magMult = (!m.isTutorial && lo.extMag) ? 1.5 : 1.0;
+                        const maxAmmo = Math.round(baseAmmo * magMult);
+                        const primaryW = {
+                            name: wSpec ? wSpec.name : tpl.weapon,
+                            short: wSpec ? wSpec.short : tpl.weapon.split(' ').slice(-1)[0],
+                            key: wSpec ? wSpec.key : tpl.id,
+                            range: Math.round(baseRange * (m.isTutorial ? 1 : rngMult) * acogMult),
+                            damage: Math.round(baseDmg * (m.isTutorial ? 1 : dmgMult)),
+                            fireRate: baseRate,
+                            armorPiercing: !!(wSpec && wSpec.armorPiercing),
+                            isRocket: false,
+                            ammo: maxAmmo, maxAmmo
+                        };
+                        return {
+                            weapon: primaryW.name,
+                            weaponKey: primaryW.key,
+                            range: primaryW.range,
+                            damage: primaryW.damage,
+                            fireRate: primaryW.fireRate,
+                            hasSuppressor: m.isTutorial ? true : !!lo.suppressor,
+                            armorPiercingDefault: primaryW.armorPiercing,
+                            hasRpg: false,
+                            ammo: primaryW.ammo, maxAmmo: primaryW.maxAmmo,
+                            weapons: [primaryW],
+                            activeWeaponIdx: 0
+                        };
+                    })(),
                     fireCd: 0,
                     stance: m.isDefense ? 'fire' : 'stealth', waypoints: [], targetQueue: [],
                     skillCd: 0, skillMaxCd: Math.max(3, Math.round(tpl.skillMaxCd * (m.isTutorial ? 1 : cdMult))),
-                    inCover: false, behindSandbag: false, onVantage: false, isSwimming: false, grenades: 2, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
+                    inCover: false, behindSandbag: false, onVantage: false, isClimbing: false, isSwimming: false, grenades: 2, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
                     actionText: 'Sẵn sàng', pendingDemoTask: null
                 };
             });
@@ -3195,7 +3324,8 @@
                 lasers: (m.lasers || []).map(l => ({ ...l, active: true, empTimer: 0, alertCd: 0 })),
                 barrels: (m.barrels || []).map(b => ({ ...b, exploded: false })),
                 tunnels: (m.tunnels || []).map(t => ({ ...t })),
-                vantagePoints: (m.vantagePoints || []).map(v => ({ ...v })),
+                vantagePoints: (m.vantagePoints || []).map(v => ({ ...v, ropeDeployed: false, ropeAngle: Math.PI * 0.62 })),
+                lootDrops: [],
                 hostages: (m.hostages || []).map(h => ({ ...h, rescued: false, extracted: false, rescueProgress: 0, followingId: null, angle: Math.PI / 2 })),
                 squad: deployedSquad,
                 enemies: m.enemies.map((e, i) => createEnemyRuntime(e, i, diff)),
@@ -3258,7 +3388,7 @@
                 fov: e.fov || 1.05,
                 patrol: e.patrol || [{ x: e.x, y: e.y }], patrolIdx: 0, waitTimer: 0,
                 suspicion: 0, alertState: 'patrol', investigatePos: null, investigateTimer: 0,
-                fireCd: 0, radioProgress: 0, radioCalled: false, jammedTimer: 0,
+                fireCd: 0, radioProgress: 0, radioCalled: false, jammedTimer: 0, empTimer: 0,
                 speed: role === 'apc' ? 48 : (role === 'heavy' ? 42 : (role === 'boss' ? 68 : 58)),
                 chaseSpeed: role === 'apc' ? 64 : (role === 'heavy' ? 56 : (role === 'boss' ? 88 : 80)),
                 damage: Math.round(baseDmg * diff.dmgMult)
@@ -4003,31 +4133,31 @@
                 tCtx.restore();
             }
 
-            // Faceted rocky mountain outcrops with dramatic directional shadows & ridge highlights
+            // Jagged polygonal rocky mountain cliffs with faceted strata & dramatic shadows (no plain circles!)
             for (const mt of (m.mountains || [])) {
                 const mr = mt.r || ((mt.rx + mt.ry) * 0.5) || 70;
                 const rx = mt.rx || mr, ry = mt.ry || mr;
+                const mSeed = Math.floor(mt.x * 13 + mt.y * 7);
                 tCtx.save();
-                // Deep cliff cast shadow
-                tCtx.fillStyle = 'rgba(0,0,0,0.46)';
-                tCtx.beginPath(); tCtx.ellipse(mt.x + 12, mt.y + 15, rx * 1.02, ry * 1.0, 0, 0, Math.PI * 2); tCtx.fill();
-                // Base granite mass with dark comic/diorama ink contour
-                const mg = tCtx.createRadialGradient(mt.x - rx * 0.28, mt.y - ry * 0.28, mr * 0.1, mt.x, mt.y, Math.max(rx, ry));
-                mg.addColorStop(0, '#8d9489');
-                mg.addColorStop(0.55, '#596057');
-                mg.addColorStop(1, '#313630');
-                tCtx.fillStyle = mg;
-                tCtx.beginPath(); tCtx.ellipse(mt.x, mt.y, rx, ry, 0, 0, Math.PI * 2); tCtx.fill();
-                tCtx.strokeStyle = '#181c18'; tCtx.lineWidth = 3; tCtx.stroke();
-                // Mid rocky terrace
-                tCtx.fillStyle = 'rgba(118, 126, 114, 0.72)';
-                tCtx.beginPath(); tCtx.ellipse(mt.x - rx * 0.12, mt.y - ry * 0.12, rx * 0.68, ry * 0.66, 0.2, 0, Math.PI * 2); tCtx.fill();
-                tCtx.strokeStyle = 'rgba(20, 24, 20, 0.55)'; tCtx.lineWidth = 1.8; tCtx.stroke();
-                // Sunlit crest ridge
-                tCtx.fillStyle = 'rgba(186, 194, 180, 0.52)';
-                tCtx.beginPath(); tCtx.ellipse(mt.x - rx * 0.22, mt.y - ry * 0.22, rx * 0.34, ry * 0.32, -0.25, 0, Math.PI * 2); tCtx.fill();
+                // Deep jagged cliff shadow
+                drawJaggedPoly(tCtx, mt.x + 12, mt.y + 15, rx * 1.03, ry * 1.01, mSeed, 13);
+                tCtx.fillStyle = 'rgba(0,0,0,0.48)'; tCtx.fill();
+                // Base craggy granite mass
+                const mg = tCtx.createLinearGradient(mt.x - rx, mt.y - ry, mt.x + rx, mt.y + ry);
+                mg.addColorStop(0, '#858d80'); mg.addColorStop(0.5, '#525950'); mg.addColorStop(1, '#282d28');
+                drawJaggedPoly(tCtx, mt.x, mt.y, rx, ry, mSeed, 13);
+                tCtx.fillStyle = mg; tCtx.fill();
+                tCtx.strokeStyle = '#141814'; tCtx.lineWidth = 3; tCtx.stroke();
+                // Mid stepped rocky terrace
+                drawJaggedPoly(tCtx, mt.x - rx * 0.08, mt.y - ry * 0.08, rx * 0.7, ry * 0.68, mSeed + 19, 11);
+                tCtx.fillStyle = 'rgba(116, 124, 111, 0.78)'; tCtx.fill();
+                tCtx.strokeStyle = 'rgba(20, 24, 20, 0.65)'; tCtx.lineWidth = 1.8; tCtx.stroke();
+                // Sunlit rocky ridge peak
+                drawJaggedPoly(tCtx, mt.x - rx * 0.16, mt.y - ry * 0.16, rx * 0.38, ry * 0.36, mSeed + 41, 9);
+                tCtx.fillStyle = 'rgba(182, 190, 174, 0.62)'; tCtx.fill();
+                tCtx.strokeStyle = 'rgba(255,250,235,0.22)'; tCtx.lineWidth = 1.2; tCtx.stroke();
                 if (mt.label) {
-                    tCtx.fillStyle = 'rgba(241, 245, 249, 0.34)';
+                    tCtx.fillStyle = 'rgba(241, 245, 249, 0.42)';
                     tCtx.font = 'bold 10px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
                     tCtx.fillText(mt.label, mt.x, mt.y + ry * 0.72);
                 }
@@ -4383,19 +4513,49 @@
                 u.behindSandbag = !u.isSwimming && isNearSandbag(u.x, u.y);
                 u.inCover = !u.isSwimming && (isPointInCover(u.x, u.y) || (u.behindSandbag && u.stance === 'stealth'));
                 u.onVantage = !u.isSwimming && isOnVantage(u.x, u.y);
+                u.isClimbing = false;
+                if (!u.isVehicle && !u.isSwimming) {
+                    for (const vp of state.vantagePoints) {
+                        const dv = dist(u.x, u.y, vp.x, vp.y);
+                        if (dv >= vp.r * 0.66 && dv <= vp.r + 24) {
+                            u.isClimbing = true;
+                            if (!vp.ropeDeployed) {
+                                vp.ropeDeployed = true;
+                                vp.ropeAngle = Math.atan2(u.y - vp.y, u.x - vp.x);
+                                sfx.click();
+                                addFloatingText(u.x, u.y - 22, '🪜 THẢ THANG DÂY!', '#fde047');
+                            }
+                            break;
+                        }
+                    }
+                    // Auto-collect ammo from nearby fallen enemy loot drops
+                    for (const drop of (state.lootDrops || [])) {
+                        if (!drop.pickedAmmo && dist(u.x, u.y, drop.x, drop.y) < 38) {
+                            drop.pickedAmmo = true;
+                            const gain = drop.ammo || 20;
+                            u.ammo = Math.min((u.maxAmmo || 90) + 30, (u.ammo || 0) + gain);
+                            if (u.weapons && u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
+                            sfx.click();
+                            addFloatingText(u.x, u.y - 24, `+${gain} ĐẠN (${drop.short})`, '#fbbf24');
+                            updateHUD();
+                        }
+                    }
+                }
 
                 if (u.waypoints.length > 0) {
                     const wp = u.waypoints[0];
                     const d = dist(u.x, u.y, wp.x, wp.y);
                     const inFord = isPointInShallowFord(state.mission, u.x, u.y);
                     const waterMult = u.isSwimming ? 0.52 : (inFord ? 0.68 : 1);
+                    const climbMult = u.isClimbing ? 0.46 : 1;
                     const carryMult = u.carryingId ? 0.72 : 1;
-                    const spd = (u.stance === 'stealth' ? u.stealthSpeed : u.speed) * waterMult * carryMult;
+                    const spd = (u.stance === 'stealth' ? u.stealthSpeed : u.speed) * waterMult * climbMult * carryMult;
                     if (d < 8) u.waypoints.shift();
                     else {
                         const ang = Math.atan2(wp.y - u.y, wp.x - u.x);
                         u.angle = ang;
                         const nx = u.x + Math.cos(ang) * spd * dt, ny = u.y + Math.sin(ang) * spd * dt;
+                        if (!Number.isFinite(nx) || !Number.isFinite(ny)) { u.waypoints.shift(); continue; }
                         const rad = u.isVehicle ? 18 : 11, allowW = !u.isVehicle;
                         if (canMoveTo(nx, ny, rad, allowW)) { u.x = nx; u.y = ny; }
                         else if (canMoveTo(nx, u.y, rad, allowW)) u.x = nx;
@@ -4452,6 +4612,7 @@
                         const nearB = dist(u.x, u.y, tun.bx, tun.by) < 23;
                         if (nearA || nearB) {
                             const dx = nearA ? tun.bx : tun.ax, dy = nearA ? tun.by : tun.ay;
+                            if (!Number.isFinite(dx) || !Number.isFinite(dy)) continue;
                             u.x = dx; u.y = dy; u.tunnelCd = 3.2; u.waypoints = [];
                             sfx.tunnel();
                             addFloatingText(dx, dy - 22, `🕳 ${tun.label}!`, '#38bdf8');
@@ -4517,16 +4678,22 @@
                 }
 
                 // Auto-fire in Fire stance (strictly respects targetQueue order #1 -> #2 -> #3, including Cameras!)
-                if (!u.isSwimming && u.stance === 'fire' && u.fireCd <= 0) {
+                if (!u.isSwimming && !u.isClimbing && u.stance === 'fire' && u.fireCd <= 0 && (u.isVehicle || (u.ammo == null || u.ammo > 0))) {
                     const effRange = u.onVantage ? u.range * 1.3 : u.range;
                     let best = null;
                     if (u.targetQueue && u.targetQueue.length > 0) {
+                        // Strict priority order: ALWAYS fire at #1 first; never randomly shoot unqueued enemies!
                         const tid = u.targetQueue[0];
-                        const prio = state.enemies.find(x => x.id === tid && x.alive) || state.cameras.find(x => x.id === tid && x.active);
-                        if (prio && isPointRevealed(prio.x, prio.y, prio.intelTimer || 0)) {
-                            if (dist(u.x, u.y, prio.x, prio.y) <= effRange && hasLineOfSight(u.x, u.y, prio.x, prio.y, true, false)) {
-                                best = prio;
-                            }
+                        const prio = state.enemies.find(x => x.id === tid && x.alive && !x.moleDisguised)
+                            || state.cameras.find(x => x.id === tid && x.active);
+                        if (prio && (!state.fogEnabled || isPointRevealed(prio.x, prio.y, prio.intelTimer || 0))) {
+                            const isCam = prio.baseAngle !== undefined;
+                            const inRng = dist(u.x, u.y, prio.x, prio.y) <= effRange;
+                            // Cameras mounted on wall corners use 0.92 ray tolerance so the wall they're bolted to never blocks shots
+                            const losOk = isCam
+                                ? castRayT(u.x, u.y, prio.x, prio.y, true, false) >= 0.92
+                                : hasLineOfSight(u.x, u.y, prio.x, prio.y, true, false);
+                            if (inRng && losOk) best = prio;
                         }
                     } else {
                         let bestD = effRange;
@@ -4570,11 +4737,22 @@
             const dmg = Math.round((isSnipeSkill ? 195 * (1 + profile.upgrades.firepower * 0.1) : u.damage) * vantageMult);
             if (u.id === 'sniper' || isSnipeSkill) sfx.sniperShot(); else sfx.silencedShot();
 
+            if (!u.isVehicle && !isSnipeSkill && typeof u.ammo === 'number') {
+                u.ammo = Math.max(0, u.ammo - 1);
+                if (u.weapons && u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
+                if (u.ammo === 0) {
+                    addFloatingText(u.x, u.y - 26, '⚠️ HẾT ĐẠN!', '#ef4444');
+                    showToast(`⚠️ ${u.name} đã HẾT ĐẠN! Di chuyển lại gần xác địch để nhặt đạn hoặc bấm R đổi súng địch!`, 'red');
+                }
+            }
+            const isLootRpg = !isSnipeSkill && !!u.hasRpg;
             state.bullets.push({
                 x: u.x + Math.cos(u.angle) * 14, y: u.y + Math.sin(u.angle) * 14,
-                vx: Math.cos(u.angle) * 1040, vy: Math.sin(u.angle) * 1040,
-                fromPlayer: true, damage: dmg, armorPiercing: isSnipeSkill || !!u.isVehicle, shooter: u, life: 0.78,
-                color: u.isVehicle ? '#a3e635' : (isSnipeSkill ? '#38bdf8' : '#fef08a')
+                vx: Math.cos(u.angle) * (isLootRpg ? 580 : 1040), vy: Math.sin(u.angle) * (isLootRpg ? 580 : 1040),
+                fromPlayer: true, damage: dmg, armorPiercing: isSnipeSkill || !!u.isVehicle || !!u.armorPiercingDefault,
+                isRocket: isLootRpg, blastR: isLootRpg ? 88 : 0,
+                shooter: u, life: isLootRpg ? 0.95 : 0.78,
+                color: isLootRpg ? '#fb923c' : (u.isVehicle ? '#a3e635' : (isSnipeSkill ? '#38bdf8' : '#fef08a'))
             });
             state.effects.push({ type: 'muzzle', x: u.x + Math.cos(u.angle) * 16, y: u.y + Math.sin(u.angle) * 16, life: 0.08, maxLife: 0.08 });
 
@@ -4851,6 +5029,7 @@
             for (const e of state.enemies) {
                 if (e.intelTimer > 0) e.intelTimer = Math.max(0, e.intelTimer - dt);
                 if (!e.alive) continue;
+                if (e.empTimer > 0) { e.empTimer = Math.max(0, e.empTimer - dt); continue; }
                 if (e.fireCd > 0) e.fireCd = Math.max(0, e.fireCd - dt);
 
                 // Disguised police moles patrol peacefully inside base until betrayal time
@@ -5019,6 +5198,20 @@
 
         function damageEnemy(e, dmg, shooter, isStealth = false, armorPiercing = false) {
             if (!e.alive) return;
+            // Shooting a Robot Dog with firearms immediately triggers a loud base-wide alarm!
+            if (e.role === 'robodog' && !isStealth && (!e.empTimer || e.empTimer <= 0)) {
+                state.alarmsCount++;
+                sfx.alarm();
+                const ax = shooter ? shooter.x : e.x, ay = shooter ? shooter.y : e.y;
+                state.effects.push({ type: 'noise', x: e.x, y: e.y, r: 12, maxR: 420, life: 0.9, maxLife: 0.9, color: 'rgba(239,68,68,0.92)' });
+                addFloatingText(e.x, e.y - 28, '🚨 BÁO ĐỘNG ROBOT!', '#ef4444');
+                showToast('🚨 CHÓ ROBOT BỊ BẮN — BÁO ĐỘNG TOÀN KHU VỰC! (Dùng EMP của Liên lạc để vô hiệu hóa êm)', 'red');
+                for (const ally of state.enemies) {
+                    if (ally.alive && !ally.moleDisguised && dist(e.x, e.y, ally.x, ally.y) < 460) {
+                        alertEnemyToPos(ally, ax, ay, 95);
+                    }
+                }
+            }
             let finalDmg = dmg;
             if (e.role === 'apc' && !armorPiercing) {
                 finalDmg = Math.max(4, Math.round(dmg * 0.12));
@@ -5038,6 +5231,25 @@
             if (!isStealth && !(e.role === 'heavy' && finalDmg < dmg)) addFloatingText(e.x, e.y - 16, `-${finalDmg}`, '#fbbf24');
             if (e.hp <= 0) {
                 e.alive = false;
+                if (e.role !== 'apc' && e.role !== 'bomber') {
+                    const dropMap = {
+                        rifle: Math.random() > 0.45
+                            ? { short: 'AK-47M', weaponName: 'AK-47M (Địch)', damage: 58, range: 235, fireRate: 0.54, ammo: 24 }
+                            : { short: 'AK-74M', weaponName: 'AK-74M (Địch)', damage: 48, range: 245, fireRate: 0.45, ammo: 28 },
+                        heavy: { short: 'RPK-74', weaponName: 'Trung liên RPK-74', damage: 42, range: 255, fireRate: 0.28, ammo: 42 },
+                        sniper: { short: 'SVD', weaponName: 'SVD Dragunov', damage: 118, range: 445, fireRate: 1.85, ammo: 14, armorPiercing: true },
+                        officer: { short: 'AKS-74U', weaponName: 'AKS-74U', damage: 44, range: 210, fireRate: 0.38, ammo: 26 },
+                        at: { short: 'RPG-7', weaponName: 'Súng Chống Tăng RPG-7', damage: 175, range: 315, fireRate: 2.2, ammo: 4, isRocket: true },
+                        boss: { short: 'AK-12', weaponName: 'AK-12 Chiến thuật', damage: 66, range: 270, fireRate: 0.44, ammo: 36, armorPiercing: true },
+                        mole: { short: 'MP5', weaponName: 'Tiểu liên MP5', damage: 40, range: 205, fireRate: 0.36, ammo: 30 }
+                    };
+                    const spec = dropMap[e.isBoss ? 'boss' : (e.role || 'rifle')] || dropMap.rifle;
+                    state.lootDrops.push({
+                        id: `loot_${e.id}_${Math.floor(Math.random() * 9999)}`,
+                        x: e.x + (Math.random() - 0.5) * 14, y: e.y + (Math.random() - 0.5) * 14,
+                        ...spec, pickedAmmo: false, pickedWeapon: false
+                    });
+                }
                 if (e.isBoss) showToast(`💀 Đã tiêu diệt ${e.name}!`, 'emerald');
                 if (!isStealth && !state.mission.isTutorial) emitNoise(e.x, e.y, 115, 55, false);
                 updateHUD();
@@ -5050,9 +5262,23 @@
         function updateBullets(dt) {
             for (let i = state.bullets.length - 1; i >= 0; i--) {
                 const b = state.bullets[i];
+                const ox = b.x, oy = b.y;
                 const nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
                 b.life -= dt;
-                if (!hasLineOfSight(b.x, b.y, nx, ny, true, false) || b.life <= 0) {
+
+                // Check player camera hits along swept segment BEFORE wall-stop (since cameras sit on wall corners!)
+                if (b.fromPlayer) {
+                    let hitCam = false;
+                    for (const c of state.cameras) {
+                        if (c.active && pointToSegDist(c.x, c.y, ox, oy, nx, ny) < 19) {
+                            destroyCamera(c);
+                            hitCam = true; break;
+                        }
+                    }
+                    if (hitCam) { state.bullets.splice(i, 1); continue; }
+                }
+
+                if (!hasLineOfSight(ox, oy, nx, ny, true, false) || b.life <= 0) {
                     if (b.isRocket) triggerHeavyBlast(b.x, b.y, b.blastR || 75, b.damage, 340, (!b.fromPlayer && state.isDefense), b.fromPlayer);
                     else state.effects.push({ type: 'spark', x: b.x, y: b.y, life: 0.14, maxLife: 0.14 });
                     state.bullets.splice(i, 1); continue;
@@ -5061,22 +5287,20 @@
 
                 let hitBarrel = false;
                 for (const brl of state.barrels) {
-                    if (!brl.exploded && dist(b.x, b.y, brl.x, brl.y) < 17) { detonateBarrel(brl); hitBarrel = true; break; }
+                    if (!brl.exploded && pointToSegDist(brl.x, brl.y, ox, oy, nx, ny) < 17) { detonateBarrel(brl); hitBarrel = true; break; }
                 }
                 if (hitBarrel) { state.bullets.splice(i, 1); continue; }
 
                 if (b.fromPlayer) {
                     let hit = false;
-                    for (const c of state.cameras) {
-                        if (c.active && dist(b.x, b.y, c.x, c.y) < 18) {
-                            destroyCamera(c);
-                            hit = true; break;
-                        }
-                    }
-                    if (hit) { state.bullets.splice(i, 1); continue; }
-                    for (const e of state.enemies) {
+                    // Prefer hitting the shooter's #1 queued target if bullet passes near them
+                    const prioId = (b.shooter && b.shooter.targetQueue && b.shooter.targetQueue.length > 0) ? b.shooter.targetQueue[0] : null;
+                    const sortedEnemies = prioId
+                        ? state.enemies.slice().sort((a, z) => (a.id === prioId ? -1 : (z.id === prioId ? 1 : 0)))
+                        : state.enemies;
+                    for (const e of sortedEnemies) {
                         const hitR = e.role === 'apc' ? 24 : (e.role === 'heavy' ? 18 : 16);
-                        if (e.alive && dist(b.x, b.y, e.x, e.y) < hitR) {
+                        if (e.alive && !e.moleDisguised && pointToSegDist(e.x, e.y, ox, oy, nx, ny) < hitR) {
                             if (b.isRocket) triggerHeavyBlast(b.x, b.y, b.blastR || 95, b.damage, 360, false, true);
                             else damageEnemy(e, b.damage, b.shooter, false, !!b.armorPiercing);
                             hit = true; break;
@@ -5403,9 +5627,13 @@
                 for (const c of state.cameras) { if (c.active && dist(u.x, u.y, c.x, c.y) <= 360) { c.empTimer = 12; jammed++; } }
                 for (const l of state.lasers) { if (l.active && dist(u.x, u.y, (l.x1 + l.x2) / 2, (l.y1 + l.y2) / 2) <= 360) { l.empTimer = 12; jammed++; } }
                 for (const e of state.enemies) {
-                    if (e.alive && e.role === 'officer' && dist(u.x, u.y, e.x, e.y) <= 360) {
+                    if (!e.alive || dist(u.x, u.y, e.x, e.y) > 360) continue;
+                    if (e.role === 'officer') {
                         e.radioProgress = 0; e.jammedTimer = 12; jammed++;
                         addFloatingText(e.x, e.y - 24, '📡 MẤT SÓNG 12s!', '#22d3ee');
+                    } else if (e.role === 'robodog') {
+                        e.empTimer = 14; e.alertState = 'patrol'; e.suspicion = 0; jammed++;
+                        addFloatingText(e.x, e.y - 26, '🤖⚡ CHÓ ROBOT TÊ LIỆT 14s!', '#22d3ee');
                     }
                 }
                 addFloatingText(u.x, u.y - 22, '⚡ XUNG NHIỄU EMP!', '#22d3ee');
@@ -5547,6 +5775,7 @@
             drawSkillOverlay();
             drawSupportTargetingOverlay();
             drawBarrels();
+            drawLootDrops();
             drawHostages();
             drawEnemies();
             drawCameras();
@@ -5731,17 +5960,101 @@
             }
         }
 
+        function drawJaggedPoly(c, cx, cy, rx, ry, seed, sides = 11) {
+            c.beginPath();
+            for (let i = 0; i < sides; i++) {
+                const a = (i / sides) * Math.PI * 2;
+                const n = Math.sin(seed * 0.37 + i * 2.71) * 0.14 + Math.cos(seed * 0.19 - i * 4.13) * 0.09;
+                const px = cx + Math.cos(a) * rx * (1 + n);
+                const py = cy + Math.sin(a) * ry * (1 + n);
+                if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+            }
+            c.closePath();
+        }
+
+        function drawRopeLadder(c, x1, y1, x2, y2, deployed) {
+            const len = Math.hypot(x2 - x1, y2 - y1);
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            c.save(); c.translate(x1, y1); c.rotate(ang);
+            if (!deployed) {
+                // Subtle iron anchor piton & climb hint before deployment
+                c.fillStyle = '#cbd5e1'; c.beginPath(); c.arc(0, 0, 3.2, 0, Math.PI * 2); c.fill();
+                c.strokeStyle = 'rgba(251, 191, 36, 0.45)'; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+                c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke(); c.setLineDash([]);
+                c.restore(); return;
+            }
+            // Cast shadow of rope ladder
+            c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 11;
+            c.beginPath(); c.moveTo(2, 3); c.lineTo(len + 2, 3); c.stroke();
+            // Twin braided ropes
+            c.strokeStyle = '#d6b376'; c.lineWidth = 2.2;
+            c.beginPath();
+            c.moveTo(0, -5); c.lineTo(len, -5);
+            c.moveTo(0, 5); c.lineTo(len, 5);
+            c.stroke();
+            // Horizontal wooden rungs
+            c.strokeStyle = '#7c4a21'; c.lineWidth = 2.6;
+            for (let d = 5; d < len - 3; d += 7) {
+                c.beginPath(); c.moveTo(d, -5.8); c.lineTo(d, 5.8); c.stroke();
+            }
+            // Top anchor pitons
+            c.fillStyle = '#e2e8f0';
+            c.beginPath(); c.arc(0, -5, 2.3, 0, Math.PI * 2); c.arc(0, 5, 2.3, 0, Math.PI * 2); c.fill();
+            c.restore();
+        }
+
         function drawVantageAndTunnels() {
             const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.005);
             for (const vp of state.vantagePoints) {
+                const isTower = /CHÒI|THÁP|MÁI/i.test(vp.label || '');
+                const vSeed = Math.floor(vp.x * 11 + vp.y * 5);
                 ctx.save();
-                ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(vp.x + 5, vp.y + 6, vp.r, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#374151'; ctx.strokeStyle = `rgba(56, 189, 248, ${0.55 + pulse * 0.4})`; ctx.lineWidth = 2.5;
-                ctx.beginPath(); ctx.arc(vp.x, vp.y, vp.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)'; ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.moveTo(vp.x - vp.r * 0.65, vp.y); ctx.lineTo(vp.x + vp.r * 0.65, vp.y); ctx.moveTo(vp.x, vp.y - vp.r * 0.65); ctx.lineTo(vp.x, vp.y + vp.r * 0.65); ctx.stroke();
+                if (isTower) {
+                    // Square timber/steel watchtower platform with corner posts & parapet
+                    const s = vp.r * 1.48;
+                    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                    ctx.fillRect(vp.x - s / 2 + 8, vp.y - s / 2 + 10, s, s);
+                    ctx.fillStyle = '#4b3f30'; ctx.strokeStyle = '#1b1610'; ctx.lineWidth = 2.6;
+                    ctx.fillRect(vp.x - s / 2, vp.y - s / 2, s, s); ctx.strokeRect(vp.x - s / 2, vp.y - s / 2, s, s);
+                    // Wooden deck planks
+                    ctx.strokeStyle = 'rgba(20,16,10,0.45)'; ctx.lineWidth = 1.2;
+                    for (let py = vp.y - s / 2 + 9; py < vp.y + s / 2; py += 9) {
+                        ctx.beginPath(); ctx.moveTo(vp.x - s / 2, py); ctx.lineTo(vp.x + s / 2, py); ctx.stroke();
+                    }
+                    // Tactical cyan elevation rim
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${0.45 + pulse * 0.35})`; ctx.lineWidth = 2;
+                    ctx.strokeRect(vp.x - s / 2 + 3, vp.y - s / 2 + 3, s - 6, s - 6);
+                } else {
+                    // Jagged multi-tiered rocky peak cliff plateau (not a plain circle!)
+                    drawJaggedPoly(ctx, vp.x + 8, vp.y + 10, vp.r * 1.08, vp.r * 0.96, vSeed, 11);
+                    ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.fill();
+
+                    // Steep outer cliff slope
+                    drawJaggedPoly(ctx, vp.x, vp.y, vp.r * 1.06, vp.r * 0.96, vSeed, 11);
+                    ctx.fillStyle = '#474e45'; ctx.fill();
+                    ctx.strokeStyle = '#161a16'; ctx.lineWidth = 2.6; ctx.stroke();
+
+                    // Mid granite ledge
+                    drawJaggedPoly(ctx, vp.x - 2, vp.y - 2, vp.r * 0.82, vp.r * 0.75, vSeed + 13, 10);
+                    ctx.fillStyle = '#646d61'; ctx.fill();
+                    ctx.strokeStyle = 'rgba(20,24,20,0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+                    // Sunlit flat tactical rock summit
+                    drawJaggedPoly(ctx, vp.x - 3, vp.y - 3, vp.r * 0.56, vp.r * 0.52, vSeed + 29, 9);
+                    ctx.fillStyle = '#879182'; ctx.fill();
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${0.48 + pulse * 0.38})`; ctx.lineWidth = 2; ctx.stroke();
+                }
+
+                // Draw Rope Ladder draped down cliff edge (deployed or anchor hint)
+                const rAng = vp.ropeAngle != null ? vp.ropeAngle : Math.PI * 0.62;
+                const rx1 = vp.x + Math.cos(rAng) * (vp.r * 0.58);
+                const ry1 = vp.y + Math.sin(rAng) * (vp.r * 0.58);
+                const rx2 = vp.x + Math.cos(rAng) * (vp.r + 24);
+                const ry2 = vp.y + Math.sin(rAng) * (vp.r + 24);
+                drawRopeLadder(ctx, rx1, ry1, rx2, ry2, !!vp.ropeDeployed);
+
                 ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-                ctx.fillText(`▲ ${vp.label}`, vp.x, vp.y - vp.r - 8);
+                ctx.fillText(vp.ropeDeployed ? `▲ ${vp.label} [🪜]` : `▲ ${vp.label}`, vp.x, vp.y - vp.r - 9);
                 ctx.restore();
             }
             for (const tun of state.tunnels) {
@@ -5757,6 +6070,101 @@
                     ctx.fillStyle = '#5eead4'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.fillText(tun.label, hx, hy - 24);
                 };
                 drawH(tun.ax, tun.ay); drawH(tun.bx, tun.by);
+                ctx.restore();
+            }
+        }
+
+        function normGunType(name) {
+            return String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/DICH|CHIEN|THUAT|762MM|545MM|556MM|NATO|SMG|DRAGUNOV|SUNGLUC|SUNGTRUONG|GIAMTHANH/g, '');
+        }
+
+        function switchUnitWeapon(u, targetIdx = null) {
+            if (!u || !u.alive || u.isVehicle || !u.weapons || u.weapons.length < 2) return false;
+            // Save current ammo into active slot first
+            if (u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
+            const nextIdx = (targetIdx !== null) ? targetIdx : ((u.activeWeaponIdx + 1) % u.weapons.length);
+            u.activeWeaponIdx = nextIdx;
+            const w = u.weapons[nextIdx];
+            u.weapon = w.name;
+            u.damage = w.damage;
+            u.range = w.range;
+            u.fireRate = w.fireRate;
+            u.armorPiercingDefault = !!w.armorPiercing;
+            u.hasRpg = !!w.isRocket;
+            u.ammo = w.ammo;
+            u.maxAmmo = w.maxAmmo;
+            sfx.click();
+            addFloatingText(u.x, u.y - 24, `🔄 ${w.short} (${w.ammo})`, '#fde047');
+            updateHUD();
+            return true;
+        }
+
+        function equipLootDrop(u, drop) {
+            if (!u || !u.alive || u.isVehicle || !drop || drop.pickedWeapon) return false;
+            if (!u.weapons || u.weapons.length === 0) {
+                u.weapons = [{ name: u.weapon, short: u.weapon, damage: u.damage, range: u.range, fireRate: u.fireRate, armorPiercing: !!u.armorPiercingDefault, isRocket: !!u.hasRpg, ammo: u.ammo || 60, maxAmmo: u.maxAmmo || 60 }];
+                u.activeWeaponIdx = 0;
+            }
+            if (u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
+
+            const dropNorm = normGunType(drop.short || drop.weaponName);
+            const sameIdx = u.weapons.findIndex(w => {
+                const wn = normGunType(w.short || w.name);
+                return wn === dropNorm || (dropNorm.length >= 3 && (wn.includes(dropNorm) || dropNorm.includes(wn)));
+            });
+
+            drop.pickedWeapon = true;
+            drop.pickedAmmo = true;
+            if (sameIdx >= 0) {
+                // Same weapon as personal/carried gun -> DO NOT count as 2nd gun, only add ammo!
+                const w = u.weapons[sameIdx];
+                w.ammo = Math.min(w.maxAmmo + 45, w.ammo + drop.ammo);
+                if (sameIdx === u.activeWeaponIdx) u.ammo = w.ammo;
+                sfx.click();
+                addFloatingText(u.x, u.y - 26, `📦 +${drop.ammo} ĐẠN ${w.short}`, '#fbbf24');
+                showToast(`📦 ${drop.short} trùng súng đang mang — đã nạp thêm +${drop.ammo} đạn cho ${u.name}!`, 'amber');
+                updateHUD();
+                return true;
+            }
+
+            const newGun = {
+                name: drop.weaponName,
+                short: drop.short,
+                damage: Math.round(drop.damage * (1 + profile.upgrades.firepower * 0.14)),
+                range: Math.round(drop.range * (1 + profile.upgrades.optics * 0.12)),
+                fireRate: drop.fireRate,
+                armorPiercing: !!drop.armorPiercing,
+                isRocket: !!drop.isRocket,
+                ammo: drop.ammo * 2,
+                maxAmmo: drop.ammo * 2
+            };
+            if (u.weapons.length < 2) {
+                u.weapons.push(newGun);
+                switchUnitWeapon(u, 1);
+                showToast(`🔫 ${u.name} đang mang 2 khẩu (${u.weapons[0].short} & ${newGun.short}) — bấm T để đổi súng!`, 'emerald');
+            } else {
+                // Replace secondary looted slot (index 1), always keeping personal primary gun in slot 0
+                u.weapons[1] = newGun;
+                switchUnitWeapon(u, 1);
+                showToast(`🔫 ${u.name} đổi khẩu phụ sang ${newGun.short} (giữ khẩu chính ${u.weapons[0].short} — bấm T đổi)!`, 'emerald');
+            }
+            return true;
+        }
+
+        function drawLootDrops() {
+            const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.006);
+            for (const d of (state.lootDrops || [])) {
+                if (d.pickedWeapon) continue;
+                if (state.fogEnabled && !isPointRevealed(d.x, d.y)) continue;
+                ctx.save(); ctx.translate(d.x, d.y);
+                ctx.fillStyle = `rgba(251, 191, 36, ${0.15 + pulse * 0.2})`;
+                ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#292524'; ctx.strokeStyle = d.isRocket ? '#fb923c' : '#fbbf24'; ctx.lineWidth = 1.6;
+                drawRoundRect(ctx, -9, -5, 18, 10, 3); ctx.fill(); ctx.stroke();
+                // Mini rifle silhouette
+                ctx.fillStyle = '#fde047'; ctx.fillRect(-6, -1.5, 12, 2.5);
+                ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText(`🔫 ${d.short}`, 0, -10);
                 ctx.restore();
             }
         }
@@ -5958,7 +6366,7 @@
                 drawCone(c.x, c.y, c.angle, c.fov, c.range, alerting ? 'rgba(239,68,68,0.42)' : 'rgba(56,189,248,0.28)', alerting ? 'rgba(239,68,68,0.03)' : 'rgba(56,189,248,0.02)');
             }
             for (const e of state.enemies) {
-                if (!e.alive || e.moleDisguised || !isPointRevealed(e.x, e.y, e.intelTimer)) continue;
+                if (!e.alive || e.moleDisguised || (e.empTimer > 0) || !isPointRevealed(e.x, e.y, e.intelTimer)) continue;
                 let c1 = 'rgba(234, 179, 8, 0.24)', c2 = 'rgba(234, 179, 8, 0.02)';
                 if (e.role === 'sniper' && e.alertState === 'patrol') { c1 = 'rgba(244, 63, 94, 0.26)'; c2 = 'rgba(244, 63, 94, 0.03)'; }
                 if (e.alertState === 'combat') { c1 = 'rgba(239,68,68,0.44)'; c2 = 'rgba(239,68,68,0.04)'; }
@@ -5997,37 +6405,7 @@
                 ctx.restore();
             }
 
-            // Draw Target Priority Queue (#1 -> #2 -> #3) for selected operator
-            const sel = getSelectedUnit();
-            if (sel && sel.alive && sel.targetQueue && sel.targetQueue.length > 0) {
-                ctx.save();
-                let prevX = sel.x, prevY = sel.y;
-                sel.targetQueue.forEach((tid, idx) => {
-                    const e = state.enemies.find(x => x.id === tid && x.alive) || state.cameras.find(x => x.id === tid && x.active);
-                    if (!e) return;
-                    ctx.strokeStyle = idx === 0 ? 'rgba(248, 113, 113, 0.85)' : 'rgba(251, 191, 36, 0.55)';
-                    ctx.lineWidth = idx === 0 ? 2.2 : 1.5;
-                    ctx.setLineDash([6, 5]);
-                    ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(e.x, e.y); ctx.stroke();
-                    ctx.setLineDash([]);
-
-                    // Crosshair ring + Priority number pill
-                    ctx.strokeStyle = idx === 0 ? '#ef4444' : '#f59e0b';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath(); ctx.arc(e.x, e.y, e.role === 'apc' ? 28 : 19, 0, Math.PI * 2); ctx.stroke();
-
-                    const bx = e.x + 16, by = e.y - 16;
-                    ctx.fillStyle = idx === 0 ? '#dc2626' : '#d97706';
-                    ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
-                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
-                    ctx.fillStyle = '#fff'; ctx.font = '900 10px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                    ctx.fillText(String(idx + 1), bx, by + 0.5);
-
-                    prevX = e.x; prevY = e.y;
-                });
-                ctx.restore();
-            }
+            
         }
 
         function drawSkillOverlay() {
@@ -6218,7 +6596,7 @@
                     ctx.beginPath(); ctx.moveTo(-5, -5); ctx.lineTo(5, 5); ctx.moveTo(5, -5); ctx.lineTo(-5, 5); ctx.stroke();
                     ctx.restore(); continue;
                 }
-                const isHeavy = e.role === 'heavy', isSniper = e.role === 'sniper', isOfficer = e.role === 'officer', isApc = e.role === 'apc', isAt = e.role === 'at', isBomber = e.role === 'bomber', isMole = e.role === 'mole';
+                const isHeavy = e.role === 'heavy', isSniper = e.role === 'sniper', isOfficer = e.role === 'officer', isApc = e.role === 'apc', isAt = e.role === 'at', isBomber = e.role === 'bomber', isMole = e.role === 'mole', isDog = e.role === 'robodog';
                 ctx.save(); ctx.translate(e.x, e.y);
                 if (isApc) {
                     ctx.restore();
@@ -6235,6 +6613,30 @@
                     ctx.restore();
                     ctx.save(); ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                     ctx.fillText('👮 CẢNH SÁT', e.x, e.y - 16); ctx.restore();
+                    continue;
+                } else if (isDog) {
+                    const disabled = e.empTimer > 0;
+                    const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.012);
+                    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(3, 4, 13, 9, e.angle, 0, Math.PI * 2); ctx.fill();
+                    ctx.rotate(e.angle);
+                    // 4 articulated robotic legs
+                    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.2;
+                    ctx.fillRect(-10, -10, 5, 4); ctx.fillRect(5, -10, 5, 4);
+                    ctx.fillRect(-10, 6, 5, 4); ctx.fillRect(5, 6, 5, 4);
+                    // Matte titanium chassis
+                    ctx.fillStyle = disabled ? '#1e293b' : '#475569';
+                    ctx.strokeStyle = disabled ? '#22d3ee' : (e.alertState === 'combat' ? '#ef4444' : '#f59e0b');
+                    ctx.lineWidth = 1.8;
+                    drawRoundRect(ctx, -11, -6.5, 22, 13, 3.5); ctx.fill(); ctx.stroke();
+                    // Front glowing optical scanner bar
+                    ctx.fillStyle = disabled ? '#0891b2' : (e.alertState === 'combat' ? '#ef4444' : '#38bdf8');
+                    ctx.fillRect(8, -4, 3.2, 8);
+                    // Top mini-turret / beacon
+                    ctx.fillStyle = disabled ? '#22d3ee' : `rgba(239,68,68,${0.4 + pulse * 0.6})`;
+                    ctx.beginPath(); ctx.arc(-2, 0, 2.8, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                    ctx.save(); ctx.fillStyle = disabled ? '#67e8f9' : '#fbbf24'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(disabled ? `🤖⚡ TÊ LIỆT ${Math.ceil(e.empTimer)}s` : '🤖 CHÓ ROBOT', e.x, e.y - 17); ctx.restore();
                     continue;
                 } else if (isBomber) {
                     const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.018);
@@ -6340,7 +6742,8 @@
                 ctx.restore();
 
                 ctx.save(); ctx.fillStyle = u.isSwimming ? '#67e8f9' : u.color; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-                const tag = u.carryingId ? `${u.key} [🫡 CÕNG ĐỒNG ĐỘI]` : (u.isSwimming ? `${u.key} [🏊 BƠI]` : (u.onVantage ? `${u.key} [▲CAO]` : ((u.inCover && u.stance === 'stealth') ? `${u.key} [ẨN]` : (u.behindSandbag ? `${u.key} [🛡]` : u.key))));
+                const ammoTag = (!u.isVehicle && typeof u.ammo === 'number' && u.ammo <= 12) ? ` 🔫${u.ammo}` : '';
+                const tag = (u.carryingId ? `${u.key} [🫡 CÕNG ĐỒNG ĐỘI]` : (u.isSwimming ? `${u.key} [🏊 BƠI]` : (u.isClimbing ? `${u.key} [🪜 LEO DÂY]` : (u.onVantage ? `${u.key} [▲CAO]` : ((u.inCover && u.stance === 'stealth') ? `${u.key} [ẨN]` : (u.behindSandbag ? `${u.key} [🛡]` : u.key)))))) + ammoTag;
                 ctx.fillText(tag, u.x, u.y - 21);
                 ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(u.x - 12, u.y + 15, 24, 3.5);
                 ctx.fillStyle = u.hp > u.maxHp * 0.4 ? '#22c55e' : '#ef4444'; ctx.fillRect(u.x - 12, u.y + 15, 24 * (u.hp / u.maxHp), 3.5);
@@ -6506,6 +6909,53 @@
                     state.unitPing = null;
                 }
             }
+
+            // Target Priority Queue (#1 -> #2 -> #3) drawn ABOVE all trees/canopies so player always sees exact firing order!
+            if (u.targetQueue && u.targetQueue.length > 0) {
+                ctx.save();
+                let prevX = u.x, prevY = u.y;
+                u.targetQueue.forEach((tid, idx) => {
+                    const tgt = state.enemies.find(x => x.id === tid && x.alive && !x.moleDisguised)
+                        || state.cameras.find(x => x.id === tid && x.active);
+                    if (!tgt) return;
+                    const isCam = tgt.baseAngle !== undefined;
+                    ctx.strokeStyle = idx === 0 ? 'rgba(248, 113, 113, 0.92)' : 'rgba(251, 191, 36, 0.65)';
+                    ctx.lineWidth = idx === 0 ? 2.4 : 1.7;
+                    ctx.setLineDash([6, 5]);
+                    ctx.beginPath(); ctx.moveTo(prevX, prevY); ctx.lineTo(tgt.x, tgt.y); ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.strokeStyle = idx === 0 ? '#ef4444' : '#f59e0b';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath(); ctx.arc(tgt.x, tgt.y, tgt.role === 'apc' ? 28 : 20, 0, Math.PI * 2); ctx.stroke();
+
+                    const bx = tgt.x + 17, by = tgt.y - 17;
+                    ctx.fillStyle = idx === 0 ? '#dc2626' : '#d97706';
+                    ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
+                    ctx.fillStyle = '#fff'; ctx.font = '900 10px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(`#${idx + 1}`, bx, by + 0.5);
+
+                    // Helpful status tag on #1 so user immediately sees if Stealth or Out-of-Range/Blocked
+                    if (idx === 0) {
+                        let statusLbl = '';
+                        if (u.stance !== 'fire') statusLbl = 'BẤM E ĐỂ BẮN';
+                        else if (dist(u.x, u.y, tgt.x, tgt.y) > effRange) statusLbl = 'NGOÀI TẦM';
+                        else if (!(isCam ? castRayT(u.x, u.y, tgt.x, tgt.y, true, false) >= 0.92 : hasLineOfSight(u.x, u.y, tgt.x, tgt.y, true, false))) statusLbl = 'KHUẤT TƯỜNG';
+                        if (statusLbl) {
+                            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+                            const sw = ctx.measureText(statusLbl).width + 10;
+                            ctx.fillStyle = 'rgba(9, 13, 11, 0.86)';
+                            drawRoundRect(ctx, tgt.x - sw / 2, tgt.y + 22, sw, 14, 4); ctx.fill();
+                            ctx.fillStyle = u.stance !== 'fire' ? '#fde047' : '#fca5a5';
+                            ctx.fillText(statusLbl, tgt.x, tgt.y + 29.5);
+                        }
+                    }
+                    prevX = tgt.x; prevY = tgt.y;
+                });
+                ctx.restore();
+            }
         }
 
         function drawFloatingTexts() {
@@ -6591,17 +7041,32 @@
             if (hitUnit) { selectUnit(hitUnit.id); return; }
             if (u && u.alive) {
                 // Check if clicking directly on a revealed alive enemy OR active Camera -> toggle in firing priority queue!
-                let hitTarget = null;
+                const zoomScale = 1 / Math.min(1, camera.zoom || 1);
+                let hitTarget = null, bestHitD = Infinity;
                 for (const e of state.enemies) {
-                    const hitR = e.role === 'apc' ? 28 : 21;
-                    if (e.alive && !e.moleDisguised && isPointRevealed(e.x, e.y, e.intelTimer) && dist(wx, wy, e.x, e.y) <= hitR) {
-                        hitTarget = e; break;
+                    const hitR = Math.min(46, Math.max(24, (e.role === 'apc' ? 32 : 26) * zoomScale));
+                    if (e.alive && !e.moleDisguised && (!state.fogEnabled || isPointRevealed(e.x, e.y, e.intelTimer))) {
+                        const d = dist(wx, wy, e.x, e.y);
+                        if (d <= hitR && d < bestHitD) { bestHitD = d; hitTarget = e; }
                     }
                 }
-                if (!hitTarget) {
-                    for (const c of state.cameras) {
-                        if (c.active && isPointRevealed(c.x, c.y) && dist(wx, wy, c.x, c.y) <= 22) {
-                            hitTarget = c; break;
+                for (const c of state.cameras) {
+                    const hitR = Math.min(44, Math.max(24, 26 * zoomScale));
+                    if (c.active && (!state.fogEnabled || isPointRevealed(c.x, c.y))) {
+                        const d = dist(wx, wy, c.x, c.y);
+                        if (d <= hitR && d < bestHitD) { bestHitD = d; hitTarget = c; }
+                    }
+                }
+                if (!hitTarget && !u.isVehicle) {
+                    for (const drop of (state.lootDrops || [])) {
+                        if (!drop.pickedWeapon && dist(wx, wy, drop.x, drop.y) <= 26) {
+                            if (dist(u.x, u.y, drop.x, drop.y) <= 68) {
+                                equipLootDrop(u, drop);
+                            } else {
+                                u.waypoints = findSmartPath(u, u.x, u.y, drop.x, drop.y);
+                                showToast(`🏃 ${u.name} đang chạy tới nhặt ${drop.short} (đến gần bấm R hoặc click để đổi súng)!`, 'amber');
+                            }
+                            return;
                         }
                     }
                 }
@@ -6782,6 +7247,20 @@
             }
             else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
             else if (e.key.toLowerCase() === 'g') toggleGrenadeTargeting();
+            else if (e.key.toLowerCase() === 't') {
+                const u = getSelectedUnit();
+                if (u && u.alive && !u.isVehicle) {
+                    if (!switchUnitWeapon(u)) showToast('🔫 Đang mang 1 khẩu súng cá nhân — nhặt thêm súng khác từ địch để cầm 2 khẩu!', 'amber');
+                }
+            }
+            else if (e.key.toLowerCase() === 'r') {
+                const u = getSelectedUnit();
+                if (u && u.alive && !u.isVehicle) {
+                    const drop = (state.lootDrops || []).find(d => !d.pickedWeapon && dist(u.x, u.y, d.x, d.y) <= 68);
+                    if (drop) equipLootDrop(u, drop);
+                    else showToast('📦 Hãy di chuyển sát xác địch để nhặt súng (R)!', 'amber');
+                }
+            }
             else if (e.key.toLowerCase() === 'c') clearSelectedPath();
             else if (e.key.toLowerCase() === 'h') { bottomCollapsed = !bottomCollapsed; applyHudCollapse(); sfx.click(); }
             else if (e.key.toLowerCase() === 'z') toggleSupportTargeting('uav');
@@ -6827,6 +7306,83 @@
 
         function renderDeployModal() {
             const m = MISSIONS[pendingMissionIdx];
+            const intelBox = document.getElementById('dep-intel-box');
+            if (intelBox) {
+                const weatherMap = { none: '☀️ Ban ngày', night: '🌙 Ban đêm', rain: '🌧️ Mưa rừng', snow: '❄️ Bão tuyết', sand: '🏜️ Bão cát' };
+                const wLbl = weatherMap[m.weather || 'none'] || '☀️ Ban ngày';
+                const weakCnt = (m.walls || []).filter(w => w.type === 'weak_wall').length;
+                const sbCnt = (m.walls || []).filter(w => w.type === 'sandbag').length;
+                const vpCnt = (m.vantagePoints || []).length;
+                const covCnt = (m.coverZones || []).length;
+                const tunPairs = Math.floor(((m.tunnels || []).length) / 2);
+                const camCnt = (m.cameras || []).length;
+                const lasCnt = (m.lasers || []).length;
+                const brkCnt = (m.breakers || []).length;
+                const brlCnt = (m.barrels || []).length;
+                const hasWater = !!(m.riverPoints || m.islandZone || m.harborWater || m.trenchWater);
+
+                const terrainTags = [];
+                terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-white/10 text-gray-200">${wLbl}</span>`);
+                if (m.fogOfWar) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">🌫️ Mù thông tin</span>`);
+                if (hasWater) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-200">🌊 Có sông/biển</span>`);
+                if (vpCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200">⛰️ ${vpCnt} Điểm cao</span>`);
+                if (covCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200">🌿 ${covCnt} Chỗ ẩn nấp</span>`);
+                if (sbCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200">🧱 ${sbCnt} Bao cát</span>`);
+                if (tunPairs > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200">🚇 ${tunPairs} Hầm ngầm</span>`);
+                if (weakCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-200">🧨 ${weakCnt} Tường yếu C4</span>`);
+                if (camCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200">📹 ${camCnt} Camera</span>`);
+                if (lasCnt > 0 || brkCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200">⚡ ${lasCnt} Laser / ${brkCnt} Cầu dao</span>`);
+                if (brlCnt > 0) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-red-500/15 text-red-200">🛢️ ${brlCnt} Thùng nổ</span>`);
+                if (m.alliedApcSpawn) terrainTags.push(`<span class="px-1.5 py-0.5 rounded bg-lime-500/20 text-lime-200 border border-lime-400/40">🚙 Có Xe Bọc Thép đồng minh</span>`);
+
+                // Count enemy roles & weapons
+                const counts = { rifle: 0, heavy: 0, sniper: 0, officer: 0, at: 0, apc: 0, bomber: 0, mole: 0, robodog: 0, boss: 0, nvg: 0 };
+                for (const e of (m.enemies || [])) {
+                    const r = e.isBoss ? 'boss' : (e.role || 'rifle');
+                    counts[r] = (counts[r] || 0) + 1;
+                    if (e.nvg) counts.nvg++;
+                }
+                const enemyTags = [];
+                if (m.defenseType === 'survive') enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/40 font-bold">♾️ Địch tràn vô hạn</span>`);
+                else if (m.defenseType === 'waves') enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/40 font-bold">🌊 ${m.totalWaves || 5} Đợt đổ bộ tứ phía</span>`);
+                else enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-200 font-bold">Tổng: ${(m.enemies || []).length} địch</span>`);
+
+                if (counts.rifle > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-white/10 text-gray-200">🔫 ${counts.rifle} Bộ binh</span>`);
+                if (counts.heavy > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-slate-500/30 text-slate-100">🛡️ ${counts.heavy} Giáp nặng (khiên)</span>`);
+                if (counts.sniper > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200">🎯 ${counts.sniper} Xạ thủ tầm xa</span>`);
+                if (counts.officer > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200">📡 ${counts.officer} Sĩ quan gọi quân</span>`);
+                if (counts.at > 0 || m.hasBreachAt) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-orange-500/25 text-orange-200">🚀 ${counts.at > 0 ? counts.at + ' ' : ''}Chống tăng RPG</span>`);
+                if (counts.apc > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-red-600/30 text-red-100">🚙 ${counts.apc} Xe Bọc Thép địch</span>`);
+                if (counts.bomber > 0 || m.hasBombers) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-red-600/35 text-red-100 border border-red-400/50">💣 Ôm bom cảm tử</span>`);
+                if (counts.mole > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-blue-600/30 text-blue-100 border border-blue-400/50">👮 ${counts.mole} Cảnh sát nội gián</span>`);
+                if (counts.boss > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-yellow-500/25 text-yellow-200 border border-yellow-400/40">★ ${counts.boss} Trùm chỉ huy</span>`);
+                if (counts.robodog > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40">🤖 ${counts.robodog} Chó Robot (dùng EMP)</span>`);
+                if (counts.nvg > 0) enemyTags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200">👁️ ${counts.nvg} Kính nhìn đêm</span>`);
+
+                // Smart squad recommendation tips
+                const tips = [];
+                if (weakCnt > 0 || (m.c4Targets || []).length > 0) tips.push('<b class="text-orange-300">[3] Công binh</b> (phá C4/tường yếu)');
+                if (camCnt > 0 || lasCnt > 0 || counts.officer > 0) tips.push('<b class="text-cyan-300">[4] Liên lạc</b> (EMP tắt Cam/Laser/Sĩ quan)');
+                if (counts.heavy > 0 || counts.sniper > 0 || vpCnt >= 2 || m.hasBombers) tips.push('<b class="text-sky-300">[2] Bắn tỉa</b> (xuyên giáp/diệt xa)');
+                if ((m.hostages || []).length > 0 || m.isDefense) tips.push('<b class="text-pink-300">[5] Quân Y</b> (cứu con tin/hồi máu)');
+                if (m.isDefense) tips.push('<b class="text-rose-300">[8] Đại liên</b> (chặn biển người)');
+
+                intelBox.innerHTML = `
+                    <div class="bg-emerald-950/35 p-2.5 rounded-xl border border-emerald-700/45 space-y-1.5">
+                        <div class="font-bold text-emerald-300 flex items-center justify-between gap-1">
+                            <span>🗺️ ĐỊA HÌNH &amp; CHIẾN TRƯỜNG</span>
+                            <span class="text-[10px] font-mono-tech text-gray-400">${m.worldW || 1400}×${m.worldH || 900}</span>
+                        </div>
+                        <div class="text-[10.5px] text-gray-300">${m.terrainLabel || ''}</div>
+                        <div class="flex flex-wrap gap-1 pt-0.5">${terrainTags.join('')}</div>
+                    </div>
+                    <div class="bg-rose-950/30 p-2.5 rounded-xl border border-rose-700/45 space-y-1.5">
+                        <div class="font-bold text-rose-300">🪖 LỰC LƯỢNG &amp; VŨ KHÍ ĐỊCH</div>
+                        <div class="flex flex-wrap gap-1">${enemyTags.join('')}</div>
+                        ${tips.length > 0 ? `<div class="text-[10.5px] text-gray-300 pt-1 border-t border-white/10">💡 <span class="text-amber-300 font-bold">Gợi ý:</span> ${tips.join(' • ')}</div>` : ''}
+                    </div>
+                `;
+            }
             const survBox = document.getElementById('dep-survive-box');
             if (survBox) {
                 if (m.defenseType === 'survive') {
@@ -6839,13 +7395,46 @@
                     survBox.classList.add('hidden');
                 }
             }
+            // Render Weapon & Attachments Loadout selector
+            if (!profile.loadout) profile.loadout = { weapon: 'default', suppressor: true, acog: false, extMag: false };
+            const wBtns = document.getElementById('dep-weapon-btns');
+            const wDesc = document.getElementById('dep-weapon-desc');
+            if (wBtns) {
+                wBtns.innerHTML = '';
+                Object.values(WEAPON_CATALOG).forEach(w => {
+                    const active = profile.loadout.weapon === w.key;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = `hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold ${active ? 'active-amber' : 'text-gray-300'}`;
+                    b.textContent = w.short;
+                    b.addEventListener('click', () => {
+                        sfx.click();
+                        profile.loadout.weapon = w.key;
+                        profile.loadout.perUnit = {};
+                        saveProfile();
+                        renderDeployModal();
+                    });
+                    wBtns.appendChild(b);
+                });
+                const curW = WEAPON_CATALOG[profile.loadout.weapon] || WEAPON_CATALOG.default;
+                if (wDesc) wDesc.textContent = `▶ ${curW.name}: ${curW.desc}`;
+                const sBtn = document.getElementById('att-suppressor');
+                const aBtn = document.getElementById('att-acog');
+                const mBtn = document.getElementById('att-extmag');
+                if (sBtn) sBtn.classList.toggle('active-emerald', !!profile.loadout.suppressor);
+                if (aBtn) aBtn.classList.toggle('active-cyan', !!profile.loadout.acog);
+                if (mBtn) mBtn.classList.toggle('active-amber', !!profile.loadout.extMag);
+            }
+
             const grid = document.getElementById('dep-squad-grid');
             grid.innerHTML = '';
+            if (!profile.loadout.perUnit) profile.loadout.perUnit = {};
             SQUAD_TEMPLATES.filter(tpl => m.isDefense ? true : !tpl.defenseOnly).forEach(tpl => {
                 const active = selectedDeployIds.includes(tpl.id);
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = `rounded-xl p-2.5 text-left border transition flex flex-col gap-1.5 ${active ? 'bg-emerald-950/60 border-amber-400 shadow-lg' : 'bg-black/40 border-white/10 opacity-55 hover:opacity-80'}`;
+                const unitWKey = profile.loadout.perUnit[tpl.id] || profile.loadout.weapon || 'default';
+                const wOpts = Object.values(WEAPON_CATALOG).map(w => `<option value="${w.key}" ${w.key === unitWKey ? 'selected' : ''}>🔫 ${w.short}</option>`).join('');
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-2.5 text-left border transition flex flex-col gap-1.5 cursor-pointer ${active ? 'bg-emerald-950/60 border-amber-400 shadow-lg' : 'bg-black/40 border-white/10 opacity-55 hover:opacity-80'}`;
                 card.innerHTML = `
                     <div class="flex items-center justify-between w-full">
                         <span class="text-[10px] font-mono-tech font-bold" style="color:${tpl.color}">[${tpl.key}]</span>
@@ -6858,7 +7447,17 @@
                             <div class="text-[10px] text-emerald-300 truncate">${tpl.skillName}</div>
                         </div>
                     </div>
+                    <select class="unit-weapon-sel w-full mt-0.5 bg-black/70 border border-amber-500/35 rounded-lg px-1.5 py-1 text-[10px] font-mono-tech text-amber-200 focus:outline-none focus:border-amber-400" title="Chọn súng riêng cho ${tpl.name}">${wOpts}</select>
                 `;
+                const selEl = card.querySelector('.unit-weapon-sel');
+                selEl.addEventListener('click', (ev) => ev.stopPropagation());
+                selEl.addEventListener('change', (ev) => {
+                    ev.stopPropagation();
+                    sfx.click();
+                    if (!profile.loadout.perUnit) profile.loadout.perUnit = {};
+                    profile.loadout.perUnit[tpl.id] = selEl.value;
+                    saveProfile();
+                });
                 card.addEventListener('click', () => {
                     sfx.click();
                     if (active) {
@@ -7205,6 +7804,19 @@
                 document.getElementById('btn-skill-cd').textContent = !sel.alive ? 'HẾT' : (sel.skillCd > 0 ? `${Math.ceil(sel.skillCd)}s` : 'SẴN');
                 btnSkill.disabled = !sel.alive || sel.skillCd > 0 || sel.isSwimming;
                 btnSkill.classList.toggle('active-amber', state.targetingSkill);
+                const swBtn = document.getElementById('btn-swap-weapon');
+                const swLbl = document.getElementById('btn-swap-weapon-lbl');
+                if (swBtn && swLbl) {
+                    if (sel.isVehicle) {
+                        swBtn.classList.add('hidden');
+                    } else {
+                        swBtn.classList.remove('hidden');
+                        const wCnt = (sel.weapons && sel.weapons.length) ? sel.weapons.length : 1;
+                        const curShort = (sel.weapons && sel.weapons[sel.activeWeaponIdx]) ? sel.weapons[sel.activeWeaponIdx].short : 'Súng';
+                        swLbl.textContent = wCnt >= 2 ? `${sel.activeWeaponIdx + 1}/2 ${curShort} (${sel.ammo})` : `${curShort} (${sel.ammo})`;
+                        swBtn.classList.toggle('active-amber', wCnt >= 2);
+                    }
+                }
                 const btnGren = document.getElementById('btn-grenade');
                 document.getElementById('btn-grenade-cnt').textContent = `x${sel.grenades}`;
                 btnGren.disabled = !sel.alive || sel.grenades <= 0 || sel.isSwimming;
@@ -7241,16 +7853,36 @@
 
         function showToast(msg, tone = 'amber') {
             const c = document.getElementById('toast-container');
-            const el = document.createElement('div');
+            if (!c) return;
             const map = {
-                amber: 'border-amber-500/60 text-amber-200 bg-amber-950/92',
-                emerald: 'border-emerald-500/60 text-emerald-200 bg-emerald-950/92',
-                cyan: 'border-cyan-400/70 text-cyan-200 bg-cyan-950/92',
-                red: 'border-red-500/60 text-red-200 bg-red-950/92'
+                amber: 'border-amber-500/60 text-amber-200 bg-black/85',
+                emerald: 'border-emerald-500/60 text-emerald-200 bg-black/85',
+                cyan: 'border-cyan-400/70 text-cyan-200 bg-black/85',
+                red: 'border-red-500/70 text-red-200 bg-red-950/90'
             };
-            el.className = `toast-msg px-3 py-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold shadow-xl text-center ${map[tone] || map.amber}`;
-            el.textContent = msg; c.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3400);
+            // Deduplicate identical messages or repeated gunshot-triangulation alerts
+            const normKey = msg.includes('định vị tiếng súng') ? 'triangulate_alert' : msg;
+            for (const existing of Array.from(c.children)) {
+                if (existing.dataset && existing.dataset.key === normKey) {
+                    existing.textContent = msg;
+                    existing.style.opacity = '1';
+                    if (existing._hideTimer) clearTimeout(existing._hideTimer);
+                    if (existing._rmTimer) clearTimeout(existing._rmTimer);
+                    existing._hideTimer = setTimeout(() => { existing.style.opacity = '0'; existing.style.transition = 'opacity 0.25s'; }, 1950);
+                    existing._rmTimer = setTimeout(() => existing.remove(), 2250);
+                    return;
+                }
+            }
+            // Hard cap: max 2 toasts visible at once so battlefield sightlines stay clear
+            while (c.children.length >= 2) c.firstElementChild.remove();
+
+            const el = document.createElement('div');
+            el.dataset.key = normKey;
+            el.className = `toast-msg px-2.5 py-1 rounded-lg border text-[10.5px] sm:text-[11px] font-semibold shadow-lg text-center backdrop-blur-sm ${map[tone] || map.amber}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            el._hideTimer = setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; }, 1950);
+            el._rmTimer = setTimeout(() => el.remove(), 2250);
         }
 
         // --- WIRE ALL UI BUTTONS ---
@@ -7305,6 +7937,12 @@
         });
         document.getElementById('btn-skill').addEventListener('click', activateSelectedSkill);
         document.getElementById('btn-grenade').addEventListener('click', toggleGrenadeTargeting);
+        document.getElementById('btn-swap-weapon').addEventListener('click', () => {
+            const u = getSelectedUnit();
+            if (u && u.alive && !u.isVehicle) {
+                if (!switchUnitWeapon(u)) showToast('🔫 Đang mang 1 khẩu — nhặt súng khác loại từ xác địch để mang tối đa 2 khẩu!', 'amber');
+            }
+        });
 
         // Deploy Modal buttons
         document.getElementById('btn-close-deploy').addEventListener('click', () => { const m = document.getElementById('modal-deploy'); m.classList.add('hidden'); m.classList.remove('flex'); sfx.click(); });
@@ -7315,6 +7953,14 @@
                 sfx.click();
                 defenseSurviveMins = parseInt(btn.getAttribute('data-surv-min'), 10) || 5;
                 renderDeployModal();
+            });
+        });
+        [['att-suppressor', 'suppressor'], ['att-acog', 'acog'], ['att-extmag', 'extMag']].forEach(([elId, key]) => {
+            const el = document.getElementById(elId);
+            if (el) el.addEventListener('click', () => {
+                if (!profile.loadout) profile.loadout = { weapon: 'default', suppressor: true, acog: false, extMag: false };
+                profile.loadout[key] = !profile.loadout[key];
+                saveProfile(); sfx.click(); renderDeployModal();
             });
         });
         document.getElementById('btn-confirm-deploy').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(pendingMissionIdx, selectedDeployIds, deployFogOverride); });
