@@ -3409,11 +3409,18 @@
                         if (pts.length < 2) {
                             pts = m.riverPoints.map(p => ({ x: clamp(p.x, 55, WORLD_W - 55), y: clamp(p.y, 55, WORLD_H - 55) }));
                         }
-                        const i1 = pts.length > 2 ? 1 : 0;
+                        // Pick deep-water spawn indices strictly clear of shallowFord rocks & bridges
+                        const deepIndices = pts.map((p, idx) => idx).filter(idx => {
+                            const p = pts[idx];
+                            const onBr = isPointOnBridge(m, p.x, p.y);
+                            const onFd = m.shallowFord && Math.hypot(p.x - m.shallowFord.x, p.y - m.shallowFord.y) < (m.shallowFord.r + 35);
+                            return !onBr && !onFd;
+                        });
+                        const i1 = deepIndices.length > 0 ? deepIndices[0] : (pts.length > 2 ? 1 : 0);
                         list.push({ id: 'shark_1', path: pts, segIdx: i1, dir: 1, x: pts[i1].x, y: pts[i1].y, angle: 0, speed: 64, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
-                        if (pts.length >= 5) {
-                            const mid = Math.floor(pts.length / 2);
-                            list.push({ id: 'shark_2', path: pts, segIdx: mid, dir: -1, x: pts[mid].x, y: pts[mid].y, angle: Math.PI, speed: 58, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
+                        if (deepIndices.length >= 3) {
+                            const i2 = deepIndices[deepIndices.length - 1];
+                            list.push({ id: 'shark_2', path: pts, segIdx: i2, dir: -1, x: pts[i2].x, y: pts[i2].y, angle: Math.PI, speed: 58, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
                         }
                     } else if (m.harborWater) {
                         const hw = m.harborWater;
@@ -5183,9 +5190,17 @@
                         }
                     } else {
                         const ang = Math.atan2(tgt.y - sh.y, tgt.x - sh.x);
-                        sh.angle = ang;
-                        sh.x = clamp(sh.x + Math.cos(ang) * sh.speed * dt, 38, WORLD_W - 38);
-                        sh.y = clamp(sh.y + Math.sin(ang) * sh.speed * dt, 38, WORLD_H - 38);
+                        const nx = clamp(sh.x + Math.cos(ang) * sh.speed * dt, 38, WORLD_W - 38);
+                        const ny = clamp(sh.y + Math.sin(ang) * sh.speed * dt, 38, WORLD_H - 38);
+                        const hitsShallow = state.mission.shallowFord && dist(nx, ny, state.mission.shallowFord.x, state.mission.shallowFord.y) < (state.mission.shallowFord.r + 14);
+                        if (hitsShallow && !sh.loop) {
+                            sh.dir = -sh.dir;
+                            sh.segIdx = clamp(sh.segIdx + sh.dir, 0, sh.path.length - 1);
+                            sh.angle = ang + Math.PI;
+                        } else {
+                            sh.angle = ang;
+                            sh.x = nx; sh.y = ny;
+                        }
                     }
                 }
             }
@@ -5196,6 +5211,7 @@
             for (const sh of (state.sharks || [])) {
                 if (!sh.alive) continue;
                 if (state.fogEnabled && !isPointRevealed(sh.x, sh.y)) continue;
+                if (isPointOnBridge(state.mission, sh.x, sh.y)) continue;
                 const wag = Math.sin(now * 0.011 + sh.x * 0.05) * 4;
                 ctx.save(); ctx.translate(sh.x, sh.y); ctx.rotate(sh.angle);
                 // Trailing V-wake water ripples
