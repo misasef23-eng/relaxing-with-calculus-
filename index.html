@@ -75,21 +75,21 @@
             touch-action: none;
         }
         .hud-panel {
-            background: rgba(13, 18, 16, 0.9);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(110, 155, 130, 0.28);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            background: rgba(12, 16, 15, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
         }
         .hud-btn {
-            background: linear-gradient(180deg, rgba(34, 44, 39, 0.96) 0%, rgba(20, 27, 24, 0.96) 100%);
-            border: 1px solid rgba(134, 175, 152, 0.28);
+            background: rgba(24, 31, 28, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
             touch-action: manipulation;
         }
         .hud-btn:hover:not(:disabled) {
-            background: linear-gradient(180deg, rgba(46, 61, 53, 0.96) 0%, rgba(28, 38, 33, 0.96) 100%);
-            border-color: rgba(167, 243, 208, 0.55);
+            background: rgba(38, 48, 43, 0.96);
+            border-color: rgba(255, 255, 255, 0.28);
         }
         .hud-btn:active:not(:disabled) {
             transform: scale(0.96);
@@ -361,15 +361,21 @@
                         <button id="btn-stance-fire" class="hud-btn rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 shrink-0" title="Phím E: Khai hỏa">
                             <span>🎯</span><span class="hidden lg:inline">Bắn</span>
                         </button>
-                        <button id="btn-skill" class="hud-btn rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] font-bold text-amber-200 border-amber-500/40 flex items-center gap-1 shrink-0" title="Phím F: Kỹ năng">
+                        <button id="btn-skill" class="hud-btn rounded-lg px-2 py-1 text-[10px] sm:text-[11px] font-semibold text-amber-200 flex items-center gap-1 shrink-0" title="Phím F: Kỹ năng">
                             <span id="btn-skill-label">⚡ Mồi nhử</span>
                             <span id="btn-skill-cd" class="font-mono-tech text-[9.5px] text-amber-400">SẴN</span>
                         </button>
-                        <button id="btn-grenade" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-bold text-orange-200 border-orange-500/40 flex items-center gap-1 shrink-0" title="Phím G: Ném Lựu đạn">
+                        <button id="btn-grenade" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0" title="Phím G: Ném Lựu đạn">
                             <span>💣</span><span id="btn-grenade-cnt" class="font-mono-tech text-[9.5px] text-orange-300">x2</span>
                         </button>
-                        <button id="btn-swap-weapon" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-bold text-amber-200 border-amber-500/40 flex items-center gap-1 shrink-0" title="Phím T: Đổi súng (tối đa 2 khẩu khi nhặt súng địch)">
+                        <button id="btn-swap-weapon" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0" title="Phím T: Đổi súng (tối đa 2 khẩu khi nhặt súng địch)">
                             <span>🔫</span><span id="btn-swap-weapon-lbl" class="font-mono-tech text-[9.5px] text-amber-300">60</span>
+                        </button>
+                        <button id="btn-wall-boost" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0" title="Phím B: Công kênh 2 người trèo tường / lên nóc nhà / phá nóc trèo xuống (trừ dây thép gai)">
+                            <span>🧗</span><span id="btn-wall-boost-lbl" class="hidden sm:inline">Trèo</span>
+                        </button>
+                        <button id="btn-nvg" class="hud-btn rounded-lg px-1.5 py-1 text-[10px] sm:text-[11px] font-semibold text-emerald-300 flex items-center gap-1 shrink-0" title="Phím N: Bật/Tắt Kính Nhìn Đêm (NVG)">
+                            <span>🟢</span><span class="hidden sm:inline">NVG</span>
                         </button>
                         <div class="w-px h-4 bg-emerald-800/70 mx-0.5 shrink-0"></div>
                         <!-- Inline Fire Support & UAV -->
@@ -490,16 +496,16 @@
                         </div>
                     </div>
 
-                    <!-- Quick-Start Basic Controls Guide (visible on game start) -->
-                    <div id="quickstart-guide" class="mb-4 rounded-2xl bg-black/45 border border-cyan-500/35 p-3 sm:p-3.5">
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">HƯỚNG DẪN NHANH</span>
-                                <h3 class="text-xs sm:text-sm font-black text-white tracking-wide">🎮 THAO TÁC CƠ BẢN CHO TÂN BINH</h3>
+                    <!-- Quick-Start Basic Controls Guide (clean 1-line summary bar; click to expand full controls & skills) -->
+                    <div id="quickstart-guide" class="mb-3.5 rounded-xl bg-black/40 border border-white/10 px-3 py-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-300">
+                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-white/10 text-emerald-300">🎮 HƯỚNG DẪN NHANH</span>
+                                <span class="text-gray-300"><b class="text-white">1–9</b> Chọn lính • <b class="text-white">E</b> Bắn↔Ẩn • <b class="text-white">F</b> Kỹ năng • <b class="text-white">B</b> Trèo tường (2 người) • <b class="text-white">T</b> Đổi súng • <b class="text-white">R</b> Nhặt súng</span>
                             </div>
-                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-gray-300">Thu gọn ▲</button>
+                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-emerald-300 shrink-0">Xem chi tiết &amp; Kỹ năng ▼</button>
                         </div>
-                        <div id="quickstart-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
+                        <div id="quickstart-body" class="hidden mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
                             <div class="bg-emerald-950/35 rounded-xl p-2.5 border border-emerald-800/40 space-y-1">
                                 <div class="font-bold text-emerald-300">🚶 Đội Hình &amp; Di Chuyển</div>
                                 <div>• Phím <b class="text-white">1–9</b> (Xe Bọc Thép <b class="text-white">0</b>) chọn đặc nhiệm.</div>
@@ -584,7 +590,7 @@
                     <div id="dep-intel-box" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]"></div>
 
                     <!-- Custom Weapon & Attachments Loadout (AK-47M, AK-74M, M4A1, SCAR-H, SVD + Suppressor/ACOG/ExtMag) -->
-                    <div id="dep-loadout-box" class="bg-slate-950/65 p-3 rounded-xl border border-amber-500/35 space-y-2 text-[11px]">
+                    <div id="dep-loadout-box" class="bg-black/40 p-3 rounded-xl border border-white/10 space-y-2 text-[11px]">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="font-bold text-amber-300">🔫 TRANG BỊ SÚNG &amp; PHỤ KIỆN ĐỘI HÌNH</span>
                             <span class="text-[10px] text-gray-400">Có thể nhặt thêm súng &amp; đạn từ xác địch trong trận (Phím R / Click)</span>
@@ -634,6 +640,13 @@
                             </div>
                             <p id="dep-fog-desc" class="text-[11px] text-gray-400 leading-snug">
                                 Bật chế độ không có tình báo trước để nhận thêm <b>+25% tiền thưởng</b>. Dùng UAV Trinh Sát để quét địch!
+                            </p>
+                            <div class="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-white/10">
+                                <span class="text-xs font-bold text-emerald-300">🌙 Tác Chiến Ban Đêm (+15% thưởng)</span>
+                                <button id="btn-toggle-night-opt" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">TẮT</button>
+                            </div>
+                            <p id="dep-night-desc" class="text-[11px] text-gray-400 leading-snug">
+                                Địch thường giảm <b>-22% tầm nhìn</b> trong đêm. Bấm phím <b>N</b> trong trận để bật/tắt <b>🟢 Kính Nhìn Đêm (NVG)</b>!
                             </p>
                         </div>
 
@@ -3076,8 +3089,8 @@
                     }
                 }
 
-                // 6. Add 1-2 Patrolling Robot Dogs (role: 'robodog') on tactical/high-tech maps (OP-02..OP-20)
-                if (m.id >= 2 && !m.isDefense) {
+                // 6. Add 1-2 Patrolling Robot Dogs (role: 'robodog') on maps OP-01..OP-20
+                if (m.id >= 1 && !m.isDefense) {
                     const wantDogs = m.id >= 10 ? 2 : 1;
                     let addedD = 0;
                     for (let tries = 0; tries < 180 && addedD < wantDogs; tries++) {
@@ -3107,6 +3120,7 @@
         let pendingMissionIdx = 1;
         let selectedDeployIds = ['leader', 'sniper', 'demo', 'comms', 'medic'];
         let deployFogOverride = false;
+        let deployNightOverride = false;
         let mouseWorld = { x: WORLD_W / 2, y: WORLD_H / 2 };
         let lastFrameTime = 0;
         let weatherParticles = [];
@@ -3182,7 +3196,7 @@
         }
 
         // --- INITIALIZE MISSION WITH DEPLOYED SQUAD & UPGRADES ---
-        function loadMission(idx, deployIds = null, fogChoice = null) {
+        function loadMission(idx, deployIds = null, fogChoice = null, nightChoice = null) {
             currentMissionIdx = idx;
             const m = MISSIONS[idx];
             const diff = m.isTutorial ? DIFFICULTIES.normal : DIFFICULTIES[currentDifficulty];
@@ -3190,6 +3204,7 @@
                 ? ['leader', 'sniper', 'demo', 'comms', 'medic']
                 : deployIds.slice();
             const fogEnabled = m.isTutorial ? false : (m.fogOfWar ? true : !!fogChoice);
+            const nightMode = m.isTutorial ? false : (m.weather === 'night' ? true : !!nightChoice);
 
             WORLD_W = m.worldW || 1400;
             WORLD_H = m.worldH || 900;
@@ -3257,7 +3272,7 @@
                     fireCd: 0,
                     stance: m.isDefense ? 'fire' : 'stealth', waypoints: [], targetQueue: [],
                     skillCd: 0, skillMaxCd: Math.max(3, Math.round(tpl.skillMaxCd * (m.isTutorial ? 1 : cdMult))),
-                    inCover: false, behindSandbag: false, onVantage: false, isClimbing: false, isSwimming: false, grenades: 2, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
+                    inCover: false, behindSandbag: false, onVantage: false, onRoof: false, isClimbing: false, isSwimming: false, grenades: 2, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
                     actionText: 'Sẵn sàng', pendingDemoTask: null
                 };
             });
@@ -3293,6 +3308,8 @@
                 mission: m,
                 diff,
                 fogEnabled,
+                nightMode,
+                nvgOn: false,
                 deployedCount: deployedSquad.length,
                 paused: true,
                 speed: 1,
@@ -3326,9 +3343,104 @@
                 tunnels: (m.tunnels || []).map(t => ({ ...t })),
                 vantagePoints: (m.vantagePoints || []).map(v => ({ ...v, ropeDeployed: false, ropeAngle: Math.PI * 0.62 })),
                 lootDrops: [],
+                nightLights: (() => {
+                    const lights = [];
+                    const isNearSquadOrLz = (x, y) => {
+                        if (!m.isDefense) {
+                            if ((m.squadSpawns || []).some(sp => Math.hypot(x - sp.x, y - sp.y) < 340)) return true;
+                            if (m.extraction && Math.hypot(x - m.extraction.x, y - m.extraction.y) < 250) return true;
+                        }
+                        return false;
+                    };
+                    const nearExisting = (x, y, minD = 120) => lights.some(l => Math.hypot(x - l.x, y - l.y) < minD);
+                    const hasEnemyNearby = (x, y, rad = 260) => (m.enemies || []).some(e => Math.hypot(x - e.x, y - e.y) < rad);
+
+                    // 1. Enemy Fortress / Compound Interior Warm Lamps (anchored to enemy objectives, boss, breakers & enemy-held buildings!)
+                    const enemyAnchors = [
+                        ...(m.hostages || []),
+                        ...(m.c4Targets || []),
+                        ...(m.intels || []),
+                        ...(m.breakers || []),
+                        ...(m.enemies || []).filter(e => e.isBoss)
+                    ];
+                    for (const pt of enemyAnchors) {
+                        if (isNearSquadOrLz(pt.x, pt.y) || nearExisting(pt.x, pt.y, 130)) continue;
+                        lights.push({ type: 'lamp', x: pt.x, y: pt.y, r: 175 });
+                    }
+                    // Enemy-occupied building floors (strictly excluding friendly spawn/extraction buildings)
+                    for (const fl of (m.floors || [])) {
+                        const cx = fl.x + fl.w * 0.5, cy = fl.y + fl.h * 0.5;
+                        if (isNearSquadOrLz(cx, cy)) continue;
+                        if (!nearExisting(cx, cy, 130)) {
+                            lights.push({ type: 'lamp', x: cx, y: cy, r: Math.max(150, Math.min(230, Math.max(fl.w, fl.h) * 0.58)) });
+                        }
+                    }
+
+                    // 2. Enemy Watchtower & Security Camera Perimeter Floodlights (only near enemy territory!)
+                    for (const vp of (m.vantagePoints || [])) {
+                        if (isNearSquadOrLz(vp.x, vp.y)) continue;
+                        if (/CHÒI|THÁP|MÁI|QUAN SÁT/i.test(vp.label || '') && hasEnemyNearby(vp.x, vp.y, 260) && !nearExisting(vp.x, vp.y, 130)) {
+                            lights.push({ type: 'floodlight', x: vp.x, y: vp.y, r: 185 });
+                        }
+                    }
+                    for (const cam of (m.cameras || [])) {
+                        if (isNearSquadOrLz(cam.x, cam.y) || nearExisting(cam.x, cam.y, 130)) continue;
+                        lights.push({ type: 'floodlight', x: cam.x, y: cam.y, r: 155 });
+                    }
+
+                    // 3. Flickering Campfires beside outer lone enemy guard posts
+                    let fires = 0;
+                    for (const e of (m.enemies || [])) {
+                        if (fires >= 5) break;
+                        if (e.role === 'apc' || e.role === 'robodog' || e.role === 'bomber' || e.role === 'mole' || e.isBoss) continue;
+                        if (isNearSquadOrLz(e.x, e.y) || nearExisting(e.x, e.y, 155)) continue;
+                        const insideFloor = (m.floors || []).some(fl => e.x >= fl.x - 16 && e.x <= fl.x + fl.w + 16 && e.y >= fl.y - 16 && e.y <= fl.y + fl.h + 16);
+                        if (insideFloor) continue;
+                        lights.push({ type: 'campfire', x: e.x + 22, y: e.y + 16, r: 128, phase: fires * 1.7 });
+                        fires++;
+                    }
+                    return lights;
+                })(),
+                sharks: (() => {
+                    const list = [];
+                    if (m.riverPoints && m.riverPoints.length >= 2) {
+                        // Keep strictly interior river points inside map bounds so sharks never leave the map or get stuck on borders
+                        let pts = m.riverPoints.filter(p => p.x >= 45 && p.x <= WORLD_W - 45 && p.y >= 45 && p.y <= WORLD_H - 45);
+                        if (pts.length < 2) {
+                            pts = m.riverPoints.map(p => ({ x: clamp(p.x, 55, WORLD_W - 55), y: clamp(p.y, 55, WORLD_H - 55) }));
+                        }
+                        const i1 = pts.length > 2 ? 1 : 0;
+                        list.push({ id: 'shark_1', path: pts, segIdx: i1, dir: 1, x: pts[i1].x, y: pts[i1].y, angle: 0, speed: 64, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
+                        if (pts.length >= 5) {
+                            const mid = Math.floor(pts.length / 2);
+                            list.push({ id: 'shark_2', path: pts, segIdx: mid, dir: -1, x: pts[mid].x, y: pts[mid].y, angle: Math.PI, speed: 58, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
+                        }
+                    } else if (m.harborWater) {
+                        const hw = m.harborWater;
+                        const x1 = clamp(hw.x + 55, 55, WORLD_W - 55), x2 = clamp(hw.x + hw.w - 55, 55, WORLD_W - 55);
+                        const y1 = clamp(hw.y + hw.h * 0.42, 55, WORLD_H - 55), y2 = clamp(hw.y + hw.h * 0.78, 55, WORLD_H - 55);
+                        const pts = [{ x: x1, y: y1 }, { x: x2, y: y1 }, { x: x2, y: y2 }, { x: x1, y: y2 }];
+                        list.push({ id: 'shark_h1', path: pts, segIdx: 0, dir: 1, x: pts[0].x, y: pts[0].y, angle: 0, speed: 62, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
+                    } else if (m.islandZone) {
+                        const iz = m.islandZone;
+                        const rx = Math.min(iz.rx + 75, WORLD_W / 2 - 55);
+                        const ry = Math.min(iz.ry + 65, WORLD_H / 2 - 55);
+                        const pts = [];
+                        for (let i = 0; i < 12; i++) {
+                            const a = (i / 12) * Math.PI * 2;
+                            pts.push({ x: clamp(iz.cx + Math.cos(a) * rx, 50, WORLD_W - 50), y: clamp(iz.cy + Math.sin(a) * ry, 50, WORLD_H - 50) });
+                        }
+                        list.push({ id: 'shark_i1', path: pts, segIdx: 0, dir: 1, loop: true, x: pts[0].x, y: pts[0].y, angle: 0, speed: 68, hp: 95, maxHp: 95, alive: true, biteCd: 0 });
+                    }
+                    return list;
+                })(),
                 hostages: (m.hostages || []).map(h => ({ ...h, rescued: false, extracted: false, rescueProgress: 0, followingId: null, angle: Math.PI / 2 })),
                 squad: deployedSquad,
-                enemies: m.enemies.map((e, i) => createEnemyRuntime(e, i, diff)),
+                enemies: m.enemies.map((e, i) => {
+                    const rt = createEnemyRuntime(e, i, diff);
+                    if (nightMode && !rt.nvg && rt.role !== 'robodog') rt.visionRange = Math.round(rt.visionRange * 0.78);
+                    return rt;
+                }),
                 uavs: [],
                 artilleries: [],
                 casStrikes: [],
@@ -3398,7 +3510,8 @@
         // --- FOG OF WAR & VISIBILITY ---
         function getSquadFogRadius(u) {
             const opticsBonus = state.mission.isTutorial ? 0 : profile.upgrades.optics * 60;
-            return (u.onVantage ? 450 : 340) + opticsBonus;
+            const base = (u.onVantage ? 450 : 340) + opticsBonus;
+            return (state && state.nightMode && state.nvgOn) ? Math.round(base * 1.35) : base;
         }
 
         function isPointRevealed(x, y, intelTimer = 0) {
@@ -4288,6 +4401,7 @@
             updateIntels(simDt);
             updateCameras(simDt);
             if (state.isDefense) updateDefense(simDt);
+            updateSharks(simDt);
             updateEnemies(simDt);
             updateBullets(simDt);
             updateEffects(simDt);
@@ -4673,19 +4787,22 @@
                         const en = state.enemies.find(x => x.id === tid);
                         if (en) return en.alive;
                         const cam = state.cameras.find(x => x.id === tid);
-                        return cam && cam.active;
+                        if (cam) return cam.active;
+                        const sh = (state.sharks || []).find(x => x.id === tid);
+                        return sh && sh.alive;
                     });
                 }
 
                 // Auto-fire in Fire stance (strictly respects targetQueue order #1 -> #2 -> #3, including Cameras!)
                 if (!u.isSwimming && !u.isClimbing && u.stance === 'fire' && u.fireCd <= 0 && (u.isVehicle || (u.ammo == null || u.ammo > 0))) {
-                    const effRange = u.onVantage ? u.range * 1.3 : u.range;
+                    const effRange = u.onVantage ? u.range * 1.3 : (u.onRoof ? u.range * 1.25 : u.range);
                     let best = null;
                     if (u.targetQueue && u.targetQueue.length > 0) {
                         // Strict priority order: ALWAYS fire at #1 first; never randomly shoot unqueued enemies!
                         const tid = u.targetQueue[0];
                         const prio = state.enemies.find(x => x.id === tid && x.alive && !x.moleDisguised)
-                            || state.cameras.find(x => x.id === tid && x.active);
+                            || state.cameras.find(x => x.id === tid && x.active)
+                            || (state.sharks || []).find(x => x.id === tid && x.alive);
                         if (prio && (!state.fogEnabled || isPointRevealed(prio.x, prio.y, prio.intelTimer || 0))) {
                             const isCam = prio.baseAngle !== undefined;
                             const inRng = dist(u.x, u.y, prio.x, prio.y) <= effRange;
@@ -5024,6 +5141,176 @@
             }
         }
 
+        function updateSharks(dt) {
+            for (const sh of (state.sharks || [])) {
+                if (!sh.alive) continue;
+                if (sh.biteCd > 0) sh.biteCd = Math.max(0, sh.biteCd - dt);
+                // Check for swimming prey nearby -> lunge toward swimmer!
+                let prey = null, bestD = 155;
+                for (const u of state.squad) {
+                    if (u.alive && !u.isVehicle && u.isSwimming) {
+                        const d = dist(sh.x, sh.y, u.x, u.y);
+                        if (d < bestD) { bestD = d; prey = u; }
+                    }
+                }
+                if (prey) {
+                    const ang = Math.atan2(prey.y - sh.y, prey.x - sh.x);
+                    sh.angle = ang;
+                    sh.x += Math.cos(ang) * (sh.speed * 1.38) * dt;
+                    sh.y += Math.sin(ang) * (sh.speed * 1.38) * dt;
+                    if (bestD < 32 && sh.biteCd <= 0) {
+                        sh.biteCd = 0.85;
+                        prey.hp = Math.max(0, prey.hp - 44);
+                        sfx.enemyShot();
+                        addFloatingText(prey.x, prey.y - 24, '🦈 CÁ MẬP CẮN -44!', '#ef4444');
+                        showToast(`🦈 ${prey.name} bị CÁ MẬP tấn công dưới sông! Hãy bắn cá mập trước hoặc chờ nó bơi xa!`, 'red');
+                        if (prey.hp <= 0) {
+                            prey.alive = false; prey.bodyStatus = 'fallen';
+                            addFloatingText(prey.x, prey.y - 28, '💀 HY SINH!', '#ef4444');
+                        }
+                        updateHUD();
+                    }
+                } else if (sh.path && sh.path.length >= 2) {
+                    const tgt = sh.path[sh.segIdx];
+                    const d = dist(sh.x, sh.y, tgt.x, tgt.y);
+                    if (d < 18) {
+                        if (sh.loop) {
+                            sh.segIdx = (sh.segIdx + 1) % sh.path.length;
+                        } else {
+                            sh.segIdx += sh.dir;
+                            if (sh.segIdx >= sh.path.length) { sh.segIdx = Math.max(0, sh.path.length - 2); sh.dir = -1; }
+                            else if (sh.segIdx < 0) { sh.segIdx = Math.min(sh.path.length - 1, 1); sh.dir = 1; }
+                        }
+                    } else {
+                        const ang = Math.atan2(tgt.y - sh.y, tgt.x - sh.x);
+                        sh.angle = ang;
+                        sh.x = clamp(sh.x + Math.cos(ang) * sh.speed * dt, 38, WORLD_W - 38);
+                        sh.y = clamp(sh.y + Math.sin(ang) * sh.speed * dt, 38, WORLD_H - 38);
+                    }
+                }
+            }
+        }
+
+        function drawSharks() {
+            const now = performance.now();
+            for (const sh of (state.sharks || [])) {
+                if (!sh.alive) continue;
+                if (state.fogEnabled && !isPointRevealed(sh.x, sh.y)) continue;
+                const wag = Math.sin(now * 0.011 + sh.x * 0.05) * 4;
+                ctx.save(); ctx.translate(sh.x, sh.y); ctx.rotate(sh.angle);
+                // Trailing V-wake water ripples
+                ctx.strokeStyle = 'rgba(207, 250, 254, 0.34)'; ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(4, 0); ctx.lineTo(-24, -12);
+                ctx.moveTo(4, 0); ctx.lineTo(-24, 12);
+                ctx.stroke();
+                // Underwater dark shark body silhouette
+                ctx.fillStyle = 'rgba(15, 28, 36, 0.72)';
+                ctx.beginPath();
+                ctx.moveTo(18, 0);
+                ctx.quadraticCurveTo(4, -8, -14, -3 + wag * 0.3);
+                ctx.lineTo(-23, -8 + wag);
+                ctx.lineTo(-18, wag * 0.6);
+                ctx.lineTo(-23, 8 + wag);
+                ctx.lineTo(-14, 3 + wag * 0.3);
+                ctx.quadraticCurveTo(4, 8, 18, 0);
+                ctx.closePath(); ctx.fill();
+                // Pectoral fins
+                ctx.beginPath(); ctx.moveTo(4, -5); ctx.lineTo(-4, -14); ctx.lineTo(-5, -4); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(4, 5); ctx.lineTo(-4, 14); ctx.lineTo(-5, 4); ctx.closePath(); ctx.fill();
+                // Dorsal fin breaking the surface
+                ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-5, -3); ctx.lineTo(-7, 0); ctx.lineTo(-5, 3); ctx.closePath();
+                ctx.fill(); ctx.stroke();
+                ctx.restore();
+                // Label & HP bar if damaged
+                ctx.save();
+                ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText('🦈 CÁ MẬP', sh.x, sh.y - 16);
+                if (sh.hp < sh.maxHp) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(sh.x - 14, sh.y + 13, 28, 3.5);
+                    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sh.x - 14, sh.y + 13, 28 * (sh.hp / sh.maxHp), 3.5);
+                }
+                ctx.restore();
+            }
+        }
+
+        function attemptWallBoostOrRoofBreach(u) {
+            if (!u || !u.alive || u.isVehicle || u.isSwimming) return false;
+            // Case 1: Already on a roof -> Breach roof hatch & drop inside!
+            if (u.onRoof) {
+                u.onRoof = false;
+                sfx.explosion(0.45);
+                state.effects.push({ type: 'noise', x: u.x, y: u.y, r: 8, maxR: 130, life: 0.6, maxLife: 0.6, color: 'rgba(251,191,36,0.75)' });
+                addFloatingText(u.x, u.y - 26, '💥 PHÁ NÓC TRÈO XUỐNG!', '#fbbf24');
+                // Bring any teammate on the roof nearby down too
+                for (const ally of state.squad) {
+                    if (ally.alive && ally.id !== u.id && ally.onRoof && dist(u.x, u.y, ally.x, ally.y) <= 85) {
+                        ally.onRoof = false;
+                        addFloatingText(ally.x, ally.y - 22, '🪢 TUỘT XUỐNG!', '#38bdf8');
+                    }
+                }
+                showToast(`💥 ${u.name} đã phá nóc nhà tuột thẳng vào bên trong!`, 'emerald');
+                updateHUD();
+                return true;
+            }
+
+            // Case 2: Need a 2-operator team (another alive infantry teammate within 78px)
+            const buddy = state.squad.find(s => s.alive && !s.isVehicle && !s.isSwimming && s.id !== u.id && dist(u.x, u.y, s.x, s.y) <= 78);
+            if (!buddy) {
+                showToast('🧗 Cần đi theo nhóm ít nhất 2 người đứng gần nhau để công kênh trèo tường!', 'amber');
+                return false;
+            }
+
+            // Find nearest wall within 48px
+            let bestW = null, bestD = 48;
+            for (const w of state.walls) {
+                const d = pointToSegDist(u.x, u.y, w.x1, w.y1, w.x2, w.y2);
+                if (d < bestD) { bestD = d; bestW = w; }
+            }
+            if (!bestW) {
+                showToast('🧗 Hãy đưa 2 đặc nhiệm áp sát bức tường muốn trèo rồi bấm B!', 'amber');
+                return false;
+            }
+            if (bestW.type === 'fence') {
+                sfx.click();
+                addFloatingText(u.x, u.y - 24, '⚠️ DÂY THÉP GAI!', '#ef4444');
+                showToast('⚠️ Bức tường này có DÂY THÉP GAI — không thể trèo qua!', 'red');
+                return false;
+            }
+
+            // Compute wall normal pointing to the opposite side from u
+            const wx = bestW.x2 - bestW.x1, wy = bestW.y2 - bestW.y1;
+            const wLen = Math.hypot(wx, wy) || 1;
+            let nx = -wy / wLen, ny = wx / wLen;
+            const mx = (bestW.x1 + bestW.x2) / 2, my = (bestW.y1 + bestW.y2) / 2;
+            // Ensure (nx, ny) points FROM u ACROSS the wall
+            if ((mx - u.x) * nx + (my - u.y) * ny < 0) { nx = -nx; ny = -ny; }
+
+            const tx = clamp(u.x + nx * 42, 24, WORLD_W - 24);
+            const ty = clamp(u.y + ny * 42, 24, WORLD_H - 24);
+            // Check if landing spot is inside a building floor -> climb onto ROOF!
+            const inBuilding = (state.mission.floors || []).some(fl => tx >= fl.x && tx <= fl.x + fl.w && ty >= fl.y && ty <= fl.y + fl.h)
+                || (state.mission.hqBuilding && tx >= state.mission.hqBuilding.x && tx <= state.mission.hqBuilding.x + state.mission.hqBuilding.w && ty >= state.mission.hqBuilding.y && ty <= state.mission.hqBuilding.y + state.mission.hqBuilding.h);
+
+            u.x = tx; u.y = ty; u.waypoints = [];
+            buddy.x = clamp(tx - ny * 16, 24, WORLD_W - 24);
+            buddy.y = clamp(ty + nx * 16, 24, WORLD_H - 24);
+            buddy.waypoints = [];
+            sfx.click();
+
+            if (inBuilding) {
+                u.onRoof = true; buddy.onRoof = true;
+                addFloatingText(u.x, u.y - 26, '🏠 LÊN NÓC NHÀ! (+25% TẦM)', '#38bdf8');
+                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh trèo lên NÓC NHÀ! Bấm B lần nữa để phá nóc trèo xuống!`, 'cyan');
+            } else {
+                addFloatingText(u.x, u.y - 26, '🧗 VƯỢT TƯỜNG THÀNH CÔNG!', '#34d399');
+                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh trèo qua tường an toàn!`, 'emerald');
+            }
+            updateHUD();
+            return true;
+        }
+
         function updateEnemies(dt) {
             const supStealthMult = state.mission.isTutorial ? 1 : Math.max(0.65, 1 - profile.upgrades.suppressor * 0.1);
             for (const e of state.enemies) {
@@ -5266,7 +5553,7 @@
                 const nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
                 b.life -= dt;
 
-                // Check player camera hits along swept segment BEFORE wall-stop (since cameras sit on wall corners!)
+                // Check player camera & shark hits along swept segment BEFORE wall-stop
                 if (b.fromPlayer) {
                     let hitCam = false;
                     for (const c of state.cameras) {
@@ -5276,6 +5563,20 @@
                         }
                     }
                     if (hitCam) { state.bullets.splice(i, 1); continue; }
+                    let hitShark = false;
+                    for (const sh of (state.sharks || [])) {
+                        if (sh.alive && pointToSegDist(sh.x, sh.y, ox, oy, nx, ny) < 20) {
+                            sh.hp -= b.damage;
+                            addFloatingText(sh.x, sh.y - 16, `-${b.damage}`, '#7dd3fc');
+                            if (sh.hp <= 0) {
+                                sh.alive = false;
+                                addFloatingText(sh.x, sh.y - 24, '🦈 ĐÃ DIỆT CÁ MẬP!', '#34d399');
+                                showToast('🦈 Đã bắn hạ Cá mập dưới sông — giờ có thể bơi qua an toàn!', 'emerald');
+                            }
+                            hitShark = true; break;
+                        }
+                    }
+                    if (hitShark) { state.bullets.splice(i, 1); continue; }
                 }
 
                 if (!hasLineOfSight(ox, oy, nx, ny, true, false) || b.life <= 0) {
@@ -5445,7 +5746,8 @@
             const diffMult = DIFFICULTIES[diffKey].rewardMult;
             const fogBonus = (!m.fogOfWar && fogOn) ? 1.25 : 1.0;
             const survBonus = (m.defenseType === 'survive') ? (SURVIVE_TIME_MULT[defenseSurviveMins] || 1.0) : 1.0;
-            return Math.round((m.baseReward * sizeMult * diffMult * fogBonus * survBonus * styleBonusMult) / 10) * 10;
+            const nightBonus = (m.weather !== 'night' && deployNightOverride) ? 1.15 : 1.0;
+            return Math.round((m.baseReward * sizeMult * diffMult * fogBonus * survBonus * nightBonus * styleBonusMult) / 10) * 10;
         }
 
         function endGame(isVictory) {
@@ -5766,6 +6068,7 @@
 
             ctx.drawImage(terrainCanvas, 0, 0);
             drawWaterAndProps();
+            drawSharks();
             drawVantageAndTunnels();
             drawExtractionZone();
             drawStructuresAndObjectives();
@@ -5775,6 +6078,7 @@
             drawSkillOverlay();
             drawSupportTargetingOverlay();
             drawBarrels();
+            drawNightLightProps();
             drawLootDrops();
             drawHostages();
             drawEnemies();
@@ -5803,6 +6107,23 @@
             vig.addColorStop(1, 'rgba(4, 8, 6, 0.38)');
             ctx.fillStyle = vig;
             ctx.fillRect(0, 0, vw, vh);
+            if (state.nvgOn) {
+                // Tactical NVG green phosphor tint, subtle CRT scanlines & ocular edge vignette
+                ctx.fillStyle = 'rgba(16, 185, 85, 0.08)';
+                ctx.fillRect(0, 0, vw, vh);
+                ctx.fillStyle = 'rgba(0, 20, 8, 0.14)';
+                for (let sy = 0; sy < vh; sy += 4) ctx.fillRect(0, sy, vw, 1.2);
+                const nvig = ctx.createRadialGradient(vw * 0.5, vh * 0.5, Math.min(vw, vh) * 0.36, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.68);
+                nvig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                nvig.addColorStop(0.78, 'rgba(2, 24, 10, 0.25)');
+                nvig.addColorStop(1, 'rgba(1, 10, 4, 0.72)');
+                ctx.fillStyle = nvig;
+                ctx.fillRect(0, 0, vw, vh);
+                ctx.fillStyle = 'rgba(74, 222, 128, 0.75)';
+                ctx.font = 'bold 10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'right';
+                ctx.fillText('NVG GPNVG-18 // ON [N]', vw - 16, vh - 10);
+            }
             ctx.restore();
 
             if (!mapCollapsed) renderMinimap();
@@ -6053,7 +6374,7 @@
                 const ry2 = vp.y + Math.sin(rAng) * (vp.r + 24);
                 drawRopeLadder(ctx, rx1, ry1, rx2, ry2, !!vp.ropeDeployed);
 
-                ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(186, 230, 253, 0.78)'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                 ctx.fillText(vp.ropeDeployed ? `▲ ${vp.label} [🪜]` : `▲ ${vp.label}`, vp.x, vp.y - vp.r - 9);
                 ctx.restore();
             }
@@ -6149,6 +6470,46 @@
                 showToast(`🔫 ${u.name} đổi khẩu phụ sang ${newGun.short} (giữ khẩu chính ${u.weapons[0].short} — bấm T đổi)!`, 'emerald');
             }
             return true;
+        }
+
+        function drawNightLightProps() {
+            const now = performance.now();
+            for (const l of (state.nightLights || [])) {
+                if (state.fogEnabled && !isPointRevealed(l.x, l.y)) continue;
+                ctx.save(); ctx.translate(l.x, l.y);
+                if (l.type === 'campfire') {
+                    const flick = Math.sin(now * 0.015 + (l.phase || 0)) * 2.2;
+                    // Stone ring
+                    ctx.fillStyle = '#3f3f46'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.2;
+                    for (let i = 0; i < 7; i++) {
+                        const a = (i / 7) * Math.PI * 2;
+                        ctx.beginPath(); ctx.arc(Math.cos(a) * 9, Math.sin(a) * 9, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    }
+                    // Crossed charred logs
+                    ctx.strokeStyle = '#451a03'; ctx.lineWidth = 2.6;
+                    ctx.beginPath(); ctx.moveTo(-7, -5); ctx.lineTo(7, 5); ctx.moveTo(7, -5); ctx.lineTo(-7, 5); ctx.stroke();
+                    // Flickering orange/gold flame core
+                    ctx.fillStyle = 'rgba(249, 115, 22, 0.88)';
+                    ctx.beginPath(); ctx.arc(0, 0, 5.5 + flick * 0.4, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = 'rgba(254, 240, 138, 0.95)';
+                    ctx.beginPath(); ctx.arc(flick * 0.25, -0.5, 2.8 + flick * 0.2, 0, Math.PI * 2); ctx.fill();
+                    // Tiny rising ember spark
+                    const spY = -((now * 0.02 + (l.phase || 0) * 10) % 14);
+                    ctx.fillStyle = 'rgba(253, 186, 116, 0.85)';
+                    ctx.beginPath(); ctx.arc(Math.sin(now * 0.01 + (l.phase || 0)) * 3.5, spY, 1.3, 0, Math.PI * 2); ctx.fill();
+                } else if (l.type === 'floodlight') {
+                    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+                    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    if (state.nightMode) {
+                        ctx.fillStyle = '#fef9c3';
+                        ctx.beginPath(); ctx.arc(0, 0, 2.8, 0, Math.PI * 2); ctx.fill();
+                    }
+                } else if (l.type === 'lamp' && state.nightMode) {
+                    ctx.fillStyle = 'rgba(254, 243, 199, 0.9)';
+                    ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
         }
 
         function drawLootDrops() {
@@ -6735,7 +7096,7 @@
                         accentColor: u.color,
                         weaponKind: wKind,
                         isMedic: u.id === 'medic',
-                        hasNvg: state.mission.weather === 'night',
+                        hasNvg: !!(state.nvgOn || state.nightMode),
                         scale: u.id === 'mg' ? 1.12 : 1.0
                     });
                 }
@@ -6743,7 +7104,7 @@
 
                 ctx.save(); ctx.fillStyle = u.isSwimming ? '#67e8f9' : u.color; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                 const ammoTag = (!u.isVehicle && typeof u.ammo === 'number' && u.ammo <= 12) ? ` 🔫${u.ammo}` : '';
-                const tag = (u.carryingId ? `${u.key} [🫡 CÕNG ĐỒNG ĐỘI]` : (u.isSwimming ? `${u.key} [🏊 BƠI]` : (u.isClimbing ? `${u.key} [🪜 LEO DÂY]` : (u.onVantage ? `${u.key} [▲CAO]` : ((u.inCover && u.stance === 'stealth') ? `${u.key} [ẨN]` : (u.behindSandbag ? `${u.key} [🛡]` : u.key)))))) + ammoTag;
+                const tag = (u.carryingId ? `${u.key} [🫡 CÕNG ĐỒNG ĐỘI]` : (u.isSwimming ? `${u.key} [🏊 BƠI]` : (u.onRoof ? `${u.key} [🏠 NÓC NHÀ]` : (u.isClimbing ? `${u.key} [🪜 LEO DÂY]` : (u.onVantage ? `${u.key} [▲CAO]` : ((u.inCover && u.stance === 'stealth') ? `${u.key} [ẨN]` : (u.behindSandbag ? `${u.key} [🛡]` : u.key))))))) + ammoTag;
                 ctx.fillText(tag, u.x, u.y - 21);
                 ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(u.x - 12, u.y + 15, 24, 3.5);
                 ctx.fillStyle = u.hp > u.maxHp * 0.4 ? '#22c55e' : '#ef4444'; ctx.fillRect(u.x - 12, u.y + 15, 24 * (u.hp / u.maxHp), 3.5);
@@ -6804,11 +7165,56 @@
 
         function drawWeatherAndLighting() {
             const w = state.mission.weather;
-            if (w === 'night') { ctx.fillStyle = 'rgba(8, 18, 28, 0.24)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
-            else if (w === 'snow') {
+            if (w === 'snow') {
                 ctx.save(); for (const p of weatherParticles) { ctx.fillStyle = `rgba(255,255,255,${p.alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
             } else if (w === 'rain') {
                 ctx.save(); ctx.lineWidth = 1.2; for (const p of weatherParticles) { ctx.strokeStyle = `rgba(186,230,253,${p.alpha})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + p.len); ctx.stroke(); } ctx.restore();
+            }
+            if (state.nightMode) {
+                if (state.nvgOn) {
+                    // Authentic military green-phosphor Night Vision Goggles (NVG) world brightening tint
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(18, 115, 58, 0.22)';
+                    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+                    ctx.restore();
+                } else {
+                    // Deep atmospheric moonlight darkness with subtle tactical visibility rings around squad
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(4, 10, 20, 0.56)';
+                    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+                    // Realistic night illumination: watchtower floodlights, building lamps, flickering campfires & subtle squad glow
+                    const now = performance.now();
+                    ctx.globalCompositeOperation = 'lighter';
+                    for (const l of (state.nightLights || [])) {
+                        if (state.fogEnabled && !isPointRevealed(l.x, l.y)) continue;
+                        if (l.type === 'campfire') {
+                            const flick = 1 + Math.sin(now * 0.014 + (l.phase || 0)) * 0.09 + Math.cos(now * 0.023 + (l.phase || 0)) * 0.05;
+                            const rr = l.r * flick;
+                            const g = ctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, rr);
+                            g.addColorStop(0, 'rgba(255, 165, 65, 0.58)');
+                            g.addColorStop(0.42, 'rgba(234, 88, 12, 0.28)');
+                            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                            ctx.fillStyle = g;
+                            ctx.beginPath(); ctx.arc(l.x, l.y, rr, 0, Math.PI * 2); ctx.fill();
+                        } else if (l.type === 'floodlight') {
+                            const g = ctx.createRadialGradient(l.x, l.y, 8, l.x, l.y, l.r);
+                            g.addColorStop(0, 'rgba(254, 249, 195, 0.52)');
+                            g.addColorStop(0.45, 'rgba(253, 224, 71, 0.22)');
+                            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                            ctx.fillStyle = g;
+                            ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
+                        } else {
+                            const g = ctx.createRadialGradient(l.x, l.y, 6, l.x, l.y, l.r);
+                            g.addColorStop(0, 'rgba(254, 215, 130, 0.42)');
+                            g.addColorStop(0.5, 'rgba(217, 119, 6, 0.16)');
+                            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                            ctx.fillStyle = g;
+                            ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+
+                    ctx.restore();
+                }
             }
         }
 
@@ -7057,6 +7463,13 @@
                         if (d <= hitR && d < bestHitD) { bestHitD = d; hitTarget = c; }
                     }
                 }
+                for (const sh of (state.sharks || [])) {
+                    const hitR = Math.min(44, Math.max(24, 26 * zoomScale));
+                    if (sh.alive && (!state.fogEnabled || isPointRevealed(sh.x, sh.y))) {
+                        const d = dist(wx, wy, sh.x, sh.y);
+                        if (d <= hitR && d < bestHitD) { bestHitD = d; hitTarget = sh; }
+                    }
+                }
                 if (!hitTarget && !u.isVehicle) {
                     for (const drop of (state.lootDrops || [])) {
                         if (!drop.pickedWeapon && dist(wx, wy, drop.x, drop.y) <= 26) {
@@ -7247,6 +7660,11 @@
             }
             else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
             else if (e.key.toLowerCase() === 'g') toggleGrenadeTargeting();
+            else if (e.key.toLowerCase() === 'n') toggleNvg();
+            else if (e.key.toLowerCase() === 'b') {
+                const u = getSelectedUnit();
+                if (u) attemptWallBoostOrRoofBreach(u);
+            }
             else if (e.key.toLowerCase() === 't') {
                 const u = getSelectedUnit();
                 if (u && u.alive && !u.isVehicle) {
@@ -7285,6 +7703,7 @@
             const m = MISSIONS[missionIdx];
             if (m.isTutorial) { loadMission(0); return; }
             deployFogOverride = !!m.fogOfWar;
+            deployNightOverride = m.weather === 'night';
             if (m.isDefense) {
                 selectedDeployIds = SQUAD_TEMPLATES.map(t => t.id);
             } else {
@@ -7368,7 +7787,7 @@
                 if (m.isDefense) tips.push('<b class="text-rose-300">[8] Đại liên</b> (chặn biển người)');
 
                 intelBox.innerHTML = `
-                    <div class="bg-emerald-950/35 p-2.5 rounded-xl border border-emerald-700/45 space-y-1.5">
+                    <div class="bg-black/40 p-2.5 rounded-xl border border-white/10 space-y-1.5">
                         <div class="font-bold text-emerald-300 flex items-center justify-between gap-1">
                             <span>🗺️ ĐỊA HÌNH &amp; CHIẾN TRƯỜNG</span>
                             <span class="text-[10px] font-mono-tech text-gray-400">${m.worldW || 1400}×${m.worldH || 900}</span>
@@ -7376,7 +7795,7 @@
                         <div class="text-[10.5px] text-gray-300">${m.terrainLabel || ''}</div>
                         <div class="flex flex-wrap gap-1 pt-0.5">${terrainTags.join('')}</div>
                     </div>
-                    <div class="bg-rose-950/30 p-2.5 rounded-xl border border-rose-700/45 space-y-1.5">
+                    <div class="bg-black/40 p-2.5 rounded-xl border border-white/10 space-y-1.5">
                         <div class="font-bold text-rose-300">🪖 LỰC LƯỢNG &amp; VŨ KHÍ ĐỊCH</div>
                         <div class="flex flex-wrap gap-1">${enemyTags.join('')}</div>
                         ${tips.length > 0 ? `<div class="text-[10.5px] text-gray-300 pt-1 border-t border-white/10">💡 <span class="text-amber-300 font-bold">Gợi ý:</span> ${tips.join(' • ')}</div>` : ''}
@@ -7475,6 +7894,18 @@
 
             const cnt = selectedDeployIds.length;
             const fogBtn = document.getElementById('btn-toggle-fog-opt');
+            const nightBtn = document.getElementById('btn-toggle-night-opt');
+            if (nightBtn) {
+                if (m.weather === 'night') {
+                    nightBtn.textContent = 'BẮT BUỘC';
+                    nightBtn.disabled = true;
+                    nightBtn.className = 'hud-btn active-emerald px-2.5 py-1 rounded-lg text-[11px] font-bold opacity-85 cursor-not-allowed';
+                } else {
+                    nightBtn.disabled = false;
+                    nightBtn.textContent = deployNightOverride ? 'BẬT (+15%)' : 'TẮT';
+                    nightBtn.className = `hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold ${deployNightOverride ? 'active-emerald' : 'text-gray-300'}`;
+                }
+            }
             if (m.fogOfWar) {
                 fogBtn.textContent = 'BẮT BUỘC';
                 fogBtn.disabled = true;
@@ -7817,6 +8248,20 @@
                         swBtn.classList.toggle('active-amber', wCnt >= 2);
                     }
                 }
+                const wbBtn = document.getElementById('btn-wall-boost');
+                const wbLbl = document.getElementById('btn-wall-boost-lbl');
+                if (wbBtn && wbLbl) {
+                    if (sel.isVehicle) wbBtn.classList.add('hidden');
+                    else {
+                        wbBtn.classList.remove('hidden');
+                        wbLbl.textContent = sel.onRoof ? 'Phá nóc [B]' : 'Trèo [B]';
+                        wbBtn.classList.toggle('active-cyan', !!sel.onRoof);
+                    }
+                }
+                const nvgBtn = document.getElementById('btn-nvg');
+                if (nvgBtn) {
+                    nvgBtn.classList.toggle('active-emerald', !!state.nvgOn);
+                }
                 const btnGren = document.getElementById('btn-grenade');
                 document.getElementById('btn-grenade-cnt').textContent = `x${sel.grenades}`;
                 btnGren.disabled = !sel.alive || sel.grenades <= 0 || sel.isSwimming;
@@ -7904,7 +8349,7 @@
             const body = document.getElementById('quickstart-body');
             const btn = document.getElementById('btn-toggle-quickstart');
             const hidden = body.classList.toggle('hidden');
-            btn.textContent = hidden ? 'Xem hướng dẫn ▼' : 'Thu gọn ▲';
+            btn.textContent = hidden ? 'Xem chi tiết & Kỹ năng ▼' : 'Thu gọn ▲';
             sfx.click();
         });
         document.getElementById('btn-start-bootcamp').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(0); });
@@ -7937,6 +8382,18 @@
         });
         document.getElementById('btn-skill').addEventListener('click', activateSelectedSkill);
         document.getElementById('btn-grenade').addEventListener('click', toggleGrenadeTargeting);
+        function toggleNvg() {
+            if (!state || state.gameOver) return;
+            state.nvgOn = !state.nvgOn;
+            sfx.powerDown();
+            showToast(state.nvgOn ? '🟢 Đã BẬT Kính Nhìn Đêm (NVG) — tăng +35% tầm nhìn trong đêm!' : '🌑 Đã TẮT Kính Nhìn Đêm (NVG).', state.nvgOn ? 'emerald' : 'amber');
+            updateHUD();
+        }
+        document.getElementById('btn-nvg').addEventListener('click', toggleNvg);
+        document.getElementById('btn-wall-boost').addEventListener('click', () => {
+            const u = getSelectedUnit();
+            if (u) attemptWallBoostOrRoofBreach(u);
+        });
         document.getElementById('btn-swap-weapon').addEventListener('click', () => {
             const u = getSelectedUnit();
             if (u && u.alive && !u.isVehicle) {
@@ -7947,6 +8404,7 @@
         // Deploy Modal buttons
         document.getElementById('btn-close-deploy').addEventListener('click', () => { const m = document.getElementById('modal-deploy'); m.classList.add('hidden'); m.classList.remove('flex'); sfx.click(); });
         document.getElementById('btn-toggle-fog-opt').addEventListener('click', () => { deployFogOverride = !deployFogOverride; sfx.click(); renderDeployModal(); });
+        document.getElementById('btn-toggle-night-opt').addEventListener('click', () => { deployNightOverride = !deployNightOverride; sfx.click(); renderDeployModal(); });
         document.getElementById('btn-deploy-armory').addEventListener('click', () => { sfx.click(); openArmoryModal(); });
         document.querySelectorAll('.dep-surv-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -7963,7 +8421,7 @@
                 saveProfile(); sfx.click(); renderDeployModal();
             });
         });
-        document.getElementById('btn-confirm-deploy').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(pendingMissionIdx, selectedDeployIds, deployFogOverride); });
+        document.getElementById('btn-confirm-deploy').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(pendingMissionIdx, selectedDeployIds, deployFogOverride, deployNightOverride); });
 
         // Armory Modal buttons
         document.getElementById('btn-open-armory').addEventListener('click', () => { sfx.click(); openArmoryModal(); });
