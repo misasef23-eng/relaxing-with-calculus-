@@ -17,6 +17,17 @@
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --px-dark: #111b15;
+            --px-forest: #24573a;
+            --px-sage: #558464;
+            --px-brown: #483a34;
+            --px-bone: #dcd7c9;
+            --px-cyan: #2ea8e0;
+            --px-gold: #eab308;
+            /* Crisp stepped Digital Pixel Camo SVG (shape-rendering="crispEdges") matching photo palette */
+            --px-camo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' shape-rendering='crispEdges'%3E%3Crect width='160' height='160' fill='%231d3326'/%3E%3Crect x='0' y='0' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='16' y='16' width='24' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='40' y='0' width='24' height='24' fill='%23483a34' opacity='0.65'/%3E%3Crect x='56' y='24' width='32' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='64' y='8' width='16' height='16' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='80' y='0' width='24' height='16' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='104' y='8' width='32' height='24' fill='%23558464' opacity='0.40'/%3E%3Crect x='128' y='24' width='32' height='16' fill='%23483a34' opacity='0.62'/%3E%3Crect x='0' y='40' width='24' height='24' fill='%23483a34' opacity='0.65'/%3E%3Crect x='24' y='48' width='16' height='16' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='32' y='64' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='64' y='48' width='24' height='24' fill='%23276542' opacity='0.52'/%3E%3Crect x='88' y='40' width='24' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='104' y='56' width='24' height='16' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='128' y='48' width='32' height='24' fill='%23558464' opacity='0.40'/%3E%3Crect x='8' y='80' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='24' y='96' width='24' height='24' fill='%23483a34' opacity='0.66'/%3E%3Crect x='48' y='88' width='24' height='16' fill='%23dcd7c9' opacity='0.27'/%3E%3Crect x='72' y='80' width='32' height='24' fill='%23483a34' opacity='0.64'/%3E%3Crect x='96' y='104' width='32' height='16' fill='%23558464' opacity='0.44'/%3E%3Crect x='128' y='88' width='24' height='24' fill='%23276542' opacity='0.54'/%3E%3Crect x='144' y='72' width='16' height='16' fill='%23dcd7c9' opacity='0.25'/%3E%3Crect x='0' y='120' width='24' height='24' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='16' y='136' width='32' height='24' fill='%23558464' opacity='0.42'/%3E%3Crect x='48' y='128' width='32' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='64' y='144' width='24' height='16' fill='%23276542' opacity='0.52'/%3E%3Crect x='88' y='128' width='24' height='24' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='112' y='120' width='32' height='24' fill='%23483a34' opacity='0.64'/%3E%3Crect x='136' y='144' width='24' height='16' fill='%23558464' opacity='0.42'/%3E%3C/svg%3E");
+        }
         * {
             box-sizing: border-box;
             user-select: none;
@@ -31,9 +42,12 @@
             height: 100dvh;
             overflow: hidden;
             overscroll-behavior: none;
-            background-color: #090d0b;
+            background-color: var(--px-dark);
+            background-image: var(--px-camo);
+            background-size: 160px 160px;
+            image-rendering: pixelated;
             font-family: 'Inter', sans-serif;
-            color: #e5e7eb;
+            color: #ece8dc;
         }
         .font-mono-tech {
             font-family: 'JetBrains Mono', monospace;
@@ -45,7 +59,9 @@
             height: 100%;
             height: 100dvh;
             overflow: hidden;
-            background: #070a08;
+            background-color: #111b15;
+            background-image: linear-gradient(180deg, rgba(17, 27, 21, 0.72), rgba(14, 21, 17, 0.88)), var(--px-camo);
+            background-size: cover, 160px 160px;
         }
         .safe-top {
             top: max(8px, env(safe-area-inset-top));
@@ -73,136 +89,171 @@
             display: block;
             cursor: crosshair;
             touch-action: none;
+            image-rendering: auto;
         }
+        /* Crisp Pixel-Tactical Panel (Squared Corners + Hard Pixel Drop Shadow + Subtle 8px Grid) */
         .hud-panel {
-            background: rgba(12, 16, 15, 0.84);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            background-color: rgba(21, 35, 27, 0.92);
+            background-image:
+                linear-gradient(rgba(220, 215, 201, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220, 215, 201, 0.03) 1px, transparent 1px);
+            background-size: 8px 8px;
+            border-radius: 4px !important;
+            border: 2px solid rgba(85, 132, 100, 0.62);
+            box-shadow: 3px 3px 0 rgba(10, 16, 12, 0.88), inset 0 1px 0 rgba(220, 215, 201, 0.16);
         }
+        .k20-header-camo {
+            background-image:
+                linear-gradient(90deg, rgba(22, 42, 30, 0.88) 0%, rgba(36, 87, 58, 0.70) 52%, rgba(72, 58, 52, 0.78) 100%),
+                var(--px-camo);
+            background-size: cover, 160px 160px;
+            border-bottom: 2px solid rgba(220, 215, 201, 0.34);
+        }
+        /* Crisp Pixel-Beveled Tactical Button */
         .hud-btn {
-            background: rgba(24, 31, 28, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+            background: linear-gradient(180deg, #2d5c40 0%, #1e3f2c 100%);
+            border-radius: 3px !important;
+            border: 1.5px solid rgba(125, 173, 140, 0.55);
+            color: #ece8dc;
+            box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.9);
+            transition: transform 0.08s steps(2), border-color 0.12s ease, background 0.12s ease, box-shadow 0.08s ease;
             touch-action: manipulation;
         }
         .hud-btn:hover:not(:disabled) {
-            background: rgba(38, 48, 43, 0.96);
-            border-color: rgba(255, 255, 255, 0.28);
+            background: linear-gradient(180deg, #3c7453 0%, #275339 100%);
+            border-color: #dcd7c9;
         }
         .hud-btn:active:not(:disabled) {
-            transform: scale(0.96);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 rgba(12, 20, 15, 0.9);
         }
         .hud-btn.active-amber {
-            background: linear-gradient(180deg, rgba(217, 119, 6, 0.42) 0%, rgba(146, 64, 14, 0.58) 100%);
-            border-color: #f59e0b;
-            color: #fef3c7;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+            background: linear-gradient(180deg, #9a6b1e 0%, #6b4812 100%);
+            border-color: #facc15;
+            color: #fef9c3;
+            box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92), 0 0 8px rgba(234, 179, 8, 0.35);
         }
         .hud-btn.active-emerald {
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.35) 0%, rgba(5, 150, 105, 0.5) 100%);
-            border-color: #34d399;
-            color: #ecfdf5;
-            box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+            background: linear-gradient(180deg, #3f8458 0%, #26593a 100%);
+            border-color: #dcd7c9;
+            color: #ffffff;
+            box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
         }
         .hud-btn.active-blue {
-            background: linear-gradient(180deg, rgba(37, 99, 235, 0.42) 0%, rgba(29, 78, 216, 0.52) 100%);
-            border-color: #60a5fa;
-            color: #eff6ff;
+            background: linear-gradient(180deg, #2478a8 0%, #185175 100%);
+            border-color: #7dd3fc;
+            color: #f0f9ff;
         }
         .hud-btn.active-cyan {
-            background: linear-gradient(180deg, rgba(8, 145, 178, 0.48) 0%, rgba(14, 116, 144, 0.62) 100%);
-            border-color: #22d3ee;
-            color: #ecfeff;
-            box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+            background: linear-gradient(180deg, #2383b5 0%, #16597d 100%);
+            border-color: #7dd3fc;
+            color: #f0f9ff;
+            box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
         }
         .hud-btn.active-red {
-            background: linear-gradient(180deg, rgba(220, 38, 38, 0.42) 0%, rgba(153, 27, 27, 0.52) 100%);
-            border-color: #f87171;
+            background: linear-gradient(180deg, #9f2929 0%, #6b1a1a 100%);
+            border-color: #fca5a5;
             color: #fef2f2;
+            box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
         }
         .hud-btn:disabled {
             opacity: 0.42;
             cursor: not-allowed;
         }
+        /* Pixel-Camo Squad Unit Card */
         .unit-card {
-            background: linear-gradient(180deg, rgba(23, 30, 27, 0.94) 0%, rgba(13, 18, 16, 0.97) 100%);
-            border: 1.5px solid rgba(110, 155, 130, 0.26);
-            transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            background: linear-gradient(180deg, #274835 0%, #1b2f23 60%, #26201d 100%);
+            border-radius: 3px !important;
+            border: 2px solid rgba(112, 158, 126, 0.5);
+            box-shadow: 2px 2px 0 rgba(10, 16, 12, 0.92), inset 0 1px 0 rgba(220, 215, 201, 0.14);
+            transition: transform 0.1s steps(2), border-color 0.12s ease, box-shadow 0.12s ease;
             touch-action: manipulation;
         }
         .unit-card.selected {
-            border-color: #fbbf24;
-            box-shadow: 0 0 14px rgba(251, 191, 36, 0.35), inset 0 0 10px rgba(251, 191, 36, 0.12);
+            border-color: #dcd7c9;
+            box-shadow: 2px 2px 0 #101a14, 0 0 0 2px rgba(46, 168, 224, 0.55);
             transform: translateY(-2px);
         }
         .unit-card.dead {
             opacity: 0.42;
             filter: grayscale(100%);
-            border-color: rgba(239, 68, 68, 0.4);
+            border-color: rgba(185, 28, 28, 0.55);
         }
         .play-fab {
-            transition: transform 0.14s ease, box-shadow 0.18s ease;
+            border-radius: 4px !important;
+            transition: transform 0.1s steps(2), box-shadow 0.14s ease;
             touch-action: manipulation;
         }
         .play-fab:active {
-            transform: scale(0.94);
+            transform: translate(2px, 2px);
         }
         @keyframes pulseAmber {
-            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.45); }
-            50% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.15); }
+            0%, 100% { box-shadow: 3px 3px 0 #121d16, 0 0 14px rgba(234, 179, 8, 0.45); }
+            50% { box-shadow: 3px 3px 0 #121d16, 0 0 4px rgba(234, 179, 8, 0.15); }
         }
         .fab-planning {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #111827;
-            border: 2px solid #fde68a;
+            background: linear-gradient(180deg, #eab308 0%, #b47809 100%);
+            color: #161d17;
+            border: 2px solid #dcd7c9;
             animation: pulseAmber 2s infinite;
         }
         .fab-executing {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #052e16;
-            border: 2px solid #a7f3d0;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(180deg, #3c8657 0%, #24573a 100%);
+            color: #f5f2e9;
+            border: 2px solid #dcd7c9;
+            box-shadow: 3px 3px 0 #121d16;
         }
         @keyframes toastIn {
-            from { opacity: 0; transform: translateY(-8px); }
+            from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .toast-msg {
-            animation: toastIn 0.2s ease-out;
+            border-radius: 3px !important;
+            animation: toastIn 0.16s steps(4);
         }
         .dossier-scroll {
             touch-action: pan-y;
             -webkit-overflow-scrolling: touch;
         }
         .dossier-scroll::-webkit-scrollbar { width: 6px; }
-        .dossier-scroll::-webkit-scrollbar-track { background: #0d1210; }
-        .dossier-scroll::-webkit-scrollbar-thumb { background: #334a3e; border-radius: 3px; }
+        .dossier-scroll::-webkit-scrollbar-track { background: #14221a; }
+        .dossier-scroll::-webkit-scrollbar-thumb { background: #558464; border-radius: 0; }
+        .dossier-scroll::-webkit-scrollbar-thumb:hover { background: #dcd7c9; }
         .unit-tooltip {
             position: fixed;
             z-index: 60;
-            background: rgba(10, 15, 13, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(251, 191, 36, 0.55);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
-            transition: opacity 0.12s ease;
+            border-radius: 4px !important;
+            background: rgba(20, 34, 26, 0.97);
+            border: 2px solid #dcd7c9;
+            box-shadow: 4px 4px 0 rgba(10, 16, 12, 0.92);
+            transition: opacity 0.1s ease;
         }
         .tooltip-arrow {
             position: absolute;
-            bottom: -6px;
+            bottom: -7px;
             width: 11px;
             height: 11px;
-            background: rgba(10, 15, 13, 0.96);
-            border-right: 1px solid rgba(251, 191, 36, 0.55);
-            border-bottom: 1px solid rgba(251, 191, 36, 0.55);
+            background: rgba(20, 34, 26, 0.97);
+            border-right: 2px solid #dcd7c9;
+            border-bottom: 2px solid #dcd7c9;
             transform: translateX(-50%) rotate(45deg);
         }
         .instructor-banner {
-            background: linear-gradient(135deg, rgba(14, 24, 20, 0.95) 0%, rgba(16, 36, 30, 0.94) 100%);
-            border: 1px solid rgba(52, 211, 153, 0.55);
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.72), 0 0 16px rgba(16, 185, 129, 0.18);
+            border-radius: 4px !important;
+            background: linear-gradient(180deg, rgba(36, 87, 58, 0.96) 0%, rgba(25, 53, 37, 0.96) 100%);
+            border: 2px solid #dcd7c9;
+            box-shadow: 4px 4px 0 rgba(10, 16, 12, 0.9);
+        }
+        /* Digital Pixel Camo Backdrop on Main Menu */
+        #modal-dossier {
+            background-color: rgba(15, 25, 19, 0.90) !important;
+            background-image: linear-gradient(180deg, rgba(16, 28, 21, 0.65), rgba(14, 21, 17, 0.82)), var(--px-camo) !important;
+            background-size: cover, 160px 160px !important;
+        }
+        /* Pixel kbd keycaps */
+        kbd {
+            border-radius: 2px !important;
+            box-shadow: 1px 1px 0 rgba(10, 16, 12, 0.9);
         }
     </style>
 </head>
@@ -300,6 +351,26 @@
                             <canvas id="minimapCanvas" width="240" height="156" class="w-full h-full block rounded-lg"></canvas>
                             <span class="absolute top-1.5 left-2 text-[7.5px] font-mono-tech text-emerald-300/80 pointer-events-none">RADAR</span>
                         </div>
+            <!-- DESKTOP WIDE-SCREEN RIGHT KEYBIND PANEL (Weapons, Gear & Fire Support) -->
+            <div id="desktop-guide-right" class="hidden xl:flex flex-col w-[212px] mt-1 pointer-events-auto">
+                <div class="hud-panel rounded-xl border border-amber-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
+                    <div class="flex items-center justify-between px-2.5 py-1.5 bg-slate-900/80 border-b border-slate-700/60">
+                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-amber-300 uppercase">🎯 Vũ Khí & Chi Viện</span>
+                        <button id="btn-toggle-guide-right" type="button" class="text-[10px] text-slate-400 hover:text-amber-300 px-1 font-mono-tech" title="Thu gọn / Mở bảng phím tắt phải">–</button>
+                    </div>
+                    <div id="desktop-guide-right-body" class="p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-amber-500/50 font-mono-tech text-[9.5px] text-amber-300 shrink-0">F</kbd><span class="text-right text-slate-300">Kỹ năng riêng của lính</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">G</kbd><span class="text-right text-slate-300">Ném Lựu đạn (235m)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[9.5px] text-red-300 shrink-0">L</kbd><span class="text-right text-slate-300">Súng LAW 1 phát (Chỉ huy/CB)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 súng</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">N</kbd><span class="text-right text-slate-300">Bật / Tắt Kính nhìn đêm NVG</span></div>
+                        <div class="pt-1 mt-1 border-t border-slate-700/60 flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/50 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Z</kbd><span class="text-right text-slate-300">Gọi 🛸 UAV Trinh sát</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">X</kbd><span class="text-right text-slate-300">Gọi 💥 Pháo binh (5 quả)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[9.5px] text-red-300 shrink-0">V</kbd><span class="text-right text-slate-300">Gọi ✈️ CAS (Su-30 / Su-22)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">Esc</kbd><span class="text-right text-slate-300">Hủy chế độ ngắm bắn</span></div>
+                    </div>
+                </div>
+            </div>
                     </div>
                 </div>
             </div>
@@ -403,6 +474,26 @@
                 <div id="squad-cards" class="flex items-end gap-1 overflow-x-auto no-scrollbar max-w-full pointer-events-auto"></div>
             </div>
 
+            <!-- DESKTOP WIDE-SCREEN LEFT KEYBIND PANEL (Controls & Tactical Movement) -->
+            <div id="desktop-guide-left" class="hidden xl:flex fixed left-2.5 top-1/2 -translate-y-1/2 z-[22] flex-col w-[206px] pointer-events-auto">
+                <div class="hud-panel rounded-xl border border-emerald-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
+                    <div class="flex items-center justify-between px-2.5 py-1.5 bg-slate-900/80 border-b border-slate-700/60">
+                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-emerald-300 uppercase">⌨️ Điều Khiển</span>
+                        <button id="btn-toggle-guide-left" type="button" class="text-[10px] text-slate-400 hover:text-emerald-300 px-1 font-mono-tech" title="Thu gọn / Mở bảng phím tắt trái">–</button>
+                    </div>
+                    <div id="desktop-guide-left-body" class="p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">1-9 / 0</kbd><span class="text-right text-slate-300">Chọn lính / Xe APC (x2 soi)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Nhiều lính</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Chạy thời gian</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn tự do ↔ Ẩn nấp</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">C</kbd><span class="text-right text-slate-300">Xóa đường đi đã vẽ</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">H</kbd><span class="text-right text-slate-300">Thu gọn thanh dưới</span></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- BOTTOM-RIGHT: THUMB-FRIENDLY PAUSE / EXECUTE FAB -->
             <div class="fixed safe-bottom safe-right z-30 pointer-events-auto flex flex-col items-end gap-1">
                 <button id="btn-fab-play" class="play-fab fab-planning rounded-2xl w-16 h-16 sm:w-24 sm:h-20 flex flex-col items-center justify-center shadow-2xl">
@@ -414,17 +505,57 @@
         </div>
 
         <!-- ==================== CAMPAIGN DOSSIER (MISSION SELECT) ==================== -->
-        <div id="modal-dossier" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-5" style="touch-action: pan-y;">
-            <div class="hud-panel modal-shell rounded-2xl max-w-5xl w-full flex flex-col border-emerald-600/40 overflow-hidden">
-                <!-- Header -->
-                <div class="px-3.5 py-2.5 sm:px-5 sm:py-4 border-b border-emerald-900/70 flex flex-wrap items-center justify-between gap-2 sm:gap-3 bg-gradient-to-r from-emerald-950/60 to-transparent shrink-0">
-                    <div>
-                        <div class="text-[10px] sm:text-xs font-mono-tech text-amber-400 tracking-[0.2em] uppercase">
-                            BẢN MỞ RỘNG TỔNG LỰC // CAS • PHÁO BINH • UAV • KHO VŨ KHÍ
+        <div id="modal-dossier" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-2.5" style="touch-action: pan-y;">
+            <div class="flex flex-col gap-2 w-full h-full max-h-[calc(100dvh-16px)]">
+                <div class="flex items-stretch justify-between gap-2.5 w-full flex-1 min-h-0">
+                <!-- DESKTOP MENU LEFT SIDEBAR: PHÍM TẮT & ĐIỀU KHIỂN -->
+                <aside class="hidden xl:flex flex-col self-start max-h-full w-[264px] shrink-0 hud-panel rounded-2xl border border-emerald-500/35 overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-emerald-900/70 bg-gradient-to-r from-emerald-950/70 to-transparent">
+                        <div class="text-[9.5px] font-mono-tech text-emerald-400 tracking-widest uppercase">SỔ TAY TÁC CHIẾN</div>
+                        <h2 class="text-xs font-black text-white tracking-wide mt-0.5">⌨️ PHÍM TẮT &amp; ĐIỀU KHIỂN</h2>
+                    </div>
+                    <div class="p-3 space-y-2.5 overflow-y-auto text-[11px] leading-snug text-slate-200 flex-1">
+                        <div class="space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-emerald-400">Đội hình &amp; Thời gian</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-amber-300 shrink-0">1-9 / 0</kbd><span class="text-right text-slate-300">Chọn lính / Xe APC (x2 soi)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Chọn nhiều</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Tiếp tục trận đấu</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-slate-300 shrink-0">C / H</kbd><span class="text-right text-slate-300">Xóa đường / Ẩn thanh dưới</span></div>
                         </div>
-                        <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight mt-0.5">
-                            CHIẾN DỊCH BÓNG MA
-                        </h1>
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-cyan-400">Chiến thuật &amp; Địa hình</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn tự do ↔ Ẩn nấp</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[10px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 khẩu</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">N / Esc</kbd><span class="text-right text-slate-300">Kính đêm NVG / Hủy ngắm</span></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 rounded-lg bg-emerald-950/35 p-2 text-[10.5px] text-emerald-200/90 space-y-1">
+                            <div class="font-bold text-emerald-300">💡 Mẹo sống sót nhanh:</div>
+                            <div>• Đứng bụi cây / bao cát để giảm tầm nhìn địch.</div>
+                            <div>• Trèo Điểm cao tăng <strong class="text-cyan-300">+30%</strong> tầm bắn.</div>
+                            <div>• Phá <strong class="text-red-300">📡 Phòng không SAM</strong> trước khi gọi CAS để đạt 100% thành công!</div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="hud-panel modal-shell rounded-2xl flex-1 min-w-0 max-w-5xl xl:max-w-none w-full flex flex-col border-emerald-600/40 overflow-hidden">
+                <!-- Header (K20 QĐNDVN Field Camouflage Banner) -->
+                <div class="px-3.5 py-2.5 sm:px-5 sm:py-4 k20-header-camo flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:flex w-11 h-12 rounded-sm bg-gradient-to-b from-[#3d7452] via-[#276542] to-[#1d3e2b] border-2 border-[#dcd7c9] shadow-[2px_2px_0_#0f1812] items-center justify-center relative shrink-0" title="Phù hiệu Tác chiến Đặc nhiệm">
+                            <div class="absolute inset-0.5 rounded-lg border border-dashed border-[#c5ba84]/40 pointer-events-none"></div>
+                            <span class="text-2xl leading-none text-[#facc15] drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">★</span>
+                        </div>
+                        <div>
+                            <div class="text-[10px] sm:text-xs font-mono-tech text-[#e5d999] tracking-[0.18em] uppercase flex items-center gap-1.5">
+                                <span class="inline-block w-2 h-2 rounded-full bg-[#dc2626] ring-2 ring-[#eab308]/60"></span>
+                                <span>BẢN MỞ RỘNG TỔNG LỰC // CAS • PHÁO BINH • UAV • KHO VŨ KHÍ</span>
+                            </div>
+                            <h1 class="text-xl sm:text-3xl font-black text-[#f7f8ef] tracking-tight mt-0.5 drop-shadow">
+                                CHIẾN DỊCH BÓNG MA
+                            </h1>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <!-- Credits & Armory Button -->
@@ -493,6 +624,10 @@
                             <p class="text-xs text-gray-200 max-w-2xl leading-relaxed">
                                 Làm quen 4 kỹ năng cốt lõi từng bước: <b>Ẩn nấp &amp; Hạ gục lén</b> → <b>Bắn tỉa &amp; Thùng nổ</b> → <b>Cắt điện &amp; Đặt C4 phá tường</b> → <b>Giải cứu con tin về LZ</b>.
                             </p>
+                                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#991b1b]/35 border border-[#eab308]/55 text-[10.5px] sm:text-xs font-mono-tech font-extrabold tracking-wider text-[#fde047] uppercase shadow-sm">
+                                    <span>★</span>
+                                    <span>THAO TRƯỜNG ĐỔ MỒ HÔI. CHIẾN TRƯỜNG BỚT ĐỔ MÁU</span>
+                                </div>
                         </div>
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto shrink-0">
                             <button id="btn-start-bootcamp" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-black font-black text-xs tracking-wide shadow-lg transition whitespace-nowrap">
@@ -564,7 +699,44 @@
                     </div>
                     <div id="mission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
                 </div>
-                <footer class="px-5 py-2.5 border-t border-emerald-900/70 bg-black/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+
+                </div>
+
+                <!-- DESKTOP MENU RIGHT SIDEBAR: ĐẶC NHIỆM, VŨ KHÍ & CHI VIỆN -->
+                <aside class="hidden xl:flex flex-col self-start max-h-full w-[272px] shrink-0 hud-panel rounded-2xl border border-amber-500/35 overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-amber-900/60 bg-gradient-to-r from-amber-950/50 to-transparent">
+                        <div class="text-[9.5px] font-mono-tech text-amber-400 tracking-widest uppercase">TRANG BỊ &amp; HỎA LỰC</div>
+                        <h2 class="text-xs font-black text-white tracking-wide mt-0.5">🎯 ĐẶC NHIỆM &amp; CHI VIỆN</h2>
+                    </div>
+                    <div class="p-3 space-y-2.5 overflow-y-auto text-[11px] leading-snug text-slate-200 flex-1">
+                        <div class="space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-amber-400">Kỹ năng đặc nhiệm (Phím F)</div>
+                            <div class="text-slate-300"><strong class="text-amber-300">[1] Chỉ huy:</strong> Ném Mồi nhử + mang <strong class="text-red-300">🚀 LAW</strong>.</div>
+                            <div class="text-slate-300"><strong class="text-sky-300">[2] Bắn tỉa:</strong> Đạn xuyên giáp + bắn thùng nổ từ xa.</div>
+                            <div class="text-slate-300"><strong class="text-orange-300">[3] Công binh:</strong> Đặt C4 phá tường/kho + mang <strong class="text-red-300">🚀 LAW</strong>.</div>
+                            <div class="text-slate-300"><strong class="text-cyan-300">[4] Liên lạc:</strong> EMP tắt Camera/Laser/Chó Robot (14s).</div>
+                            <div class="text-slate-300"><strong class="text-pink-300">[5] Quân y:</strong> Hồi +65 HP diện rộng, cứu con tin x2.5.</div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-red-400">Vũ khí nặng &amp; Không kích</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">G</kbd><span class="text-right text-slate-300">Lựu đạn cá nhân (235m)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[10px] text-red-300 shrink-0">L</kbd><span class="text-right text-slate-300">Súng chống tăng LAW (1 phát)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/50 font-mono-tech text-[10px] text-cyan-300 shrink-0">Z</kbd><span class="text-right text-slate-300">🛸 UAV Trinh sát quét địch</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">X</kbd><span class="text-right text-slate-300">💥 Pháo binh dội 5 quả</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[10px] text-red-300 shrink-0">V</kbd><span class="text-right text-slate-300">✈️ CAS (Su-30MK2 / Su-22M3)</span></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 rounded-lg bg-red-950/30 p-2 text-[10.5px] text-red-200/90 space-y-1">
+                            <div class="font-bold text-red-300">✈️ 3 Chế độ Không kích CAS:</div>
+                            <div>• <strong>Su-30MK2 KAB:</strong> Bom dẫn đường tâm nổ cực lớn.</div>
+                            <div>• <strong>Su-30MK2 ATGM:</strong> 2 tên lửa khóa diệt APC/SAM.</div>
+                            <div>• <strong>Su-22M3:</strong> Rải thảm 10 quả bom dọc hành lang.</div>
+                        </div>
+                    </div>
+                </aside>
+                </div>
+
+                <!-- STANDALONE FOOTER BLOCK -->
+                <footer class="hud-panel w-full shrink-0 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#dcd7c9]">
                     <span class="font-mono-tech tracking-wider text-emerald-400/80 uppercase">Chiến Dịch Bóng Ma // Liên hệ tác giả</span>
                     <div class="flex items-center gap-2">
                         <a href="https://www.tiktok.com/@misasef23" target="_blank" rel="noopener noreferrer" class="hud-btn px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-gray-200 hover:text-white border-pink-500/35 hover:border-pink-400/70 transition">
@@ -6326,6 +6498,7 @@
                 if (u.skillCd > 0) u.skillCd = Math.max(0, u.skillCd - dt);
                 if (u.tunnelCd > 0) u.tunnelCd = Math.max(0, u.tunnelCd - dt);
 
+                if (!u.isVehicle && !canMoveTo(u.x, u.y, 11, true)) nudgeUnitOutOfWall(u);
                 u.isSwimming = !u.isVehicle && isPointInDeepWater(u.x, u.y);
                 u.behindSandbag = !u.isSwimming && isNearSandbag(u.x, u.y);
                 u.inCover = !u.isSwimming && (isPointInCover(u.x, u.y) || (u.behindSandbag && u.stance === 'stealth'));
@@ -6962,18 +7135,111 @@
             }
         }
 
+        function closestPointOnSeg(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy || 1;
+            const t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+            return { x: x1 + t * dx, y: y1 + t * dy };
+        }
+
+        function isSpotMovable(x, y, allowWater = false) {
+            if (!canMoveTo(x, y, 12, allowWater)) return false;
+            // Verify at least 1 nearby step is also free so unit can NEVER get boxed in a micro-corner!
+            const dirs = [[14, 0], [-14, 0], [0, 14], [0, -14], [10, 10], [-10, 10], [10, -10], [-10, -10]];
+            return dirs.some(([dx, dy]) => canMoveTo(x + dx, y + dy, 11, allowWater));
+        }
+
+        function findSafeVaultSpot(px, py, nx, ny, txDir, tyDir, wall, excludeSpot = null) {
+            const dists = [28, 34, 42, 52, 64, 78];
+            const tangents = excludeSpot ? [18, -18, 30, -30, 0, 44, -44] : [0, 16, -16, 28, -28, 42, -42];
+            for (const allowWater of [false, true]) {
+                for (const d of dists) {
+                    for (const t of tangents) {
+                        const cx = clamp(px + nx * d + txDir * t, 24, WORLD_W - 24);
+                        const cy = clamp(py + ny * d + tyDir * t, 24, WORLD_H - 24);
+                        if (wall && pointToSegDist(cx, cy, wall.x1, wall.y1, wall.x2, wall.y2) < 19) continue;
+                        if (excludeSpot && dist(cx, cy, excludeSpot.x, excludeSpot.y) < 14) continue;
+                        if (isSpotMovable(cx, cy, allowWater)) return { x: cx, y: cy };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function nudgeUnitOutOfWall(u) {
+            if (!u || !u.alive || u.isVehicle || canMoveTo(u.x, u.y, 11, true)) return;
+            for (let r = 10; r <= 60; r += 8) {
+                for (let k = 0; k < 12; k++) {
+                    const a = (k / 12) * Math.PI * 2;
+                    const cx = clamp(u.x + Math.cos(a) * r, 24, WORLD_W - 24);
+                    const cy = clamp(u.y + Math.sin(a) * r, 24, WORLD_H - 24);
+                    if (isSpotMovable(cx, cy, true)) { u.x = cx; u.y = cy; return; }
+                }
+            }
+        }
+
+        function findWallBoostOpportunity(u) {
+            if (!u || !u.alive || u.isVehicle || u.isSwimming) return null;
+            if (u.onRoof) return { mode: 'breach_roof' };
+
+            // Find closest alive infantry teammate within generous 155px (prefer another selected unit!)
+            const buddies = state.squad
+                .filter(s => s.alive && !s.isVehicle && !s.isSwimming && s.id !== u.id && dist(u.x, u.y, s.x, s.y) <= 155)
+                .sort((a, b) => {
+                    const aSel = (state.selectedIds && state.selectedIds.includes(a.id)) ? -40 : 0;
+                    const bSel = (state.selectedIds && state.selectedIds.includes(b.id)) ? -40 : 0;
+                    return (dist(u.x, u.y, a.x, a.y) + aSel) - (dist(u.x, u.y, b.x, b.y) + bSel);
+                });
+            if (buddies.length === 0) return { mode: 'need_buddy' };
+            const buddy = buddies[0];
+
+            // Find nearest climbable wall within generous 88px (skip fences if a climbable wall exists)
+            let bestW = null, bestD = 88, nearestFence = null, bestFenceD = 64;
+            for (const w of state.walls) {
+                if (!w.blocksMove) continue;
+                const d = pointToSegDist(u.x, u.y, w.x1, w.y1, w.x2, w.y2);
+                if (w.type === 'fence') {
+                    if (d < bestFenceD) { bestFenceD = d; nearestFence = w; }
+                } else if (d < bestD) {
+                    bestD = d; bestW = w;
+                }
+            }
+            if (!bestW) {
+                if (nearestFence) return { mode: 'fence_blocked', wall: nearestFence };
+                return { mode: 'need_wall' };
+            }
+
+            // Compute closest point ON the wall and unit normal pointing FROM u ACROSS the wall
+            const cp = closestPointOnSeg(u.x, u.y, bestW.x1, bestW.y1, bestW.x2, bestW.y2);
+            const wx = bestW.x2 - bestW.x1, wy = bestW.y2 - bestW.y1;
+            const wLen = Math.hypot(wx, wy) || 1;
+            const txDir = wx / wLen, tyDir = wy / wLen;
+            let nx = -tyDir, ny = txDir;
+            if ((cp.x - u.x) * nx + (cp.y - u.y) * ny < 0) { nx = -nx; ny = -ny; }
+
+            const spotU = findSafeVaultSpot(cp.x, cp.y, nx, ny, txDir, tyDir, bestW, null);
+            if (!spotU) return { mode: 'landing_blocked', wall: bestW };
+            const spotBuddy = findSafeVaultSpot(cp.x, cp.y, nx, ny, txDir, tyDir, bestW, spotU) || spotU;
+
+            return { mode: 'vault', wall: bestW, buddy, cp, nx, ny, spotU, spotBuddy };
+        }
+
         function attemptWallBoostOrRoofBreach(u) {
             if (!u || !u.alive || u.isVehicle || u.isSwimming) return false;
-            // Case 1: Already on a roof -> Breach roof hatch & drop inside!
-            if (u.onRoof) {
+            const opp = findWallBoostOpportunity(u);
+            if (!opp) return false;
+
+            // Case 1: Already on a roof -> Breach roof hatch & drop inside safely!
+            if (opp.mode === 'breach_roof') {
                 u.onRoof = false;
+                nudgeUnitOutOfWall(u);
                 sfx.explosion(0.45);
                 state.effects.push({ type: 'noise', x: u.x, y: u.y, r: 8, maxR: 130, life: 0.6, maxLife: 0.6, color: 'rgba(251,191,36,0.75)' });
                 addFloatingText(u.x, u.y - 26, '💥 PHÁ NÓC TRÈO XUỐNG!', '#fbbf24');
-                // Bring any teammate on the roof nearby down too
                 for (const ally of state.squad) {
-                    if (ally.alive && ally.id !== u.id && ally.onRoof && dist(u.x, u.y, ally.x, ally.y) <= 85) {
+                    if (ally.alive && ally.id !== u.id && ally.onRoof && dist(u.x, u.y, ally.x, ally.y) <= 130) {
                         ally.onRoof = false;
+                        nudgeUnitOutOfWall(ally);
                         addFloatingText(ally.x, ally.y - 22, '🪢 TUỘT XUỐNG!', '#38bdf8');
                     }
                 }
@@ -6982,62 +7248,46 @@
                 return true;
             }
 
-            // Case 2: Need a 2-operator team (another alive infantry teammate within 78px)
-            const buddy = state.squad.find(s => s.alive && !s.isVehicle && !s.isSwimming && s.id !== u.id && dist(u.x, u.y, s.x, s.y) <= 78);
-            if (!buddy) {
-                showToast('🧗 Cần đi theo nhóm ít nhất 2 người đứng gần nhau để công kênh trèo tường!', 'amber');
+            if (opp.mode === 'need_buddy') {
+                showToast('🧗 Cần có ít nhất 1 đồng đội đứng trong vòng 155m để công kênh vượt tường!', 'amber');
                 return false;
             }
-
-            // Find nearest wall within 48px
-            let bestW = null, bestD = 48;
-            for (const w of state.walls) {
-                const d = pointToSegDist(u.x, u.y, w.x1, w.y1, w.x2, w.y2);
-                if (d < bestD) { bestD = d; bestW = w; }
-            }
-            if (!bestW) {
-                showToast('🧗 Hãy đưa 2 đặc nhiệm áp sát bức tường muốn trèo rồi bấm B!', 'amber');
-                return false;
-            }
-            if (bestW.type === 'fence') {
+            if (opp.mode === 'fence_blocked') {
                 sfx.click();
                 addFloatingText(u.x, u.y - 24, '⚠️ DÂY THÉP GAI!', '#ef4444');
                 showToast('⚠️ Bức tường này có DÂY THÉP GAI — không thể trèo qua!', 'red');
                 return false;
             }
+            if (opp.mode === 'need_wall') {
+                showToast('🧗 Hãy đưa đặc nhiệm lại gần tường (trong 88m) — tường sẽ phát sáng xanh khi sẵn sàng bấm B!', 'amber');
+                return false;
+            }
+            if (opp.mode === 'landing_blocked') {
+                showToast('⚠️ Phía bên kia tường bị kẹt góc/vật cản — hãy dịch sang đoạn tường thoáng hơn một chút!', 'amber');
+                return false;
+            }
 
-            // Compute wall normal pointing to the opposite side from u
-            const wx = bestW.x2 - bestW.x1, wy = bestW.y2 - bestW.y1;
-            const wLen = Math.hypot(wx, wy) || 1;
-            let nx = -wy / wLen, ny = wx / wLen;
-            const mx = (bestW.x1 + bestW.x2) / 2, my = (bestW.y1 + bestW.y2) / 2;
-            // Ensure (nx, ny) points FROM u ACROSS the wall
-            if ((mx - u.x) * nx + (my - u.y) * ny < 0) { nx = -nx; ny = -ny; }
+            const { buddy, spotU, spotBuddy } = opp;
+            const inBuilding = (state.mission.floors || []).some(fl => spotU.x >= fl.x && spotU.x <= fl.x + fl.w && spotU.y >= fl.y && spotU.y <= fl.y + fl.h)
+                || (state.mission.hqBuilding && spotU.x >= state.mission.hqBuilding.x && spotU.x <= state.mission.hqBuilding.x + state.mission.hqBuilding.w && spotU.y >= state.mission.hqBuilding.y && spotU.y <= state.mission.hqBuilding.y + state.mission.hqBuilding.h);
 
-            const tx = clamp(u.x + nx * 42, 24, WORLD_W - 24);
-            const ty = clamp(u.y + ny * 42, 24, WORLD_H - 24);
-            // Check if landing spot is inside a building floor -> climb onto ROOF!
-            const inBuilding = (state.mission.floors || []).some(fl => tx >= fl.x && tx <= fl.x + fl.w && ty >= fl.y && ty <= fl.y + fl.h)
-                || (state.mission.hqBuilding && tx >= state.mission.hqBuilding.x && tx <= state.mission.hqBuilding.x + state.mission.hqBuilding.w && ty >= state.mission.hqBuilding.y && ty <= state.mission.hqBuilding.y + state.mission.hqBuilding.h);
-
-            u.x = tx; u.y = ty; u.waypoints = [];
-            buddy.x = clamp(tx - ny * 16, 24, WORLD_W - 24);
-            buddy.y = clamp(ty + nx * 16, 24, WORLD_H - 24);
-            buddy.waypoints = [];
+            u.x = spotU.x; u.y = spotU.y; u.waypoints = [];
+            buddy.x = spotBuddy.x; buddy.y = spotBuddy.y; buddy.waypoints = [];
+            nudgeUnitOutOfWall(u);
+            nudgeUnitOutOfWall(buddy);
             sfx.click();
 
             if (inBuilding) {
                 u.onRoof = true; buddy.onRoof = true;
                 addFloatingText(u.x, u.y - 26, '🏠 LÊN NÓC NHÀ! (+25% TẦM)', '#38bdf8');
-                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh trèo lên NÓC NHÀ! Bấm B lần nữa để phá nóc trèo xuống!`, 'cyan');
+                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh lên NÓC NHÀ! Bấm B lần nữa để phá nóc tuột xuống!`, 'cyan');
             } else {
                 addFloatingText(u.x, u.y - 26, '🧗 VƯỢT TƯỜNG THÀNH CÔNG!', '#34d399');
-                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh trèo qua tường an toàn!`, 'emerald');
+                showToast(`🧗 ${u.name} & ${buddy.name} đã công kênh vượt tường an toàn!`, 'emerald');
             }
             updateHUD();
             return true;
         }
-
         function updateEnemies(dt) {
             const supStealthMult = state.mission.isTutorial ? 1 : Math.max(0.65, 1 - profile.upgrades.suppressor * 0.1);
             for (const e of state.enemies) {
@@ -8795,6 +9045,34 @@
         }
 
         function drawSkillOverlay() {
+            // Contextual Co-op Wall Boost / Roof Breach indicator (makes vaulting effortless!)
+            if (!state.targetingLaw && !state.targetingGrenade && !state.targetingSkill && !state.targetingSupport) {
+                const selU = getSelectedUnit();
+                const opp = selU ? findWallBoostOpportunity(selU) : null;
+                if (opp && opp.mode === 'vault') {
+                    const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
+                    ctx.save();
+                    // Glowing cyan-emerald highlight along the climbable wall
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${0.6 + pulse * 0.35})`;
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.moveTo(opp.wall.x1, opp.wall.y1); ctx.lineTo(opp.wall.x2, opp.wall.y2); ctx.stroke();
+                    // Dashed link to buddy + safe landing marker on the other side
+                    ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+                    ctx.beginPath(); ctx.moveTo(selU.x, selU.y); ctx.lineTo(opp.buddy.x, opp.buddy.y); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(selU.x, selU.y); ctx.lineTo(opp.spotU.x, opp.spotU.y); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = `rgba(52, 211, 153, ${0.28 + pulse * 0.25})`; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(opp.spotU.x, opp.spotU.y, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = '#67e8f9'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('🧗 BẤM [B] VƯỢT TƯỜNG', opp.cp.x, opp.cp.y - 16);
+                    ctx.restore();
+                } else if (opp && opp.mode === 'breach_roof') {
+                    ctx.save();
+                    ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('💥 BẤM [B] PHÁ NÓC XUỐNG', selU.x, selU.y - 34);
+                    ctx.restore();
+                }
+            }
             if (state.targetingLaw) {
                 const u = getSelectedUnit();
                 if (u && u.alive) {
@@ -9164,8 +9442,8 @@
                     }
                     const wKind = (u.id === 'sniper' || u.id === 'sniper2') ? 'sniper' : (u.id === 'mg' ? 'mg' : 'rifle');
                     drawTacticalSoldier(u.angle, {
-                        vestColor: u.stance === 'stealth' ? '#243c2c' : '#35543e',
-                        helmetColor: '#1d2b22',
+                        vestColor: u.stance === 'stealth' ? '#2c543c' : '#558464',
+                        helmetColor: '#244732',
                         accentColor: u.color,
                         weaponKind: wKind,
                         isMedic: u.id === 'medic',
@@ -10562,6 +10840,15 @@
                         btnLaw.classList.toggle('active-amber', state.targetingLaw);
                     }
                 }
+                const btnBoost = document.getElementById('btn-wall-boost');
+                if (btnBoost) {
+                    const bOpp = findWallBoostOpportunity(sel);
+                    const bReady = !!(bOpp && (bOpp.mode === 'vault' || bOpp.mode === 'breach_roof'));
+                    btnBoost.classList.toggle('active-amber', bReady);
+                    btnBoost.title = (bOpp && bOpp.mode === 'breach_roof')
+                        ? 'Phím B: Phá nóc nhà tuột xuống bên trong!'
+                        : 'Phím B: Công kênh vượt tường (cần đồng đội trong 155m & tường trong 88m)';
+                }
             }
 
             const tBanner = document.getElementById('targeting-banner');
@@ -10688,6 +10975,14 @@
         const casSelEl = document.getElementById('cas-loadout-select');
         if (casSelEl) casSelEl.addEventListener('change', (e) => {
             if (state) { state.casLoadout = e.target.value; updateHUD(); }
+        });
+        [['btn-toggle-guide-left', 'desktop-guide-left-body'], ['btn-toggle-guide-right', 'desktop-guide-right-body']].forEach(([btnId, bodyId]) => {
+            const b = document.getElementById(btnId), bd = document.getElementById(bodyId);
+            if (b && bd) b.addEventListener('click', () => {
+                const isHidden = bd.classList.toggle('hidden');
+                b.textContent = isHidden ? '+' : '–';
+                sfx.click();
+            });
         });
         function toggleNvg() {
             if (!state || state.gameOver) return;
