@@ -5737,6 +5737,245 @@
                     { id: 'sb35_s2', role: 'speed_boat', name: 'XUỒNG CAO TỐC NAM #2', x: 3320, y: 4100, hp: 250, cargoTroops: 3, beachTarget: { x: 3340, y: 2640 }, visionRange: 330, fov: 1.2, patrol: [{ x: 3340, y: 2640 }], lookAngle: -Math.PI / 2 },
                     { id: 'sb35_s3', role: 'speed_boat', name: 'XUỒNG CAO TỐC NAM #3', x: 6040, y: 3980, hp: 250, cargoTroops: 3, beachTarget: { x: 5980, y: 3020 }, visionRange: 330, fov: 1.2, patrol: [{ x: 5980, y: 3020 }], lookAngle: -Math.PI / 2 }
                 ]
+                        },
+            // =========================================================================
+            // OP-36 CHIẾN DỊCH BÃO SA MẠC ZAGROS — GIẢI CỨU PHI CÔNG TẠI IRAN (7600x4600 — RỘNG & KHÓ NHẤT GAME!)
+            // =========================================================================
+            {
+                id: 36,
+                code: 'OP-36',
+                baseReward: 6200,
+                fogOfWar: true,
+                enemyFaction: 'iran_militia',
+                requireSquadExtract: true,
+                worldW: 7600, worldH: 4600,
+                name: 'CHIẾN DỊCH BÃO SA MẠC ZAGROS: GIẢI CỨU PHI CÔNG TẠI IRAN',
+                inspiration: '🏜️ Cao nguyên sa mạc Zagros Iran (7600×4600 — RỘNG & KHÓ NHẤT GAME!) • 👳‍♂️ Hơn 100 tay súng khoác khăn trắng cầm AK + 14 Bọc thép + 6 SAM + Ụ súng & Chó Robot • 👨‍✈️ Giải cứu 2 Phi công & thu hồi Hộp đen!',
+                terrain: 'iran_desert', terrainLabel: 'Cao Nguyên Sa Mạc Zagros — Iran (7600×4600)',
+                weather: 'sand', difficulty: '★★★★★★★★★★ (GIẢI CỨU CỰC HẠN)', diffColor: 'text-rose-400',
+                briefing: 'KỊCH BẢN HƯ CẤU — GIẢI CỨU PHI CÔNG TẠI IRAN (7600×4600): Một tiêm kích đã bị tên lửa phòng không bắn rơi trên thung lũng sa mạc Zagros. Hai phi công nhảy dù sống sót nhưng đã bị lực lượng tay súng khoác khăn trắng cầm AK bắt giam tại Pháo đài Đông Bắc! Điểm đổ bộ bí mật tại hẻm núi Tây Nam hoàn toàn an toàn. Nhiệm vụ của đội đặc nhiệm: đột nhập sâu qua thị trấn sa mạc, thu hồi Hộp đen tại xác tiêm kích rơi, phá hủy 2 kho tên lửa/cơ giới, vô hiệu hóa 6 dàn SAM, giải cứu cả 2 Phi công và hộ tống toàn đội rút an toàn về bãi đáp trực thăng LZ-EAGLE!',
+                extraction: { x: 520, y: 4160, r: 165, label: 'BÃI ĐÁP TRỰC THĂNG CỨU HỘ LZ-EAGLE', type: 'heli' },
+                squadSpawns: [
+                    { x: 380, y: 4140 }, { x: 460, y: 4100 }, { x: 540, y: 4140 },
+                    { x: 420, y: 4220 }, { x: 520, y: 4240 }, { x: 600, y: 4180 }
+                ],
+                // 6 Mobile Desert SAM Launchers guarding Iranian plateau airspace
+                samSites: [
+                    { id: 'sam36_1', x: 2660, y: 1220, label: 'SAM BAVAR-373 TÂY BẮC' },
+                    { id: 'sam36_2', x: 4120, y: 820,  label: 'SAM KHORDAD BẮC' },
+                    { id: 'sam36_3', x: 5360, y: 780,  label: 'SAM PHÁO ĐÀI ĐÔNG BẮC' },
+                    { id: 'sam36_4', x: 6780, y: 1460, label: 'SAM CỰC ĐÔNG' },
+                    { id: 'sam36_5', x: 4580, y: 3180, label: 'SAM THUNG LŨNG NAM' },
+                    { id: 'sam36_6', x: 5940, y: 3240, label: 'SAM ĐÔNG NAM' }
+                ],
+                // 6 Crenellated Zigzag Desert Defense Trenches (gấp khúc chữ chi chống sóng xung kích!)
+                trenches: [
+                    [{ x: 1420, y: 2940 }, { x: 1860, y: 2820 }, { x: 2280, y: 2740 }],
+                    [{ x: 2780, y: 2260 }, { x: 3260, y: 1940 }, { x: 3880, y: 1880 }],
+                    [{ x: 3420, y: 1240 }, { x: 4080, y: 1240 }, { x: 4620, y: 1120 }],
+                    [{ x: 5360, y: 1080 }, { x: 5620, y: 1420 }, { x: 5620, y: 1880 }],
+                    [{ x: 5080, y: 2560 }, { x: 5720, y: 2560 }, { x: 6260, y: 2380 }],
+                    [{ x: 6580, y: 920 },  { x: 6680, y: 1480 }, { x: 6680, y: 2040 }]
+                ],
+                mountains: [
+                    { x: 1080, y: 3680, r: 240, label: 'ĐÈO ĐÁ ZAGROS TÂY NAM' },
+                    { x: 1120, y: 1920, r: 280, label: 'DÃY NÚI ĐÁ TÂY' },
+                    { x: 1580, y: 980,  r: 260, label: 'ĐỈNH TÂY BẮC' },
+                    { x: 3120, y: 3920, r: 270, label: 'NÚI ĐÁ NAM THUNG LŨNG' },
+                    { x: 4920, y: 3840, r: 290, label: 'CAO ĐIỂM ĐÔNG NAM' },
+                    { x: 7060, y: 740,  r: 250, label: 'ĐỈNH PHÁO ĐÀI ĐÔNG BẮC' }
+                ],
+                floors: [
+                    { x: 5760, y: 820,  w: 680, h: 420, color: '#785a3c', label: '🏰 PHÁO ĐÀI GIAM GIỮ PHI CÔNG (CITADEL)' },
+                    { x: 6160, y: 1520, w: 420, h: 240, color: '#856544', label: '🔒 KHU THẨM VẤN PHI CÔNG #2' },
+                    { x: 4720, y: 1240, w: 460, h: 260, color: '#6b533b', label: '🏛️ TRUNG TÂM CHỈ HUY VỆ BINH ZAGROS' },
+                    { x: 3680, y: 920,  w: 420, h: 240, color: '#57534e', label: '🚀 KHO TÊN LỬA PHÒNG KHÔNG BẮC' },
+                    { x: 3320, y: 2040, w: 480, h: 260, color: '#5c5346', label: '🛡️ DOANH TRẠI CƠ GIỚI TRUNG TÂM' },
+                    { x: 2180, y: 1740, w: 340, h: 200, color: '#7c6248', label: 'TRẠM KIỂM SOÁT XÁC MÁY BAY RƠI' },
+                    { x: 1540, y: 3180, w: 320, h: 190, color: '#8a6d4b', label: 'TRẠM GÁC ĐÈO TÂY NAM' },
+                    { x: 2060, y: 2840, w: 340, h: 210, color: '#9c7c56', label: 'KHU NHÀ ĐẤT NUNG TÂY THỊ TRẤN' },
+                    { x: 2560, y: 2920, w: 380, h: 220, color: '#9c7c56', label: 'CHỢ CỔ SA MẠC & QUẢNG TRƯỜNG' },
+                    { x: 2820, y: 2540, w: 320, h: 190, color: '#8f7250', label: 'NHÀ KHO LƯƠNG THỰC THỊ TRẤN' },
+                    { x: 5280, y: 2740, w: 440, h: 240, color: '#69553e', label: 'DOANH TRẠI PHÒNG THỦ ĐÔNG NAM' },
+                    { x: 6260, y: 2560, w: 380, h: 220, color: '#5c5346', label: 'TRẠM KỸ THUẬT & HẬU CẦN ĐÔNG' }
+                ],
+                vantagePoints: [
+                    { x: 1120, y: 3440, r: 46, label: '🗼 MỎM ĐÁ TRINH SÁT TÂY NAM' },
+                    { x: 2360, y: 2460, r: 44, label: '🗼 THÁP CANH CHỢ SA MẠC' },
+                    { x: 3560, y: 1740, r: 46, label: '🗼 ĐÀI QUAN SÁT TRUNG TÂM' },
+                    { x: 4940, y: 1360, r: 48, label: '🗼 THÁP CHỈ HUY ZAGROS' },
+                    { x: 6100, y: 1020, r: 50, label: '🏰 THÁP CANH PHÁO ĐÀI CITADEL' }
+                ],
+                walls: [
+                    ...boxWalls('cit36', 5760, 820, 680, 420, [{ side: 'left', start: 140, end: 280 }, { side: 'bottom', start: 260, end: 420 }, { side: 'right', start: 150, end: 270 }]),
+                    ...boxWalls('int36', 6160, 1520, 420, 240, [{ side: 'top', start: 140, end: 280 }, { side: 'left', start: 65, end: 175 }]),
+                    ...boxWalls('cmd36', 4720, 1240, 460, 260, [{ side: 'left', start: 70, end: 190 }, { side: 'bottom', start: 160, end: 300 }, { side: 'right', start: 70, end: 190 }]),
+                    ...boxWalls('samd36', 3680, 920, 420, 240, [{ side: 'bottom', start: 140, end: 280 }, { side: 'right', start: 65, end: 175 }]),
+                    ...boxWalls('dep36', 3320, 2040, 480, 260, [{ side: 'top', start: 170, end: 310 }, { side: 'bottom', start: 170, end: 310 }, { side: 'left', start: 70, end: 190 }]),
+                    ...boxWalls('crsh36', 2180, 1740, 340, 200, [{ side: 'top', start: 110, end: 230 }, { side: 'bottom', start: 110, end: 230 }]),
+                    ...boxWalls('chk36', 1540, 3180, 320, 190, [{ side: 'left', start: 45, end: 145 }, { side: 'right', start: 45, end: 145 }]),
+                    ...boxWalls('twn1', 2060, 2840, 340, 210, [{ side: 'top', start: 110, end: 230 }, { side: 'right', start: 55, end: 155 }]),
+                    ...boxWalls('twn2', 2560, 2920, 380, 220, [{ side: 'top', start: 120, end: 260 }, { side: 'bottom', start: 120, end: 260 }]),
+                    ...boxWalls('se36', 5280, 2740, 440, 240, [{ side: 'top', start: 150, end: 290 }, { side: 'left', start: 65, end: 175 }]),
+                    { id: 'sb36_1', x1: 1440, y1: 3120, x2: 1620, y2: 3060, type: 'sandbag' },
+                    { id: 'sb36_2', x1: 2380, y1: 1680, x2: 2620, y2: 1680, type: 'sandbag' },
+                    { id: 'sb36_3', x1: 5580, y1: 960,  x2: 5580, y2: 1180, type: 'sandbag' },
+                    { id: 'sb36_4', x1: 6020, y1: 1460, x2: 6240, y2: 1460, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 840, y: 3920, r: 64, style: 'bush' }, { x: 1320, y: 3440, r: 62, style: 'bush' },
+                    { x: 1940, y: 2560, r: 64, style: 'bush' }, { x: 2480, y: 2220, r: 64, style: 'bush' },
+                    { x: 3060, y: 1760, r: 62, style: 'bush' }, { x: 4220, y: 1860, r: 64, style: 'bush' },
+                    { x: 4680, y: 2480, r: 62, style: 'bush' }, { x: 5440, y: 1980, r: 64, style: 'bush' },
+                    { x: 5520, y: 1240, r: 60, style: 'bush' }, { x: 6020, y: 2240, r: 62, style: 'bush' }
+                ],
+                trees: [
+                    { x: 760, y: 3860, r: 42 }, { x: 1480, y: 2660, r: 44 }, { x: 1840, y: 2380, r: 42 },
+                    { x: 2440, y: 2740, r: 44 }, { x: 2520, y: 2820, r: 42 }, { x: 2980, y: 2840, r: 44 },
+                    { x: 3180, y: 2360, r: 42 }, { x: 4040, y: 1580, r: 44 }, { x: 4480, y: 1560, r: 42 },
+                    { x: 4860, y: 1840, r: 44 }, { x: 5340, y: 2180, r: 42 }, { x: 5860, y: 2140, r: 44 },
+                    { x: 6480, y: 2180, r: 42 }, { x: 5980, y: 1420, r: 42 }
+                ],
+                tunnels: [
+                    { id: 'tun_36_cit', ax: 5920, ay: 1140, bx: 5280, by: 1920, label: 'HẦM NGẦM THOÁT HIỂM CITADEL' },
+                    { id: 'tun_36_twn', ax: 2240, ay: 2940, bx: 2940, by: 2280, label: 'HẦM ĐỊA ĐẠO CHỢ SA MẠC' }
+                ],
+                barrels: [
+                    { id: 'brl36_1', x: 1720, y: 3260 }, { id: 'brl36_2', x: 2440, y: 1820 },
+                    { id: 'brl36_3', x: 3560, y: 2140 }, { id: 'brl36_4', x: 3880, y: 1060 },
+                    { id: 'brl36_5', x: 5960, y: 1020 }, { id: 'brl36_6', x: 6320, y: 1620 }
+                ],
+                cameras: [
+                    { id: 'cam36_1', x: 5760, y: 820,  baseAngle: Math.PI * 0.75, sweepArc: 1.3, sweepSpeed: 0.7, range: 260, fov: 0.72 },
+                    { id: 'cam36_2', x: 6440, y: 1240, baseAngle: Math.PI * 0.25, sweepArc: 1.3, sweepSpeed: 0.7, range: 260, fov: 0.72 },
+                    { id: 'cam36_3', x: 4720, y: 1240, baseAngle: Math.PI,        sweepArc: 1.2, sweepSpeed: 0.65, range: 245, fov: 0.7 }
+                ],
+                lasers: [
+                    { id: 'las36_1', x1: 5760, y1: 960,  x2: 5760, y2: 1100, zone: 'citadel' },
+                    { id: 'las36_2', x1: 6160, y1: 1585, x2: 6160, y2: 1695, zone: 'citadel' }
+                ],
+                breakers: [
+                    { id: 'brk36_1', x: 5560, y: 1120, required: false, zone: 'citadel', label: 'TRẠM ĐIỆN PHÁO ĐÀI CITADEL' }
+                ],
+                hostages: [
+                    { id: 'pilot36_1', vipType: 'official', x: 6140, y: 980,  label: '👨‍✈️ PHI CÔNG CHÍNH (TRUNG TÁ)' },
+                    { id: 'pilot36_2', vipType: 'official', x: 6380, y: 1640, label: '👨‍✈️ HOA TIÊU VŨ KHÍ (THIẾU TÁ)' }
+                ],
+                intels: [
+                    { id: 'int36_bb',  x: 2480, y: 1560, label: 'HỘP ĐEN TIÊM KÍCH (XÁC MÁY BAY RƠI)' },
+                    { id: 'int36_map', x: 4950, y: 1360, label: 'MẬT MÃ PHÒNG KHÔNG ZAGROS' }
+                ],
+                c4Targets: [
+                    { id: 'c4_36_sam', x: 3890, y: 1040, label: 'KHO TÊN LỬA PHÒNG KHÔNG BẮC' },
+                    { id: 'c4_36_dep', x: 3560, y: 2170, label: 'TRẠM PHÁ SÓNG & CƠ GIỚI TRUNG TÂM' }
+                ],
+                enemies: [
+                    { id: 'apc36_1', role: 'apc', x: 1880, y: 2940, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 1880, y: 2940 }, { x: 2420, y: 2720 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #1' },
+                    { id: 'apc36_2', role: 'apc', x: 2720, y: 2460, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 2720, y: 2460 }, { x: 3240, y: 2260 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #2' },
+                    { id: 'apc36_3', role: 'apc', x: 2980, y: 1520, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 2980, y: 1520 }, { x: 3560, y: 1340 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #3' },
+                    { id: 'apc36_4', role: 'apc', x: 3620, y: 1680, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 3620, y: 1680 }, { x: 4240, y: 1680 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #4' },
+                    { id: 'apc36_5', role: 'apc', x: 4380, y: 2240, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 4380, y: 2240 }, { x: 4980, y: 2240 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #5' },
+                    { id: 'apc36_6', role: 'apc', x: 4180, y: 2980, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 4180, y: 2980 }, { x: 4880, y: 2980 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #6' },
+                    { id: 'apc36_7', role: 'apc', x: 5120, y: 2420, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 5120, y: 2420 }, { x: 5760, y: 2420 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #7' },
+                    { id: 'apc36_8', role: 'apc', x: 5360, y: 1680, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 5360, y: 1680 }, { x: 5880, y: 1680 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #8' },
+                    { id: 'apc36_9', role: 'apc', x: 4820, y: 960, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 4820, y: 960 }, { x: 5440, y: 960 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #9' },
+                    { id: 'apc36_10', role: 'apc', x: 5680, y: 1360, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 5680, y: 1360 }, { x: 6240, y: 1360 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #10' },
+                    { id: 'apc36_11', role: 'apc', x: 6640, y: 1280, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 6640, y: 1280 }, { x: 6640, y: 1880 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #11' },
+                    { id: 'apc36_12', role: 'apc', x: 6120, y: 2120, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 6120, y: 2120 }, { x: 6680, y: 2120 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #12' },
+                    { id: 'apc36_13', role: 'apc', x: 5680, y: 3260, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 5680, y: 3260 }, { x: 6320, y: 3160 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #13' },
+                    { id: 'apc36_14', role: 'apc', x: 3260, y: 3360, hp: 560, visionRange: 315, fov: 1.15, patrol: [{ x: 3260, y: 3360 }, { x: 3880, y: 3320 }], lookAngle: 2.4, name: 'BỌC THÉP SA MẠC #14' },
+                    { id: 'tur36_1', role: 'turret', x: 1780, y: 3040, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 1780, y: 3040 }], lookAngle: 2.6, name: 'Ụ SÚNG TỰ ĐỘNG #1' },
+                    { id: 'tur36_2', role: 'turret', x: 2620, y: 1980, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 2620, y: 1980 }], lookAngle: 2.4, name: 'Ụ SÚNG TỰ ĐỘNG #2' },
+                    { id: 'tur36_3', role: 'turret', x: 3540, y: 1220, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 3540, y: 1220 }], lookAngle: 2.2, name: 'Ụ SÚNG TỰ ĐỘNG #3' },
+                    { id: 'tur36_4', role: 'turret', x: 4640, y: 1140, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 4640, y: 1140 }], lookAngle: 2.4, name: 'Ụ SÚNG TỰ ĐỘNG #4' },
+                    { id: 'tur36_5', role: 'turret', x: 5620, y: 920, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 5620, y: 920 }], lookAngle: 2.8, name: 'Ụ SÚNG TỰ ĐỘNG #5' },
+                    { id: 'tur36_6', role: 'turret', x: 6480, y: 1180, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 6480, y: 1180 }], lookAngle: 0.8, name: 'Ụ SÚNG TỰ ĐỘNG #6' },
+                    { id: 'tur36_7', role: 'turret', x: 5980, y: 1860, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 5980, y: 1860 }], lookAngle: 1.6, name: 'Ụ SÚNG TỰ ĐỘNG #7' },
+                    { id: 'tur36_8', role: 'turret', x: 5180, y: 2660, hp: 320, visionRange: 330, fov: 1.35, patrol: [{ x: 5180, y: 2660 }], lookAngle: 2.4, name: 'Ụ SÚNG TỰ ĐỘNG #8' },
+                    { id: 'dog36_1', role: 'robodog', x: 2160, y: 2760, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 2160, y: 2760 }, { x: 2480, y: 2560 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #1' },
+                    { id: 'dog36_2', role: 'robodog', x: 2860, y: 1820, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 2860, y: 1820 }, { x: 3180, y: 1680 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #2' },
+                    { id: 'dog36_3', role: 'robodog', x: 3980, y: 1340, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 3980, y: 1340 }, { x: 4340, y: 1340 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #3' },
+                    { id: 'dog36_4', role: 'robodog', x: 4940, y: 1680, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 4940, y: 1680 }, { x: 5280, y: 1680 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #4' },
+                    { id: 'dog36_5', role: 'robodog', x: 5560, y: 1180, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 5560, y: 1180 }, { x: 5720, y: 1480 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #5' },
+                    { id: 'dog36_6', role: 'robodog', x: 6520, y: 1520, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 6520, y: 1520 }, { x: 6520, y: 1880 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #6' },
+                    { id: 'dog36_7', role: 'robodog', x: 5480, y: 2480, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 5480, y: 2480 }, { x: 5880, y: 2480 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #7' },
+                    { id: 'dog36_8', role: 'robodog', x: 4460, y: 2720, hp: 230, visionRange: 270, fov: 1.4, patrol: [{ x: 4460, y: 2720 }, { x: 4840, y: 2720 }], lookAngle: 2.2, name: 'CHÓ ROBOT TUẦN TRA #8' },
+                    { id: 'mil36_1', role: 'rifle', x: 1620, y: 3260, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 1620, y: 3260 }, { x: 1550, y: 3220 }], lookAngle: 2.2 },
+                    { id: 'mil36_2', role: 'rifle', x: 1740, y: 3340, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 1740, y: 3340 }, { x: 1810, y: 3300 }], lookAngle: 2.2 },
+                    { id: 'mil36_3', role: 'at', x: 1820, y: 3220, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 1820, y: 3220 }, { x: 1750, y: 3270 }], lookAngle: 2.2 },
+                    { id: 'mil36_4', role: 'sniper', x: 1680, y: 3080, hp: 105, visionRange: 310, fov: 1.15, patrol: [{ x: 1680, y: 3080 }, { x: 1750, y: 3040 }], lookAngle: 2.2 },
+                    { id: 'mil36_5', role: 'rifle', x: 2160, y: 2940, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2160, y: 2940 }, { x: 2090, y: 2900 }], lookAngle: 2.2 },
+                    { id: 'mil36_6', role: 'rifle', x: 2340, y: 3060, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2340, y: 3060 }, { x: 2410, y: 3110 }], lookAngle: 2.2 },
+                    { id: 'mil36_7', role: 'heavy', x: 2480, y: 2920, hp: 185, visionRange: 220, fov: 1.15, patrol: [{ x: 2480, y: 2920 }, { x: 2410, y: 2880 }], lookAngle: 2.2 },
+                    { id: 'mil36_8', role: 'officer', x: 2280, y: 2820, hp: 130, visionRange: 245, fov: 1.15, patrol: [{ x: 2280, y: 2820 }, { x: 2350, y: 2780 }], lookAngle: 2.2 },
+                    { id: 'mil36_9', role: 'rifle', x: 2680, y: 3140, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2680, y: 3140 }, { x: 2610, y: 3190 }], lookAngle: 2.2 },
+                    { id: 'mil36_10', role: 'rifle', x: 2880, y: 2960, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2880, y: 2960 }, { x: 2950, y: 2920 }], lookAngle: 2.2 },
+                    { id: 'mil36_11', role: 'at', x: 2960, y: 3180, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 2960, y: 3180 }, { x: 2890, y: 3140 }], lookAngle: 2.2 },
+                    { id: 'mil36_12', role: 'sniper', x: 2560, y: 3280, hp: 105, visionRange: 310, fov: 1.15, patrol: [{ x: 2560, y: 3280 }, { x: 2630, y: 3330 }], lookAngle: 2.2 },
+                    { id: 'mil36_13', role: 'rifle', x: 3080, y: 2780, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 3080, y: 2780 }, { x: 3010, y: 2740 }], lookAngle: 2.2 },
+                    { id: 'mil36_14', role: 'heavy', x: 2840, y: 2680, hp: 185, visionRange: 220, fov: 1.15, patrol: [{ x: 2840, y: 2680 }, { x: 2910, y: 2640 }], lookAngle: 2.2 },
+                    { id: 'mil36_15', role: 'rifle', x: 2420, y: 2560, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2420, y: 2560 }, { x: 2350, y: 2610 }], lookAngle: 2.2 },
+                    { id: 'mil36_16', role: 'rifle', x: 2120, y: 2480, hp: 110, visionRange: 220, fov: 1.15, patrol: [{ x: 2120, y: 2480 }, { x: 2190, y: 2440 }], lookAngle: 2.2 },
+                    { id: 'mil36_17', role: 'rifle', x: 2280, y: 1820, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 2280, y: 1820 }, { x: 2210, y: 1780 }], lookAngle: 2.2 },
+                    { id: 'mil36_18', role: 'rifle', x: 2440, y: 1680, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 2440, y: 1680 }, { x: 2510, y: 1730 }], lookAngle: 2.2 },
+                    { id: 'mil36_19', role: 'officer', x: 2560, y: 1520, hp: 135, visionRange: 245, fov: 1.15, patrol: [{ x: 2560, y: 1520 }, { x: 2490, y: 1480 }], lookAngle: 2.2 },
+                    { id: 'mil36_20', role: 'heavy', x: 2680, y: 1660, hp: 190, visionRange: 220, fov: 1.15, patrol: [{ x: 2680, y: 1660 }, { x: 2750, y: 1620 }], lookAngle: 2.2 },
+                    { id: 'mil36_21', role: 'sniper', x: 2320, y: 1460, hp: 110, visionRange: 310, fov: 1.15, patrol: [{ x: 2320, y: 1460 }, { x: 2250, y: 1510 }], lookAngle: 2.2 },
+                    { id: 'mil36_22', role: 'at', x: 2740, y: 1840, hp: 130, visionRange: 220, fov: 1.15, patrol: [{ x: 2740, y: 1840 }, { x: 2810, y: 1800 }], lookAngle: 2.2 },
+                    { id: 'mil36_23', role: 'rifle', x: 2160, y: 1640, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 2160, y: 1640 }, { x: 2090, y: 1600 }], lookAngle: 2.2 },
+                    { id: 'mil36_24', role: 'rifle', x: 2580, y: 1860, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 2580, y: 1860 }, { x: 2650, y: 1910 }], lookAngle: 2.2 },
+                    { id: 'mil36_25', role: 'rifle', x: 3420, y: 2140, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3420, y: 2140 }, { x: 3350, y: 2100 }], lookAngle: 2.2 },
+                    { id: 'mil36_26', role: 'rifle', x: 3620, y: 2240, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3620, y: 2240 }, { x: 3690, y: 2200 }], lookAngle: 2.2 },
+                    { id: 'mil36_27', role: 'heavy', x: 3520, y: 2060, hp: 195, visionRange: 220, fov: 1.15, patrol: [{ x: 3520, y: 2060 }, { x: 3450, y: 2110 }], lookAngle: 2.2 },
+                    { id: 'mil36_28', role: 'officer', x: 3720, y: 2120, hp: 135, visionRange: 245, fov: 1.15, patrol: [{ x: 3720, y: 2120 }, { x: 3790, y: 2080 }], lookAngle: 2.2 },
+                    { id: 'mil36_29', role: 'at', x: 3360, y: 2340, hp: 130, visionRange: 220, fov: 1.15, patrol: [{ x: 3360, y: 2340 }, { x: 3290, y: 2300 }], lookAngle: 2.2 },
+                    { id: 'mil36_30', role: 'sniper', x: 3840, y: 2020, hp: 110, visionRange: 310, fov: 1.15, patrol: [{ x: 3840, y: 2020 }, { x: 3910, y: 2070 }], lookAngle: 2.2 },
+                    { id: 'mil36_31', role: 'rifle', x: 3240, y: 1960, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3240, y: 1960 }, { x: 3170, y: 1920 }], lookAngle: 2.2 },
+                    { id: 'mil36_32', role: 'rifle', x: 3960, y: 2280, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3960, y: 2280 }, { x: 4030, y: 2240 }], lookAngle: 2.2 },
+                    { id: 'mil36_33', role: 'rifle', x: 3640, y: 2580, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3640, y: 2580 }, { x: 3570, y: 2630 }], lookAngle: 2.2 },
+                    { id: 'mil36_34', role: 'at', x: 3920, y: 2660, hp: 130, visionRange: 220, fov: 1.15, patrol: [{ x: 3920, y: 2660 }, { x: 3990, y: 2620 }], lookAngle: 2.2 },
+                    { id: 'mil36_35', role: 'heavy', x: 4180, y: 2460, hp: 195, visionRange: 220, fov: 1.15, patrol: [{ x: 4180, y: 2460 }, { x: 4110, y: 2420 }], lookAngle: 2.2 },
+                    { id: 'mil36_36', role: 'rifle', x: 4420, y: 2380, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 4420, y: 2380 }, { x: 4490, y: 2430 }], lookAngle: 2.2 },
+                    { id: 'mil36_37', role: 'rifle', x: 3760, y: 1020, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3760, y: 1020 }, { x: 3690, y: 980 }], lookAngle: 2.2 },
+                    { id: 'mil36_38', role: 'rifle', x: 3980, y: 1080, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3980, y: 1080 }, { x: 4050, y: 1040 }], lookAngle: 2.2 },
+                    { id: 'mil36_39', role: 'heavy', x: 3880, y: 960, hp: 195, visionRange: 220, fov: 1.15, patrol: [{ x: 3880, y: 960 }, { x: 3810, y: 1010 }], lookAngle: 2.2 },
+                    { id: 'mil36_40', role: 'officer', x: 4060, y: 980, hp: 135, visionRange: 245, fov: 1.15, patrol: [{ x: 4060, y: 980 }, { x: 4130, y: 940 }], lookAngle: 2.2 },
+                    { id: 'mil36_41', role: 'at', x: 3640, y: 1140, hp: 130, visionRange: 220, fov: 1.15, patrol: [{ x: 3640, y: 1140 }, { x: 3570, y: 1100 }], lookAngle: 2.2 },
+                    { id: 'mil36_42', role: 'sniper', x: 4240, y: 920, hp: 110, visionRange: 310, fov: 1.15, patrol: [{ x: 4240, y: 920 }, { x: 4310, y: 970 }], lookAngle: 2.2 },
+                    { id: 'mil36_43', role: 'rifle', x: 4360, y: 1120, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 4360, y: 1120 }, { x: 4290, y: 1080 }], lookAngle: 2.2 },
+                    { id: 'mil36_44', role: 'rifle', x: 3480, y: 960, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 3480, y: 960 }, { x: 3550, y: 920 }], lookAngle: 2.2 },
+                    { id: 'mil36_45', role: 'rifle', x: 4820, y: 1340, hp: 120, visionRange: 220, fov: 1.15, patrol: [{ x: 4820, y: 1340 }, { x: 4750, y: 1390 }], lookAngle: 2.2 },
+                    { id: 'mil36_46', role: 'rifle', x: 5040, y: 1380, hp: 120, visionRange: 220, fov: 1.15, patrol: [{ x: 5040, y: 1380 }, { x: 5110, y: 1340 }], lookAngle: 2.2 },
+                    { id: 'mil36_47', role: 'heavy', x: 4920, y: 1260, hp: 200, visionRange: 220, fov: 1.15, patrol: [{ x: 4920, y: 1260 }, { x: 4850, y: 1220 }], lookAngle: 2.2 },
+                    { id: 'mil36_48', role: 'officer', x: 5120, y: 1320, hp: 140, visionRange: 245, fov: 1.15, patrol: [{ x: 5120, y: 1320 }, { x: 5190, y: 1370 }], lookAngle: 2.2 },
+                    { id: 'mil36_49', role: 'sniper', x: 4740, y: 1520, hp: 110, visionRange: 310, fov: 1.15, patrol: [{ x: 4740, y: 1520 }, { x: 4670, y: 1480 }], lookAngle: 2.2 },
+                    { id: 'mil36_50', role: 'at', x: 5240, y: 1460, hp: 135, visionRange: 220, fov: 1.15, patrol: [{ x: 5240, y: 1460 }, { x: 5310, y: 1420 }], lookAngle: 2.2 },
+                    { id: 'mil36_51', role: 'rifle', x: 4620, y: 1440, hp: 120, visionRange: 220, fov: 1.15, patrol: [{ x: 4620, y: 1440 }, { x: 4550, y: 1490 }], lookAngle: 2.2 },
+                    { id: 'mil36_52', role: 'rifle', x: 5060, y: 1580, hp: 120, visionRange: 220, fov: 1.15, patrol: [{ x: 5060, y: 1580 }, { x: 5130, y: 1540 }], lookAngle: 2.2 },
+                    { id: 'mil36_53', role: 'rifle', x: 5380, y: 2840, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 5380, y: 2840 }, { x: 5310, y: 2800 }], lookAngle: 2.2 },
+                    { id: 'mil36_54', role: 'rifle', x: 5580, y: 2880, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 5580, y: 2880 }, { x: 5650, y: 2930 }], lookAngle: 2.2 },
+                    { id: 'mil36_55', role: 'heavy', x: 5480, y: 2760, hp: 195, visionRange: 220, fov: 1.15, patrol: [{ x: 5480, y: 2760 }, { x: 5410, y: 2720 }], lookAngle: 2.2 },
+                    { id: 'mil36_56', role: 'at', x: 5720, y: 2820, hp: 130, visionRange: 220, fov: 1.15, patrol: [{ x: 5720, y: 2820 }, { x: 5790, y: 2780 }], lookAngle: 2.2 },
+                    { id: 'mil36_57', role: 'rifle', x: 6340, y: 2640, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 6340, y: 2640 }, { x: 6270, y: 2690 }], lookAngle: 2.2 },
+                    { id: 'mil36_58', role: 'sniper', x: 6480, y: 2760, hp: 110, visionRange: 310, fov: 1.15, patrol: [{ x: 6480, y: 2760 }, { x: 6550, y: 2720 }], lookAngle: 2.2 },
+                    { id: 'mil36_59', role: 'officer', x: 6280, y: 2480, hp: 135, visionRange: 245, fov: 1.15, patrol: [{ x: 6280, y: 2480 }, { x: 6210, y: 2440 }], lookAngle: 2.2 },
+                    { id: 'mil36_60', role: 'rifle', x: 6040, y: 2680, hp: 115, visionRange: 220, fov: 1.15, patrol: [{ x: 6040, y: 2680 }, { x: 6110, y: 2730 }], lookAngle: 2.2 },
+                    { id: 'mil36_61', role: 'rifle', x: 5840, y: 940, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 5840, y: 940 }, { x: 5770, y: 900 }], lookAngle: 2.2 },
+                    { id: 'mil36_62', role: 'rifle', x: 5980, y: 880, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 5980, y: 880 }, { x: 6050, y: 840 }], lookAngle: 2.2 },
+                    { id: 'mil36_63', role: 'heavy', x: 6120, y: 920, hp: 210, visionRange: 220, fov: 1.15, patrol: [{ x: 6120, y: 920 }, { x: 6050, y: 970 }], lookAngle: 2.2 },
+                    { id: 'mil36_64', role: 'officer', x: 6260, y: 980, hp: 145, visionRange: 245, fov: 1.15, patrol: [{ x: 6260, y: 980 }, { x: 6330, y: 940 }], lookAngle: 2.2 },
+                    { id: 'mil36_65', role: 'at', x: 5820, y: 1180, hp: 135, visionRange: 220, fov: 1.15, patrol: [{ x: 5820, y: 1180 }, { x: 5750, y: 1140 }], lookAngle: 2.2 },
+                    { id: 'mil36_66', role: 'sniper', x: 6380, y: 860, hp: 115, visionRange: 310, fov: 1.15, patrol: [{ x: 6380, y: 860 }, { x: 6450, y: 910 }], lookAngle: 2.2 },
+                    { id: 'mil36_67', role: 'rifle', x: 6180, y: 1180, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 6180, y: 1180 }, { x: 6110, y: 1140 }], lookAngle: 2.2 },
+                    { id: 'mil36_68', role: 'heavy', x: 5960, y: 1160, hp: 210, visionRange: 220, fov: 1.15, patrol: [{ x: 5960, y: 1160 }, { x: 6030, y: 1120 }], lookAngle: 2.2 },
+                    { id: 'mil36_69', role: 'rifle', x: 6240, y: 1580, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 6240, y: 1580 }, { x: 6170, y: 1630 }], lookAngle: 2.2 },
+                    { id: 'mil36_70', role: 'rifle', x: 6460, y: 1660, hp: 125, visionRange: 220, fov: 1.15, patrol: [{ x: 6460, y: 1660 }, { x: 6530, y: 1620 }], lookAngle: 2.2 },
+                    { id: 'mil36_71', role: 'heavy', x: 6360, y: 1540, hp: 210, visionRange: 220, fov: 1.15, patrol: [{ x: 6360, y: 1540 }, { x: 6290, y: 1500 }], lookAngle: 2.2 },
+                    { id: 'mil36_72', role: 'at', x: 6180, y: 1740, hp: 135, visionRange: 220, fov: 1.15, patrol: [{ x: 6180, y: 1740 }, { x: 6250, y: 1790 }], lookAngle: 2.2 },
+                    { id: 'mil36_73', role: 'sniper', x: 6580, y: 1580, hp: 115, visionRange: 310, fov: 1.15, patrol: [{ x: 6580, y: 1580 }, { x: 6510, y: 1540 }], lookAngle: 2.2 },
+                    { id: 'mil36_74', role: 'officer', x: 6420, y: 1740, hp: 145, visionRange: 245, fov: 1.15, patrol: [{ x: 6420, y: 1740 }, { x: 6490, y: 1700 }], lookAngle: 2.2 },
+                    { id: 'boss_36', role: 'boss', x: 6080, y: 1080, hp: 820, visionRange: 340, fov: 1.35, patrol: [{ x: 5940, y: 1080 }, { x: 6240, y: 1080 }], lookAngle: 2.4, isBoss: true, name: 'TƯ LỆNH VỆ BINH CAO NGUYÊN ZAGROS' }
+                ]
             }
         ];
 
@@ -6399,6 +6638,10 @@
                         35: [
                             { type: 'radar', x: 1340, y: 1780, label: '📡 TRẠM RADAR PHÒNG KHÔNG A8' },
                             { type: 'comms', x: 3470, y: 1140, label: '📻 TRẠM THÔNG TIN LIÊN LẠC A8' }
+                        ],
+                        36: [
+                            { type: 'radar', x: 4480, y: 960,  label: '📡 TRẠM RADAR CAO NGUYÊN ZAGROS' },
+                            { type: 'comms', x: 5120, y: 1860, label: '📻 TRẠM THÔNG TIN LIÊN LẠC ZAGROS' }
                         ]
                     };
                     if (curated[m.id]) return curated[m.id].map(s => ({ ...s }));
@@ -6661,7 +6904,7 @@
             if (!m) return 1.0;
             const t = m.terrain || '';
             let mult = 1.0;
-            if (['airfield', 'utapao', 'hoangsa', 'atoll_a3', 'atoll_a4', 'atoll_a5', 'atoll_a6', 'atoll_a7', 'atoll_a8', 'slatina', 'desert', 'spacex'].includes(t)) mult = 1.18;
+            if (['airfield', 'utapao', 'hoangsa', 'atoll_a3', 'atoll_a4', 'atoll_a5', 'atoll_a6', 'atoll_a7', 'atoll_a8', 'iran_desert', 'slatina', 'desert', 'spacex'].includes(t)) mult = 1.18;
             else if (['jungle', 'cambodia', 'night'].includes(t)) mult = 0.82;
             if ((m.weather === 'rain' || m.weather === 'sand') && !(state.nightMode && state.nvgOn)) mult *= 0.9;
             return mult;
@@ -8436,6 +8679,73 @@
                     }
                     tCtx.restore();
                 });
+            } else if (m.terrain === 'iran_desert') {
+                // MEGA MAP OP-36: IRAN ZAGROS DESERT PLATEAU & CITADEL VALLEY (7600x4600)!
+                const desG = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                desG.addColorStop(0, '#c8a878'); desG.addColorStop(0.5, '#b89260'); desG.addColorStop(1, '#9e7849');
+                tCtx.fillStyle = desG; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                // Subtle sandstone plateau contour terraces & wind-blown sand dunes
+                tCtx.fillStyle = 'rgba(133, 94, 52, 0.24)';
+                tCtx.beginPath(); tCtx.ellipse(1750, 2200, 1400, 950, -0.25, 0, Math.PI * 2); tCtx.fill();
+                tCtx.beginPath(); tCtx.ellipse(5800, 1400, 1550, 1050, 0.18, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = 'rgba(226, 200, 156, 0.22)';
+                tCtx.beginPath(); tCtx.ellipse(3800, 2700, 1650, 820, 0.08, 0, Math.PI * 2); tCtx.fill();
+
+                // Dry Canyon Wadi Riverbed winding SW -> NE across the valley
+                tCtx.save();
+                tCtx.strokeStyle = '#8c6d46'; tCtx.lineWidth = 115; tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(200, 3420); tCtx.quadraticCurveTo(1650, 2540, 2950, 2220);
+                tCtx.quadraticCurveTo(4450, 1820, 5650, 2320); tCtx.lineTo(7500, 2780);
+                tCtx.stroke();
+                tCtx.strokeStyle = '#735737'; tCtx.lineWidth = 62; tCtx.stroke();
+                tCtx.restore();
+
+                // Desert Highways & Dusty Convoy Tracks connecting SW Pass -> Town -> Central Base -> NE Citadel
+                tCtx.save();
+                tCtx.strokeStyle = '#78716c'; tCtx.lineWidth = 54; tCtx.lineJoin = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(460, 4160); tCtx.lineTo(1680, 3240); tCtx.lineTo(2740, 2980);
+                tCtx.lineTo(3560, 2180); tCtx.lineTo(4940, 1380); tCtx.lineTo(6080, 1040);
+                tCtx.stroke();
+                tCtx.strokeStyle = '#d6d3d1'; tCtx.lineWidth = 2.5; tCtx.setLineDash([18, 16]); tCtx.stroke();
+                tCtx.setLineDash([]);
+                // Secondary convoy road to Crash Site & SE Garrison
+                tCtx.strokeStyle = '#a18867'; tCtx.lineWidth = 34;
+                tCtx.beginPath();
+                tCtx.moveTo(2740, 2980); tCtx.lineTo(2480, 1560); tCtx.lineTo(3880, 1040); tCtx.lineTo(4940, 1380);
+                tCtx.moveTo(3560, 2180); tCtx.lineTo(5480, 2840); tCtx.lineTo(6420, 2660); tCtx.lineTo(6380, 1640);
+                tCtx.stroke();
+                tCtx.restore();
+
+                // Oasis Date Palm Grove & Water Cistern in the Desert Town
+                tCtx.fillStyle = '#365314'; tCtx.beginPath(); tCtx.ellipse(2480, 2780, 145, 95, 0.2, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#0284c7'; tCtx.strokeStyle = '#d6d3d1'; tCtx.lineWidth = 4;
+                tCtx.beginPath(); tCtx.arc(2480, 2780, 38, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+
+                // ✈️ DOWNED FIGHTER JET CRASH SITE (x=2480, y=1560): Scorched skid trench + broken fuselage & wings!
+                tCtx.save();
+                tCtx.translate(2480, 1560);
+                // Scorched crash furrow
+                tCtx.strokeStyle = 'rgba(28, 25, 23, 0.72)'; tCtx.lineWidth = 44; tCtx.lineCap = 'round';
+                tCtx.beginPath(); tCtx.moveTo(-210, -75); tCtx.lineTo(15, 5); tCtx.stroke();
+                tCtx.fillStyle = 'rgba(234, 88, 12, 0.22)'; tCtx.beginPath(); tCtx.arc(0, 0, 88, 0, Math.PI * 2); tCtx.fill();
+                // Broken fighter jet fuselage & delta wings
+                tCtx.rotate(0.32);
+                tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#0f172a'; tCtx.lineWidth = 2.5;
+                tCtx.beginPath(); tCtx.moveTo(64, 0); tCtx.lineTo(-42, -14); tCtx.lineTo(-54, 0); tCtx.lineTo(-42, 14); tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(10, -10); tCtx.lineTo(-34, -62); tCtx.lineTo(-48, -50); tCtx.lineTo(-22, -10); tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                tCtx.beginPath(); tCtx.moveTo(10, 10); tCtx.lineTo(-28, 56); tCtx.lineTo(-42, 46); tCtx.lineTo(-20, 10); tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                // Glowing fire embers
+                tCtx.fillStyle = '#f97316'; tCtx.beginPath(); tCtx.arc(-18, 4, 11, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#fde047'; tCtx.beginPath(); tCtx.arc(-18, 4, 5, 0, Math.PI * 2); tCtx.fill();
+                tCtx.restore();
+                tCtx.fillStyle = '#fed7aa'; tCtx.font = 'bold 12px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('✈️ XÁC TIÊM KÍCH RƠI (THU HỒI HỘP ĐEN)', 2480, 1475);
+
+                // Authentic Crenellated Zigzag Desert Trenches!
+                drawCrenellatedTrenches(tCtx, m.trenches);
             } else if (m.terrain === 'atoll_a5') {
                 // MEGA DEFENSE MAP OP-31 CHIẾN DỊCH A5 (4600x3000): Satellite-matched coral reef island with SE-NE diagonal runway, West harbors & Red-Track Stadium!
                 const seaG = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
@@ -12925,7 +13235,7 @@
         }
 
         function drawTacticalSoldier(angle, opts) {
-            const { vestColor, helmetColor, accentColor, weaponKind, hasShield, hasNvg, isMedic, isBoss, scale = 1 } = opts;
+            const { vestColor, helmetColor, accentColor, weaponKind, hasShield, hasNvg, isMedic, isBoss, whiteScarfAk, scale = 1 } = opts;
             ctx.save(); ctx.scale(scale, scale);
             // Directional ground contact shadow
             ctx.fillStyle = 'rgba(0,0,0,0.46)';
@@ -12947,6 +13257,14 @@
             } else if (weaponKind === 'mg') {
                 ctx.fillStyle = '#1f2937'; ctx.fillRect(2, 1.2, 19, 4.4);
                 ctx.fillStyle = '#4d5d42'; ctx.fillRect(6, 5.2, 5.5, 4.2);
+            } else if (whiteScarfAk) {
+                // Iconic Wooden-Stock AK-47 with Curved Banana Magazine!
+                ctx.fillStyle = '#92400e'; ctx.fillRect(1, 1.8, 6.5, 3.4);      // wood buttstock
+                ctx.fillStyle = '#111827'; ctx.fillRect(7, 1.8, 9.5, 3.2);      // gunmetal receiver
+                ctx.fillStyle = '#b45309'; ctx.fillRect(11.5, 1.6, 5.2, 3.5);   // wood handguard
+                ctx.fillStyle = '#1f2937'; ctx.fillRect(16.5, 2.3, 6.5, 2.1);   // AK barrel + gas tube
+                ctx.fillStyle = '#374151';
+                ctx.beginPath(); ctx.moveTo(10, 4.8); ctx.quadraticCurveTo(13, 9.2, 14.5, 8.6); ctx.lineTo(12.2, 4.8); ctx.closePath(); ctx.fill(); // curved AK mag
             } else {
                 ctx.fillStyle = '#111827'; ctx.fillRect(4, 1.8, 16, 3.2);
                 ctx.fillStyle = '#374151'; ctx.fillRect(17, 2.1, 4, 2.5);
@@ -12965,11 +13283,24 @@
                 ctx.fillStyle = '#fff'; ctx.fillRect(-7.2, -2.5, 3.2, 5);
                 ctx.fillStyle = '#ef4444'; ctx.fillRect(-6.2, -2, 1.2, 4); ctx.fillRect(-7, -0.6, 2.8, 1.2);
             }
-            // Tactical helmet with sunlit top-left highlight
-            ctx.fillStyle = helmetColor; ctx.strokeStyle = '#0a0f0b'; ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.arc(1.2, 0, isBoss ? 6.4 : 5.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = 'rgba(255,255,255,0.22)';
-            ctx.beginPath(); ctx.arc(-0.4, -1.6, 2.5, 0, Math.PI * 2); ctx.fill();
+            if (whiteScarfAk) {
+                // Flowing white shoulder scarf / keffiyeh drape (khăn trắng choàng vai)
+                ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.1;
+                ctx.beginPath(); ctx.ellipse(-2.5, 0, 7.2, 10.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#f1f5f9';
+                ctx.beginPath(); ctx.moveTo(-6, -5); ctx.lineTo(-12.5, -2.5); ctx.lineTo(-11.5, 4.5); ctx.lineTo(-5.5, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+                // White headwrap / turban with dark woven agal headband
+                ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+                ctx.beginPath(); ctx.arc(1.2, 0, isBoss ? 6.8 : 6.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = isBoss ? '#b45309' : '#1e293b'; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.arc(1.2, 0, isBoss ? 4.4 : 3.8, 0, Math.PI * 2); ctx.stroke();
+            } else {
+                // Tactical helmet with sunlit top-left highlight
+                ctx.fillStyle = helmetColor; ctx.strokeStyle = '#0a0f0b'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(1.2, 0, isBoss ? 6.4 : 5.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                ctx.beginPath(); ctx.arc(-0.4, -1.6, 2.5, 0, Math.PI * 2); ctx.fill();
+            }
             if (hasNvg) {
                 ctx.fillStyle = '#4ade80';
                 ctx.beginPath(); ctx.arc(5.5, -2.1, 1.6, 0, Math.PI * 2); ctx.arc(5.5, 2.1, 1.6, 0, Math.PI * 2); ctx.fill();
@@ -13203,14 +13534,16 @@
                     ctx.fillText('💣 CẢM TỬ', e.x, e.y - 17); ctx.restore();
                     continue;
                 } else {
+                    const isIranMilitia = state.mission && state.mission.enemyFaction === 'iran_militia';
                     drawTacticalSoldier(e.angle, {
-                        vestColor: e.isBoss ? '#7f1d1d' : (isHeavy ? '#475569' : (isAt ? '#9a3412' : (isSniper ? '#581c87' : (isOfficer ? '#a16207' : '#991b1b')))),
-                        helmetColor: e.isBoss ? '#1c1917' : (isHeavy ? '#1e293b' : (isOfficer ? '#78350f' : '#3b1515')),
-                        accentColor: e.isBoss ? '#fbbf24' : (isHeavy ? '#cbd5e1' : (isAt ? '#fb923c' : (isSniper ? '#f43f5e' : (isOfficer ? '#fde047' : '#ef4444')))),
+                        vestColor: isIranMilitia ? (e.isBoss ? '#78350f' : (isHeavy ? '#57534e' : '#6b5b3e')) : (e.isBoss ? '#7f1d1d' : (isHeavy ? '#475569' : (isAt ? '#9a3412' : (isSniper ? '#581c87' : (isOfficer ? '#a16207' : '#991b1b'))))),
+                        helmetColor: isIranMilitia ? '#ffffff' : (e.isBoss ? '#1c1917' : (isHeavy ? '#1e293b' : (isOfficer ? '#78350f' : '#3b1515'))),
+                        accentColor: isIranMilitia ? '#f8fafc' : (e.isBoss ? '#fbbf24' : (isHeavy ? '#cbd5e1' : (isAt ? '#fb923c' : (isSniper ? '#f43f5e' : (isOfficer ? '#fde047' : '#ef4444'))))),
                         weaponKind: isAt ? 'rpg' : (isSniper ? 'sniper' : (isHeavy ? 'mg' : 'rifle')),
                         hasShield: isHeavy,
                         hasNvg: !!e.nvg,
                         isBoss: !!e.isBoss,
+                        whiteScarfAk: isIranMilitia,
                         scale: e.isBoss ? 1.24 : (isHeavy ? 1.15 : 1.0)
                     });
                     ctx.restore();
