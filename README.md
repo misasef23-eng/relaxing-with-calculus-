@@ -2,6 +2,8 @@
 
 Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Time with Tactical Pause**) lấy cảm hứng từ *Door Kickers 2*, *Commandos* và *Shadow Tactics*. Chạy trực tiếp trên trình duyệt (Desktop, iPad & Mobile), chỉ gồm một tệp HTML5 Canvas duy nhất — không cần backend hay bước build.
 
+
+
 ## ✨ Tính Năng Nổi Bật
 
 * **41 Chiến Dịch Quy Mô Mở Rộng Liên Tục (OP-00 → OP-40)**: Từ Trại Huấn Luyện cơ bản (`1400×900`) cho tới các siêu chiến trường rộng tới **`8800×5400`** với gần 200 quân địch, 9 tổ hợp phòng không S-300VM/Buk, Sương mù chiến tranh (Fog of War), tác chiến ban đêm, đổ bộ đường biển và các chiến dịch lịch sử & hư cấu kịch tính.
@@ -144,6 +146,7 @@ chien-dich-bong-ma/
 ├── demo.png        # Ảnh minh họa hiển thị trong README
 └── .nojekyll       # Tắt Jekyll khi deploy lên GitHub Pages
 
+
 ```
 
 ### Cách 1: GitHub Pages (Miễn phí)
@@ -169,6 +172,7 @@ Mở trực tiếp `index.html` bằng trình duyệt, hoặc chạy server tĩn
 ```
 python3 -m http.server 8080
 # Sau đó mở http://localhost:8080
+
 
 ```
 
