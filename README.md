@@ -1,6 +1,7 @@
 # 🎯 CHIẾN DỊCH BÓNG MA (Operation Phantom)
 
 Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống (**Real-Time with Tactical Pause**) lấy cảm hứng từ *Door Kickers 2*, *Commandos* và *Shadow Tactics*. Chạy trực tiếp trên trình duyệt (Desktop, iPad & Mobile), chỉ gồm một tệp HTML5 Canvas duy nhất — không cần backend hay bước build.
+[./demo.png]
 
 
 
