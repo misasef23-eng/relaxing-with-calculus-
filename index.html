@@ -579,6 +579,9 @@
                         <button id="btn-law" data-tip="Súng chống tăng cá nhân LAW: xuyên giáp cực mạnh diệt xe bọc thép ZBD-05 và tàu đổ bộ." data-key="L" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
                             <span>🚀</span><span>LAW</span><span id="btn-law-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
                         </button>
+                        <button id="btn-tandem" data-tip="Chống tăng 2 tầng nổ (RPG-29 / Javelin Tandem — mua ở Kho Vũ Khí hoặc chi $260): Tầng 1 kích nổ phá giáp ERA, Tầng 2 xuyên giáp diệt T-90S/T-90M chỉ trong 1 phát (440m)!" data-key="J" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-amber-200 flex items-center gap-1 shrink-0">
+                            <span>🎯</span><span>Tandem</span><span id="btn-tandem-cnt" class="font-mono-tech text-[9.5px] text-amber-300">$260</span>
+                        </button>
                         <button id="btn-mine" data-tip="Công binh cài Mìn chống tăng/bộ binh (cài được ngay cả trước khi ấn Thực thi)." data-key="M" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-200 flex items-center gap-1 shrink-0">
                             <span>💣</span><span>Mìn</span><span id="btn-mine-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">x4</span>
                         </button>
@@ -858,12 +861,12 @@
                     </div>
 
                     <div class="text-xs text-gray-400 mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <span id="dossier-summary-text">41 Chiến dịch tác chiến (<strong class="text-amber-300">OP-40 Caracas: Bắt Tổng Thống</strong> • <strong class="text-rose-300">OP-39 Quân Cảng PLB</strong> • <strong class="text-cyan-300">OP-38 APEC Phuket</strong>)</span>
+                        <span id="dossier-summary-text">42 Chiến dịch tác chiến (<strong class="text-sky-300">OP-41 Bão Tuyết Đêm Đông</strong> • <strong class="text-amber-300">OP-40 Caracas</strong> • <strong class="text-rose-300">OP-39 Quân Cảng PLB</strong>)</span>
                         <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
                     </div>
 
                     <!-- INTERACTIVE HD VECTOR DARK-RADAR COMMAND MAP (TRUE COASTLINES + RED DANGER ZONES + ZOOM IN/OUT & PAN!) -->
-                    <div id="theater-radar-strip" class="relative mb-3 rounded-2xl border border-emerald-500/45 bg-gradient-to-b from-[#041013] via-[#05161b] to-[#020a0d] overflow-hidden shadow-[0_0_32px_rgba(16,185,129,0.18)]">
+                    <div id="theater-radar-strip" class="relative mb-3 w-full max-w-[680px] mx-auto rounded-2xl border border-emerald-500/45 bg-gradient-to-b from-[#041013] via-[#05161b] to-[#020a0d] overflow-hidden shadow-[0_0_32px_rgba(16,185,129,0.18)]">
                         <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-emerald-900/60 bg-black/55">
                             <span class="text-[10px] font-mono-tech font-bold text-emerald-300 tracking-wider uppercase flex items-center gap-1.5">
                                 <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
@@ -871,13 +874,13 @@
                                 <span class="hidden md:inline text-[9px] text-rose-300/90 font-semibold ml-1">• 🔴 VÙNG NGUY HIỂM: NGA, IRAN, TRIỀU TIÊN, BIỂN ĐÔNG</span>
                             </span>
                             <div class="flex items-center gap-1.5">
-                                <span id="radar-active-label" class="text-[10px] font-mono-tech text-amber-300 font-bold mr-1">🌐 TẤT CẢ (40)</span>
+                                <span id="radar-active-label" class="text-[10px] font-mono-tech text-amber-300 font-bold mr-1">🌐 TẤT CẢ (42)</span>
                                 <button id="btn-map-zin" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-mono-tech font-bold text-[11px] transition" title="Phóng to radar">+</button>
                                 <button id="btn-map-zout" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-mono-tech font-bold text-[11px] transition" title="Thu nhỏ radar">−</button>
                                 <button id="btn-map-zreset" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono-tech font-bold text-[10px] transition" title="Đặt lại 100%">100%</button>
                             </div>
                         </div>
-                        <div id="world-map-viewport" class="relative w-full h-[225px] sm:h-[285px] select-none overflow-hidden bg-[#020b0e] cursor-grab active:cursor-grabbing">
+                        <div id="world-map-viewport" class="relative w-full aspect-[1024/480] select-none overflow-hidden bg-[#020b0e] cursor-grab active:cursor-grabbing">
                             <div id="world-map-stage" class="w-full h-full origin-center" style="transform: translate(0px, 0px) scale(1); will-change: transform;">
                                 <svg viewBox="0 0 1024 480" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                                     <defs>
@@ -1034,7 +1037,7 @@
                     <div id="mission-filter-bar" class="flex flex-wrap items-center justify-between gap-2 mb-3.5 bg-black/35 border border-emerald-900/50 rounded-xl p-2">
                         <div id="mode-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
                         <div class="flex items-center gap-1.5 w-full sm:w-auto">
-                            <input id="mission-search-input" type="text" placeholder="🔍 Tìm OP-40 Caracas, OP-39, Sơn Tây..." class="flex-1 sm:w-48 bg-black/55 border border-emerald-800/60 focus:border-amber-400/80 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-gray-500 outline-none" />
+                            <input id="mission-search-input" type="text" placeholder="🔍 Tìm OP-41 Putin, OP-40 Caracas, OP-39..." class="flex-1 sm:w-48 bg-black/55 border border-emerald-800/60 focus:border-amber-400/80 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-gray-500 outline-none" />
                             <button id="btn-sort-missions" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono-tech font-bold text-[10.5px] shrink-0 transition" title="Đổi thứ tự sắp xếp: Dễ → Khó / Khó → Dễ / Mới nhất">⬆️ Dễ → Khó</button>
                         </div>
                     </div>
@@ -1343,7 +1346,7 @@
         };
         const DEFAULT_PROFILE = {
             credits: 450,
-            supports: { uav: 2, artillery: 1, cas: 1, mq9: 0, s125: 0, su34: 0, f35: 0, f22: 0, b2: 0 },
+            supports: { uav: 2, artillery: 1, cas: 1, tandem: 1, mq9: 0, s125: 0, su34: 0, f35: 0, f22: 0, b2: 0 },
             upgrades: { armor: 0, firepower: 0, suppressor: 0, mobility: 0, optics: 0, tacticalCd: 0 },
             loadout: { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false },
             completedMissions: []
@@ -1382,6 +1385,7 @@
 
         const SUPPORT_CATALOG = [
             { id: 'uav', icon: '🛸', name: 'UAV Trinh Sát', cost: 160, maxStock: 5, color: 'text-cyan-300', desc: 'Bay vòng 18s quét sạch Sương mù bán kính 410m, lộ địch, camera, laser & thùng nổ.' },
+            { id: 'tandem', icon: '🎯', name: 'Chống Tăng 2 Tầng (RPG-29 / Javelin Tandem)', cost: 260, maxStock: 6, color: 'text-amber-300', desc: 'Đầu đạn nổ kép 2 tầng: Tầng 1 kích hoạt phá giáp phản ứng nổ ERA, Tầng 2 xuyên giáp hạ gục T-90S/T-90M trong 1 phát bắn (tầm 440m, phím J)!' },
             { id: 'artillery', icon: '💥', name: 'Đạn Pháo Binh', cost: 280, maxStock: 4, color: 'text-orange-300', desc: 'Dội 5 quả pháo hạng nặng xuống vùng 170m, phá luôn tường yếu & mục tiêu C4!' },
             { id: 'cas', icon: '✈️', name: 'Không Kích Su-30 / Su-22', cost: 450, maxStock: 4, color: 'text-red-300', desc: 'Không kích tiêu chuẩn (50% nguy cơ bị SAM/HQ đánh chặn khi chưa phá phòng không).' },
             { id: 's125', icon: '🚀', name: 'Tổ hợp S-125-2TM Pechora', cost: 620, maxStock: 3, color: 'text-emerald-300', desc: 'Triển khai trận địa phòng không S-125-2TM (4 quả V-601P): tự bắn hạ UAV trinh sát địch (1100m), giảm 15% SAM địch & diệt tăng/SAM trong 580m!' },
@@ -7252,7 +7256,16 @@
                     ...boxWalls('cm40', 6140, 2180, 560, 380, [{ side: 'bottom', start: 190, end: 370 }, { side: 'left', start: 120, end: 260 }]),
                     ...boxWalls('plz40', 4060, 2420, 680, 340, [{ side: 'top', start: 240, end: 440 }, { side: 'bottom', start: 240, end: 440 }]),
                     ...boxWalls('wg40', 2560, 1380, 520, 280, [{ side: 'top', start: 170, end: 350 }, { side: 'bottom', start: 170, end: 350 }]),
-                    ...boxWalls('eg40', 5720, 1380, 520, 280, [{ side: 'top', start: 170, end: 350 }, { side: 'bottom', start: 170, end: 350 }])
+                    ...boxWalls('eg40', 5720, 1380, 520, 280, [{ side: 'top', start: 170, end: 350 }, { side: 'bottom', start: 170, end: 350 }]),
+                    // 8 Breachable Barbed-Wire Fences around Fuerte Tiuna & Miraflores
+                    { id: 'bw40_1', x1: 1960, y1: 2660, x2: 2300, y2: 2660, type: 'fence', blocksMove: true },
+                    { id: 'bw40_2', x1: 2540, y1: 2660, x2: 2880, y2: 2660, type: 'fence', blocksMove: true },
+                    { id: 'bw40_3', x1: 5980, y1: 2640, x2: 6320, y2: 2640, type: 'fence', blocksMove: true },
+                    { id: 'bw40_4', x1: 6560, y1: 2640, x2: 6900, y2: 2640, type: 'fence', blocksMove: true },
+                    { id: 'bw40_5', x1: 3680, y1: 2040, x2: 4160, y2: 2040, type: 'fence', blocksMove: true },
+                    { id: 'bw40_6', x1: 4640, y1: 2040, x2: 5120, y2: 2040, type: 'fence', blocksMove: true },
+                    { id: 'bw40_7', x1: 3680, y1: 1180, x2: 4160, y2: 1180, type: 'fence', blocksMove: true },
+                    { id: 'bw40_8', x1: 4640, y1: 1180, x2: 5120, y2: 1180, type: 'fence', blocksMove: true }
                 ],
                 coverZones: [
                     { x: 640, y: 4580, r: 68, style: 'bush' }, { x: 1080, y: 4420, r: 66, style: 'bush' },
@@ -7495,6 +7508,407 @@
                     {"id": "ven40_140", "role": "rifle", "x": 4403, "y": 807, "hp": 125, "visionRange": 225, "fov": 1.15, "patrol": [{"x": 4403, "y": 807}, {"x": 4468, "y": 852}], "lookAngle": 1.57},
                     {"id": "ven40_141", "role": "rifle", "x": 4305, "y": 856, "hp": 125, "visionRange": 225, "fov": 1.15, "patrol": [{"x": 4305, "y": 856}, {"x": 4240, "y": 811}], "lookAngle": 1.57}
                 ]
+            },
+            // =========================================================================
+            // OP-41 BÃO TUYẾT ĐÊM ĐÔNG — ĐẶC NHIỆM MỸ GIẢI CỨU TỔNG THỐNG VLADIMIR PUTIN KHỎI PHE ĐẢO CHÍNH (9200x5600 HƯ CẤU!)
+            // =========================================================================
+            {
+                id: 41,
+                code: 'OP-41', samDoctrine: 'ru_soviet',
+                baseReward: 10800,
+                fogOfWar: true,
+                isNight: true,
+                requireSquadExtract: true,
+                worldW: 9200, worldH: 5600,
+                name: 'BÃO TUYẾT ĐÊM ĐÔNG: GIẢI CỨU TỔNG THỐNG VLADIMIR PUTIN (HƯ CẤU)',
+                inspiration: '❄️ SIÊU CHIẾN DỊCH HƯ CẤU LỚN & KHÓ NHẤT GAME (9200×5600)! • 🇺🇸 Tổng thống Mỹ Joe Biden phái đặc nhiệm đột nhập căn cứ Nga bị phe đảo chính chiếm giữ • 🛡️ 208 địch, 10 trận địa S-300/Buk/S-125, Sân bay quân sự & Boong-ke Trung tâm • 🚁 Giải cứu Vladimir Putin đưa ra LZ Rừng Thông Tây Bắc!',
+                terrain: 'moscow_coup_fortress', terrainLabel: 'Căn Cứ Quân Sự Nga Mùa Đông (Đêm Tuyết) — Sông Băng, Sân Bay & Boong-ke Trung Tâm (9200×5600)',
+                weather: 'snow', difficulty: '★★★★★★★★★★ (SIÊU HƯ CẤU CỰC HẠN)', diffColor: 'text-sky-300',
+                briefing: 'KỊCH BẢN HƯ CẤU — CHIẾN DỊCH GIẢI CỨU KHẨN CẤP (9200×5600): Một nhóm tướng lĩnh quân đội Nga bất ngờ phát động đảo chính và giam giữ Tổng thống Vladimir Putin bên trong Boong-ke Chỉ Huy Trung Tâm của một đại căn cứ quân sự phủ tuyết. Để ngăn chặn nguy cơ mất kiểm soát kho vũ khí hạt nhân toàn cầu, Tổng thống Mỹ Joe Biden ra lệnh khẩn cho đội đặc nhiệm tinh nhuệ xâm nhập bí mật từ rừng thông Tây Nam! Nhiệm vụ: (1) Cắt điện 2 Trạm Biến Áp đánh sập lưới an ninh căn cứ; (2) Gây nhiễu Đài Chỉ Huy S-300 & Trung tâm Liên lạc để vô hiệu hóa toàn bộ 10 tổ hợp phòng không S-300PMU-2/Buk-M2E/S-125 và cắt sóng chi viện; (3) Đột kích Boong-ke Trung Tâm, hạ Tướng cầm đầu đảo chính, giải cứu Tổng thống Vladimir Putin và hộ tống an toàn ra điểm tập kết trực thăng LZ Rừng Thông Tây Bắc!',
+                extraction: { x: 1420, y: 520, r: 170, label: '🚁 ĐIỂM TẬP KẾT TRỰC THĂNG LZ RỪNG THÔNG TÂY BẮC', type: 'heli' },
+                riverPoints: [
+                    { x: -40, y: 3820, w: 132 }, { x: 1250, y: 3740, w: 130 },
+                    { x: 1950, y: 3620, w: 128 }, { x: 3250, y: 3760, w: 136 },
+                    { x: 4600, y: 3580, w: 138 }, { x: 5950, y: 3740, w: 132 },
+                    { x: 7250, y: 3560, w: 130 }, { x: 8380, y: 3690, w: 132 },
+                    { x: 9260, y: 3610, w: 132 }
+                ],
+                bridges: [
+                    { x: 1860, y: 3490, w: 180, h: 265, label: 'CẦU PHAO GỖ TÂY' },
+                    { x: 4510, y: 3450, w: 190, h: 265, label: 'CẦU ĐÁ QUÂN SỰ TRUNG TÂM' },
+                    { x: 7160, y: 3430, w: 195, h: 265, label: 'CẦU SẮT ĐƯỜNG RAY ĐÔNG' }
+                ],
+                squadSpawns: [
+                    { x: 340, y: 4940 }, { x: 390, y: 4970 }, { x: 440, y: 4940 },
+                    { x: 340, y: 5020 }, { x: 390, y: 5050 }, { x: 440, y: 5020 }
+                ],
+                // 10 Layered Russian Air-Defense Batteries (S-300PMU-2, Buk-M2E, S-125 Pechora)
+                samSites: [
+                    { id: 'sam41_1', x: 1520, y: 2180, label: 'S-300PMU-2 VÀNH ĐAI TÂY' },
+                    { id: 'sam41_2', x: 2560, y: 1980, label: 'S-300PMU-2 BẮC SỞ CHỈ HUY' },
+                    { id: 'sam41_3', x: 3380, y: 2620, label: 'S-125 PECHORA ĐẠI LỘ TÂY' },
+                    { id: 'sam41_4', x: 5820, y: 2620, label: 'BUK-M2E ĐẠI LỘ ĐÔNG' },
+                    { id: 'sam41_5', x: 7340, y: 2120, label: 'S-300PMU-2 TRUNG TÂM LIÊN LẠC' },
+                    { id: 'sam41_6', x: 8220, y: 2740, label: 'S-125 PECHORA VÀNH ĐAI ĐÔNG' },
+                    { id: 'sam41_7', x: 3360, y: 1120, label: 'BUK-M2E BẢO VỆ BOONG-KE TÂY' },
+                    { id: 'sam41_8', x: 5820, y: 1120, label: 'BUK-M2E BẢO VỆ BOONG-KE ĐÔNG' },
+                    { id: 'sam41_9', x: 4600, y: 980,  label: 'S-300PMU-2 ĐỒI BẮC BOONG-KE' },
+                    { id: 'sam41_10', x: 8560, y: 980, label: 'S-125 PECHORA SÂN BAY ĐÔNG BẮC' }
+                ],
+                // 10 Crenellated Zigzag Snow Defense Trenches
+                trenches: [
+                    [{ x: 1220, y: 3960 }, { x: 1680, y: 3960 }, { x: 2220, y: 3980 }],
+                    [{ x: 4120, y: 3960 }, { x: 4600, y: 3940 }, { x: 5080, y: 3960 }],
+                    [{ x: 6780, y: 3960 }, { x: 7250, y: 3940 }, { x: 7780, y: 3960 }],
+                    [{ x: 2020, y: 2840 }, { x: 2500, y: 2860 }, { x: 2980, y: 2840 }],
+                    [{ x: 6220, y: 2840 }, { x: 6700, y: 2860 }, { x: 7180, y: 2840 }],
+                    [{ x: 3720, y: 2140 }, { x: 4320, y: 2140 }, { x: 4880, y: 2140 }, { x: 5480, y: 2140 }],
+                    [{ x: 3720, y: 1140 }, { x: 4600, y: 1120 }, { x: 5480, y: 1140 }],
+                    [{ x: 4120, y: 780 }, { x: 4600, y: 760 }, { x: 5080, y: 780 }],
+                    [{ x: 5980, y: 1020 }, { x: 7120, y: 1020 }, { x: 8220, y: 1020 }],
+                    [{ x: 2220, y: 1120 }, { x: 2760, y: 1120 }, { x: 3240, y: 1120 }]
+                ],
+                mountains: [
+                    { x: 840, y: 1420, r: 260, label: 'ĐỒI TUYẾT TAIGA TÂY' },
+                    { x: 2680, y: 480, r: 240, label: 'DÃY ĐỒI BẮC CĂN CỨ' },
+                    { x: 5180, y: 460, r: 230, label: 'ĐỒI THÔNG PHỦ TUYẾT' },
+                    { x: 8780, y: 1840, r: 260, label: 'SƯỜN NÚI ĐÔNG CĂN CỨ' }
+                ],
+                floors: [
+                    // GRAND UNDERGROUND COMMAND BUNKER (Holding Vladimir Putin)
+                    { x: 4040, y: 1320, w: 1120, h: 660, color: '#334155', label: '🏛️ BOONG-KE CHỈ HUY TRUNG TÂM (GIAM GIỮ TỔNG THỐNG PUTIN)' },
+                    // 2 HIGH-VOLTAGE POWER SUBSTATIONS
+                    { x: 1420, y: 4180, w: 500, h: 340, color: '#1e293b', label: '⚡ TRẠM BIẾN ÁP CĂN CỨ TÂY (CẮT ĐIỆN)' },
+                    { x: 7180, y: 4160, w: 500, h: 340, color: '#1e293b', label: '⚡ TRẠM BIẾN ÁP CĂN CỨ ĐÔNG (CẮT ĐIỆN)' },
+                    // AIR-DEFENSE S-300 COMMAND & MILITARY COMMS CENTER
+                    { x: 2220, y: 2280, w: 580, h: 380, color: '#1e293b', label: '📡 ĐÀI CHỈ HUY PHÒNG KHÔNG S-300PMU-2' },
+                    { x: 6420, y: 2260, w: 580, h: 380, color: '#1e293b', label: '📻 TRUNG TÂM THÔNG TIN & TÁC CHIẾN ĐIỆN TỬ' },
+                    // GARRISON & ARMOR DEPOTS
+                    { x: 4220, y: 2500, w: 760, h: 340, color: '#3f3f46', label: '🛡️ SÂN DUYỆT BINH & KHO CƠ GIỚI PHE ĐẢO CHÍNH' },
+                    { x: 2980, y: 4320, w: 540, h: 280, color: '#3f3f46', label: 'DOANH TRẠI CƠ GIỚI TÂY NAM' },
+                    { x: 5680, y: 4320, w: 540, h: 280, color: '#3f3f46', label: 'DOANH TRẠI ĐẶC NHIỆM ĐẢO CHÍNH ĐÔNG NAM' },
+                    { x: 2680, y: 1420, w: 540, h: 280, color: '#2f3a32', label: 'DOANH TRẠI CẬN VỆ BOONG-KE TÂY' },
+                    { x: 5980, y: 1420, w: 540, h: 280, color: '#2f3a32', label: 'NHÀ CHỨA KỸ THUẬT SÂN BAY QUÂN SỰ' }
+                ],
+                vantagePoints: [
+                    { x: 1740, y: 3920, r: 46, label: '🗼 CHÒI GÁC CẦU PHAO TÂY' },
+                    { x: 4340, y: 3860, r: 46, label: '🗼 CHÒI GÁC CẦU ĐÁ TRUNG TÂM' },
+                    { x: 7460, y: 3840, r: 46, label: '🗼 CHÒI GÁC CẦU ĐƯỜNG SẮT ĐÔNG' },
+                    { x: 1920, y: 2180, r: 48, label: '🗼 CHÒI GÁC HẦM TÊN LỬA ICBM TÂY' },
+                    { x: 7120, y: 2160, r: 48, label: '🗼 CHÒI GÁC TRẠM RADOME ĐÔNG' },
+                    { x: 3820, y: 2040, r: 50, label: '🗼 CHÒI GÁC ĐÈN PHA BOONG-KE TÂY' },
+                    { x: 5380, y: 2040, r: 50, label: '🗼 CHÒI GÁC ĐÈN PHA BOONG-KE ĐÔNG' },
+                    { x: 4600, y: 1650, r: 58, label: '🏛️ NÓC PHÁO ĐÀI BOONG-KE NGÔI SAO ĐỎ' }
+                ],
+                walls: [
+                    ...boxWalls('bnk41', 4040, 1320, 1120, 660, [{ side: 'left', start: 250, end: 410 }, { side: 'right', start: 250, end: 410 }, { side: 'bottom', start: 460, end: 660 }, { side: 'top', start: 460, end: 660 }]),
+                    ...boxWalls('pw41', 1420, 4180, 500, 340, [{ side: 'bottom', start: 170, end: 330 }, { side: 'right', start: 110, end: 230 }]),
+                    ...boxWalls('pe41', 7180, 4160, 500, 340, [{ side: 'bottom', start: 170, end: 330 }, { side: 'left', start: 110, end: 230 }]),
+                    ...boxWalls('ad41', 2220, 2280, 580, 380, [{ side: 'bottom', start: 200, end: 380 }, { side: 'right', start: 120, end: 260 }]),
+                    ...boxWalls('cm41', 6420, 2260, 580, 380, [{ side: 'bottom', start: 200, end: 380 }, { side: 'left', start: 120, end: 260 }]),
+                    ...boxWalls('dp41', 4220, 2500, 760, 340, [{ side: 'top', start: 280, end: 480 }, { side: 'bottom', start: 280, end: 480 }]),
+                    ...boxWalls('wg41', 2680, 1420, 540, 280, [{ side: 'top', start: 180, end: 360 }, { side: 'bottom', start: 180, end: 360 }]),
+                    ...boxWalls('eg41', 5980, 1420, 540, 280, [{ side: 'top', start: 180, end: 360 }, { side: 'bottom', start: 180, end: 360 }]),
+                    // 16 Breachable Barbed-Wire Perimeter Fences (ném lựu đạn [G] hoặc 40mm [U] để phá mở đường!)
+                    { id: 'bw41_1', x1: 1180, y1: 4580, x2: 1420, y2: 4580, type: 'fence', blocksMove: true },
+                    { id: 'bw41_2', x1: 1920, y1: 4580, x2: 2220, y2: 4580, type: 'fence', blocksMove: true },
+                    { id: 'bw41_3', x1: 6860, y1: 4560, x2: 7180, y2: 4560, type: 'fence', blocksMove: true },
+                    { id: 'bw41_4', x1: 7680, y1: 4560, x2: 7980, y2: 4560, type: 'fence', blocksMove: true },
+                    { id: 'bw41_5', x1: 2040, y1: 2720, x2: 2380, y2: 2720, type: 'fence', blocksMove: true },
+                    { id: 'bw41_6', x1: 2620, y1: 2720, x2: 2960, y2: 2720, type: 'fence', blocksMove: true },
+                    { id: 'bw41_7', x1: 6240, y1: 2700, x2: 6580, y2: 2700, type: 'fence', blocksMove: true },
+                    { id: 'bw41_8', x1: 6820, y1: 2700, x2: 7160, y2: 2700, type: 'fence', blocksMove: true },
+                    // Star Citadel Double Razor-Wire Ring
+                    { id: 'bw41_9',  x1: 3740, y1: 2080, x2: 4240, y2: 2080, type: 'fence', blocksMove: true },
+                    { id: 'bw41_10', x1: 4960, y1: 2080, x2: 5460, y2: 2080, type: 'fence', blocksMove: true },
+                    { id: 'bw41_11', x1: 3740, y1: 1220, x2: 3740, y2: 1580, type: 'fence', blocksMove: true },
+                    { id: 'bw41_12', x1: 3740, y1: 1740, x2: 3740, y2: 2080, type: 'fence', blocksMove: true },
+                    { id: 'bw41_13', x1: 5460, y1: 1220, x2: 5460, y2: 1580, type: 'fence', blocksMove: true },
+                    { id: 'bw41_14', x1: 5460, y1: 1740, x2: 5460, y2: 2080, type: 'fence', blocksMove: true },
+                    { id: 'bw41_15', x1: 3740, y1: 1220, x2: 4320, y2: 1220, type: 'fence', blocksMove: true },
+                    { id: 'bw41_16', x1: 4880, y1: 1220, x2: 5460, y2: 1220, type: 'fence', blocksMove: true },
+                    // 10 Sandbag Firing Emplacements guarding crossings & citadel approaches
+                    { id: 'sb41_1', x1: 1720, y1: 3420, x2: 2120, y2: 3420, type: 'sandbag' },
+                    { id: 'sb41_2', x1: 4360, y1: 3380, x2: 4840, y2: 3380, type: 'sandbag' },
+                    { id: 'sb41_3', x1: 7040, y1: 3360, x2: 7480, y2: 3360, type: 'sandbag' },
+                    { id: 'sb41_4', x1: 4340, y1: 2140, x2: 4860, y2: 2140, type: 'sandbag' },
+                    { id: 'sb41_5', x1: 3860, y1: 1620, x2: 3860, y2: 1860, type: 'sandbag' },
+                    { id: 'sb41_6', x1: 5340, y1: 1620, x2: 5340, y2: 1860, type: 'sandbag' },
+                    { id: 'sb41_7', x1: 2180, y1: 2060, x2: 2560, y2: 2060, type: 'sandbag' },
+                    { id: 'sb41_8', x1: 6520, y1: 2040, x2: 6920, y2: 2040, type: 'sandbag' },
+                    { id: 'sb41_9', x1: 4380, y1: 1120, x2: 4820, y2: 1120, type: 'sandbag' },
+                    { id: 'sb41_10', x1: 5860, y1: 920, x2: 6260, y2: 920, type: 'sandbag' },
+                    // Checkpoint КПП Sandbag Bunkers
+                    { id: 'sb41_cp1', x1: 1490, y1: 4510, x2: 1550, y2: 4440, type: 'sandbag' },
+                    { id: 'sb41_cp2', x1: 4520, y1: 4145, x2: 4660, y2: 4145, type: 'sandbag' },
+                    { id: 'sb41_cp3', x1: 7250, y1: 4110, x2: 7390, y2: 4110, type: 'sandbag' },
+                    { id: 'sb41_cp4', x1: 2760, y1: 2710, x2: 2880, y2: 2685, type: 'sandbag' },
+                    { id: 'sb41_cp5', x1: 6220, y1: 2610, x2: 6340, y2: 2635, type: 'sandbag' }
+                ],
+                coverZones: [
+                    { x: 660, y: 4780, r: 70, style: 'bush' }, { x: 1120, y: 4580, r: 66, style: 'bush' },
+                    { x: 2320, y: 4380, r: 66, style: 'bush' }, { x: 3720, y: 4260, r: 66, style: 'bush' },
+                    { x: 5360, y: 4260, r: 66, style: 'bush' }, { x: 6720, y: 4380, r: 66, style: 'bush' },
+                    { x: 1680, y: 3120, r: 64, style: 'bush' }, { x: 3480, y: 3100, r: 64, style: 'bush' },
+                    { x: 5720, y: 3100, r: 64, style: 'bush' }, { x: 7520, y: 3120, r: 64, style: 'bush' },
+                    { x: 3560, y: 1760, r: 64, style: 'bush' }, { x: 5640, y: 1760, r: 64, style: 'bush' },
+                    { x: 2120, y: 860, r: 66, style: 'bush' }, { x: 3420, y: 860, r: 66, style: 'bush' }
+                ],
+                trees: [
+                    { x: 580, y: 4680, r: 44 }, { x: 980, y: 4740, r: 44 }, { x: 2180, y: 4680, r: 44 },
+                    { x: 3820, y: 4680, r: 44 }, { x: 5420, y: 4680, r: 44 }, { x: 6680, y: 4680, r: 44 },
+                    { x: 1460, y: 3260, r: 44 }, { x: 3320, y: 3260, r: 44 }, { x: 5880, y: 3260, r: 44 },
+                    { x: 7720, y: 3260, r: 44 }, { x: 3480, y: 1620, r: 44 }, { x: 5720, y: 1620, r: 44 },
+                    { x: 1860, y: 680, r: 44 }, { x: 1020, y: 680, r: 44 }
+                ],
+                tunnels: [
+                    { id: 'tun_41_w', ax: 2510, ay: 2470, bx: 4140, by: 1820, label: '🚇 HẦM NGẦM ĐÀI S-300 ↔ BOONG-KE TRUNG TÂM' },
+                    { id: 'tun_41_e', ax: 6710, ay: 2450, bx: 5060, by: 1820, label: '🚇 HẦM NGẦM TRẠM LIÊN LẠC ↔ BOONG-KE TRUNG TÂM' }
+                ],
+                barrels: [
+                    { id: 'brl41_1', x: 1670, y: 4300 }, { id: 'brl41_2', x: 7430, y: 4280 },
+                    { id: 'brl41_3', x: 2510, y: 2520 }, { id: 'brl41_4', x: 6710, y: 2500 },
+                    { id: 'brl41_5', x: 4380, y: 1840 }, { id: 'brl41_6', x: 4820, y: 1840 }
+                ],
+                cameras: [
+                    { id: 'cam41_1', x: 1420, y: 4180, baseAngle: 1.57, sweepArc: 1.35, sweepSpeed: 0.72, range: 265, fov: 0.72, zone: 'moscow_grid' },
+                    { id: 'cam41_2', x: 7180, y: 4160, baseAngle: 1.57, sweepArc: 1.35, sweepSpeed: 0.72, range: 265, fov: 0.72, zone: 'moscow_grid' },
+                    { id: 'cam41_3', x: 2220, y: 2280, baseAngle: 1.57, sweepArc: 1.35, sweepSpeed: 0.70, range: 275, fov: 0.72, zone: 'moscow_grid' },
+                    { id: 'cam41_4', x: 6420, y: 2260, baseAngle: 1.57, sweepArc: 1.35, sweepSpeed: 0.70, range: 275, fov: 0.72, zone: 'moscow_grid' },
+                    { id: 'cam41_5', x: 4040, y: 1980, baseAngle: 1.2,  sweepArc: 1.4,  sweepSpeed: 0.75, range: 285, fov: 0.74, zone: 'moscow_grid' },
+                    { id: 'cam41_6', x: 5160, y: 1980, baseAngle: 1.9,  sweepArc: 1.4,  sweepSpeed: 0.75, range: 285, fov: 0.74, zone: 'moscow_grid' }
+                ],
+                lasers: [
+                    { id: 'las41_1', x1: 4500, y1: 1980, x2: 4700, y2: 1980, zone: 'moscow_grid' },
+                    { id: 'las41_2', x1: 4040, y1: 1570, x2: 4040, y2: 1730, zone: 'moscow_grid' },
+                    { id: 'las41_3', x1: 5160, y1: 1570, x2: 5160, y2: 1730, zone: 'moscow_grid' },
+                    { id: 'las41_4', x1: 4500, y1: 1320, x2: 4700, y2: 1320, zone: 'moscow_grid' }
+                ],
+                breakers: [
+                    { id: 'brk41_west', x: 1670, y: 4350, required: true, isCityPowerGrid: true, zone: 'moscow_grid', label: '⚡ TRẠM BIẾN ÁP CĂN CỨ TÂY' },
+                    { id: 'brk41_east', x: 7430, y: 4330, required: true, isCityPowerGrid: true, zone: 'moscow_grid', label: '⚡ TRẠM BIẾN ÁP CĂN CỨ ĐÔNG' }
+                ],
+                intels: [
+                    { id: 'int41_airdef', x: 2510, y: 2470, isAirDefJammer: true, label: '📡 GÂY NHIỄU HỆ THỐNG PHÒNG KHÔNG S-300 (TẮT 10 SAM)' },
+                    { id: 'int41_comms',  x: 6710, y: 2450, isCommsJammer: true,  label: '📻 GÂY NHIỄU TRUNG TÂM LIÊN LẠC PHE ĐẢO CHÍNH' }
+                ],
+                c4Targets: [],
+                hostages: [
+                    { id: 'vip_putin_41', x: 4600, y: 1580, label: '👔 TỔNG THỐNG VLADIMIR PUTIN (GIẢI CỨU & HỘ TỐNG RA LZ)' }
+                ],
+                reinforcementSpawns: [
+                    { x: 8920, y: 2680 }, { x: 8920, y: 4380 }, { x: 260, y: 2640 }
+                ],
+                enemies: [
+                    {"id": "apc41_1", "role": "apc", "x": 1680, "y": 4720, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 1680, "y": 4720}, {"x": 2480, "y": 4720}], "lookAngle": 1.57, "name": "XE BỌC THÉP BTR-82A PHE ĐẢO CHÍNH #1"},
+                    {"id": "apc41_2", "role": "apc", "x": 3280, "y": 4640, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 3280, "y": 4640}, {"x": 4180, "y": 4640}], "lookAngle": 1.57, "name": "XE BỌC THÉP BTR-82A PHE ĐẢO CHÍNH #2"},
+                    {"id": "apc41_3", "role": "apc", "x": 5120, "y": 4640, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 5120, "y": 4640}, {"x": 6040, "y": 4640}], "lookAngle": 1.57, "name": "XE BỌC THÉP BTR-82A PHE ĐẢO CHÍNH #3"},
+                    {"id": "apc41_4", "role": "apc", "x": 6880, "y": 4720, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6880, "y": 4720}, {"x": 7820, "y": 4720}], "lookAngle": 1.57, "name": "XE BỌC THÉP BTR-82A PHE ĐẢO CHÍNH #4"},
+                    {"id": "apc41_5", "role": "apc", "x": 1950, "y": 4120, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 1950, "y": 4120}, {"x": 1950, "y": 3260}], "lookAngle": 1.57, "name": "XE BỌC THÉP CẦU BĂNG TÂY #5"},
+                    {"id": "apc41_6", "role": "apc", "x": 4600, "y": 4120, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4600, "y": 4120}, {"x": 4600, "y": 3260}], "lookAngle": 1.57, "name": "XE BỌC THÉP CẦU BĂNG TRUNG TÂM #6"},
+                    {"id": "apc41_7", "role": "apc", "x": 7250, "y": 4120, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7250, "y": 4120}, {"x": 7250, "y": 3260}], "lookAngle": 1.57, "name": "XE BỌC THÉP CẦU BĂNG ĐÔNG #7"},
+                    {"id": "apc41_8", "role": "apc", "x": 1620, "y": 2940, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 1620, "y": 2940}, {"x": 2580, "y": 2940}], "lookAngle": 1.57, "name": "XE BỌC THÉP KHO CƠ GIỚI TÂY #8"},
+                    {"id": "apc41_9", "role": "apc", "x": 2920, "y": 2480, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 2920, "y": 2480}, {"x": 3780, "y": 2480}], "lookAngle": 1.57, "name": "XE BỌC THÉP VÀNH ĐAI TÂY #9"},
+                    {"id": "apc41_10", "role": "apc", "x": 4180, "y": 2860, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4180, "y": 2860}, {"x": 5020, "y": 2860}], "lookAngle": 1.57, "name": "XE BỌC THÉP SÂN CHỈ HUY #10"},
+                    {"id": "apc41_11", "role": "apc", "x": 5480, "y": 2480, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 5480, "y": 2480}, {"x": 6340, "y": 2480}], "lookAngle": 1.57, "name": "XE BỌC THÉP VÀNH ĐAI ĐÔNG #11"},
+                    {"id": "apc41_12", "role": "apc", "x": 6920, "y": 2880, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6920, "y": 2880}, {"x": 7880, "y": 2880}], "lookAngle": 1.57, "name": "XE BỌC THÉP TRẠM RADAR ĐÔNG #12"},
+                    {"id": "apc41_13", "role": "apc", "x": 3520, "y": 2040, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 3520, "y": 2040}, {"x": 4280, "y": 2040}], "lookAngle": 1.57, "name": "XE BỌC THÉP CẬN VỆ BOONG-KE TÂY #13"},
+                    {"id": "apc41_14", "role": "apc", "x": 4920, "y": 2040, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4920, "y": 2040}, {"x": 5680, "y": 2040}], "lookAngle": 1.57, "name": "XE BỌC THÉP CẬN VỆ BOONG-KE ĐÔNG #14"},
+                    {"id": "apc41_15", "role": "apc", "x": 3580, "y": 1260, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 3580, "y": 1260}, {"x": 4340, "y": 1260}], "lookAngle": 1.57, "name": "XE BỌC THÉP BẮC BOONG-KE #15"},
+                    {"id": "apc41_16", "role": "apc", "x": 4860, "y": 1260, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4860, "y": 1260}, {"x": 5620, "y": 1260}], "lookAngle": 1.57, "name": "XE BỌC THÉP BẮC BOONG-KE #16"},
+                    {"id": "apc41_17", "role": "apc", "x": 2240, "y": 1620, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 2240, "y": 1620}, {"x": 3080, "y": 1620}], "lookAngle": 1.57, "name": "XE BỌC THÉP TUẦN TRA TÂY BẮC #17"},
+                    {"id": "apc41_18", "role": "apc", "x": 6120, "y": 1620, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6120, "y": 1620}, {"x": 6980, "y": 1620}], "lookAngle": 1.57, "name": "XE BỌC THÉP SÂN BAY QUÂN SỰ #18"},
+                    {"id": "apc41_19", "role": "apc", "x": 6420, "y": 1080, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6420, "y": 1080}, {"x": 7420, "y": 1080}], "lookAngle": 1.57, "name": "XE BỌC THÉP ĐƯỜNG BĂNG ĐÔNG BẮC #19"},
+                    {"id": "apc41_20", "role": "apc", "x": 7680, "y": 2120, "hp": 640, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7680, "y": 2120}, {"x": 7680, "y": 2880}], "lookAngle": 1.57, "name": "XE BỌC THÉP VÀNH ĐAI ĐÔNG #20"},
+                    {"id": "tur41_1", "role": "turret", "x": 1380, "y": 4360, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 1380, "y": 4360}], "lookAngle": 2.3, "name": "Ụ SÚNG TRẠM ĐIỆN TÂY #1"},
+                    {"id": "tur41_2", "role": "turret", "x": 1940, "y": 4360, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 1940, "y": 4360}], "lookAngle": 0.8, "name": "Ụ SÚNG TRẠM ĐIỆN TÂY #2"},
+                    {"id": "tur41_3", "role": "turret", "x": 7140, "y": 4340, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 7140, "y": 4340}], "lookAngle": 2.3, "name": "Ụ SÚNG TRẠM ĐIỆN ĐÔNG #3"},
+                    {"id": "tur41_4", "role": "turret", "x": 7720, "y": 4340, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 7720, "y": 4340}], "lookAngle": 0.8, "name": "Ụ SÚNG TRẠM ĐIỆN ĐÔNG #4"},
+                    {"id": "tur41_5", "role": "turret", "x": 2160, "y": 2620, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 2160, "y": 2620}], "lookAngle": 2.1, "name": "Ụ SÚNG PHÒNG KHÔNG S-300 #5"},
+                    {"id": "tur41_6", "role": "turret", "x": 2840, "y": 2620, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 2840, "y": 2620}], "lookAngle": 1.0, "name": "Ụ SÚNG PHÒNG KHÔNG S-300 #6"},
+                    {"id": "tur41_7", "role": "turret", "x": 6360, "y": 2620, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 6360, "y": 2620}], "lookAngle": 2.1, "name": "Ụ SÚNG TRUNG TÂM LIÊN LẠC #7"},
+                    {"id": "tur41_8", "role": "turret", "x": 7040, "y": 2620, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 7040, "y": 2620}], "lookAngle": 1.0, "name": "Ụ SÚNG TRUNG TÂM LIÊN LẠC #8"},
+                    {"id": "tur41_9", "role": "turret", "x": 3980, "y": 2020, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 3980, "y": 2020}], "lookAngle": 1.8, "name": "Ụ SÚNG CỔNG TÂY BOONG-KE #9"},
+                    {"id": "tur41_10", "role": "turret", "x": 5220, "y": 2020, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 5220, "y": 2020}], "lookAngle": 1.3, "name": "Ụ SÚNG CỔNG ĐÔNG BOONG-KE #10"},
+                    {"id": "tur41_11", "role": "turret", "x": 3980, "y": 1280, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 3980, "y": 1280}], "lookAngle": -1.8, "name": "Ụ SÚNG BẮC BOONG-KE #11"},
+                    {"id": "tur41_12", "role": "turret", "x": 5220, "y": 1280, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 5220, "y": 1280}], "lookAngle": -1.3, "name": "Ụ SÚNG BẮC BOONG-KE #12"},
+                    {"id": "tur41_13", "role": "turret", "x": 5860, "y": 1020, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 5860, "y": 1020}], "lookAngle": 2.2, "name": "Ụ SÚNG ĐẦU ĐƯỜNG BĂNG #13"},
+                    {"id": "tur41_14", "role": "turret", "x": 8280, "y": 1020, "hp": 360, "visionRange": 335, "fov": 1.35, "patrol": [{"x": 8280, "y": 1020}], "lookAngle": 1.0, "name": "Ụ SÚNG CUỐI ĐƯỜNG BĂNG #14"},
+                    {"id": "dog41_1", "role": "robodog", "x": 1540, "y": 4480, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 1540, "y": 4480}, {"x": 1880, "y": 4480}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #1"},
+                    {"id": "dog41_2", "role": "robodog", "x": 7240, "y": 4480, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 7240, "y": 4480}, {"x": 7620, "y": 4480}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #2"},
+                    {"id": "dog41_3", "role": "robodog", "x": 2320, "y": 2740, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 2320, "y": 2740}, {"x": 2780, "y": 2740}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #3"},
+                    {"id": "dog41_4", "role": "robodog", "x": 6480, "y": 2740, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 6480, "y": 2740}, {"x": 6940, "y": 2740}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #4"},
+                    {"id": "dog41_5", "role": "robodog", "x": 4320, "y": 3220, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4320, "y": 3220}, {"x": 4880, "y": 3220}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #5"},
+                    {"id": "dog41_6", "role": "robodog", "x": 4040, "y": 2180, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4040, "y": 2180}, {"x": 4520, "y": 2180}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #6"},
+                    {"id": "dog41_7", "role": "robodog", "x": 4680, "y": 2180, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4680, "y": 2180}, {"x": 5160, "y": 2180}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #7"},
+                    {"id": "dog41_8", "role": "robodog", "x": 4280, "y": 1780, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4280, "y": 1780}, {"x": 4920, "y": 1780}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #8"},
+                    {"id": "dog41_9", "role": "robodog", "x": 4280, "y": 1460, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4280, "y": 1460}, {"x": 4920, "y": 1460}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #9"},
+                    {"id": "dog41_10", "role": "robodog", "x": 4320, "y": 1040, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 4320, "y": 1040}, {"x": 4880, "y": 1040}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #10"},
+                    {"id": "dog41_11", "role": "robodog", "x": 6420, "y": 1240, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 6420, "y": 1240}, {"x": 7020, "y": 1240}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #11"},
+                    {"id": "dog41_12", "role": "robodog", "x": 2620, "y": 1240, "hp": 270, "visionRange": 280, "fov": 1.4, "patrol": [{"x": 2620, "y": 1240}, {"x": 3180, "y": 1240}], "lookAngle": 1.57, "name": "CHÓ ROBOT CĂN CỨ NGA #12"},
+                    {"id": "boss41_gen", "role": "boss", "isBoss": true, "name": "TƯỚNG CẦM ĐẦU ĐẢO CHÍNH (BOONG-KE TRUNG TÂM)", "x": 4600, "y": 1720, "hp": 680, "visionRange": 320, "fov": 1.3, "patrol": [{"x": 4420, "y": 1720}, {"x": 4780, "y": 1720}], "lookAngle": 1.57},
+                    {"id": "ru41_1", "role": "rifle", "x": 1680, "y": 4353, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1680, "y": 4353}, {"x": 1745, "y": 4398}], "lookAngle": 1.57},
+                    {"id": "ru41_2", "role": "rifle", "x": 1648, "y": 4366, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1648, "y": 4366}, {"x": 1583, "y": 4321}], "lookAngle": 1.57},
+                    {"id": "ru41_3", "role": "heavy", "x": 1700, "y": 4290, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1700, "y": 4290}, {"x": 1765, "y": 4245}], "lookAngle": 1.57},
+                    {"id": "ru41_4", "role": "rifle", "x": 1525, "y": 4186, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1525, "y": 4186}, {"x": 1460, "y": 4231}], "lookAngle": 1.57},
+                    {"id": "ru41_5", "role": "officer", "x": 1788, "y": 4341, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 1788, "y": 4341}, {"x": 1853, "y": 4296}], "lookAngle": 1.57},
+                    {"id": "ru41_6", "role": "sniper", "x": 1374, "y": 4411, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 1374, "y": 4411}, {"x": 1309, "y": 4366}], "lookAngle": 1.57},
+                    {"id": "ru41_7", "role": "at", "x": 1662, "y": 4243, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1662, "y": 4243}, {"x": 1727, "y": 4288}], "lookAngle": 1.57},
+                    {"id": "ru41_8", "role": "rifle", "x": 1589, "y": 4308, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1589, "y": 4308}, {"x": 1524, "y": 4263}], "lookAngle": 1.57},
+                    {"id": "ru41_9", "role": "heavy", "x": 1764, "y": 4371, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1764, "y": 4371}, {"x": 1829, "y": 4326}], "lookAngle": 1.57},
+                    {"id": "ru41_10", "role": "rifle", "x": 1564, "y": 4392, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1564, "y": 4392}, {"x": 1499, "y": 4437}], "lookAngle": 1.57},
+                    {"id": "ru41_11", "role": "rifle", "x": 1897, "y": 4181, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1897, "y": 4181}, {"x": 1962, "y": 4136}], "lookAngle": 1.57},
+                    {"id": "ru41_12", "role": "rifle", "x": 1647, "y": 4334, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1647, "y": 4334}, {"x": 1582, "y": 4289}], "lookAngle": 1.57},
+                    {"id": "ru41_13", "role": "heavy", "x": 1705, "y": 4417, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1705, "y": 4417}, {"x": 1770, "y": 4462}], "lookAngle": 1.57},
+                    {"id": "ru41_14", "role": "rifle", "x": 1582, "y": 4439, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1582, "y": 4439}, {"x": 1517, "y": 4394}], "lookAngle": 1.57},
+                    {"id": "ru41_15", "role": "officer", "x": 1857, "y": 4316, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 1857, "y": 4316}, {"x": 1922, "y": 4271}], "lookAngle": 1.57},
+                    {"id": "ru41_16", "role": "sniper", "x": 7440, "y": 4333, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7440, "y": 4333}, {"x": 7505, "y": 4378}], "lookAngle": 1.57},
+                    {"id": "ru41_17", "role": "at", "x": 7408, "y": 4346, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7408, "y": 4346}, {"x": 7343, "y": 4301}], "lookAngle": 1.57},
+                    {"id": "ru41_18", "role": "rifle", "x": 7460, "y": 4270, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7460, "y": 4270}, {"x": 7525, "y": 4225}], "lookAngle": 1.57},
+                    {"id": "ru41_19", "role": "heavy", "x": 7285, "y": 4166, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7285, "y": 4166}, {"x": 7220, "y": 4211}], "lookAngle": 1.57},
+                    {"id": "ru41_20", "role": "rifle", "x": 7548, "y": 4321, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7548, "y": 4321}, {"x": 7613, "y": 4276}], "lookAngle": 1.57},
+                    {"id": "ru41_21", "role": "rifle", "x": 7134, "y": 4391, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7134, "y": 4391}, {"x": 7069, "y": 4346}], "lookAngle": 1.57},
+                    {"id": "ru41_22", "role": "rifle", "x": 7422, "y": 4223, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7422, "y": 4223}, {"x": 7487, "y": 4268}], "lookAngle": 1.57},
+                    {"id": "ru41_23", "role": "heavy", "x": 7349, "y": 4288, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7349, "y": 4288}, {"x": 7284, "y": 4243}], "lookAngle": 1.57},
+                    {"id": "ru41_24", "role": "rifle", "x": 7524, "y": 4351, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7524, "y": 4351}, {"x": 7589, "y": 4306}], "lookAngle": 1.57},
+                    {"id": "ru41_25", "role": "officer", "x": 7324, "y": 4372, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 7324, "y": 4372}, {"x": 7259, "y": 4417}], "lookAngle": 1.57},
+                    {"id": "ru41_26", "role": "sniper", "x": 7657, "y": 4161, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7657, "y": 4161}, {"x": 7722, "y": 4116}], "lookAngle": 1.57},
+                    {"id": "ru41_27", "role": "at", "x": 7407, "y": 4314, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7407, "y": 4314}, {"x": 7342, "y": 4269}], "lookAngle": 1.57},
+                    {"id": "ru41_28", "role": "rifle", "x": 7465, "y": 4397, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7465, "y": 4397}, {"x": 7530, "y": 4442}], "lookAngle": 1.57},
+                    {"id": "ru41_29", "role": "heavy", "x": 7342, "y": 4419, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7342, "y": 4419}, {"x": 7277, "y": 4374}], "lookAngle": 1.57},
+                    {"id": "ru41_30", "role": "rifle", "x": 7617, "y": 4296, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7617, "y": 4296}, {"x": 7682, "y": 4251}], "lookAngle": 1.57},
+                    {"id": "ru41_31", "role": "rifle", "x": 1966, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1966, "y": 3480}, {"x": 2031, "y": 3525}], "lookAngle": 1.57},
+                    {"id": "ru41_32", "role": "rifle", "x": 1941, "y": 3860, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1941, "y": 3860}, {"x": 1876, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_33", "role": "heavy", "x": 1981, "y": 3480, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1981, "y": 3480}, {"x": 2046, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_34", "role": "rifle", "x": 1845, "y": 3460, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1845, "y": 3460}, {"x": 1780, "y": 3505}], "lookAngle": 1.57},
+                    {"id": "ru41_35", "role": "officer", "x": 2049, "y": 3480, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 2049, "y": 3480}, {"x": 2114, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_36", "role": "sniper", "x": 1728, "y": 3860, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 1728, "y": 3860}, {"x": 1663, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_37", "role": "at", "x": 1951, "y": 3527, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1951, "y": 3527}, {"x": 2016, "y": 3572}], "lookAngle": 1.57},
+                    {"id": "ru41_38", "role": "rifle", "x": 1895, "y": 3860, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 1895, "y": 3860}, {"x": 1830, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_39", "role": "heavy", "x": 2030, "y": 3480, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2030, "y": 3480}, {"x": 2095, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_40", "role": "rifle", "x": 4618, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4618, "y": 3480}, {"x": 4683, "y": 3525}], "lookAngle": 1.57},
+                    {"id": "ru41_41", "role": "rifle", "x": 4589, "y": 3860, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4589, "y": 3860}, {"x": 4524, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_42", "role": "rifle", "x": 4635, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4635, "y": 3480}, {"x": 4700, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_43", "role": "heavy", "x": 4480, "y": 3460, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4480, "y": 3460}, {"x": 4415, "y": 3505}], "lookAngle": 1.57},
+                    {"id": "ru41_44", "role": "rifle", "x": 4713, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4713, "y": 3480}, {"x": 4778, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_45", "role": "officer", "x": 4346, "y": 3860, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4346, "y": 3860}, {"x": 4281, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_46", "role": "sniper", "x": 4602, "y": 3527, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4602, "y": 3527}, {"x": 4667, "y": 3572}], "lookAngle": 1.57},
+                    {"id": "ru41_47", "role": "at", "x": 4537, "y": 3860, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4537, "y": 3860}, {"x": 4472, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_48", "role": "rifle", "x": 4692, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4692, "y": 3480}, {"x": 4757, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_49", "role": "heavy", "x": 4515, "y": 3860, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4515, "y": 3860}, {"x": 4450, "y": 3905}], "lookAngle": 1.57},
+                    {"id": "ru41_50", "role": "rifle", "x": 7266, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7266, "y": 3480}, {"x": 7331, "y": 3525}], "lookAngle": 1.57},
+                    {"id": "ru41_51", "role": "rifle", "x": 7241, "y": 3860, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7241, "y": 3860}, {"x": 7176, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_52", "role": "rifle", "x": 7281, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7281, "y": 3480}, {"x": 7346, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_53", "role": "heavy", "x": 7145, "y": 3460, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7145, "y": 3460}, {"x": 7080, "y": 3505}], "lookAngle": 1.57},
+                    {"id": "ru41_54", "role": "rifle", "x": 7349, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7349, "y": 3480}, {"x": 7414, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_55", "role": "officer", "x": 7028, "y": 3860, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 7028, "y": 3860}, {"x": 6963, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_56", "role": "sniper", "x": 7251, "y": 3527, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7251, "y": 3527}, {"x": 7316, "y": 3572}], "lookAngle": 1.57},
+                    {"id": "ru41_57", "role": "at", "x": 7195, "y": 3860, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7195, "y": 3860}, {"x": 7130, "y": 3815}], "lookAngle": 1.57},
+                    {"id": "ru41_58", "role": "rifle", "x": 7330, "y": 3480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7330, "y": 3480}, {"x": 7395, "y": 3435}], "lookAngle": 1.57},
+                    {"id": "ru41_59", "role": "heavy", "x": 2527, "y": 2498, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2527, "y": 2498}, {"x": 2592, "y": 2543}], "lookAngle": 1.57},
+                    {"id": "ru41_60", "role": "rifle", "x": 2484, "y": 2515, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2484, "y": 2515}, {"x": 2419, "y": 2470}], "lookAngle": 1.57},
+                    {"id": "ru41_61", "role": "rifle", "x": 2553, "y": 2413, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2553, "y": 2413}, {"x": 2618, "y": 2368}], "lookAngle": 1.57},
+                    {"id": "ru41_62", "role": "rifle", "x": 2320, "y": 2274, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2320, "y": 2274}, {"x": 2255, "y": 2319}], "lookAngle": 1.57},
+                    {"id": "ru41_63", "role": "heavy", "x": 2670, "y": 2481, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2670, "y": 2481}, {"x": 2735, "y": 2436}], "lookAngle": 1.57},
+                    {"id": "ru41_64", "role": "rifle", "x": 2119, "y": 2575, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2119, "y": 2575}, {"x": 2054, "y": 2530}], "lookAngle": 1.57},
+                    {"id": "ru41_65", "role": "officer", "x": 2503, "y": 2351, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 2503, "y": 2351}, {"x": 2568, "y": 2396}], "lookAngle": 1.57},
+                    {"id": "ru41_66", "role": "sniper", "x": 2405, "y": 2438, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 2405, "y": 2438}, {"x": 2340, "y": 2393}], "lookAngle": 1.57},
+                    {"id": "ru41_67", "role": "at", "x": 2638, "y": 2522, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2638, "y": 2522}, {"x": 2703, "y": 2477}], "lookAngle": 1.57},
+                    {"id": "ru41_68", "role": "rifle", "x": 2372, "y": 2549, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2372, "y": 2549}, {"x": 2307, "y": 2594}], "lookAngle": 1.57},
+                    {"id": "ru41_69", "role": "heavy", "x": 2816, "y": 2268, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2816, "y": 2268}, {"x": 2881, "y": 2223}], "lookAngle": 1.57},
+                    {"id": "ru41_70", "role": "rifle", "x": 2483, "y": 2472, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2483, "y": 2472}, {"x": 2418, "y": 2427}], "lookAngle": 1.57},
+                    {"id": "ru41_71", "role": "rifle", "x": 2561, "y": 2583, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2561, "y": 2583}, {"x": 2626, "y": 2628}], "lookAngle": 1.57},
+                    {"id": "ru41_72", "role": "rifle", "x": 2396, "y": 2613, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2396, "y": 2613}, {"x": 2331, "y": 2568}], "lookAngle": 1.57},
+                    {"id": "ru41_73", "role": "heavy", "x": 2763, "y": 2448, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2763, "y": 2448}, {"x": 2828, "y": 2403}], "lookAngle": 1.57},
+                    {"id": "ru41_74", "role": "rifle", "x": 2241, "y": 2430, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2241, "y": 2430}, {"x": 2176, "y": 2475}], "lookAngle": 1.57},
+                    {"id": "ru41_75", "role": "officer", "x": 2524, "y": 2552, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 2524, "y": 2552}, {"x": 2589, "y": 2507}], "lookAngle": 1.57},
+                    {"id": "ru41_76", "role": "sniper", "x": 2466, "y": 2696, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 2466, "y": 2696}, {"x": 2401, "y": 2651}], "lookAngle": 1.57},
+                    {"id": "ru41_77", "role": "at", "x": 2572, "y": 2467, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2572, "y": 2467}, {"x": 2637, "y": 2512}], "lookAngle": 1.57},
+                    {"id": "ru41_78", "role": "rifle", "x": 2286, "y": 2368, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2286, "y": 2368}, {"x": 2221, "y": 2323}], "lookAngle": 1.57},
+                    {"id": "ru41_79", "role": "heavy", "x": 2705, "y": 2617, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2705, "y": 2617}, {"x": 2770, "y": 2572}], "lookAngle": 1.57},
+                    {"id": "ru41_80", "role": "rifle", "x": 2069, "y": 2500, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2069, "y": 2500}, {"x": 2004, "y": 2545}], "lookAngle": 1.57},
+                    {"id": "ru41_81", "role": "rifle", "x": 2510, "y": 2424, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2510, "y": 2424}, {"x": 2575, "y": 2379}], "lookAngle": 1.57},
+                    {"id": "ru41_82", "role": "rifle", "x": 2452, "y": 2404, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 2452, "y": 2404}, {"x": 2387, "y": 2359}], "lookAngle": 1.57},
+                    {"id": "ru41_83", "role": "heavy", "x": 6727, "y": 2478, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6727, "y": 2478}, {"x": 6792, "y": 2523}], "lookAngle": 1.57},
+                    {"id": "ru41_84", "role": "rifle", "x": 6684, "y": 2495, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6684, "y": 2495}, {"x": 6619, "y": 2450}], "lookAngle": 1.57},
+                    {"id": "ru41_85", "role": "officer", "x": 6753, "y": 2393, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 6753, "y": 2393}, {"x": 6818, "y": 2348}], "lookAngle": 1.57},
+                    {"id": "ru41_86", "role": "sniper", "x": 6520, "y": 2254, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6520, "y": 2254}, {"x": 6455, "y": 2299}], "lookAngle": 1.57},
+                    {"id": "ru41_87", "role": "at", "x": 6870, "y": 2461, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6870, "y": 2461}, {"x": 6935, "y": 2416}], "lookAngle": 1.57},
+                    {"id": "ru41_88", "role": "rifle", "x": 6319, "y": 2555, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6319, "y": 2555}, {"x": 6254, "y": 2510}], "lookAngle": 1.57},
+                    {"id": "ru41_89", "role": "heavy", "x": 6703, "y": 2331, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6703, "y": 2331}, {"x": 6768, "y": 2376}], "lookAngle": 1.57},
+                    {"id": "ru41_90", "role": "rifle", "x": 6605, "y": 2418, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6605, "y": 2418}, {"x": 6540, "y": 2373}], "lookAngle": 1.57},
+                    {"id": "ru41_91", "role": "rifle", "x": 6838, "y": 2502, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6838, "y": 2502}, {"x": 6903, "y": 2457}], "lookAngle": 1.57},
+                    {"id": "ru41_92", "role": "rifle", "x": 6572, "y": 2529, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6572, "y": 2529}, {"x": 6507, "y": 2574}], "lookAngle": 1.57},
+                    {"id": "ru41_93", "role": "heavy", "x": 7016, "y": 2248, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7016, "y": 2248}, {"x": 7081, "y": 2203}], "lookAngle": 1.57},
+                    {"id": "ru41_94", "role": "rifle", "x": 6683, "y": 2452, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6683, "y": 2452}, {"x": 6618, "y": 2407}], "lookAngle": 1.57},
+                    {"id": "ru41_95", "role": "officer", "x": 6761, "y": 2563, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 6761, "y": 2563}, {"x": 6826, "y": 2608}], "lookAngle": 1.57},
+                    {"id": "ru41_96", "role": "sniper", "x": 6596, "y": 2593, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 6596, "y": 2593}, {"x": 6531, "y": 2548}], "lookAngle": 1.57},
+                    {"id": "ru41_97", "role": "at", "x": 6963, "y": 2428, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6963, "y": 2428}, {"x": 7028, "y": 2383}], "lookAngle": 1.57},
+                    {"id": "ru41_98", "role": "rifle", "x": 6441, "y": 2410, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6441, "y": 2410}, {"x": 6376, "y": 2455}], "lookAngle": 1.57},
+                    {"id": "ru41_99", "role": "heavy", "x": 6724, "y": 2532, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6724, "y": 2532}, {"x": 6789, "y": 2487}], "lookAngle": 1.57},
+                    {"id": "ru41_100", "role": "rifle", "x": 6666, "y": 2676, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6666, "y": 2676}, {"x": 6601, "y": 2631}], "lookAngle": 1.57},
+                    {"id": "ru41_101", "role": "rifle", "x": 6772, "y": 2447, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6772, "y": 2447}, {"x": 6837, "y": 2492}], "lookAngle": 1.57},
+                    {"id": "ru41_102", "role": "rifle", "x": 6486, "y": 2348, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6486, "y": 2348}, {"x": 6421, "y": 2303}], "lookAngle": 1.57},
+                    {"id": "ru41_103", "role": "heavy", "x": 6905, "y": 2597, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6905, "y": 2597}, {"x": 6970, "y": 2552}], "lookAngle": 1.57},
+                    {"id": "ru41_104", "role": "rifle", "x": 6269, "y": 2480, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6269, "y": 2480}, {"x": 6204, "y": 2525}], "lookAngle": 1.57},
+                    {"id": "ru41_105", "role": "officer", "x": 4632, "y": 2677, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4632, "y": 2677}, {"x": 4697, "y": 2722}], "lookAngle": 1.57},
+                    {"id": "ru41_106", "role": "sniper", "x": 4582, "y": 2693, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4582, "y": 2693}, {"x": 4517, "y": 2648}], "lookAngle": 1.57},
+                    {"id": "ru41_107", "role": "at", "x": 4662, "y": 2597, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4662, "y": 2597}, {"x": 4727, "y": 2552}], "lookAngle": 1.57},
+                    {"id": "ru41_108", "role": "rifle", "x": 4390, "y": 2467, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4390, "y": 2467}, {"x": 4325, "y": 2512}], "lookAngle": 1.57},
+                    {"id": "ru41_109", "role": "heavy", "x": 4799, "y": 2661, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4799, "y": 2661}, {"x": 4864, "y": 2616}], "lookAngle": 1.57},
+                    {"id": "ru41_110", "role": "rifle", "x": 4156, "y": 2749, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4156, "y": 2749}, {"x": 4091, "y": 2704}], "lookAngle": 1.57},
+                    {"id": "ru41_111", "role": "rifle", "x": 4603, "y": 2539, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4603, "y": 2539}, {"x": 4668, "y": 2584}], "lookAngle": 1.57},
+                    {"id": "ru41_112", "role": "rifle", "x": 4490, "y": 2620, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4490, "y": 2620}, {"x": 4425, "y": 2575}], "lookAngle": 1.57},
+                    {"id": "ru41_113", "role": "heavy", "x": 4761, "y": 2699, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4761, "y": 2699}, {"x": 4826, "y": 2654}], "lookAngle": 1.57},
+                    {"id": "ru41_114", "role": "rifle", "x": 4451, "y": 2725, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4451, "y": 2725}, {"x": 4386, "y": 2770}], "lookAngle": 1.57},
+                    {"id": "ru41_115", "role": "officer", "x": 4969, "y": 2462, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4969, "y": 2462}, {"x": 5034, "y": 2417}], "lookAngle": 1.57},
+                    {"id": "ru41_116", "role": "sniper", "x": 4580, "y": 2653, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4580, "y": 2653}, {"x": 4515, "y": 2608}], "lookAngle": 1.57},
+                    {"id": "ru41_117", "role": "at", "x": 4671, "y": 2756, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4671, "y": 2756}, {"x": 4736, "y": 2801}], "lookAngle": 1.57},
+                    {"id": "ru41_118", "role": "rifle", "x": 4479, "y": 2784, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4479, "y": 2784}, {"x": 4414, "y": 2739}], "lookAngle": 1.57},
+                    {"id": "ru41_119", "role": "heavy", "x": 4907, "y": 2630, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4907, "y": 2630}, {"x": 4972, "y": 2585}], "lookAngle": 1.57},
+                    {"id": "ru41_120", "role": "rifle", "x": 4298, "y": 2613, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4298, "y": 2613}, {"x": 4233, "y": 2658}], "lookAngle": 1.57},
+                    {"id": "ru41_121", "role": "rifle", "x": 4628, "y": 2727, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4628, "y": 2727}, {"x": 4693, "y": 2682}], "lookAngle": 1.57},
+                    {"id": "ru41_122", "role": "rifle", "x": 4561, "y": 2863, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4561, "y": 2863}, {"x": 4496, "y": 2818}], "lookAngle": 1.57},
+                    {"id": "ru41_123", "role": "heavy", "x": 4684, "y": 2648, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4684, "y": 2648}, {"x": 4749, "y": 2693}], "lookAngle": 1.57},
+                    {"id": "ru41_124", "role": "rifle", "x": 4634, "y": 1660, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4634, "y": 1660}, {"x": 4699, "y": 1705}], "lookAngle": 1.57},
+                    {"id": "ru41_125", "role": "officer", "x": 4580, "y": 1679, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4580, "y": 1679}, {"x": 4515, "y": 1634}], "lookAngle": 1.57},
+                    {"id": "ru41_126", "role": "sniper", "x": 4666, "y": 1565, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4666, "y": 1565}, {"x": 4731, "y": 1520}], "lookAngle": 1.57},
+                    {"id": "ru41_127", "role": "at", "x": 4375, "y": 1409, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4375, "y": 1409}, {"x": 4310, "y": 1454}], "lookAngle": 1.57},
+                    {"id": "ru41_128", "role": "rifle", "x": 4813, "y": 1642, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4813, "y": 1642}, {"x": 4878, "y": 1597}], "lookAngle": 1.57},
+                    {"id": "ru41_129", "role": "heavy", "x": 4124, "y": 1746, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4124, "y": 1746}, {"x": 4059, "y": 1701}], "lookAngle": 1.57},
+                    {"id": "ru41_130", "role": "rifle", "x": 4604, "y": 1495, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4604, "y": 1495}, {"x": 4669, "y": 1540}], "lookAngle": 1.57},
+                    {"id": "ru41_131", "role": "rifle", "x": 4482, "y": 1592, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4482, "y": 1592}, {"x": 4417, "y": 1547}], "lookAngle": 1.57},
+                    {"id": "ru41_132", "role": "rifle", "x": 4773, "y": 1687, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4773, "y": 1687}, {"x": 4838, "y": 1642}], "lookAngle": 1.57},
+                    {"id": "ru41_133", "role": "heavy", "x": 4441, "y": 1718, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4441, "y": 1718}, {"x": 4376, "y": 1763}], "lookAngle": 1.57},
+                    {"id": "ru41_134", "role": "rifle", "x": 4996, "y": 1402, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4996, "y": 1402}, {"x": 5061, "y": 1357}], "lookAngle": 1.57},
+                    {"id": "ru41_135", "role": "officer", "x": 4579, "y": 1631, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4579, "y": 1631}, {"x": 4514, "y": 1586}], "lookAngle": 1.57},
+                    {"id": "ru41_136", "role": "sniper", "x": 4676, "y": 1756, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4676, "y": 1756}, {"x": 4741, "y": 1801}], "lookAngle": 1.57},
+                    {"id": "ru41_137", "role": "at", "x": 4471, "y": 1789, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4471, "y": 1789}, {"x": 4406, "y": 1744}], "lookAngle": 1.57},
+                    {"id": "ru41_138", "role": "rifle", "x": 4929, "y": 1605, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4929, "y": 1605}, {"x": 4994, "y": 1560}], "lookAngle": 1.57},
+                    {"id": "ru41_139", "role": "heavy", "x": 4276, "y": 1584, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4276, "y": 1584}, {"x": 4211, "y": 1629}], "lookAngle": 1.57},
+                    {"id": "ru41_140", "role": "rifle", "x": 4630, "y": 1721, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4630, "y": 1721}, {"x": 4695, "y": 1676}], "lookAngle": 1.57},
+                    {"id": "ru41_141", "role": "rifle", "x": 4558, "y": 1884, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4558, "y": 1884}, {"x": 4493, "y": 1839}], "lookAngle": 1.57},
+                    {"id": "ru41_142", "role": "rifle", "x": 4690, "y": 1625, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4690, "y": 1625}, {"x": 4755, "y": 1670}], "lookAngle": 1.57},
+                    {"id": "ru41_143", "role": "heavy", "x": 4332, "y": 1514, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4332, "y": 1514}, {"x": 4267, "y": 1469}], "lookAngle": 1.57},
+                    {"id": "ru41_144", "role": "rifle", "x": 4857, "y": 1794, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4857, "y": 1794}, {"x": 4922, "y": 1749}], "lookAngle": 1.57},
+                    {"id": "ru41_145", "role": "officer", "x": 4062, "y": 1663, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 4062, "y": 1663}, {"x": 3997, "y": 1708}], "lookAngle": 1.57},
+                    {"id": "ru41_146", "role": "sniper", "x": 4613, "y": 1577, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 4613, "y": 1577}, {"x": 4678, "y": 1532}], "lookAngle": 1.57},
+                    {"id": "ru41_147", "role": "at", "x": 4540, "y": 1555, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 4540, "y": 1555}, {"x": 4475, "y": 1510}], "lookAngle": 1.57},
+                    {"id": "ru41_148", "role": "rifle", "x": 7161, "y": 1051, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7161, "y": 1051}, {"x": 7226, "y": 1096}], "lookAngle": 1.57},
+                    {"id": "ru41_149", "role": "heavy", "x": 7097, "y": 1062, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7097, "y": 1062}, {"x": 7032, "y": 1017}], "lookAngle": 1.57},
+                    {"id": "ru41_150", "role": "rifle", "x": 7200, "y": 998, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7200, "y": 998}, {"x": 7265, "y": 953}], "lookAngle": 1.57},
+                    {"id": "ru41_151", "role": "rifle", "x": 6850, "y": 911, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6850, "y": 911}, {"x": 6785, "y": 956}], "lookAngle": 1.57},
+                    {"id": "ru41_152", "role": "rifle", "x": 7376, "y": 1041, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7376, "y": 1041}, {"x": 7441, "y": 996}], "lookAngle": 1.57},
+                    {"id": "ru41_153", "role": "heavy", "x": 6549, "y": 1099, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6549, "y": 1099}, {"x": 6484, "y": 1054}], "lookAngle": 1.57},
+                    {"id": "ru41_154", "role": "rifle", "x": 7124, "y": 959, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7124, "y": 959}, {"x": 7189, "y": 1004}], "lookAngle": 1.57},
+                    {"id": "ru41_155", "role": "officer", "x": 6978, "y": 1013, "hp": 150, "visionRange": 260, "fov": 1.15, "patrol": [{"x": 6978, "y": 1013}, {"x": 6913, "y": 968}], "lookAngle": 1.57},
+                    {"id": "ru41_156", "role": "sniper", "x": 7328, "y": 1066, "hp": 120, "visionRange": 325, "fov": 1.15, "patrol": [{"x": 7328, "y": 1066}, {"x": 7393, "y": 1021}], "lookAngle": 1.57},
+                    {"id": "ru41_157", "role": "at", "x": 6929, "y": 1083, "hp": 140, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6929, "y": 1083}, {"x": 6864, "y": 1128}], "lookAngle": 1.57},
+                    {"id": "ru41_158", "role": "rifle", "x": 7595, "y": 908, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7595, "y": 908}, {"x": 7660, "y": 863}], "lookAngle": 1.57},
+                    {"id": "ru41_159", "role": "heavy", "x": 7095, "y": 1035, "hp": 220, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7095, "y": 1035}, {"x": 7030, "y": 990}], "lookAngle": 1.57},
+                    {"id": "ru41_160", "role": "rifle", "x": 7211, "y": 1104, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 7211, "y": 1104}, {"x": 7276, "y": 1149}], "lookAngle": 1.57},
+                    {"id": "ru41_161", "role": "rifle", "x": 6965, "y": 1123, "hp": 130, "visionRange": 230, "fov": 1.15, "patrol": [{"x": 6965, "y": 1123}, {"x": 6900, "y": 1078}], "lookAngle": 1.57}
+                ]
             }
         ];
 
@@ -7578,7 +7992,7 @@
                             (x >= 2440 - pad && x <= 2680 + pad) ||
                             (x >= 3300 - pad && x <= 3540 + pad)
                         )) return true;
-                    } else if (m.terrain === 'plb_naval_port') { if (x >= 5140 - pad && x <= 7980 + pad && y >= 280 - pad && y <= 840 + pad) return true; }
+                    } else if (m.terrain === 'plb_naval_port') { if (x >= 5140 - pad && x <= 7980 + pad && y >= 280 - pad && y <= 840 + pad) return true; } else if (m.terrain === 'moscow_coup_fortress') { if (x >= 5880 - pad && x <= 8680 + pad && y >= 340 - pad && y <= 840 + pad) return true; }
             if (m.terrain === 'atoll_a6') {
                         // Giant West Diagonal Runway from (920, 3060) to (2500, 1040), half-width 96px
                         if (ptSegDist(x, y, 920, 3060, 2500, 1040) < 98 + pad) return true;
@@ -8074,6 +8488,7 @@
                 targetingSkill: false,
                 targetingGrenade: false,
                 targetingLaw: false,
+                targetingTandem: false,
                 targetingMine: false,
                 targetingEmpGrenade: false,
                 targetingUgl: false,
@@ -8374,6 +8789,48 @@
             // Deploy Enemy SAM Air-Defense Batteries on CAS-enabled maps (Layered S-300 / Buk / S-125 on US/NATO vs Russia/Soviet-aligned theaters!)
             if (!m.isTutorial && !m.historical1979) {
                 const isRuSovietTheater = (m.samDoctrine === 'ru_soviet');
+                if (isRuSovietTheater) {
+                    // Upgrade ~55% of enemy APCs into T-90S / T-90M MBTs with active Kontakt-5/Relikt ERA + spawn extra T-90 armored platoon!
+                    let t90Idx = 0;
+                    for (const en of state.enemies) {
+                        if (en.alive && en.role === 'apc' && (++t90Idx % 2 === 1)) {
+                            const isM = (t90Idx % 4 === 1);
+                            en.role = 't90';
+                            en.t90Model = isM ? 'T-90M' : 'T-90S';
+                            en.eraActive = true;
+                            en.hp = isM ? 860 : 760; en.maxHp = en.hp;
+                            en.damage = Math.round((isM ? 56 : 50) * diff.dmgMult);
+                            en.speed = 46; en.chaseSpeed = 58;
+                            en.name = `${en.t90Model} (ERA) #${Math.ceil(t90Idx / 2)}`;
+                        }
+                    }
+                    const extraT90Target = WORLD_W >= 7000 ? 8 : (WORLD_W >= 4000 ? 6 : 4);
+                    let addedT90 = 0;
+                    const spRef = (state.squad && state.squad[0]) ? state.squad[0] : { x: 200, y: 200 };
+                    for (const en of state.enemies.slice()) {
+                        if (addedT90 >= extraT90Target) break;
+                        if (!en.alive || en.moleDisguised || en.role === 'turret' || en.role === 't90') continue;
+                        if (dist(en.x, en.y, spRef.x, spRef.y) < 720) continue;
+                        const tx = clamp(en.x + 65, 160, WORLD_W - 160);
+                        const ty = clamp(en.y - 55, 160, WORLD_H - 160);
+                        if (isPointInDeepWater(tx, ty)) continue;
+                        const inFloor = (m.floors || []).some(fl => tx >= fl.x - 24 && tx <= fl.x + fl.w + 24 && ty >= fl.y - 24 && ty <= fl.y + fl.h + 24);
+                        if (inFloor) continue;
+                        if (state.enemies.some(o => o.role === 't90' && dist(o.x, o.y, tx, ty) < 420)) continue;
+                        addedT90++;
+                        const isM = (addedT90 % 2 === 1);
+                        const tank = createEnemyRuntime({
+                            id: `t90_${m.id}_${addedT90}`,
+                            role: 't90', t90Model: isM ? 'T-90M' : 'T-90S', eraActive: true,
+                            name: `${isM ? 'XE TĂNG T-90M PRORYV' : 'XE TĂNG T-90S'} (ERA) #${addedT90}`,
+                            x: tx, y: ty, hp: isM ? 860 : 760,
+                            visionRange: 340, fov: 1.18,
+                            patrol: [{ x: tx, y: ty }, { x: clamp(tx + (addedT90 % 2 ? 220 : -220), 160, WORLD_W - 160), y: ty }],
+                            lookAngle: 1.57
+                        }, 800 + addedT90, diff);
+                        state.enemies.push(tank);
+                    }
+                }
                 const ruSamNames = ['S-300PMU PHÒNG KHÔNG', 'BUK-M2E PHÒNG KHÔNG', 'S-125 PECHORA'];
                 const samCount = isRuSovietTheater ? 3 : ((WORLD_W >= 2900) ? 2 : 1);
                 const sp0 = (state.squad && state.squad[0]) ? state.squad[0] : { x: 200, y: 200 };
@@ -8433,10 +8890,10 @@
         function createEnemyRuntime(e, idx, diff) {
             const role = e.role || (e.isBoss ? 'boss' : 'rifle');
             const baseDmg = e.damage != null ? e.damage
-                : role === 'boss' ? 34 : (role === 'apc' || role === 'amphib_zbd') ? 32 : role === 'landing_ship' ? 36 : (role === 'patrol_boat' || role === 'speed_boat') ? 26 : role === 'turret' ? 22 : role === 'robodog' ? 19 : role === 'at' ? 58 : role === 'sniper' ? 46 : role === 'heavy' ? 24 : role === 'officer' ? 20 : 19;
+                : role === 't90' ? 54 : role === 'boss' ? 34 : (role === 'apc' || role === 'amphib_zbd') ? 32 : role === 'landing_ship' ? 36 : (role === 'patrol_boat' || role === 'speed_boat') ? 26 : role === 'turret' ? 22 : role === 'robodog' ? 19 : role === 'at' ? 58 : role === 'sniper' ? 46 : role === 'heavy' ? 24 : role === 'officer' ? 20 : 19;
             return {
                 id: e.id || `en_${idx}_${Math.floor(Math.random() * 9999)}`,
-                role, nvg: !!e.nvg, isBoss: !!e.isBoss || role === 'boss', name: e.name || '',
+                role, t90Model: e.t90Model || (role === 't90' ? 'T-90M' : ''), eraActive: (role === 't90') ? (e.eraActive !== false) : false, nvg: !!e.nvg, isBoss: !!e.isBoss || role === 'boss', name: e.name || '',
                 moleDisguised: !!e.moleDisguised, isTraitorSci: !!e.isTraitorSci, isCarrierCrew: !!e.isCarrierCrew, cargoZbd: e.cargoZbd || 0, cargoTroops: e.cargoTroops || 0, beachTarget: e.beachTarget ? { ...e.beachTarget } : null, deployedCargo: false, betrayAt: e.betrayAt || 0, isBomber: role === 'bomber',
                 x: e.x, y: e.y, angle: e.lookAngle || 0, targetAngle: e.lookAngle || 0,
                 hp: e.hp, maxHp: e.hp, alive: true, corpseFound: false,
@@ -8446,8 +8903,8 @@
                 patrol: e.patrol || [{ x: e.x, y: e.y }], patrolIdx: 0, waitTimer: 0,
                 suspicion: 0, alertState: 'patrol', investigatePos: null, investigateTimer: 0,
                 fireCd: 0, radioProgress: 0, radioCalled: false, jammedTimer: 0, empTimer: 0,
-                speed: role === 'turret' ? 0 : (role === 'robodog' ? 96 : (role === 'speed_boat' ? 114 : (role === 'landing_ship' ? 28 : (role === 'patrol_boat' ? 76 : ((role === 'apc' || role === 'amphib_zbd') ? 52 : (role === 'heavy' ? 42 : (role === 'boss' ? 68 : 58))))))),
-                chaseSpeed: role === 'turret' ? 0 : (role === 'robodog' ? 118 : (role === 'speed_boat' ? 128 : (role === 'landing_ship' ? 30 : (role === 'patrol_boat' ? 98 : ((role === 'apc' || role === 'amphib_zbd') ? 66 : (role === 'heavy' ? 56 : (role === 'boss' ? 88 : 80))))))),
+                speed: role === 'turret' ? 0 : (role === 'robodog' ? 96 : (role === 'speed_boat' ? 114 : (role === 'landing_ship' ? 28 : (role === 'patrol_boat' ? 76 : (role === 't90' ? 46 : ((role === 'apc' || role === 'amphib_zbd') ? 52 : (role === 'heavy' ? 42 : (role === 'boss' ? 68 : 58)))))))),
+                chaseSpeed: role === 'turret' ? 0 : (role === 'robodog' ? 118 : (role === 'speed_boat' ? 128 : (role === 'landing_ship' ? 30 : (role === 'patrol_boat' ? 98 : (role === 't90' ? 58 : ((role === 'apc' || role === 'amphib_zbd') ? 66 : (role === 'heavy' ? 56 : (role === 'boss' ? 88 : 80)))))))),
                 damage: Math.round(baseDmg * diff.dmgMult)
             };
         }
@@ -8458,7 +8915,7 @@
             if (!m) return 1.0;
             const t = m.terrain || '';
             let mult = 1.0;
-            if (['airfield', 'utapao', 'hoangsa', 'atoll_a3', 'atoll_a4', 'atoll_a5', 'atoll_a6', 'atoll_a7', 'atoll_a8', 'iran_desert', 'phuket_apec_2027', 'plb_naval_port', 'caracas_blackout', 'slatina', 'desert', 'spacex'].includes(t)) mult = 1.18;
+            if (['airfield', 'utapao', 'hoangsa', 'atoll_a3', 'atoll_a4', 'atoll_a5', 'atoll_a6', 'atoll_a7', 'atoll_a8', 'iran_desert', 'phuket_apec_2027', 'plb_naval_port', 'caracas_blackout', 'moscow_coup_fortress', 'slatina', 'desert', 'spacex'].includes(t)) mult = 1.18;
             else if (['jungle', 'cambodia', 'night'].includes(t)) mult = 0.82;
             if ((m.weather === 'rain' || m.weather === 'sand') && !(state.nightMode && state.nvgOn)) mult *= 0.9;
             return mult;
@@ -9015,6 +9472,25 @@
                     tCtx.fillStyle = 'rgba(52,211,153,0.45)'; tCtx.font = '900 46px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
                     tCtx.fillText('H', 1200, 1372); tCtx.restore();
                 }
+                // Guard Watchtowers with warm security floodlights + Road Checkpoint Gate
+                const nTowers = m.id === 2 ? [[575, 195], [1665, 195], [575, 995], [1665, 995]] : [[200, 140], [2200, 140], [200, 1120], [2200, 1120]];
+                nTowers.forEach(([tx, ty]) => {
+                    tCtx.save(); tCtx.translate(tx, ty);
+                    const g = tCtx.createRadialGradient(0, 0, 8, 0, 0, 125);
+                    g.addColorStop(0, 'rgba(253,224,71,0.22)'); g.addColorStop(1, 'rgba(253,224,71,0)');
+                    tCtx.fillStyle = g; tCtx.beginPath(); tCtx.arc(0, 0, 125, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#334155'; tCtx.strokeStyle = '#fbbf24'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-16, -16, 32, 32); tCtx.strokeRect(-16, -16, 32, 32);
+                    tCtx.restore();
+                });
+                const gPos = m.id === 2 ? [1120, 1085] : [1200, 1140];
+                tCtx.save(); tCtx.translate(gPos[0], gPos[1]);
+                tCtx.fillStyle = '#1e293b'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 1.8;
+                tCtx.fillRect(-52, -16, 22, 32); tCtx.strokeRect(-52, -16, 22, 32);
+                for (let bx = -26; bx < 34; bx += 12) { tCtx.fillStyle = ((bx + 26) / 12) % 2 === 0 ? '#ef4444' : '#f8fafc'; tCtx.fillRect(bx, -3, 12, 6); }
+                tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('🚧 BỐT GÁC CỔNG CHÍNH', 0, -22);
+                tCtx.restore();
             } else if (m.terrain === 'snow') {
                 const g = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
                 g.addColorStop(0, '#c8d6e0'); g.addColorStop(0.5, '#b6c7d4'); g.addColorStop(1, '#a5b8c7');
@@ -9052,31 +9528,84 @@
                     tCtx.restore();
                 }
             } else if (m.terrain === 'port') {
-                tCtx.fillStyle = '#252b30'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                tCtx.fillStyle = '#1f262c'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Industrial concrete tarmac slabs & oil stains
+                tCtx.strokeStyle = 'rgba(148,163,184,0.08)'; tCtx.lineWidth = 1.5;
+                for (let gx = 0; gx < WORLD_W; gx += 120) { tCtx.beginPath(); tCtx.moveTo(gx, 240); tCtx.lineTo(gx, WORLD_H); tCtx.stroke(); }
                 const wg = tCtx.createLinearGradient(0, 0, 0, 235);
-                wg.addColorStop(0, '#0c1c28'); wg.addColorStop(1, '#163142');
+                wg.addColorStop(0, '#081824'); wg.addColorStop(0.65, '#0f2c3f'); wg.addColorStop(1, '#163b50');
                 tCtx.fillStyle = wg; tCtx.fillRect(0, 0, WORLD_W, 235);
-                tCtx.fillStyle = '#4b5563'; tCtx.fillRect(0, 230, WORLD_W, 14);
+                // Quay wall + yellow safety edge + dockside crane rails & bollards
+                tCtx.fillStyle = '#4b5563'; tCtx.fillRect(0, 228, WORLD_W, 18);
+                tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 3; tCtx.setLineDash([18, 12]);
+                tCtx.beginPath(); tCtx.moveTo(0, 252); tCtx.lineTo(WORLD_W, 252); tCtx.stroke(); tCtx.setLineDash([]);
+                tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 3;
+                tCtx.beginPath(); tCtx.moveTo(0, 272); tCtx.lineTo(WORLD_W, 272); tCtx.moveTo(0, 318); tCtx.lineTo(WORLD_W, 318); tCtx.stroke();
+                for (let bx = 90; bx < WORLD_W; bx += 180) { tCtx.fillStyle = '#eab308'; tCtx.beginPath(); tCtx.arc(bx, 237, 4.5, 0, Math.PI * 2); tCtx.fill(); }
                 const hw = m.harborWater;
                 tCtx.fillStyle = '#3b4248'; tCtx.fillRect(hw.pierX, hw.pierY, hw.pierW, hw.pierH);
                 tCtx.fillStyle = '#333b42'; tCtx.fillRect(1580, 945, 310, 250);
+                // 2 Giant Yellow Ship-to-Shore Gantry Cranes (Cần cẩu giàn cảng biển)
+                [520, 1340].forEach((cx, ci) => {
+                    tCtx.save(); tCtx.translate(cx, 295);
+                    tCtx.fillStyle = 'rgba(0,0,0,0.38)'; tCtx.fillRect(-34, -145, 76, 215);
+                    tCtx.fillStyle = '#ca8a04'; tCtx.strokeStyle = '#fef08a'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-36, -34, 72, 68); tCtx.strokeRect(-36, -34, 72, 68);
+                    tCtx.fillStyle = '#eab308'; tCtx.fillRect(-10, -165, 20, 225); tCtx.strokeRect(-10, -165, 20, 225);
+                    tCtx.fillStyle = '#1e293b'; tCtx.fillRect(-14, -75, 28, 22); // trolley cabin
+                    tCtx.fillStyle = '#fef08a'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(`🏗️ CẨU GIÀN #${ci + 1}`, 0, 52);
+                    tCtx.restore();
+                });
+                // Corrugated Shipping Containers
                 for (const c of m.containers) {
                     tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(c.x + 7, c.y + 9, c.w, c.h);
                     tCtx.fillStyle = c.color; tCtx.fillRect(c.x, c.y, c.w, c.h);
+                    tCtx.strokeStyle = 'rgba(0,0,0,0.28)'; tCtx.lineWidth = 1.5;
+                    for (let rx = c.x + 10; rx < c.x + c.w - 4; rx += 10) { tCtx.beginPath(); tCtx.moveTo(rx, c.y + 2); tCtx.lineTo(rx, c.y + c.h - 2); tCtx.stroke(); }
                 }
+                // Customs Port Checkpoint Gate
+                tCtx.save(); tCtx.translate(1520, 1180);
+                tCtx.fillStyle = '#1e293b'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 2;
+                tCtx.fillRect(-48, -16, 24, 32); tCtx.strokeRect(-48, -16, 24, 32);
+                for (let bx = -20; bx < 40; bx += 12) { tCtx.fillStyle = ((bx + 20) / 12) % 2 === 0 ? '#ef4444' : '#f8fafc'; tCtx.fillRect(bx, -3, 12, 6); }
+                tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('🚧 TRẠM KIỂM SOÁT HẢI QUAN CẢNG', 6, -22);
+                tCtx.restore();
             } else if (m.terrain === 'urban') {
-                tCtx.fillStyle = '#2f4531'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
-                tCtx.fillStyle = '#2d3135'; tCtx.fillRect(0, 1070, WORLD_W, 230);
+                tCtx.fillStyle = '#293e2b'; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+                // Main Boulevard + Zebra Crosswalks + Curbs
+                tCtx.fillStyle = '#262b30'; tCtx.fillRect(0, 1070, WORLD_W, 230);
+                tCtx.fillStyle = '#64748b'; tCtx.fillRect(0, 1064, WORLD_W, 8); tCtx.fillRect(0, 1296, WORLD_W, 8);
                 tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 4.5; tCtx.setLineDash([28, 20]);
                 tCtx.beginPath(); tCtx.moveTo(0, 1185); tCtx.lineTo(WORLD_W, 1185); tCtx.stroke(); tCtx.setLineDash([]);
-                tCtx.fillStyle = '#565c58'; tCtx.fillRect(115, 85, 1770, 940);
-                tCtx.fillStyle = '#375439'; tCtx.fillRect(185, 600, 600, 355); tCtx.fillRect(1215, 600, 600, 355);
+                // Zebra pedestrian crosswalks
+                [760, 1240].forEach(zx => {
+                    tCtx.fillStyle = 'rgba(248,250,252,0.55)';
+                    for (let zy = 1086; zy < 1280; zy += 26) tCtx.fillRect(zx, zy, 54, 14);
+                });
+                // Embassy Compound Stone Courtyard & Manicured Lawns
+                tCtx.fillStyle = '#525854'; tCtx.fillRect(115, 85, 1770, 940);
+                tCtx.fillStyle = '#335236'; tCtx.fillRect(185, 600, 600, 355); tCtx.fillRect(1215, 600, 600, 355);
                 tCtx.fillStyle = '#6d736f'; tCtx.fillRect(920, 395, 160, 635); tCtx.fillRect(555, 640, 890, 95);
                 tCtx.fillStyle = '#474c4a'; tCtx.fillRect(205, 175, 390, 370); tCtx.fillRect(1405, 175, 390, 370);
                 tCtx.fillStyle = '#50524e'; tCtx.fillRect(755, 150, 490, 245);
+                // Fountain with marble rim & concentric ripples
                 const f = m.fountain;
-                tCtx.fillStyle = '#7c8480'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); tCtx.fill();
-                tCtx.fillStyle = '#296b85'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r - 10, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#94a3b8'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r + 4, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#1e5f7a'; tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r - 8, 0, Math.PI * 2); tCtx.fill();
+                tCtx.strokeStyle = 'rgba(186,230,253,0.45)'; tCtx.lineWidth = 2;
+                tCtx.beginPath(); tCtx.arc(f.x, f.y, f.r * 0.48, 0, Math.PI * 2); tCtx.stroke();
+                // 2 Street Security Checkpoints (Bốt kiểm soát đại lộ)
+                [[460, 1185, '🚧 BỐT KIỂM SOÁT TÂY'], [1580, 1185, '🚧 BỐT KIỂM SOÁT ĐÔNG']].forEach(([cx, cy, lbl]) => {
+                    tCtx.save(); tCtx.translate(cx, cy);
+                    tCtx.fillStyle = '#1e293b'; tCtx.strokeStyle = '#e2e8f0'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-16, -68, 32, 24); tCtx.strokeRect(-16, -68, 32, 24);
+                    for (let by = -40; by < 56; by += 12) { tCtx.fillStyle = ((by + 40) / 12) % 2 === 0 ? '#ef4444' : '#f8fafc'; tCtx.fillRect(-3, by, 6, 12); }
+                    tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(lbl, 0, -76);
+                    tCtx.restore();
+                });
             }
 
             else if (m.terrain === 'highland') {
@@ -10548,49 +11077,85 @@
                     tCtx.restore();
                 }
             } else if (m.terrain === 'caracas_blackout') {
-                // OP-40: CARACAS NIGHTTIME URBAN CAPITAL (8800x5400)
-                // Dark tropical valley floor + Avila mountains in the north
+                // OP-40: AUTHENTIC CARACAS VALLEY CAPITAL (8800x5400) — Terracotta Hillside Barrios, Curved Autopista Francisco Fajardo, Plaza Bolívar, Colonial Miraflores Courtyard & 4 Alcabala Checkpoints!
                 const bgG = tCtx.createLinearGradient(0, 0, 0, WORLD_H);
-                bgG.addColorStop(0, '#14261c'); bgG.addColorStop(0.18, '#1e293b');
-                bgG.addColorStop(0.85, '#1e242b'); bgG.addColorStop(1, '#16281d');
+                bgG.addColorStop(0, '#12291c'); bgG.addColorStop(0.18, '#1b2430');
+                bgG.addColorStop(0.84, '#1c2128'); bgG.addColorStop(1, '#14261a');
                 tCtx.fillStyle = bgG; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-                // Avila Mountain Ridge (Northern natural backdrop & LZ Avila clearing)
-                tCtx.fillStyle = '#163022';
-                tCtx.beginPath(); tCtx.moveTo(0, 0); tCtx.lineTo(WORLD_W, 0); tCtx.lineTo(WORLD_W, 920);
-                tCtx.quadraticCurveTo(WORLD_W * 0.5, 760, 0, 960); tCtx.closePath(); tCtx.fill();
+                // Cerro El Ávila Tropical Mountain Ridge (North)
+                tCtx.fillStyle = '#163423';
+                tCtx.beginPath(); tCtx.moveTo(0, 0); tCtx.lineTo(WORLD_W, 0); tCtx.lineTo(WORLD_W, 960);
+                tCtx.bezierCurveTo(6600, 740, 2400, 1080, 0, 920); tCtx.closePath(); tCtx.fill();
 
-                // Caracas Urban City Blocks Grid (asphalt & rooftops)
-                tCtx.fillStyle = '#27303f';
-                for (let bx = 760; bx < 8200; bx += 520) {
-                    for (let by = 1040; by < 4820; by += 440) {
-                        if (by > 3260 && by < 3720) continue; // Guaire river corridor
-                        if (bx > 3680 && bx < 5120 && by > 1120 && by < 2080) continue; // Miraflores Palace
-                        tCtx.fillRect(bx, by, 380, 310);
-                        tCtx.strokeStyle = 'rgba(148,163,184,0.12)'; tCtx.lineWidth = 2;
-                        tCtx.strokeRect(bx, by, 380, 310);
-                    }
+                // Authentic Caracas Terracotta-Roofed Hillside Barrios (Petare & 23 de Enero style colorful dense roofs!)
+                const barrioColors = ['#7c2d12', '#9a3412', '#78350f', '#44403c', '#57534e', '#854d0e'];
+                for (let bi = 0; bi < 68; bi++) {
+                    const bx = 680 + ((bi * 617) % 7450);
+                    const by = 1040 + ((bi * 431) % 3780);
+                    if (by > 3220 && by < 3780) continue;
+                    if (bx > 3580 && bx < 5240 && by > 1100 && by < 2860) continue; // keep Miraflores & Plaza Bolivar clear
+                    if ((bx > 1250 && bx < 2000 && by > 3920) || (bx > 6820 && bx < 7560 && by > 3900)) continue;
+                    const bw = 110 + (bi % 4) * 42, bh = 85 + (bi % 3) * 34;
+                    tCtx.fillStyle = 'rgba(0,0,0,0.35)'; tCtx.fillRect(bx + 6, by + 8, bw, bh);
+                    tCtx.fillStyle = barrioColors[bi % barrioColors.length];
+                    tCtx.fillRect(bx, by, bw, bh);
+                    tCtx.strokeStyle = 'rgba(254,215,170,0.18)'; tCtx.lineWidth = 1.5; tCtx.strokeRect(bx, by, bw, bh);
                 }
 
-                // Major Caracas Avenues & Ring Roads
-                tCtx.strokeStyle = '#334155'; tCtx.lineWidth = 64; tCtx.lineJoin = 'round';
-                tCtx.beginPath();
-                tCtx.moveTo(420, 4460); tCtx.lineTo(8360, 4460);
-                tCtx.moveTo(640, 2940); tCtx.lineTo(8240, 2940);
-                tCtx.moveTo(640, 2060); tCtx.lineTo(8240, 2060);
-                tCtx.moveTo(1850, 4880); tCtx.lineTo(1850, 1080);
-                tCtx.moveTo(4400, 4880); tCtx.lineTo(4400, 560);
-                tCtx.moveTo(6950, 4880); tCtx.lineTo(6950, 1080);
-                tCtx.stroke();
-                tCtx.strokeStyle = 'rgba(250,204,21,0.45)'; tCtx.lineWidth = 2.5; tCtx.setLineDash([22, 18]); tCtx.stroke();
-                tCtx.setLineDash([]);
+                // Curving Autopista Francisco Fajardo Expressway & Caracas Avenues (NO repetitive grid!)
+                tCtx.save(); tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                const drawCaracasRoad = (pts, w) => {
+                    tCtx.strokeStyle = '#334155'; tCtx.lineWidth = w;
+                    tCtx.beginPath(); tCtx.moveTo(pts[0][0], pts[0][1]);
+                    for (let i = 1; i < pts.length - 1; i++) {
+                        tCtx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i+1][0]) / 2, (pts[i][1] + pts[i+1][1]) / 2);
+                    }
+                    tCtx.lineTo(pts[pts.length-1][0], pts[pts.length-1][1]); tCtx.stroke();
+                    tCtx.strokeStyle = 'rgba(250,204,21,0.52)'; tCtx.lineWidth = 2.5; tCtx.setLineDash([22, 16]); tCtx.stroke(); tCtx.setLineDash([]);
+                };
+                drawCaracasRoad([[380, 4560], [1850, 4420], [3420, 4560], [5420, 4380], [7220, 4500], [8440, 4380]], 62);
+                drawCaracasRoad([[540, 3140], [2180, 2940], [4400, 3040], [6620, 2920], [8340, 3120]], 68);
+                drawCaracasRoad([[1850, 4860], [1850, 3480], [2380, 2460], [3360, 1780], [4400, 1620]], 58);
+                drawCaracasRoad([[4400, 4880], [4400, 3480], [4400, 2580], [4400, 1620], [4400, 560]], 64);
+                drawCaracasRoad([[6950, 4860], [6950, 3480], [6420, 2440], [5480, 1780], [4400, 1620]], 58);
+                tCtx.restore();
 
-                // Palacio de Miraflores Grand Courtyard & Red Carpet
-                tCtx.fillStyle = '#334155'; tCtx.fillRect(3660, 1140, 1480, 920);
-                tCtx.strokeStyle = '#fbbf24'; tCtx.lineWidth = 4; tCtx.strokeRect(3880, 1280, 1040, 640);
-                tCtx.fillStyle = 'rgba(185, 28, 28, 0.55)'; tCtx.fillRect(4355, 1310, 90, 590);
+                // 🏛️ PLAZA BOLÍVAR (Circular Marble Square + Golden Simón Bolívar Monument Pedestal!)
+                tCtx.save(); tCtx.translate(4400, 2590);
+                tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 3;
+                tCtx.beginPath(); tCtx.arc(0, 0, 145, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#14532d'; tCtx.beginPath(); tCtx.arc(0, 0, 96, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#eab308'; tCtx.strokeStyle = '#fef08a'; tCtx.lineWidth = 2.5;
+                tCtx.beginPath(); tCtx.arc(0, 0, 26, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 11px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('⭐ PLAZA BOLÍVAR', 0, 164);
+                tCtx.restore();
+
+                // 🏛️ PALACIO DE MIRAFLORES — Colonial Golden-Ochre Courtyard, Blue Mosaic Fountain & Red Carpet
+                tCtx.save();
+                tCtx.fillStyle = '#44403c'; tCtx.fillRect(3660, 1140, 1480, 920);
+                tCtx.fillStyle = '#78350f'; tCtx.strokeStyle = '#fbbf24'; tCtx.lineWidth = 4;
+                tCtx.fillRect(3880, 1280, 1040, 640); tCtx.strokeRect(3880, 1280, 1040, 640);
+                // Inner open colonial courtyard + turquoise mosaic fountain
+                tCtx.fillStyle = '#57534e'; tCtx.fillRect(4100, 1400, 600, 400);
+                tCtx.fillStyle = 'rgba(185, 28, 28, 0.65)'; tCtx.fillRect(4355, 1300, 90, 610);
+                tCtx.fillStyle = '#0ea5e9'; tCtx.strokeStyle = '#fde047'; tCtx.lineWidth = 3;
+                tCtx.beginPath(); tCtx.arc(4400, 1600, 48, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
                 tCtx.fillStyle = '#fde68a'; tCtx.font = '900 18px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
                 tCtx.fillText('🏛️ PALACIO DE MIRAFLORES — DINH TỔNG THỐNG VENEZUELA', 4400, 1245);
+                tCtx.restore();
+
+                // 🚧 4 VENEZUELAN GUARDIA NACIONAL ROAD CHECKPOINTS (ALCABALA #1–#4)
+                [[1850, 4020, 'ALCABALA #1 • CẦU TÂY'], [4400, 4020, 'ALCABALA #2 • CẦU TRUNG TÂM'], [6950, 4020, 'ALCABALA #3 • CẦU ĐÔNG'], [4400, 2120, 'ALCABALA #4 • CỔNG MIRAFLORES']].forEach(([cx, cy, lbl]) => {
+                    tCtx.save(); tCtx.translate(cx, cy);
+                    tCtx.fillStyle = '#1e293b'; tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-56, -15, 24, 30); tCtx.strokeRect(-56, -15, 24, 30);
+                    for (let bx = -28; bx < 34; bx += 12) { tCtx.fillStyle = ((bx + 28) / 12) % 2 === 0 ? '#ef4444' : '#f8fafc'; tCtx.fillRect(bx, -3, 12, 6); }
+                    tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 9.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(`🚧 ${lbl}`, 0, -24);
+                    tCtx.restore();
+                });
 
                 // LZ Avila Helipad Pad
                 tCtx.fillStyle = '#1e293b'; tCtx.beginPath(); tCtx.arc(4400, 420, 110, 0, Math.PI * 2); tCtx.fill();
@@ -10599,6 +11164,204 @@
                 tCtx.fillText('H', 4400, 440);
 
                 // Authentic Crenellated Zigzag Urban Defense Trenches
+                drawCrenellatedTrenches(tCtx, m.trenches);
+            } else if (m.terrain === 'moscow_coup_fortress') {
+                // OP-41: BESPOKE RUSSIAN WINTER STRATEGIC FORTRESS (9200x5600) — Organic Snow Terrain, Curved Roads, Rail Spur + Armored Train, ICBM Silos, Voronezh Radomes, Star Citadel & Watchtowers!
+                const bgG = tCtx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+                bgG.addColorStop(0, '#dbeafe'); bgG.addColorStop(0.28, '#cbd5e1');
+                bgG.addColorStop(0.68, '#94a3b8'); bgG.addColorStop(1, '#64748b');
+                tCtx.fillStyle = bgG; tCtx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+                // Organic Frozen Taiga Forest Soil & Wind-Swept Snowdrifts
+                for (let i = 0; i < 42; i++) {
+                    const sx = (i * 733) % WORLD_W, sy = (i * 521) % WORLD_H;
+                    tCtx.fillStyle = i % 3 === 0 ? 'rgba(51, 65, 85, 0.22)' : 'rgba(248, 250, 252, 0.42)';
+                    tCtx.beginPath(); tCtx.ellipse(sx, sy, 220 + (i % 4) * 75, 95 + (i % 3) * 45, (i % 5) * 0.35 - 0.5, 0, Math.PI * 2); tCtx.fill();
+                }
+
+                // Organic Curving Snow-Plowed Military Roads (NO boxy checkerboard!)
+                tCtx.save();
+                tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                const drawCurvedRoad = (pts, w) => {
+                    // Snow banks pushed to road edges
+                    tCtx.strokeStyle = 'rgba(248, 250, 252, 0.72)'; tCtx.lineWidth = w + 26;
+                    tCtx.beginPath(); tCtx.moveTo(pts[0][0], pts[0][1]);
+                    for (let i = 1; i < pts.length - 1; i++) {
+                        const xc = (pts[i][0] + pts[i+1][0]) / 2, yc = (pts[i][1] + pts[i+1][1]) / 2;
+                        tCtx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
+                    }
+                    tCtx.lineTo(pts[pts.length-1][0], pts[pts.length-1][1]); tCtx.stroke();
+                    // Dark wet asphalt + mud tire tracks
+                    tCtx.strokeStyle = '#334155'; tCtx.lineWidth = w; tCtx.stroke();
+                    tCtx.strokeStyle = 'rgba(15, 23, 42, 0.42)'; tCtx.lineWidth = w * 0.45; tCtx.setLineDash([18, 12]); tCtx.stroke();
+                    tCtx.setLineDash([]);
+                };
+                drawCurvedRoad([[420, 4920], [1280, 4660], [1950, 4220], [1950, 3450], [2280, 2860], [3260, 2560], [4600, 2340]], 64);
+                drawCurvedRoad([[4600, 4960], [4580, 4120], [4600, 3380], [4600, 2340], [4600, 1220], [3120, 920], [1420, 520]], 68);
+                drawCurvedRoad([[8620, 4620], [7420, 4420], [7250, 3420], [6920, 2780], [5880, 2460], [4600, 2340]], 62);
+                drawCurvedRoad([[4600, 2340], [5640, 1860], [6420, 1140], [7280, 840]], 58);
+                tCtx.restore();
+
+                // 🚂 EASTERN MILITARY RAIL SPUR + PARKED ARMORED LOGISTICS TRAIN (x=7250..8720)
+                tCtx.save();
+                tCtx.strokeStyle = '#475569'; tCtx.lineWidth = 22;
+                tCtx.beginPath(); tCtx.moveTo(7250, 5420); tCtx.lineTo(7250, 2940); tCtx.quadraticCurveTo(7250, 2420, 8180, 1980); tCtx.lineTo(8980, 1420); tCtx.stroke();
+                tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 4; tCtx.setLineDash([14, 14]); tCtx.stroke(); tCtx.setLineDash([]);
+                // Parked Russian Armored Locomotive + 3 Flatbed Cars along East Rail Spur
+                [[7250, 4880, '#1e293b', '🚂 ĐẦU MÁY BỌC THÉP'], [7250, 4710, '#3f4f32', 'TOA ĐẠN'], [7250, 4540, '#475569', 'TOA XE TĂNG'], [7250, 4370, '#334155', 'TOA NHIÊN LIỆU']].forEach(([tx, ty, col, lbl]) => {
+                    tCtx.fillStyle = 'rgba(0,0,0,0.4)'; tCtx.fillRect(tx - 16, ty - 62, 38, 128);
+                    tCtx.fillStyle = col; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(tx - 18, ty - 64, 36, 128); tCtx.strokeRect(tx - 18, ty - 64, 36, 128);
+                    tCtx.fillStyle = '#e2e8f0'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'left';
+                    tCtx.fillText(lbl, tx + 26, ty + 4);
+                });
+                tCtx.restore();
+
+                // 🚀 WEST-CENTER: 3 CIRCULAR UNDERGROUND ICBM TOPOL-M / YARS MISSILE SILOS!
+                [[1920, 2480, 'HẦM ICBM #1'], [2480, 2060, 'HẦM ICBM #2'], [2980, 2480, 'HẦM ICBM #3']].forEach(([sx, sy, lbl]) => {
+                    tCtx.save(); tCtx.translate(sx, sy);
+                    tCtx.fillStyle = '#334155'; tCtx.strokeStyle = '#64748b'; tCtx.lineWidth = 4;
+                    tCtx.beginPath(); tCtx.arc(0, 0, 96, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                    tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 5; tCtx.setLineDash([14, 10]);
+                    tCtx.beginPath(); tCtx.arc(0, 0, 80, 0, Math.PI * 2); tCtx.stroke(); tCtx.setLineDash([]);
+                    tCtx.fillStyle = '#1e293b'; tCtx.beginPath(); tCtx.arc(0, 0, 62, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 3;
+                    tCtx.beginPath(); tCtx.moveTo(-62, 0); tCtx.lineTo(62, 0); tCtx.moveTo(0, -62); tCtx.lineTo(0, 62); tCtx.stroke();
+                    tCtx.fillStyle = '#fde047'; tCtx.font = 'bold 11px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(`☢️ ${lbl}`, 0, 114);
+                    tCtx.restore();
+                });
+
+                // 📡 EAST-CENTER: 3 WHITE GEODESIC VORONEZH RADOME SPHERES + WHITE FUEL SILOS!
+                [[6260, 2320, 64], [6620, 2080, 74], [6960, 2340, 58]].forEach(([rx, ry, rr]) => {
+                    tCtx.save(); tCtx.translate(rx, ry);
+                    tCtx.fillStyle = 'rgba(0,0,0,0.35)'; tCtx.beginPath(); tCtx.arc(8, 10, rr, 0, Math.PI * 2); tCtx.fill();
+                    const rg = tCtx.createRadialGradient(-rr*0.28, -rr*0.28, 6, 0, 0, rr);
+                    rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.65, '#cbd5e1'); rg.addColorStop(1, '#64748b');
+                    tCtx.fillStyle = rg; tCtx.beginPath(); tCtx.arc(0, 0, rr, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.strokeStyle = 'rgba(51,65,85,0.35)'; tCtx.lineWidth = 1.5;
+                    tCtx.beginPath(); tCtx.arc(0, 0, rr * 0.65, 0, Math.PI * 2); tCtx.moveTo(-rr, 0); tCtx.lineTo(rr, 0); tCtx.moveTo(0, -rr); tCtx.lineTo(0, rr); tCtx.stroke();
+                    tCtx.restore();
+                });
+                // White Cylindrical Fuel Storage Tanks with red hazard stripes (South-East Depot)
+                [[5780, 4120], [5920, 4120], [6060, 4120]].forEach(([fx, fy]) => {
+                    tCtx.fillStyle = '#e2e8f0'; tCtx.strokeStyle = '#ef4444'; tCtx.lineWidth = 3;
+                    tCtx.beginPath(); tCtx.arc(fx, fy, 42, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                    tCtx.fillStyle = '#475569'; tCtx.beginPath(); tCtx.arc(fx, fy, 12, 0, Math.PI * 2); tCtx.fill();
+                });
+
+                // 🏛️ CENTER-NORTH: STAR-SHAPED REINFORCED CONCRETE COMMAND CITADEL ("BOONG-KE NGÔI SAO ĐỎ") + DRAGON'S TEETH!
+                tCtx.save(); tCtx.translate(4600, 1650);
+                // Concrete outer bastion apron (Octagonal fortress deck)
+                tCtx.fillStyle = '#334155'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 4;
+                tCtx.beginPath();
+                tCtx.moveTo(-660, -440); tCtx.lineTo(660, -440); tCtx.lineTo(760, -280); tCtx.lineTo(760, 280);
+                tCtx.lineTo(660, 440); tCtx.lineTo(-660, 440); tCtx.lineTo(-760, 280); tCtx.lineTo(-760, -280);
+                tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                // Dragon's Teeth Anti-Tank Concrete Pyramids (Răng rồng chống tăng) lining North & South Citadel approaches
+                tCtx.fillStyle = '#cbd5e1'; tCtx.strokeStyle = '#475569'; tCtx.lineWidth = 1.5;
+                for (let dx = -640; dx <= 640; dx += 48) {
+                    if (Math.abs(dx) < 130) continue; // leave central armored vehicle lane
+                    [410, -410].forEach(dy => {
+                        tCtx.beginPath(); tCtx.moveTo(dx, dy - 10); tCtx.lineTo(dx + 11, dy + 9); tCtx.lineTo(dx - 11, dy + 9); tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                    });
+                }
+                // Iconic Soviet/Russian Red Star Emblem painted on Citadel concrete roof
+                tCtx.fillStyle = 'rgba(220, 38, 38, 0.42)'; tCtx.strokeStyle = 'rgba(250, 204, 21, 0.55)'; tCtx.lineWidth = 3;
+                tCtx.beginPath();
+                for (let s = 0; s < 10; s++) {
+                    const r = s % 2 === 0 ? 115 : 46;
+                    const a = -Math.PI / 2 + s * (Math.PI / 5);
+                    if (s === 0) tCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                    else tCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                }
+                tCtx.closePath(); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#fde68a'; tCtx.font = '900 18px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('★ PHÁO ĐÀI BOONG-KE NGÔI SAO ĐỎ — GIAM GIỮ TỔNG THỐNG PUTIN ★', 0, -456);
+                tCtx.restore();
+
+                // ✈️ CLEAN NE SNOW-CLEARED MILITARY AIRBASE RUNWAY + 4 HARDENED ARCHED AIRCRAFT SHELTERS (HAS)
+                tCtx.fillStyle = '#1e293b'; tCtx.fillRect(5940, 400, 2680, 380);
+                tCtx.strokeStyle = '#e2e8f0'; tCtx.lineWidth = 4; tCtx.strokeRect(5940, 400, 2680, 380);
+                tCtx.strokeStyle = '#f8fafc'; tCtx.lineWidth = 4; tCtx.setLineDash([36, 26]);
+                tCtx.beginPath(); tCtx.moveTo(6000, 590); tCtx.lineTo(8560, 590); tCtx.stroke();
+                tCtx.setLineDash([]);
+                // 4 Hardened Arched Concrete Hangars (HAS) just south of runway
+                [6180, 6780, 7380, 7980].forEach((hx, hi) => {
+                    tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 2.5;
+                    tCtx.beginPath(); tCtx.roundRect(hx, 845, 220, 125, 28); tCtx.fill(); tCtx.stroke();
+                    tCtx.fillStyle = 'rgba(241,245,249,0.28)'; tCtx.fillRect(hx + 16, 860, 188, 32); // snow on arched roof
+                    tCtx.fillStyle = '#94a3b8'; tCtx.font = 'bold 10px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(`HANGAR BÊ TÔNG #${hi + 1}`, hx + 110, 916);
+                });
+                tCtx.fillStyle = '#e2e8f0'; tCtx.font = '900 18px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('✈️ ĐƯỜNG BĂNG KHÔNG QUÂN CHIẾN LƯỢC NGA (07 / 25)', 7280, 455);
+
+                // 🚧 DRAW 6 AUTHENTIC RUSSIAN MILITARY ROAD CHECKPOINTS (BỐT KIỂM SOÁT КПП — BARIE ĐỎ-TRẮNG, BỐT GÁC & CHƯỚNG NGẠI VẬT CHỮ X)
+                [
+                    [1560, 4480, -0.45, 'КПП #1 • CỔNG TÂY NAM'],
+                    [4590, 4120,  0.0,  'КПП #2 • TRẠM CẦU TRUNG TÂM'],
+                    [7320, 4080,  0.12, 'КПП #3 • TRẠM ĐƯỜNG SẮT ĐÔNG'],
+                    [2820, 2680, -0.22, 'КПП #4 • KHU TÊN LỬA ICBM'],
+                    [6280, 2580,  0.24, 'КПП #5 • KHU RADOME ĐÔNG'],
+                    [4600, 2240,  0.0,  'КПП #6 • CỔNG CHÍNH NGÔI SAO ĐỎ']
+                ].forEach(([cx, cy, ang, lbl]) => {
+                    tCtx.save(); tCtx.translate(cx, cy); tCtx.rotate(ang);
+                    // Concrete checkpoint apron pad
+                    tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-58, -22, 116, 44); tCtx.strokeRect(-58, -22, 116, 44);
+                    // Guard Booth (Bốt gác КПП) on left side of road with warm interior glow
+                    const bg = tCtx.createRadialGradient(-44, 0, 4, -44, 0, 46);
+                    bg.addColorStop(0, 'rgba(251, 191, 36, 0.36)'); bg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    tCtx.fillStyle = bg; tCtx.beginPath(); tCtx.arc(-44, 0, 46, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#1e293b'; tCtx.strokeStyle = '#e2e8f0'; tCtx.lineWidth = 2;
+                    tCtx.fillRect(-58, -16, 26, 32); tCtx.strokeRect(-58, -16, 26, 32);
+                    tCtx.fillStyle = '#fde047'; tCtx.fillRect(-35, -8, 4, 16); // warm booth window
+                    // Red & White Striped Boom Barrier Gate (Thanh chắn barie đỏ-trắng) across road!
+                    for (let bx = -28; bx < 34; bx += 12) {
+                        tCtx.fillStyle = ((bx + 28) / 12) % 2 === 0 ? '#ef4444' : '#f8fafc';
+                        tCtx.fillRect(bx, -3, 12, 6);
+                    }
+                    tCtx.strokeStyle = '#0f172a'; tCtx.lineWidth = 1; tCtx.strokeRect(-28, -3, 62, 6);
+                    // Counterweight post & Czech Hedgehog anti-tank X-barriers on right shoulder
+                    tCtx.fillStyle = '#facc15'; tCtx.beginPath(); tCtx.arc(-28, 0, 5, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 2.6;
+                    [[42, -10], [42, 10]].forEach(([hx, hy]) => {
+                        tCtx.beginPath(); tCtx.moveTo(hx - 7, hy - 7); tCtx.lineTo(hx + 7, hy + 7);
+                        tCtx.moveTo(hx + 7, hy - 7); tCtx.lineTo(hx - 7, hy + 7); tCtx.stroke();
+                    });
+                    tCtx.rotate(-ang);
+                    tCtx.fillStyle = '#fde68a'; tCtx.font = 'bold 9.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(`🚧 ${lbl}`, 0, -28);
+                    tCtx.restore();
+                });
+
+                // 🗼 DRAW 8 ELEVATED RUSSIAN GUARD WATCHTOWERS (CHÒI GÁC GỖ/THÉP + QUẦNG ĐÈN PHA VÀNG)
+                (m.vantagePoints || []).forEach(vp => {
+                    if (!(vp.label || '').includes('CHÒI GÁC')) return;
+                    tCtx.save(); tCtx.translate(vp.x, vp.y);
+                    // Warm spotlight cone on snow
+                    const lg = tCtx.createRadialGradient(0, 0, 12, 0, 0, 135);
+                    lg.addColorStop(0, 'rgba(253, 224, 71, 0.28)'); lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    tCtx.fillStyle = lg; tCtx.beginPath(); tCtx.arc(0, 0, 135, 0, Math.PI * 2); tCtx.fill();
+                    // Wooden/Steel watchtower stilts & peaked roof
+                    tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(-16, -12, 42, 42);
+                    tCtx.fillStyle = '#78350f'; tCtx.strokeStyle = '#fde68a'; tCtx.lineWidth = 2.2;
+                    tCtx.fillRect(-20, -20, 40, 40); tCtx.strokeRect(-20, -20, 40, 40);
+                    tCtx.strokeStyle = '#fef08a'; tCtx.lineWidth = 1.6;
+                    tCtx.beginPath(); tCtx.moveTo(-20, -20); tCtx.lineTo(20, 20); tCtx.moveTo(20, -20); tCtx.lineTo(-20, 20); tCtx.stroke();
+                    tCtx.restore();
+                });
+
+                // 🚁 NW PINE CLEARING EXTRACTION HELIPAD LZ
+                tCtx.fillStyle = '#1e293b'; tCtx.beginPath(); tCtx.arc(1420, 520, 118, 0, Math.PI * 2); tCtx.fill();
+                tCtx.strokeStyle = '#38bdf8'; tCtx.lineWidth = 5; tCtx.stroke();
+                tCtx.strokeStyle = 'rgba(52, 211, 153, 0.65)'; tCtx.lineWidth = 3; tCtx.setLineDash([12, 10]);
+                tCtx.beginPath(); tCtx.arc(1420, 520, 148, 0, Math.PI * 2); tCtx.stroke(); tCtx.setLineDash([]);
+                tCtx.fillStyle = '#38bdf8'; tCtx.font = '900 54px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('H', 1420, 540);
+
+                // Authentic Crenellated Zigzag Snow Defense Trenches
                 drawCrenellatedTrenches(tCtx, m.trenches);
             } else if (m.terrain === 'atoll_a5') {
                 // MEGA DEFENSE MAP OP-31 CHIẾN DỊCH A5 (4600x3000): Satellite-matched coral reef island with SE-NE diagonal runway, West harbors & Red-Track Stadium!
@@ -11588,12 +12351,24 @@
             state.effects.push({ type: 'explosion', x, y, r: 12, maxR: radius, life: 0.58, maxLife: 0.58 });
             state.effects.push({ type: 'noise', x, y, r: 16, maxR: noiseR, life: 0.85, maxLife: 0.85, color: 'rgba(239,68,68,0.6)' });
 
-            if (breaksWalls) {
-                state.walls = state.walls.filter(w => {
-                    if (w.type !== 'weak_wall') return true;
+            // Any heavy blast (Grenade [G], 40mm [U], C4, LAW, Tandem, Artillery, CAS) shreds Barbed Wire Fences to breach a path!
+            let breachedFences = 0;
+            state.walls = state.walls.filter(w => {
+                if (w.type === 'fence' && pointToSegDist(x, y, w.x1, w.y1, w.x2, w.y2) <= radius + 16) {
+                    breachedFences++;
+                    const fx = (w.x1 + w.x2) * 0.5, fy = (w.y1 + w.y2) * 0.5;
+                    state.effects.push({ type: 'spark', x: fx, y: fy, r: 4, maxR: 28, life: 0.4, maxLife: 0.4, color: '#fbbf24' });
+                    return false;
+                }
+                if (breaksWalls && w.type === 'weak_wall') {
                     const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
                     return dist(x, y, mx, my) > radius + 12;
-                });
+                }
+                return true;
+            });
+            if (breachedFences > 0) {
+                addFloatingText(x, y - 30, `✂️💥 PHÁ ${breachedFences} DÂY THÉP GAI MỞ ĐƯỜNG!`, '#34d399');
+                showToast(`✂️💥 Vụ nổ đã xé toạc ${breachedFences} hàng rào dây thép gai — đã mở đường đột kích!`, 'emerald');
             }
             if (breaksTargets) {
                 for (const t of state.c4Targets) {
@@ -11759,21 +12534,40 @@
         }
 
         function detonateLawRocket(r) {
-            // Massive anti-armor HEAT blast: breaches weak walls, damages C4 targets & shreds APCs!
-            triggerHeavyBlast(r.x, r.y, 118, 250, 440, true, true);
+            // 1) Process T-90S/T-90M tanks FIRST so ERA 2-shot rule vs Tandem 1-shot rule works cleanly!
+            let hitT90 = false;
             for (const e of state.enemies) {
-                if (!e.alive || e.moleDisguised) continue;
-                if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat') && dist(r.x, r.y, e.x, e.y) <= 145) {
-                    e.hp -= 240;
-                    addFloatingText(e.x, e.y - 28, '💥 XUYÊN GIÁP -240!', '#f87171');
-                    if (e.hp <= 0) {
-                        e.alive = false; e.hp = 0; state.kills++;
-                        triggerHeavyBlast(e.x, e.y, 95, 110, 360, false, false);
-                        showToast('🔥 Đã tiêu diệt Xe Bọc Thép địch bằng súng chống tăng LAW!', 'emerald');
+                if (!e.alive || e.moleDisguised || e.role !== 't90') continue;
+                if (dist(r.x, r.y, e.x, e.y) <= 145) {
+                    hitT90 = true;
+                    const wasEra = !!e.eraActive;
+                    const atDmg = r.isTandem ? 980 : 880;
+                    damageEnemy(e, atDmg, r.shooter || null, false, true, !!r.isTandem);
+                    if (!e.alive) {
+                        state.kills++;
+                        triggerHeavyBlast(e.x, e.y, 115, 140, 420, false, false);
+                        showToast(r.isTandem && wasEra
+                            ? `🎯 ĐẦU ĐẠN 2 TẦNG TANDEM: Tầng 1 phá ERA — Tầng 2 hạ gục ${e.t90Model || 'T-90'} chỉ trong 1 phát!`
+                            : `🔥 Đã bắn cháy xe tăng ${e.t90Model || 'T-90'}!`, 'emerald');
                     }
                 }
             }
-            addFloatingText(r.x, r.y - 24, '💥 BÙM! XUYÊN GIÁP!', '#f87171');
+            // 2) Standard blast against infantry, walls, C4 targets & non-T90 vehicles
+            triggerHeavyBlast(r.x, r.y, 118, hitT90 ? 110 : 250, 440, true, true);
+            for (const e of state.enemies) {
+                if (!e.alive || e.moleDisguised) continue;
+                if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat') && dist(r.x, r.y, e.x, e.y) <= 145) {
+                    const bonus = r.isTandem ? 480 : 240;
+                    e.hp -= bonus;
+                    addFloatingText(e.x, e.y - 28, r.isTandem ? `🎯 TANDEM -${bonus}!` : '💥 XUYÊN GIÁP -240!', r.isTandem ? '#38bdf8' : '#f87171');
+                    if (e.hp <= 0) {
+                        e.alive = false; e.hp = 0; state.kills++;
+                        triggerHeavyBlast(e.x, e.y, 95, 110, 360, false, false);
+                        showToast(r.isTandem ? '🎯 Đã tiêu diệt Thiết giáp địch bằng đạn 2 tầng Tandem!' : '🔥 Đã tiêu diệt Xe Bọc Thép địch bằng súng chống tăng LAW!', 'emerald');
+                    }
+                }
+            }
+            if (!hitT90) addFloatingText(r.x, r.y - 24, r.isTandem ? '🎯 BÙM! ĐẦU ĐẠN 2 TẦNG!' : '💥 BÙM! XUYÊN GIÁP!', r.isTandem ? '#38bdf8' : '#f87171');
             updateHUD();
         }
 
@@ -11807,7 +12601,7 @@
                 if (!hit) {
                     for (const e of state.enemies) {
                         if (!e.alive || e.moleDisguised) continue;
-                        const hitR = e.role === 'landing_ship' ? 52 : ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'speed_boat') ? 28 : 14);
+                        const hitR = e.role === 'landing_ship' ? 52 : ((e.role === 'apc' || e.role === 't90' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'speed_boat') ? 30 : 14);
                         if (pointToSegDist(e.x, e.y, ox, oy, r.x, r.y) <= hitR) {
                             r.x = e.x; r.y = e.y; hit = true; break;
                         }
@@ -12148,7 +12942,7 @@
                             en.visionRange = Math.max(120, Math.round(en.visionRange * 0.75));
                         }
                     }
-                    showToast(`🌑 TOÀN THÀNH PHỐ CARACAS ĐÃ MẤT ĐIỆN! Tắt sạch ${camsOff} Camera, ${lasersOff} Laser & giảm 25% tầm nhìn địch!`, 'emerald');
+                    showToast(`🌑 LƯỚI ĐIỆN TOÀN KHU VỰC ĐÃ SẬP HOÀN TOÀN! Tắt sạch ${camsOff} Camera, ${lasersOff} Laser & giảm 25% tầm nhìn địch!`, 'emerald');
                 } else {
                     showToast(`⚡ ${u.name} đã cắt ${b.label} (${doneCnt}/${gridBreakers.length})! Hãy cắt nốt trạm còn lại để đánh sập lưới điện cả thành phố!`, 'amber');
                 }
@@ -13190,14 +13984,14 @@
                         e.angle = e.targetAngle;
                         const fireDist = e.role === 'sniper' ? e.visionRange + 60 : e.visionRange + 45;
                         if (e.fireCd <= 0 && closestD < fireDist) {
-                            e.fireCd = e.role === 'turret' ? 0.24 : (e.role === 'robodog' ? 0.40 : ((e.role === 'patrol_boat' || e.role === 'speed_boat') ? 0.38 : (e.role === 'landing_ship' ? 0.55 : ((e.role === 'apc' || e.role === 'amphib_zbd') ? 0.44 : (e.role === 'at' ? 2.4 : (e.role === 'boss' ? 0.58 : (e.role === 'sniper' ? 1.65 : (e.role === 'heavy' ? 0.72 : 0.85))))))));
+                            e.fireCd = e.role === 'turret' ? 0.24 : (e.role === 'robodog' ? 0.40 : ((e.role === 'patrol_boat' || e.role === 'speed_boat') ? 0.38 : (e.role === 'landing_ship' ? 0.55 : (e.role === 't90' ? 1.65 : ((e.role === 'apc' || e.role === 'amphib_zbd') ? 0.44 : (e.role === 'at' ? 2.4 : (e.role === 'boss' ? 0.58 : (e.role === 'sniper' ? 1.65 : (e.role === 'heavy' ? 0.72 : 0.85)))))))));
                             if (e.role === 'at') sfx.shellWhistle(); else if (e.role === 'sniper') sfx.sniperShot(); else sfx.enemyShot();
                             const shotAng = e.angle + (Math.random() - 0.5) * (e.role === 'sniper' ? 0.035 : (e.role === 'at' ? 0.05 : 0.13));
                             const bSpd = e.role === 'sniper' ? 960 : (e.role === 'at' ? 480 : 740);
                             state.bullets.push({
                                 x: e.x + Math.cos(shotAng) * ((e.role === 'apc' || e.role === 'patrol_boat') ? 22 : 14), y: e.y + Math.sin(shotAng) * ((e.role === 'apc' || e.role === 'patrol_boat') ? 22 : 14),
                                 vx: Math.cos(shotAng) * bSpd, vy: Math.sin(shotAng) * bSpd,
-                                fromPlayer: false, isRocket: e.role === 'at', blastR: 65,
+                                fromPlayer: false, isRocket: (e.role === 'at' || e.role === 't90'), blastR: e.role === 't90' ? 78 : 65,
                                 damage: e.damage, life: e.role === 'at' ? 0.95 : 0.78,
                                 color: e.role === 'at' ? '#fb923c' : (e.role === 'sniper' ? '#fb7185' : '#f87171')
                             });
@@ -13374,7 +14168,7 @@
                     const inWater = isPointInDeepWater(e.x, e.y);
                     const dSpd = effSpd * (inWater ? 0.55 : 1.0);
                     const dnx = e.x + Math.cos(dang) * dSpd * dt, dny = e.y + Math.sin(dang) * dSpd * dt;
-                    const allowSwim = (e.role !== 'apc');
+                    const allowSwim = (e.role !== 'apc' && e.role !== 't90');
                     if (canMoveTo(dnx, dny, 12, allowSwim)) { e.x = dnx; e.y = dny; return; }
                     else if (canMoveTo(dnx, e.y, 12, allowSwim)) { e.x = dnx; return; }
                     else if (canMoveTo(e.x, dny, 12, allowSwim)) { e.y = dny; return; }
@@ -13397,7 +14191,7 @@
                     }
                 }
                 // Fallback for infantry if no bridge path exists: wade/swim across narrow river at 55% speed instead of getting stuck!
-                if (e.role !== 'apc') {
+                if (e.role !== 'apc' && e.role !== 't90') {
                     const wnx = e.x + Math.cos(ang) * effSpd * 0.55 * dt;
                     const wny = e.y + Math.sin(ang) * effSpd * 0.55 * dt;
                     if (canMoveTo(wnx, wny, 12, true)) { e.x = wnx; e.y = wny; }
@@ -13410,7 +14204,7 @@
             }
         }
 
-        function damageEnemy(e, dmg, shooter, isStealth = false, armorPiercing = false) {
+        function damageEnemy(e, dmg, shooter, isStealth = false, armorPiercing = false, isTandem = false) {
             if (!e.alive) return;
             // Shooting a Robot Dog with firearms immediately triggers a loud base-wide alarm!
             if (e.role === 'robodog' && !isStealth && (!e.empTimer || e.empTimer <= 0)) {
@@ -13427,7 +14221,28 @@
                 }
             }
             let finalDmg = dmg;
-            if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat' || e.role === 'turret') && !armorPiercing) {
+            if (e.role === 't90') {
+                if (e.eraActive && isTandem) {
+                    // 2-Stage Tandem Warhead: Stage 1 strips ERA, Stage 2 punches straight through main armor -> 1-SHOT KILL!
+                    e.eraActive = false;
+                    finalDmg = Math.max(dmg, 980);
+                    state.effects.push({ type: 'explosion', x: e.x, y: e.y, r: 10, maxR: 72, life: 0.45, maxLife: 0.45 });
+                    addFloatingText(e.x, e.y - 42, '💥 TẦNG 1: PHÁ ERA!', '#fbbf24');
+                    addFloatingText(e.x, e.y - 26, '🔥 TẦNG 2: XUYÊN GIÁP T-90!', '#38bdf8');
+                } else if (e.eraActive && armorPiercing && dmg >= 140) {
+                    // Single-stage Anti-Tank hit against active Kontakt-5/Relikt ERA: ERA detonates outward & absorbs the warhead!
+                    e.eraActive = false;
+                    finalDmg = Math.min(95, Math.round(dmg * 0.14));
+                    sfx.armorClink();
+                    state.effects.push({ type: 'noise', x: e.x, y: e.y, r: 8, maxR: 62, life: 0.42, maxLife: 0.42, color: 'rgba(251,191,36,0.95)' });
+                    addFloatingText(e.x, e.y - 34, '🛡️ GIÁP ERA NỔ ĐỠ ĐẠN! (Cần phát 2!)', '#fbbf24');
+                    showToast(`🛡️ ${e.t90Model || 'T-90'} đã kích nổ giáp ERA đỡ phát chống tăng đầu tiên! Bắn thêm phát thứ 2 (hoặc dùng đạn 2 tầng Tandem [J]) để tiêu diệt!`, 'amber');
+                } else if (!armorPiercing) {
+                    finalDmg = Math.max(2, Math.round(dmg * 0.08));
+                    sfx.armorClink();
+                    addFloatingText(e.x, e.y - 28, `GIÁP T-90 -${finalDmg}`, '#94a3b8');
+                }
+            } else if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat' || e.role === 'turret') && !armorPiercing) {
                 const mult = e.role === 'turret' ? 0.45 : (e.role === 'speed_boat' ? 0.42 : (e.role === 'patrol_boat' ? 0.24 : (e.role === 'landing_ship' ? 0.16 : 0.14)));
                 finalDmg = Math.max(4, Math.round(dmg * mult));
                 sfx.armorClink();
@@ -13470,7 +14285,7 @@
                 if (!isStealth && !state.mission.isTutorial) emitNoise(e.x, e.y, 115, 55, false);
                 updateHUD();
             } else if (shooter) {
-                const nonCoverRoles = ['turret', 'apc', 'amphib_zbd', 'patrol_boat', 'landing_ship', 'speed_boat', 'robodog'];
+                const nonCoverRoles = ['turret', 'apc', 't90', 'amphib_zbd', 'patrol_boat', 'landing_ship', 'speed_boat', 'robodog'];
                 const dToShooter = dist(e.x, e.y, shooter.x, shooter.y);
                 let effVision = e.visionRange;
                 if (shooter.isVehicle) effVision *= 1.18;
@@ -14093,6 +14908,17 @@
             state.targetingGrenade = false;
             state.targetingLaw = !state.targetingLaw;
             sfx.click();
+            if (state.targetingTandem) {
+                const u = getSelectedUnit();
+                if (u && u.alive) {
+                    ctx.save(); ctx.strokeStyle = 'rgba(56,189,248,0.85)'; ctx.lineWidth = 2; ctx.setLineDash([10, 6]);
+                    ctx.beginPath(); ctx.arc(u.x, u.y, 440, 0, Math.PI * 2); ctx.stroke();
+                    ctx.strokeStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(mouseWorld.x, mouseWorld.y); ctx.stroke(); ctx.setLineDash([]);
+                    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('🎯 TANDEM 2 TẦNG (PHÁ ERA + XUYÊN GIÁP T-90)', mouseWorld.x, mouseWorld.y - 16);
+                    ctx.restore();
+                }
+            }
             if (state.targetingLaw) {
                 showToast('🚀 Chạm/click trong vòng đỏ (370m) để bắn Súng chống tăng LAW — dùng 1 lần rồi vứt ống!', 'red');
             }
@@ -14127,6 +14953,59 @@
             });
             addFloatingText(u.x, u.y - 22, '🚀 BẮN LAW! VỨT ỐNG!', '#f87171');
             showToast(`🚀 ${u.name} đã phóng tên lửa chống tăng LAW và vứt bỏ vỏ ống!`, 'amber');
+            updateHUD();
+        }
+
+        function toggleTandemTargeting() {
+            const u = getSelectedUnit();
+            if (!u || !u.alive || u.isVehicle) return;
+            if (u.isSwimming) { showToast('🏊 Đang bơi không thể bắn chống tăng 2 tầng!', 'red'); return; }
+            const stock = profile.supports.tandem || 0;
+            if (stock <= 0 && profile.credits < 260) {
+                showToast(`⚠ Cần 1 đạn Chống Tăng 2 Tầng Tandem trong Kho Vũ Khí hoặc $260 để gọi khẩn (hiện có $${profile.credits})!`, 'red');
+                return;
+            }
+            state.targetingSkill = false;
+            state.targetingSupport = null;
+            state.targetingGrenade = false;
+            state.targetingLaw = false;
+            state.targetingMine = false;
+            state.targetingEmpGrenade = false;
+            state.targetingUgl = false;
+            state.targetingFreeFire = false;
+            state.targetingTandem = !state.targetingTandem;
+            sfx.click();
+            if (state.targetingTandem) {
+                const costNote = stock > 0 ? `(Còn ${stock} quả trong kho)` : `(Chi khẩn $260)`;
+                showToast(`🎯 Chống Tăng 2 Tầng Tandem ${costNote}: Click xe tăng T-90 (≤440m) — Tầng 1 phá ERA, Tầng 2 xuyên giáp diệt 1 phát!`, 'amber');
+            }
+            updateHUD();
+        }
+
+        function executeTandemShot(u, wx, wy) {
+            if (!u || !u.alive || u.isVehicle || u.isSwimming) { state.targetingTandem = false; updateHUD(); return; }
+            const d = dist(u.x, u.y, wx, wy);
+            if (d > 440) { showToast('⚠ Mục tiêu quá xa tầm bắn Tandem (tối đa 440m)!', 'red'); return; }
+            if ((profile.supports.tandem || 0) > 0) {
+                profile.supports.tandem--;
+            } else if (profile.credits >= 260) {
+                profile.credits -= 260;
+                addFloatingText(u.x, u.y - 38, '-$260 TANDEM!', '#fbbf24');
+            } else {
+                state.targetingTandem = false; updateHUD(); return;
+            }
+            saveProfile();
+            state.targetingTandem = false;
+            const ang = Math.atan2(wy - u.y, wx - u.x);
+            u.angle = ang;
+            sfx.shellWhistle();
+            state.lawRockets.push({
+                x: u.x + Math.cos(ang) * 18, y: u.y + Math.sin(ang) * 18,
+                tx: wx, ty: wy, angle: ang, speed: 680, shooter: u, isTandem: true
+            });
+            addFloatingText(u.x, u.y - 26, '🎯 PHÓNG ĐẠN 2 TẦNG TANDEM!', '#38bdf8');
+            emitNoise(u.x, u.y, 380, 90, false);
+            if (state.paused) state.paused = false;
             updateHUD();
         }
 
@@ -16008,7 +16887,46 @@
                 }
                 const isHeavy = e.role === 'heavy', isSniper = e.role === 'sniper', isOfficer = e.role === 'officer', isApc = e.role === 'apc', isAt = e.role === 'at', isBomber = e.role === 'bomber', isMole = e.role === 'mole', isDog = e.role === 'robodog';
                 ctx.save(); ctx.translate(e.x, e.y);
-                if (isApc) {
+                if (e.role === 't90') {
+                    // Authentic T-90S / T-90M Main Battle Tank with Kontakt-5 / Relikt ERA blocks & Shtora-1 red IR dazzler eyes!
+                    ctx.rotate(e.angle);
+                    // Heavy shadow & tracked hull
+                    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(-24, -15, 50, 34);
+                    ctx.fillStyle = '#1f291c'; ctx.fillRect(-25, -17, 50, 6); ctx.fillRect(-25, 11, 50, 6); // tracks
+                    ctx.fillStyle = e.t90Model === 'T-90M' ? '#365314' : '#3f4f32';
+                    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                    ctx.fillRect(-23, -13, 46, 26); ctx.strokeRect(-23, -13, 46, 26);
+                    // Kontakt-5 / Relikt ERA brick blocks on front glacis & side skirts (visually blown off when stripped!)
+                    if (e.eraActive) {
+                        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 1;
+                        for (let ey = -10; ey <= 7; ey += 5.5) { ctx.fillRect(19, ey, 4.5, 4); ctx.strokeRect(19, ey, 4.5, 4); }
+                        for (let ex = -14; ex <= 10; ex += 8) {
+                            ctx.fillRect(ex, -15.5, 6, 3); ctx.fillRect(ex, 12.5, 6, 3);
+                        }
+                    }
+                    // Angular T-90 welded turret
+                    ctx.fillStyle = e.t90Model === 'T-90M' ? '#4d7c0f' : '#4b5e3b';
+                    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.moveTo(14, -6); ctx.lineTo(6, -11); ctx.lineTo(-12, -10); ctx.lineTo(-14, 0); ctx.lineTo(-12, 10); ctx.lineTo(6, 11); ctx.lineTo(14, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    // Shtora-1 red IR dazzler eyes on T-90S turret cheeks
+                    if (e.t90Model !== 'T-90M') {
+                        ctx.fillStyle = '#ef4444';
+                        ctx.beginPath(); ctx.arc(11, -5.5, 2.2, 0, Math.PI * 2); ctx.arc(11, 5.5, 2.2, 0, Math.PI * 2); ctx.fill();
+                    }
+                    // Long 125mm smoothbore main cannon with bore evacuator
+                    ctx.fillStyle = '#1e293b'; ctx.fillRect(12, -2.2, 28, 4.4);
+                    ctx.fillStyle = '#475569'; ctx.fillRect(22, -3.2, 8, 6.4);
+                    ctx.restore();
+                    // HP bar + ERA badge
+                    const hpPct = clamp(e.hp / (e.maxHp || 800), 0, 1);
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(e.x - 24, e.y - 26, 48, 5);
+                    ctx.fillStyle = e.eraActive ? '#facc15' : '#ef4444'; ctx.fillRect(e.x - 24, e.y - 26, 48 * hpPct, 5);
+                    ctx.fillStyle = e.eraActive ? '#fde047' : '#fca5a5';
+                    ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(e.eraActive ? `🛡️ ${e.t90Model || 'T-90'} [ERA]` : `🔥 ${e.t90Model || 'T-90'} (MẤT ERA)`, e.x, e.y - 31);
+                    ctx.restore();
+                } else if (isApc) {
                     ctx.restore();
                     drawTacticalVehicle(e.x, e.y, e.angle, false);
                     ctx.save(); ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
@@ -17007,6 +17925,7 @@
             if (state.targetingUgl && u && u.alive) { executeUglFire(u, wx, wy); return; }
             if (state.targetingFreeFire) { executeFreeFireOrder(wx, wy); return; }
             if (state.targetingMine && u && u.alive) { executePlantMine(u, wx, wy); return; }
+            if (state.targetingTandem && u && u.alive) { executeTandemShot(u, wx, wy); return; }
             if (state.targetingLaw && u && u.alive) { executeLawShot(u, wx, wy); return; }
             if (state.targetingGrenade && u && u.alive) { executeGrenadeThrow(u, wx, wy); return; }
             if (state.targetingSkill && u && u.alive) { executeTargetedSkill(u, wx, wy); return; }
@@ -17112,6 +18031,7 @@
             if (state.targetingUgl) { executeUglFire(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
             if (state.targetingFreeFire) { executeFreeFireOrder(w.x, w.y); input.mode = 'none'; return; }
                     if (state.targetingMine) { executePlantMine(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
+                    if (state.targetingTandem) { executeTandemShot(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                     if (state.targetingLaw) { executeLawShot(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
             if (state.targetingGrenade) { executeGrenadeThrow(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 if (state.targetingSkill) { executeTargetedSkill(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
@@ -17156,7 +18076,7 @@
                 if (picked.length > 0) {
                     state.selectedIds = picked.map(u => u.id);
                     state.selectedId = picked[0].id;
-                    state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
+                    state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingTandem = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
                     sfx.click();
                     if (picked.length > 1) showToast(`👥 Đã gom nhóm ${picked.length} đặc nhiệm — Click bản đồ để di chuyển cùng hướng!`, 'emerald');
                     updateHUD();
@@ -17214,6 +18134,7 @@
             if (state.targetingUgl) { executeUglFire(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
             if (state.targetingFreeFire) { executeFreeFireOrder(w.x, w.y); input.mode = 'none'; return; }
                     if (state.targetingMine) { executePlantMine(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
+                    if (state.targetingTandem) { executeTandemShot(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                     if (state.targetingLaw) { executeLawShot(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
             if (state.targetingGrenade) { executeGrenadeThrow(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 if (state.targetingSkill) { executeTargetedSkill(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
@@ -17274,7 +18195,7 @@
                     if (picked.length > 0) {
                         state.selectedIds = picked.map(u => u.id);
                         state.selectedId = picked[0].id;
-                        state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
+                        state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingTandem = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
                         sfx.click();
                         if (picked.length > 1) showToast(`👥 Đã gom nhóm ${picked.length} đặc nhiệm — Chạm bản đồ để di chuyển cùng hướng!`, 'emerald');
                         updateHUD();
@@ -17313,6 +18234,7 @@
             else if (e.key.toLowerCase() === 'f') activateSelectedSkill();
             else if (e.key.toLowerCase() === 'g') toggleGrenadeTargeting();
             else if (e.key.toLowerCase() === 'l') toggleLawTargeting();
+            else if (e.key.toLowerCase() === 'j') toggleTandemTargeting();
             else if (e.key.toLowerCase() === 'y') toggleEmpGrenadeTargeting();
             else if (e.key.toLowerCase() === 'u') toggleUglTargeting();
             else if (e.key.toLowerCase() === 'k') toggleFreeFireTargeting();
@@ -17341,7 +18263,7 @@
             else if (e.key.toLowerCase() === 'z') toggleSupportTargeting('uav');
             else if (e.key.toLowerCase() === 'x') toggleSupportTargeting('artillery');
             else if (e.key.toLowerCase() === 'v') toggleSupportTargeting('cas');
-            else if (e.key === 'Escape') { state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null; updateHUD(); }
+            else if (e.key === 'Escape') { state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingTandem = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null; updateHUD(); }
         });
 
         // =========================================================================
@@ -17766,7 +18688,7 @@
             if (alive.length === 0) return;
             state.selectedIds = alive.map(u => u.id);
             state.selectedId = alive[0].id;
-            state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
+            state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingTandem = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
             sfx.click();
             showToast(`👥 Đã chọn toàn đội (${alive.length} đặc nhiệm) — Click bản đồ để di chuyển cùng hướng!`, 'emerald');
             updateHUD();
@@ -17776,7 +18698,7 @@
             const wasSelected = state.selectedId === id && (!state.selectedIds || state.selectedIds.length <= 1);
             state.selectedId = id;
             state.selectedIds = [id];
-            state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
+            state.targetingSkill = false; state.targetingGrenade = false; state.targetingLaw = false; state.targetingTandem = false; state.targetingMine = false; state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; state.targetingSupport = null;
             const u = state.squad.find(s => s.id === id);
             if (u) {
                 state.unitPing = { id: u.id, startedAt: performance.now(), duration: 1550 };
@@ -17925,7 +18847,7 @@
             // Trung Đông & Sa mạc (6)
             2: 'mideast', 5: 'mideast', 6: 'mideast', 13: 'mideast', 19: 'mideast', 36: 'mideast',
             // Châu Âu & Toàn cầu (7)
-            12: 'global', 16: 'global', 18: 'global', 22: 'global', 23: 'global', 28: 'global', 32: 'global', 40: 'global',
+            12: 'global', 16: 'global', 18: 'global', 22: 'global', 23: 'global', 28: 'global', 32: 'global', 40: 'global', 41: 'global',
             // Huấn luyện & Cơ bản (10)
             0: 'training', 1: 'training', 3: 'training', 4: 'training', 7: 'training',
             8: 'training', 9: 'training', 10: 'training', 11: 'training', 20: 'training'
@@ -17936,7 +18858,7 @@
             if (t.includes('atoll') || t === 'hoangsa' || t === 'island' || t === 'plb_naval_port') return 'eastsea';
             if (t.includes('desert') || t === 'iran_desert') return 'mideast';
             if (t === 'sontay_1970' || t === 'utapao' || t === 'cambodia' || t === 'phuket_apec_2027' || t === 'karst1979') return 'sea_vn';
-            if (t === 'slatina' || t === 'airfield' || t === 'spaceport' || t === 'whitehouse' || t === 'caracas_blackout') return 'global';
+            if (t === 'slatina' || t === 'airfield' || t === 'spaceport' || t === 'whitehouse' || t === 'caracas_blackout' || t === 'moscow_coup_fortress') return 'global';
             return 'training';
         }
         const dossierFilter = { theater: 'all', mode: 'all', sortMode: 'easy_hard', query: '' };
@@ -18265,7 +19187,7 @@
                 }
                 const hudCont = document.getElementById('squad-hud-container');
                 if (hudCont) {
-                    const isTargeting = !!(state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingMine || state.targetingFreeFire || state.targetingSupport);
+                    const isTargeting = !!(state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingTandem || state.targetingMine || state.targetingFreeFire || state.targetingSupport);
                     hudCont.classList.toggle('hud-targeting-active', isTargeting);
                 }
                 const btnSkill = document.getElementById('btn-skill');
@@ -18316,6 +19238,17 @@
                         }
                         btnLaw.disabled = !sel.alive || sel.lawAmmo <= 0 || sel.isSwimming;
                         btnLaw.classList.toggle('active-amber', state.targetingLaw);
+                    }
+                    const btnTan = document.getElementById('btn-tandem');
+                    const tanCntEl = document.getElementById('btn-tandem-cnt');
+                    if (btnTan && tanCntEl) {
+                        const tStock = profile.supports.tandem || 0;
+                        const canTan = tStock > 0 || profile.credits >= 260;
+                        btnTan.classList.toggle('hidden', !!sel.isVehicle);
+                        btnTan.disabled = !sel.alive || sel.isSwimming || !canTan;
+                        tanCntEl.textContent = tStock > 0 ? `x${tStock}` : '$260';
+                        btnTan.classList.toggle('active-cyan', !!state.targetingTandem);
+                        btnTan.dataset.lockReason = !canTan ? 'Cần $260 hoặc mua Đạn 2 Tầng Tandem ở Kho Vũ Khí' : (sel.isSwimming ? 'Đang bơi' : '');
                     }
                 }
             const btnEmp = document.getElementById('btn-emp-grenade');
@@ -18387,7 +19320,7 @@
             if (grpWep) {
                 grpWep.classList.toggle('hidden', !isInf);
                 const gwc = document.getElementById('grp-weapons-cnt'); if (gwc) gwc.textContent = wepTotal;
-                grpWep.classList.toggle('active-amber', activeHudTray === 'weapons' || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingMine);
+                grpWep.classList.toggle('active-amber', activeHudTray === 'weapons' || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingTandem || state.targetingMine);
             }
 
             // Update Actions Group badge
@@ -18444,7 +19377,7 @@
             }
 
             const tBanner = document.getElementById('targeting-banner');
-            if (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingFreeFire || state.targetingLaw || state.targetingMine || state.targetingSupport) {
+            if (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingFreeFire || state.targetingLaw || state.targetingTandem || state.targetingMine || state.targetingSupport) {
                 tBanner.classList.remove('hidden');
                 const tLbl = document.getElementById('targeting-label');
                 if (state.targetingSupport === 'uav') tLbl.textContent = '🛸 ĐANG CHỌN VÙNG UAV';
@@ -18455,6 +19388,7 @@
                     const mName = mMode === 'su30_bomb' ? 'SU-30MK2 (BOM KAB)' : (mMode === 'su30_atgm' ? 'SU-30MK2 (TÊN LỬA AT)' : 'SU-22M3 (RẢI THẢM)');
                     tLbl.textContent = `✈️ ${mName}${samN > 0 ? ` • ⚠️ ${samN} SAM (50% CHẶN)` : ' • ✅ 100%'}`;
                 }
+                else if (state.targetingTandem) tLbl.textContent = '🎯 ĐANG NGẮM CHỐNG TĂNG 2 TẦNG TANDEM (PHÁ ERA + DIỆT T-90 1 PHÁT!)';
                 else if (state.targetingLaw) tLbl.textContent = '🚀 ĐANG NGẮM SÚNG CHỐNG TĂNG LAW (1 PHÁT — VỨT ỐNG)';
                 else if (state.targetingMine) tLbl.textContent = '💣 ĐANG CÀI MÌN CÔNG BINH (Click lên mặt đất để cài — Cài được trước khi ấn Thực thi!)';
                 else if (state.targetingEmpGrenade) tLbl.textContent = '⚡ ĐANG NGẮM LỰU ĐẠN EMP (Bán kính 175m — Tắt Ụ súng, Chó Robot, Camera/Laser 12s)';
@@ -18559,7 +19493,7 @@
         });
         document.getElementById('btn-cancel-targeting').addEventListener('click', () => {
             if (!state) return;
-            if (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingFreeFire || state.targetingLaw || state.targetingMine || state.targetingSupport) {
+            if (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingFreeFire || state.targetingLaw || state.targetingTandem || state.targetingMine || state.targetingSupport) {
                 state.targetingSkill = false;
                 state.targetingGrenade = false;
                 state.targetingSupport = null;
@@ -18573,6 +19507,7 @@
         document.getElementById('btn-skill').addEventListener('click', activateSelectedSkill);
         document.getElementById('btn-grenade').addEventListener('click', toggleGrenadeTargeting);
         document.getElementById('btn-law').addEventListener('click', toggleLawTargeting);
+        const btnTanClick = document.getElementById('btn-tandem'); if (btnTanClick) btnTanClick.addEventListener('click', toggleTandemTargeting);
         document.getElementById('btn-mine').addEventListener('click', toggleMineTargeting);
         document.getElementById('btn-emp-grenade').addEventListener('click', toggleEmpGrenadeTargeting);
         document.getElementById('btn-ugl').addEventListener('click', toggleUglTargeting);
@@ -18699,7 +19634,7 @@
         function updateContextualActionBubble() {
             const menuOpen = ['modal-dossier', 'modal-deploy', 'modal-armory', 'modal-end']
                 .some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
-            const isTargeting = !!(state && (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingMine || state.targetingFreeFire || state.targetingSupport));
+            const isTargeting = !!(state && (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingLaw || state.targetingTandem || state.targetingMine || state.targetingFreeFire || state.targetingSupport));
             if (!ctxBubbleEl || !state || menuOpen || isTargeting) {
                 if (ctxBubbleEl) ctxBubbleEl.classList.add('hidden');
                 return;
