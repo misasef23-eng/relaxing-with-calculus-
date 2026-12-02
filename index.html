@@ -882,12 +882,12 @@
                     <div class="mb-4 rounded-2xl p-4 bg-gradient-to-r from-emerald-950/85 via-teal-950/70 to-black/70 border border-emerald-400/50 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[10px] font-mono-tech font-black px-2 py-0.5 rounded bg-emerald-400 text-black uppercase tracking-wider">HUẤN LUYỆN • DÀNH CHO TÂN BINH</span>
-                                <span class="text-[10px] font-mono-tech text-emerald-300">OP-00 // KILLING HOUSE</span>
+                                <span class="text-[10px] font-mono-tech font-black px-2 py-0.5 rounded bg-emerald-400 text-black uppercase tracking-wider">TRƯỜNG BẮN TỔNG HỢP • ĐẠN DƯỢC VÔ HẠN ∞</span>
+                                <span class="text-[10px] font-mono-tech text-emerald-300">OP-00 // 6400×4000 • LỤC NGẠN</span>
                             </div>
-                            <h2 class="text-lg sm:text-xl font-black text-white">TRẠI HUẤN LUYỆN ĐẶC NHIỆM</h2>
+                            <h2 class="text-lg sm:text-xl font-black text-white">TRƯỜNG BẮN QUỐC GIA KHU VỰC 1 - TB1</h2>
                             <p class="text-xs text-gray-200 max-w-2xl leading-relaxed">
-                                Làm quen 4 kỹ năng cốt lõi từng bước: <b>Ẩn nấp &amp; Hạ gục lén</b> → <b>Bắn tỉa &amp; Thùng nổ</b> → <b>Cắt điện &amp; Đặt C4 phá tường</b> → <b>Giải cứu con tin về LZ</b>.
+                                Đầy đủ địa hình: <b>Núi đá 500m, Sông Lục Nam, Hầm hào công sự, Làng đô thị CQB &amp; C-295M</b> • Bắn thử miễn phí <b>SPL-40, BM-21, TOS-1A, HIMARS, B-52, Tu-160</b> &amp; tập lái 5 xe thiết giáp (<b>BMP-1, XCB-01, Stryker, ZBD-05, T-90S</b>).
                             </p>
                                 <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#991b1b]/35 border border-[#eab308]/55 text-[10.5px] sm:text-xs font-mono-tech font-extrabold tracking-wider text-[#fde047] uppercase shadow-sm">
                                     <span>★</span>
@@ -896,7 +896,7 @@
                         </div>
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto shrink-0">
                             <button id="btn-start-bootcamp" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-black font-black text-xs tracking-wide shadow-lg transition whitespace-nowrap">
-                                🎓 VÀO HUẤN LUYỆN
+                                🎯 VÀO TRƯỜNG BẮN TB1
                             </button>
                             <button id="btn-skip-to-op01" class="hud-btn flex-1 md:flex-none px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-300 whitespace-nowrap">
                                 Vào OP-01 ➔
@@ -13396,8 +13396,179 @@
                 tCtx.restore();
             }
 
-            for (const tr of (m.trees || [])) {
-                drawCanopy(tCtx, tr.x, tr.y, tr.r, 1.0, tr.style || (m.terrain === 'snow' ? 'snowtree' : (m.terrain === 'night' ? 'darkbush' : 'bush')));
+            // Apply TB1-grade Military Map Design DNA across all 42 campaign missions (trails, camo nets, helipads, perimeter vignettes)
+            if (!m.isTrainingRange) {
+                applyTb1DesignDNA(tCtx, m, rand);
+            }
+
+            // Diverse grounded tree species per biome (pine, bare gnarled winter peach, snowtree, darkbush, broadleaf)
+            (m.trees || []).forEach((tr, ti) => {
+                let st = tr.style;
+                if (!st) {
+                    if (m.terrain === 'snow' || m.terrain === 'moscow_coup_fortress') {
+                        st = (ti % 4 === 0) ? 'pine' : ((ti % 7 === 0) ? 'peach' : 'snowtree');
+                    } else if (m.terrain === 'night' || m.terrain === 'caracas_blackout') {
+                        st = (ti % 3 === 0) ? 'pine' : 'darkbush';
+                    } else if (['highland', 'karst1979', 'sontay_1970', 'slatina'].includes(m.terrain)) {
+                        st = (ti % 5 === 1) ? 'peach' : ((ti % 2 === 0) ? 'pine' : 'bush');
+                    } else if (['jungle', 'cambodia', 'utapao'].includes(m.terrain)) {
+                        st = (ti % 4 === 0) ? 'pine' : 'bush';
+                    } else if (['desert', 'iran_desert', 'kabul_devi_shakti'].includes(m.terrain)) {
+                        st = (ti % 3 === 0) ? 'peach' : 'bush';
+                    } else {
+                        st = (ti % 3 === 0) ? 'pine' : 'bush';
+                    }
+                }
+                drawCanopy(tCtx, tr.x, tr.y, tr.r, 1.0, st);
+            });
+        }
+
+        function applyTb1DesignDNA(tCtx, m, rand) {
+            const isSeaMap = /^(atoll_|hoangsa|island)/.test(m.terrain || '');
+            const isDesert = ['desert', 'iran_desert', 'kabul_devi_shakti'].includes(m.terrain);
+            const isSnow = ['snow', 'moscow_coup_fortress'].includes(m.terrain);
+            const isUrban = ['urban', 'whitehouse', 'hust', 'phuket_apec_2027', 'caracas_blackout', 'port', 'plb_naval_port'].includes(m.terrain);
+
+            // Helper: Biome-matched camouflage net canopy with earthen blast berm & corner stakes
+            const drawBiomeCamoNet = (nx, ny, nw, nh) => {
+                const bermCol = isSnow ? 'rgba(148, 163, 184, 0.42)' : (isDesert ? 'rgba(161, 130, 88, 0.50)' : 'rgba(110, 74, 42, 0.48)');
+                const netCol = isSnow ? 'rgba(203, 213, 225, 0.56)' : (isDesert ? 'rgba(166, 142, 98, 0.62)' : 'rgba(58, 80, 44, 0.64)');
+                const borderCol = isSnow ? 'rgba(226, 232, 240, 0.7)' : (isDesert ? 'rgba(214, 188, 138, 0.7)' : 'rgba(132, 169, 92, 0.65)');
+                tCtx.save();
+                tCtx.fillStyle = bermCol; tCtx.fillRect(nx - 10, ny - 10, nw + 20, nh + 20);
+                // Corner tension ropes & stakes
+                tCtx.strokeStyle = 'rgba(214, 211, 209, 0.55)'; tCtx.lineWidth = 1.3;
+                [[nx, ny, nx - 14, ny - 14], [nx + nw, ny, nx + nw + 14, ny - 14], [nx, ny + nh, nx - 14, ny + nh + 14], [nx + nw, ny + nh, nx + nw + 14, ny + nh + 14]].forEach(([x1, y1, x2, y2]) => {
+                    tCtx.beginPath(); tCtx.moveTo(x1, y1); tCtx.lineTo(x2, y2); tCtx.stroke();
+                });
+                tCtx.fillStyle = netCol; tCtx.fillRect(nx, ny, nw, nh);
+                // Cross-hatched tactical netting mesh
+                tCtx.strokeStyle = 'rgba(15, 23, 15, 0.32)'; tCtx.lineWidth = 1;
+                for (let gx = nx; gx <= nx + nw; gx += 14) { tCtx.beginPath(); tCtx.moveTo(gx, ny); tCtx.lineTo(gx, ny + nh); tCtx.stroke(); }
+                for (let gy = ny; gy <= ny + nh; gy += 14) { tCtx.beginPath(); tCtx.moveTo(nx, gy); tCtx.lineTo(nx + nw, gy); tCtx.stroke(); }
+                tCtx.strokeStyle = borderCol; tCtx.lineWidth = 1.6; tCtx.strokeRect(nx, ny, nw, nh);
+                tCtx.restore();
+            };
+
+            // 1) Interconnected weathered dirt/gravel trails between Vantage Points, Objectives & Extraction on land maps
+            if (!isSeaMap && !isUrban && WORLD_W >= 1600) {
+                const trailNodes = [];
+                (m.vantagePoints || []).slice(0, 3).forEach(v => trailNodes.push({ x: v.x, y: v.y }));
+                (m.c4Targets || []).slice(0, 2).forEach(c => trailNodes.push({ x: c.x, y: c.y }));
+                (m.breakers || []).slice(0, 1).forEach(b => trailNodes.push({ x: b.x, y: b.y }));
+                if (m.extraction) trailNodes.push({ x: m.extraction.x, y: m.extraction.y });
+
+                if (trailNodes.length >= 2) {
+                    tCtx.save();
+                    tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                    const trailCol = isSnow ? 'rgba(100, 116, 139, 0.34)' : (isDesert ? 'rgba(138, 112, 76, 0.38)' : 'rgba(107, 83, 56, 0.42)');
+                    const rutCol = isSnow ? 'rgba(71, 85, 105, 0.36)' : (isDesert ? 'rgba(98, 76, 48, 0.38)' : 'rgba(68, 50, 30, 0.40)');
+                    for (let i = 0; i < trailNodes.length - 1; i++) {
+                        const a = trailNodes[i], b = trailNodes[i + 1];
+                        if (Math.hypot(b.x - a.x, b.y - a.y) > 2600) continue;
+                        const mx = (a.x + b.x) / 2 + (rand() - 0.5) * 140;
+                        const my = (a.y + b.y) / 2 + (rand() - 0.5) * 140;
+                        tCtx.strokeStyle = trailCol; tCtx.lineWidth = 26;
+                        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.quadraticCurveTo(mx, my, b.x, b.y); tCtx.stroke();
+                        tCtx.strokeStyle = rutCol; tCtx.lineWidth = 5; tCtx.setLineDash([14, 10]);
+                        tCtx.stroke(); tCtx.setLineDash([]);
+                    }
+                    tCtx.restore();
+                }
+            }
+
+            // 2) Military Concrete Stairs & Topographic Contour Base around rocky Vantage Points
+            for (const vp of (m.vantagePoints || [])) {
+                if (vp.hideRock || /CHÒI|THÁP|MÁI/i.test(vp.label || '')) continue;
+                tCtx.save();
+                tCtx.strokeStyle = isSnow ? 'rgba(203,213,225,0.28)' : (isDesert ? 'rgba(194,164,116,0.32)' : 'rgba(115,155,96,0.32)');
+                tCtx.lineWidth = 2;
+                tCtx.beginPath(); tCtx.arc(vp.x, vp.y, vp.r + 22, 0, Math.PI * 2); tCtx.stroke();
+                // Compact military concrete stairway ascending south side of vantage hill
+                const sx = vp.x - 16, sy = vp.y + vp.r * 0.72;
+                tCtx.fillStyle = '#2d342c'; tCtx.fillRect(sx, sy, 32, 34);
+                tCtx.strokeStyle = '#181e18'; tCtx.lineWidth = 1.4; tCtx.strokeRect(sx, sy, 32, 34);
+                for (let k = 0; k < 4; k++) {
+                    tCtx.fillStyle = k % 2 === 0 ? '#464e44' : '#3a4239';
+                    tCtx.fillRect(sx + 4, sy + 3 + k * 7.5, 24, 6);
+                }
+                tCtx.restore();
+            }
+
+            // 3) Earthen Blast Berms & Camouflage Netting around SAM Sites & C4 Bunkers
+            for (const s of (m.samSites || [])) {
+                tCtx.save();
+                tCtx.strokeStyle = isSnow ? 'rgba(148,163,184,0.55)' : 'rgba(120, 92, 58, 0.58)';
+                tCtx.lineWidth = 10;
+                tCtx.beginPath(); tCtx.arc(s.x, s.y, 48, 0, Math.PI * 2); tCtx.stroke();
+                drawBiomeCamoNet(s.x - 36, s.y - 36, 72, 72);
+                tCtx.restore();
+            }
+
+            // 4) Tactical Painted Helipad Ring on Helicopter Extraction LZs
+            if (m.extraction && m.extraction.type === 'heli' && !isSeaMap) {
+                const ex = m.extraction.x, ey = m.extraction.y, er = Math.min(72, m.extraction.r || 68);
+                tCtx.save();
+                tCtx.fillStyle = 'rgba(30, 41, 59, 0.45)'; tCtx.beginPath(); tCtx.arc(ex, ey, er, 0, Math.PI * 2); tCtx.fill();
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.52)'; tCtx.lineWidth = 3; tCtx.setLineDash([10, 8]);
+                tCtx.beginPath(); tCtx.arc(ex, ey, er - 4, 0, Math.PI * 2); tCtx.stroke(); tCtx.setLineDash([]);
+                tCtx.fillStyle = 'rgba(250, 204, 21, 0.36)'; tCtx.font = `900 ${Math.round(er * 0.85)}px "JetBrains Mono", monospace`;
+                tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle'; tCtx.fillText('H', ex, ey + 2);
+                tCtx.restore();
+            }
+
+            // 5) Purposeful Military Field Vignettes in genuinely empty corners (zero overlap with spawns, walls, enemies, or objectives!)
+            if (!isSeaMap && !isUrban && WORLD_W >= 2000 && WORLD_H >= 1300) {
+                const pad = 165;
+                const candidateCorners = [
+                    { x: pad, y: pad, kind: 'camo_supply' },
+                    { x: WORLD_W - pad, y: pad, kind: 'wire_post' },
+                    { x: pad, y: WORLD_H - pad, kind: 'field_tent' },
+                    { x: WORLD_W - pad, y: WORLD_H - pad, kind: 'camo_supply' }
+                ];
+                const isClearCorner = (cx, cy) => {
+                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(cx - sp.x, cy - sp.y) < 260) return false;
+                    if (m.extraction && Math.hypot(cx - m.extraction.x, cy - m.extraction.y) < 260) return false;
+                    for (const e of (m.enemies || [])) if (Math.hypot(cx - e.x, cy - e.y) < 200) return false;
+                    for (const w of (m.walls || [])) {
+                        const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
+                        if (Math.hypot(cx - mx, cy - my) < 220) return false;
+                    }
+                    return true;
+                };
+                for (const c of candidateCorners) {
+                    if (!isClearCorner(c.x, c.y)) continue;
+                    tCtx.save();
+                    if (c.kind === 'camo_supply') {
+                        drawBiomeCamoNet(c.x - 58, c.y - 42, 116, 84);
+                        // Supply crates & ammo drums tucked under the camo net
+                        tCtx.fillStyle = '#4d7c0f'; tCtx.fillRect(c.x - 36, c.y - 16, 26, 20);
+                        tCtx.fillStyle = '#78350f'; tCtx.fillRect(c.x + 8, c.y - 14, 24, 18);
+                        // Decorative barbed-wire coil along inner edge
+                        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.55)'; tCtx.lineWidth = 1.6;
+                        for (let bx = c.x - 62; bx <= c.x + 62; bx += 14) {
+                            tCtx.beginPath(); tCtx.arc(bx, c.y + 56, 6, 0, Math.PI * 2); tCtx.stroke();
+                        }
+                    } else if (c.kind === 'field_tent') {
+                        // Field logistics tent + sandbag parapet
+                        tCtx.fillStyle = 'rgba(0,0,0,0.32)'; tCtx.fillRect(c.x - 46, c.y - 26, 98, 60);
+                        tCtx.fillStyle = isSnow ? '#475569' : (isDesert ? '#786349' : '#3f5235');
+                        tCtx.fillRect(c.x - 50, c.y - 30, 96, 56);
+                        tCtx.strokeStyle = '#a3b18a'; tCtx.lineWidth = 1.8; tCtx.strokeRect(c.x - 50, c.y - 30, 96, 56);
+                        tCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+                        tCtx.beginPath(); tCtx.moveTo(c.x - 50, c.y - 2); tCtx.lineTo(c.x + 46, c.y - 2); tCtx.stroke();
+                    } else {
+                        // Sandbagged perimeter guard post + barbed wire flank
+                        tCtx.fillStyle = '#5c5342'; tCtx.strokeStyle = '#29251c'; tCtx.lineWidth = 1.8;
+                        tCtx.beginPath(); tCtx.arc(c.x, c.y, 28, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                        tCtx.fillStyle = '#2e352d'; tCtx.beginPath(); tCtx.arc(c.x, c.y, 17, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.55)'; tCtx.lineWidth = 1.6;
+                        for (let bx = c.x - 52; bx <= c.x + 52; bx += 13) {
+                            tCtx.beginPath(); tCtx.arc(bx, c.y + 42, 6, 0, Math.PI * 2); tCtx.stroke();
+                        }
+                    }
+                    tCtx.restore();
+                }
             }
         }
 
@@ -21666,6 +21837,7 @@
             // 3. Filter & Sort Missions
             let items = MISSIONS.map((m, idx) => ({ m, idx })).filter(({ m }) => {
                 if (dossierFilter.theater !== 'all' && getMissionTheater(m) !== dossierFilter.theater) return false;
+                if (m.id === 0 || m.isTrainingRange) return false;
                 if (dossierFilter.mode === 'raid' && (m.isDefense || m.isTutorial)) return false;
                 if (dossierFilter.mode === 'defense' && !m.isDefense) return false;
                 if (dossierFilter.mode === 'history' && !HISTORICAL_DOSSIER[m.id]) return false;
