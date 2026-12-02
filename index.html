@@ -297,21 +297,34 @@
             }
         }
 
-        /* BƯỚC 3: ĐIỆN THOẠI NGANG (@media (pointer: coarse) and (max-height: 500px)) */
+        /* BƯỚC 3: ĐIỆN THOẠI NGANG — BỐ CỤC KHÔNG CHỒNG LẤP (@media (pointer: coarse) and (max-height: 500px)) */
         @media (pointer: coarse) and (max-height: 500px) {
+            /* Thu gọn nút Play/Pause ở góc phải dưới để không che bất kỳ nút nào */
+            #btn-fab-play {
+                width: 64px !important;
+                height: 44px !important;
+                border-radius: 12px !important;
+                padding: 2px 4px !important;
+            }
+            #btn-fab-play #fab-icon { font-size: 14px !important; }
+            #btn-fab-play #fab-text { font-size: 8.5px !important; margin-top: 1px !important; }
+            #btn-fab-play span:last-child { display: none !important; }
+
+            /* Thanh nút điều khiển xếp ngang gọn ngay bên TRÁI nút Thực thi (bottom-right), KHÔNG che thanh trên cùng! */
             #hud-cmd-dock {
                 position: fixed !important;
-                right: max(8px, env(safe-area-inset-right));
-                bottom: max(8px, env(safe-area-inset-bottom));
+                right: calc(max(8px, env(safe-area-inset-right)) + 70px);
+                bottom: max(6px, env(safe-area-inset-bottom));
                 left: auto !important;
+                max-width: calc(100vw - 260px);
                 z-index: 35;
             }
             #context-skill-bar {
-                flex-direction: column-reverse !important;
-                align-items: stretch !important;
-                padding: 6px !important;
-                gap: 8px !important;
-                overflow: visible !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                padding: 4px 5px !important;
+                gap: 5px !important;
+                overflow-x: auto !important;
             }
             #context-skill-bar #btn-toggle-bottom-hud,
             #context-skill-bar #ctx-unit-badge {
@@ -319,29 +332,48 @@
             }
             #context-skill-bar .hud-btn {
                 justify-content: center;
-                min-width: 52px;
-                min-height: 44px;
+                min-width: 38px !important;
+                min-height: 36px !important;
+                padding: 4px 7px !important;
+                font-size: 10.5px !important;
+                gap: 4px !important;
+                white-space: nowrap;
             }
-            /* Khay con bung sang TRÁI của cột nút phải để không che bản đồ! */
+            /* Khay con bung gọn NGAY PHÍA TRÊN thanh điều khiển dưới */
             #hud-trays-wrap {
                 position: fixed !important;
-                right: calc(max(8px, env(safe-area-inset-right)) + 124px);
-                bottom: max(8px, env(safe-area-inset-bottom));
-                max-width: calc(100vw - 150px);
+                right: max(8px, env(safe-area-inset-right));
+                bottom: calc(max(6px, env(safe-area-inset-bottom)) + 52px);
+                max-width: calc(100vw - 16px);
                 z-index: 36;
             }
             #tray-actions, #tray-weapons, #tray-support {
                 flex-wrap: wrap;
                 justify-content: flex-end;
+                gap: 5px !important;
+                padding: 5px 6px !important;
             }
-            /* Thẻ lính giữ cố định ở góc trái dưới, tôn trọng safe-area */
+            #tray-actions .hud-btn, #tray-weapons .hud-btn, #tray-support .hud-btn {
+                min-width: 38px !important;
+                min-height: 36px !important;
+                padding: 4px 8px !important;
+                font-size: 10.5px !important;
+            }
+            #cas-loadout-select {
+                max-width: 175px !important;
+                font-size: 10px !important;
+                padding: 4px !important;
+            }
+            /* Thẻ lính cố định góc trái dưới, chừa đủ chỗ cho cụm nút bên phải */
             #squad-cards {
                 position: fixed !important;
-                left: max(8px, env(safe-area-inset-left));
-                bottom: max(8px, env(safe-area-inset-bottom));
-                max-width: calc(100vw - 145px) !important;
+                left: max(6px, env(safe-area-inset-left));
+                bottom: max(6px, env(safe-area-inset-bottom));
+                max-width: calc(100vw - 385px) !important;
                 z-index: 32;
             }
+            /* Ẩn nhãn chữ dài "LÊN KẾ HOẠCH" trên điện thoại ngang để thanh trên cùng siêu thoáng */
+            #mode-label { display: none !important; }
         }
 
         /* BƯỚC 5: BỐ CỤC iPAD (@media (pointer: coarse) and (min-height: 600px)) */
@@ -619,13 +651,13 @@
                     <div id="context-skill-bar" class="hud-panel rounded-xl px-1.5 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
                         <button id="btn-toggle-bottom-hud" data-tip="Thu gọn hoặc mở rộng thanh điều khiển dưới." data-key="H" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-gray-300 shrink-0">▼</button>
                         <span id="ctx-unit-badge" class="hidden sm:inline text-[10px] font-mono-tech font-bold px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">CHỈ HUY</span>
+                        <button id="btn-free-fire" data-tip="Bắn áp chế liên tục về hướng chỉ định dù chưa thấy địch (bấm Q lần nữa để hủy bắn)." data-key="Q" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-orange-200 flex items-center gap-1.5 shrink-0">
+                            <span>🔥</span><span>Bắn áp chế</span><span id="btn-ff-reason" class="hidden font-mono-tech text-[9px] text-rose-300"></span>
+                        </button>
                         <button id="btn-stance-toggle" data-tip="Chuyển nhanh một chạm giữa thế 👁 Ẩn Nấp và 🎯 Bắn (phím E)." data-key="E" class="hud-btn active-blue rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
                             <span id="btn-stance-icon">👁</span><span id="btn-stance-text">Ẩn Nấp</span>
                         </button>
-                        <button id="btn-free-fire" data-tip="Bắn tự do / bắn áp chế liên tục về hướng chỉ định dù chưa thấy địch (bấm Q lần nữa để hủy bắn)." data-key="Q" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-orange-200 flex items-center gap-1.5 shrink-0">
-                            <span>🔥</span><span>Bắn tự do</span><span id="btn-ff-reason" class="hidden font-mono-tech text-[9px] text-rose-300"></span>
-                        </button>
-                        <button id="btn-grp-actions" data-tip="Mở khay Hành động: Bắn tự do, Kỹ năng riêng, Đổi súng, Trèo tường và NVG." data-key="F/K/B" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1.5 shrink-0">
+                        <button id="btn-grp-actions" data-tip="Mở khay Hành động: Bắn áp chế, Kỹ năng riêng, Đổi súng, Trèo tường và NVG." data-key="F/K/B" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1.5 shrink-0">
                             <span>⚔️</span><span>Hành động</span><span id="grp-actions-badge" class="font-mono-tech text-[9.5px] px-1 rounded bg-emerald-500/20 text-emerald-300">👁</span>
                         </button>
                         <button id="btn-grp-weapons" data-tip="Mở khay Vũ khí ném/bắn: chỉ hiện các vũ khí lính đang chọn còn đạn (Lựu đạn, EMP, 40mm, LAW, Mìn)." data-key="G/Y/U" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-amber-200 flex items-center gap-1.5 shrink-0">
@@ -653,7 +685,7 @@
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Nhiều lính</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Chạy thời gian</span></div>
-                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn tự do ↔ Ẩn nấp</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn áp chế ↔ Ẩn nấp</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">C</kbd><span class="text-right text-slate-300">Xóa đường đi đã vẽ</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">H</kbd><span class="text-right text-slate-300">Thu gọn thanh dưới</span></div>
@@ -692,7 +724,7 @@
                         </div>
                         <div class="pt-2 border-t border-slate-800 space-y-1.5">
                             <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-cyan-400">Chiến thuật &amp; Địa hình</div>
-                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn tự do ↔ Ẩn nấp</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn áp chế ↔ Ẩn nấp</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[10px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 khẩu</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">N / Esc</kbd><span class="text-right text-slate-300">Kính đêm NVG / Hủy ngắm</span></div>
@@ -731,10 +763,10 @@
                             <span id="dossier-credits" class="font-mono-tech px-1.5 py-0.5 rounded bg-black/50 text-amber-300">$600</span>
                         </button>
                         <!-- Difficulty Selector -->
-                        <div class="flex items-center bg-black/60 border border-emerald-800/60 rounded-xl p-1 gap-1" title="Chọn độ khó tác chiến">
-                            <button id="diff-normal" data-diff="normal" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-300">Thường</button>
-                            <button id="diff-hard" data-diff="hard" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">Khó</button>
-                            <button id="diff-nightmare" data-diff="nightmare" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-300">Siêu Khó</button>
+                        <div class="flex items-center bg-black/60 border border-emerald-800/60 rounded-xl p-1 gap-1" title="Bấm để chọn & xem chi tiết thông số độ khó">
+                            <button id="diff-normal" data-diff="normal" title="Thường: Thưởng ×1.0 • Địch yếu (-22% sát thương, -14% tầm nhìn) • Tắt phát hiện xác" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-300">Thường</button>
+                            <button id="diff-hard" data-diff="hard" title="Khó: Thưởng ×1.35 • Địch tinh nhuệ (+5% sát thương) • Bật phát hiện xác & tiếp viện 3 lính" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">Khó</button>
+                            <button id="diff-nightmare" data-diff="nightmare" title="Siêu Khó: Thưởng ×1.75 • Địch siêu gắt (+30% sát thương, +20% tầm nhìn, gọi tiếp viện 4 lính cực nhanh)" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-300">Siêu Khó</button>
                         </div>
                         <button id="btn-show-controls" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300">
                             📖 Địa hình &amp; Điều khiển
@@ -743,6 +775,15 @@
                             ✕ Quay lại màn
                         </button>
                     </div>
+                </div>
+
+                <!-- Live Difficulty Stat Breakdown Banner (updates immediately on Thường / Khó / Siêu Khó click!) -->
+                <div id="dossier-diff-card" class="px-4 py-2 border-b border-amber-500/35 bg-amber-950/25 flex flex-wrap items-center justify-between gap-2 text-[10.5px] transition-colors">
+                    <div class="flex items-center gap-2">
+                        <span id="diff-card-badge" class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border bg-amber-500/20 text-amber-300 border-amber-500/40">KHÓ</span>
+                        <span id="diff-card-title" class="font-bold text-amber-200">Chế độ Đặc Nhiệm (Khó) — Cân bằng thực tế</span>
+                    </div>
+                    <div id="diff-card-pills" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px]"></div>
                 </div>
 
                 <!-- Controls & Tactical Guide (collapsible) -->
@@ -1131,6 +1172,24 @@
                             <button type="button" id="att-acog" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">🔭 Ống ngắm ACOG (+18% tầm)</button>
                             <button type="button" id="att-extmag" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">📦 Băng đạn mở rộng (+50% đạn)</button>
                         </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[10px] text-rose-300 font-bold">🚀 Đạn Chống Tăng LAW/người:</span>
+                                <div id="dep-law-btns" class="flex items-center gap-1">
+                                    <button type="button" data-law-cnt="0" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">0</button>
+                                    <button type="button" data-law-cnt="1" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">1</button>
+                                    <button type="button" data-law-cnt="2" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">2</button>
+                                    <button type="button" data-law-cnt="3" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">3</button>
+                                    <button type="button" data-law-cnt="4" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">4</button>
+                                </div>
+                                <span id="dep-law-note" class="text-[9.5px] text-gray-400 font-mono-tech"></span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] text-amber-300 font-bold">🎯 2 Tầng Tandem (Phá ERA):</span>
+                                <span id="dep-tandem-stock" class="font-mono-tech text-[10.5px] font-bold text-cyan-300 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/40">x1</span>
+                                <button type="button" id="btn-dep-buy-tandem" class="hud-btn px-2 py-0.5 rounded text-[10px] font-bold text-amber-200">+ Mua 1 ($260)</button>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Defense Survival Duration Selector (OP-18 / OP-19) -->
@@ -1348,7 +1407,7 @@
             credits: 450,
             supports: { uav: 2, artillery: 1, cas: 1, tandem: 1, mq9: 0, s125: 0, su34: 0, f35: 0, f22: 0, b2: 0 },
             upgrades: { armor: 0, firepower: 0, suppressor: 0, mobility: 0, optics: 0, tacticalCd: 0 },
-            loadout: { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false },
+            loadout: { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false, lawPerUnit: 1 },
             completedMissions: []
         };
         let profile = loadProfile();
@@ -8362,7 +8421,9 @@
                         const pistolRestricted = ['sniper', 'sniper2', 'mg', 'at', 'at2'].includes(tpl.id);
                         const wSpec = (rawSpec && rawSpec.isPistol && pistolRestricted) ? null : rawSpec;
                         const wSpdMult = (wSpec && wSpec.speedMult) ? wSpec.speedMult : 1.0;
-                        const baseSpd = Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult));
+                        const lawCfg = (lo && typeof lo.lawPerUnit === 'number') ? lo.lawPerUnit : 1;
+                        const lawWtMult = m.isTutorial ? 1.0 : (lawCfg === 0 ? 1.04 : Math.max(0.88, 1.0 - Math.max(0, lawCfg - 1) * 0.03));
+                        const baseSpd = Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult) * lawWtMult);
                         const baseStealthSpd = Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult) * (m.historical1979 ? 1.16 : 1.0));
                         const baseRange = wSpec ? wSpec.range : tpl.range;
                         const baseDmg = wSpec ? wSpec.damage : tpl.damage;
@@ -8409,7 +8470,7 @@
                     fireCd: 0,
                     stance: m.isDefense ? 'fire' : 'stealth', waypoints: [], targetQueue: [],
                     skillCd: 0, skillMaxCd: Math.max(3, Math.round(tpl.skillMaxCd * (m.isTutorial ? 1 : cdMult))),
-                    inCover: false, behindSandbag: false, onVantage: false, mannedNestId: null, freeFireTarget: null, onRoof: false, isClimbing: false, isSwimming: false, isLoader: !!tpl.isLoader, isScout: !!tpl.isScout, svgFallback: tpl.svgFallback || tpl.id, grenades: tpl.isLoader ? 4 : (tpl.id.startsWith('at') ? 3 : 2), lawAmmo: tpl.isLoader ? 3 : (tpl.id.startsWith('at') ? 2 : ((tpl.id === 'leader' || tpl.id.startsWith('demo')) ? 1 : 0)), empGrenades: 3, mines: tpl.id.startsWith('demo') ? 4 : 0, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
+                    inCover: false, behindSandbag: false, onVantage: false, mannedNestId: null, freeFireTarget: null, onRoof: false, isClimbing: false, isSwimming: false, isLoader: !!tpl.isLoader, isScout: !!tpl.isScout, svgFallback: tpl.svgFallback || tpl.id, grenades: tpl.isLoader ? 4 : (tpl.id.startsWith('at') ? 3 : 2), lawAmmo: (() => { const cfg = (profile.loadout && typeof profile.loadout.lawPerUnit === 'number') ? profile.loadout.lawPerUnit : 1; if (cfg === 0) return 0; if (tpl.isLoader || tpl.id.startsWith('at')) return Math.min(6, cfg + 1); if (tpl.id === 'leader' || tpl.id.startsWith('demo') || tpl.id === 'assault') return cfg; return Math.max(0, cfg - 1); })(), empGrenades: 3, mines: tpl.id.startsWith('demo') ? 4 : 0, tunnelCd: 0, alive: true, bodyStatus: null, carrierId: null, carryingId: null, shotsFromSpot: 0, lastShotPos: null, shotDecayTimer: 0,
                     actionText: 'Sẵn sàng', pendingDemoTask: null
                 };
             });
@@ -14689,7 +14750,8 @@
                 }
                 saveProfile();
                 syncCreditsUI();
-                if (typeof buildCampaignDossier === 'function') buildCampaignDossier();
+                if (typeof buildCampaignDossier === 'function') setDifficulty(currentDifficulty, true);
+            buildCampaignDossier();
                 rewardBox.classList.remove('hidden');
                 document.getElementById('end-reward-amount').textContent = `+$${earned.toLocaleString()}`;
                 const honorText = recoveredCount > 0 ? ` • 🫡 Đưa ${recoveredCount} đồng đội về (+$${honorBonus})` : '';
@@ -15094,13 +15156,16 @@
                 return;
             }
             if (u.isSwimming) { showToast('🏊 Đang bơi không thể bắn ống phóng lựu 40mm!', 'red'); return; }
+            const nextUgl = !state.targetingUgl;
             state.targetingSupport = null;
             state.targetingSkill = false;
             state.targetingGrenade = false;
-            state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false;
+            state.targetingEmpGrenade = false;
+            state.targetingFreeFire = false;
             state.targetingLaw = false;
+            state.targetingTandem = false;
             state.targetingMine = false;
-            state.targetingUgl = !state.targetingUgl;
+            state.targetingUgl = nextUgl;
             sfx.click();
             if (state.targetingUgl) {
                 showToast(`💥 PHÓNG LỰU 40mm (SPL-40): Click mục tiêu trong vòng 410m — nổ ngay khi chạm đích (còn ${u.uglAmmo} quả)!`, 'amber');
@@ -15126,15 +15191,15 @@
             const units = getSelectedUnits().filter(u => u.alive);
             if (!units.length) return;
             if (units.every(u => u.isSwimming)) {
-                showToast('🏊 Đang bơi không thể bắn tự do!', 'red');
+                showToast('🏊 Đang bơi không thể bắn áp chế!', 'red');
                 return;
             }
-            // Bấm Q lần 2 khi đang bắn tự do -> HỦY BẮN TỰ DO NGAY!
+            // Bấm Q lần 2 khi đang bắn áp chế -> HỦY BẮN ÁP CHẾ NGAY!
             if (!state.targetingFreeFire && units.some(u => u.freeFireTarget)) {
                 for (const u of units) u.freeFireTarget = null;
                 sfx.click();
-                addFloatingText(units[0].x, units[0].y - 24, '🛑 NGỪNG BẮN TỰ DO', '#cbd5e1');
-                showToast('🛑 Đã hủy chế độ Bắn tự do!', 'amber');
+                addFloatingText(units[0].x, units[0].y - 24, '🛑 NGỪNG BẮN ÁP CHẾ', '#cbd5e1');
+                showToast('🛑 Đã hủy chế độ Bắn áp chế!', 'amber');
                 updateHUD();
                 return;
             }
@@ -15148,7 +15213,7 @@
             state.targetingFreeFire = !state.targetingFreeFire;
             sfx.click();
             if (state.targetingFreeFire) {
-                showToast('🔥 BẮN TỰ DO [Q]: Click vào bất kỳ hướng / vị trí nào trên bản đồ để bắn áp chế liên tục (bấm Q lần nữa để hủy bắn)!', 'amber');
+                showToast('🔥 BẮN ÁP CHẾ [Q]: Click vào bất kỳ hướng / vị trí nào trên bản đồ để bắn áp chế liên tục (bấm Q lần nữa để hủy bắn)!', 'amber');
             }
             updateHUD();
         }
@@ -15162,8 +15227,8 @@
                 u.angle = Math.atan2(wy - u.y, wx - u.x);
             }
             sfx.click();
-            addFloatingText(wx, wy - 18, `🔥 BẮN TỰ DO (${units.length} LÍNH)!`, '#fb923c');
-            showToast(`🔥 Đã lệnh ${units.length} chiến sĩ bắn tự do về hướng chỉ định! (Bấm Q lần nữa để hủy bắn)`, 'amber');
+            addFloatingText(wx, wy - 18, `🔥 BẮN ÁP CHẾ (${units.length} LÍNH)!`, '#fb923c');
+            showToast(`🔥 Đã lệnh ${units.length} chiến sĩ bắn áp chế về hướng chỉ định! (Bấm Q lần nữa để hủy bắn)`, 'amber');
             updateHUD();
         }
 
@@ -16683,7 +16748,7 @@
                 ctx.fillStyle = 'rgba(249, 115, 22, 0.16)'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.2;
                 ctx.beginPath(); ctx.arc(mouseWorld.x, mouseWorld.y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
                 ctx.fillStyle = '#fed7aa'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-                ctx.fillText('🔥 CLICK ĐỂ BẮN TỰ DO HƯỚNG NÀY', mouseWorld.x, mouseWorld.y - 26);
+                ctx.fillText('🔥 CLICK ĐỂ BẮN ÁP CHẾ HƯỚNG NÀY', mouseWorld.x, mouseWorld.y - 26);
                 ctx.restore();
             }
             if (!state.targetingSkill) return;
@@ -18487,6 +18552,43 @@
                 if (sBtn) sBtn.classList.toggle('active-emerald', !!profile.loadout.suppressor);
                 if (aBtn) aBtn.classList.toggle('active-cyan', !!profile.loadout.acog);
                 if (mBtn) mBtn.classList.toggle('active-amber', !!profile.loadout.extMag);
+                const curLaw = (typeof profile.loadout.lawPerUnit === 'number') ? profile.loadout.lawPerUnit : 1;
+                document.querySelectorAll('.dep-law-btn').forEach(lb => {
+                    const v = parseInt(lb.dataset.lawCnt, 10);
+                    lb.classList.toggle('active-red', v === curLaw);
+                    if (!lb._wired) {
+                        lb._wired = true;
+                        lb.addEventListener('click', () => {
+                            sfx.click();
+                            profile.loadout.lawPerUnit = v;
+                            saveProfile();
+                            renderDeployModal();
+                        });
+                    }
+                });
+                const lawNoteEl = document.getElementById('dep-law-note');
+                if (lawNoteEl) {
+                    lawNoteEl.textContent = curLaw === 0 ? '(Siêu nhẹ +4% tốc độ)' : (curLaw === 1 ? '(Tiêu chuẩn)' : `(Nặng -${(curLaw - 1) * 3}% tốc độ • AT/Tải đạn +1)`);
+                }
+                const tanStockEl = document.getElementById('dep-tandem-stock');
+                if (tanStockEl) tanStockEl.textContent = `x${profile.supports.tandem || 0}`;
+                const buyTanBtn = document.getElementById('btn-dep-buy-tandem');
+                if (buyTanBtn) {
+                    const canBuy = (profile.supports.tandem || 0) < 6 && profile.credits >= 260;
+                    buyTanBtn.disabled = !canBuy;
+                    if (!buyTanBtn._wired) {
+                        buyTanBtn._wired = true;
+                        buyTanBtn.addEventListener('click', () => {
+                            if ((profile.supports.tandem || 0) >= 6) { showToast('⚠ Đã đầy 6 quả đạn 2 tầng Tandem!', 'amber'); return; }
+                            if (profile.credits < 260) { showToast(`⚠ Cần $260 (hiện có $${profile.credits})!`, 'red'); return; }
+                            profile.credits -= 260;
+                            profile.supports.tandem = (profile.supports.tandem || 0) + 1;
+                            saveProfile(); sfx.click();
+                            renderDeployModal();
+                            updateHUD();
+                        });
+                    }
+                }
             }
 
             const maxSlots = m.isDefense ? 23 : 6;
@@ -18723,15 +18825,50 @@
         function clearSelectedPath() {
             for (const u of getSelectedUnits()) { if (u) u.freeFireTarget = null; } const u = getSelectedUnit(); if (!u) return; u.waypoints = []; u.pendingDemoTask = null; sfx.click(); updateHUD(); }
 
-        function setDifficulty(diffKey) {
-            if (!DIFFICULTIES[diffKey]) return;
-            currentDifficulty = diffKey; sfx.click();
+        function setDifficulty(diffKey, silent = false) {
+            const d = DIFFICULTIES[diffKey];
+            if (!d) return;
+            currentDifficulty = diffKey;
+            if (!silent) sfx.click();
             ['normal', 'hard', 'nightmare'].forEach(k => {
                 const btn = document.getElementById(`diff-${k}`);
+                if (!btn) return;
                 btn.classList.remove('active-emerald', 'active-amber', 'active-red');
                 if (k === diffKey) btn.classList.add(k === 'normal' ? 'active-emerald' : (k === 'hard' ? 'active-amber' : 'active-red'));
             });
-            document.getElementById('dossier-diff-hint').textContent = DIFFICULTIES[diffKey].hint;
+            const hintEl = document.getElementById('dossier-diff-hint');
+            if (hintEl) hintEl.textContent = d.hint;
+
+            const card = document.getElementById('dossier-diff-card');
+            const badge = document.getElementById('diff-card-badge');
+            const title = document.getElementById('diff-card-title');
+            const pills = document.getElementById('diff-card-pills');
+            if (card && badge && title && pills) {
+                const theme = diffKey === 'normal'
+                    ? { bg: 'bg-emerald-950/35 border-emerald-500/40', txt: 'text-emerald-200', desc: 'Tân Binh — Dễ thở để làm quen bản đồ & thử chiến thuật' }
+                    : (diffKey === 'hard'
+                        ? { bg: 'bg-amber-950/30 border-amber-500/40', txt: 'text-amber-200', desc: 'Đặc Nhiệm — Chuẩn chiến thuật thực tế, địch cảnh giác cao' }
+                        : { bg: 'bg-rose-950/40 border-rose-500/50', txt: 'text-rose-200', desc: 'Ác Mộng — Hỏa lực địch cực rát, lộ là báo động & tiếp viện ngay!' });
+                card.className = `px-4 py-2 border-b ${theme.bg} flex flex-wrap items-center justify-between gap-2 text-[10.5px] transition-colors`;
+                badge.className = `px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border ${d.badgeClass}`;
+                badge.textContent = d.badge;
+                title.className = `font-bold ${theme.txt}`;
+                title.textContent = theme.desc;
+
+                const fmtPct = (m) => { const p = Math.round((m - 1) * 100); return p === 0 ? '±0%' : (p > 0 ? `+${p}%` : `${p}%`); };
+                const pill = (ico, lbl, val, cls) => `<span class="px-1.5 py-0.5 rounded bg-black/50 border border-white/10 text-slate-300">${ico} ${lbl}: <strong class="${cls}">${val}</strong></span>`;
+                pills.innerHTML = [
+                    pill('💰', 'Thưởng', `×${d.rewardMult.toFixed(2).replace(/\.00$/, '.0')}`, 'text-amber-300'),
+                    pill('👁️', 'Tầm nhìn địch', fmtPct(d.visionMult), d.visionMult > 1 ? 'text-rose-300' : 'text-emerald-300'),
+                    pill('💥', 'Sát thương địch', fmtPct(d.dmgMult), d.dmgMult > 1 ? 'text-rose-300' : 'text-emerald-300'),
+                    pill('⚡', 'Tốc độ phát hiện', fmtPct(d.susMult), d.susMult > 1 ? 'text-amber-300' : 'text-emerald-300'),
+                    pill('💀', 'Phát hiện xác', d.corpseDetect ? 'BẬT' : 'TẮT', d.corpseDetect ? 'text-rose-300' : 'text-emerald-300'),
+                    pill('📡', 'Tiếp viện', `${d.reinforceSize} lính (${d.radioTime}s)`, 'text-cyan-300')
+                ].join('');
+            }
+            if (!silent) {
+                showToast(`🎯 Đã chọn độ khó ${d.label} (Thưởng ×${d.rewardMult} • Sát thương địch ${Math.round((d.dmgMult - 1) * 100)}%)`, diffKey === 'nightmare' ? 'red' : (diffKey === 'hard' ? 'amber' : 'emerald'));
+            }
         }
 
         function applyHudCollapse() {
@@ -19359,7 +19496,7 @@
                 btnFF.disabled = !sel.alive || sel.isSwimming;
                 btnFF.classList.toggle('active-amber', !!state.targetingFreeFire || !!(sel && sel.freeFireTarget));
                 if (ffReason) {
-                    if (sel && sel.isSwimming) { ffReason.textContent = '(Đang bơi)'; ffReason.classList.remove('hidden'); btnFF.dataset.lockReason = 'Đang bơi không thể bắn tự do'; }
+                    if (sel && sel.isSwimming) { ffReason.textContent = '(Đang bơi)'; ffReason.classList.remove('hidden'); btnFF.dataset.lockReason = 'Đang bơi không thể bắn áp chế'; }
                     else { ffReason.classList.add('hidden'); btnFF.dataset.lockReason = ''; }
                 }
             }
@@ -19393,7 +19530,7 @@
                 else if (state.targetingMine) tLbl.textContent = '💣 ĐANG CÀI MÌN CÔNG BINH (Click lên mặt đất để cài — Cài được trước khi ấn Thực thi!)';
                 else if (state.targetingEmpGrenade) tLbl.textContent = '⚡ ĐANG NGẮM LỰU ĐẠN EMP (Bán kính 175m — Tắt Ụ súng, Chó Robot, Camera/Laser 12s)';
                 else if (state.targetingUgl) tLbl.textContent = '💥 ĐANG NGẮM ỐNG PHÓNG LỰU 40mm SPL-40 (Tầm 410m — Nổ ngay khi chạm đích!)';
-                else if (state.targetingFreeFire) tLbl.textContent = '🔥 ĐANG CHỌN HƯỚNG BẮN TỰ DO / ÁP CHẾ (Click hướng cần bắn — bấm Q lần nữa để hủy)';
+                else if (state.targetingFreeFire) tLbl.textContent = '🔥 ĐANG CHỌN HƯỚNG BẮN ÁP CHẾ / ÁP CHẾ (Click hướng cần bắn — bấm Q lần nữa để hủy)';
                 else if (state.targetingGrenade) tLbl.textContent = '💣 ĐANG NGẮM NÉM LỰU ĐẠN';
                 else if (sel) tLbl.textContent = `🎯 ĐANG NGẮM: ${sel.skillName.toUpperCase()}`;
             } else if (sel && sel.alive && sel.targetQueue && sel.targetQueue.length > 0) {
@@ -19496,6 +19633,12 @@
             if (state.targetingSkill || state.targetingGrenade || state.targetingEmpGrenade || state.targetingUgl || state.targetingFreeFire || state.targetingLaw || state.targetingTandem || state.targetingMine || state.targetingSupport) {
                 state.targetingSkill = false;
                 state.targetingGrenade = false;
+                state.targetingEmpGrenade = false;
+                state.targetingUgl = false;
+                state.targetingFreeFire = false;
+                state.targetingLaw = false;
+                state.targetingTandem = false;
+                state.targetingMine = false;
                 state.targetingSupport = null;
             } else {
                 const sel = getSelectedUnit();
