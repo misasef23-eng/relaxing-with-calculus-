@@ -1337,9 +1337,9 @@
             stv025: { key: 'stv025', name: 'STV-025 (7.62mm + Phóng lựu 40mm)', short: 'STV-025', damage: 54, range: 480, fireRate: 0.42, ammo: 72, hasUgl: true, uglAmmo: 4, desc: '🇻🇳 STV-025 cải tiến cơ động (54 DMG • Tầm 480m • 0.42s) + Ống phóng lựu 40mm SPL-40 (4 quả • tầm 410m)!' },
             stv215: { key: 'stv215', name: 'STV-215 (Carbine + Phóng lựu 40mm)', short: 'STV-215', damage: 52, range: 400, fireRate: 0.39, ammo: 78, hasUgl: true, uglAmmo: 4, desc: '🇻🇳 STV-215 nòng ngắn CQB siêu nhanh (52 DMG • Tầm 400m • 0.39s) + Ống phóng lựu 40mm SPL-40 (4 quả • tầm 410m)!' },
             stv380: { key: 'stv380', name: 'STV-380 (Tiêu chuẩn + Phóng lựu 40mm)', short: 'STV-380', damage: 62, range: 600, fireRate: 0.47, ammo: 68, armorPiercing: true, hasUgl: true, uglAmmo: 5, desc: '🇻🇳 STV-380 nòng dài tiêu chuẩn QĐND (62 DMG • Tầm hiệu quả 600m • Xuyên giáp) + Ống phóng lựu 40mm SPL-40 (5 quả • tầm 410m)!' },
-            glock19: { key: 'glock19', name: 'Glock 19 Gen5 (Súng lục 9mm NATO)', short: 'Glock-19', damage: 28, range: 145, fireRate: 0.36, ammo: 68, isPistol: true, speedMult: 1.38, desc: '🇺🇸 Súng lục đặc nhiệm 9mm (28 DMG • Tầm 145m • 0.36s) — Sát thương/tầm kém hơn súng trường & SMG nhưng siêu nhẹ, tăng +38% tốc độ di chuyển!' },
-            makarov: { key: 'makarov', name: 'PB / PM Makarov (Súng lục Nga)', short: 'Makarov', damage: 26, range: 135, fireRate: 0.40, ammo: 56, isPistol: true, speedMult: 1.42, desc: '🇷🇺 Súng lục giảm thanh Nga 9×18mm (26 DMG • Tầm 135m • Cực êm) — Gọn nhẹ nhất game, tăng +42% tốc độ chạy & lén lút!' },
-            qsz92: { key: 'qsz92', name: 'QSZ-92 / Type 92 (Súng lục Trung Quốc)', short: 'QSZ-92', damage: 31, range: 150, fireRate: 0.38, ammo: 60, isPistol: true, armorPiercing: true, speedMult: 1.35, desc: '🇨🇳 Súng lục đặc nhiệm 5.8×21mm xuyên giáp nhẹ (31 DMG • Tầm 150m) — Cơ động cao, tăng +35% tốc độ di chuyển!' }
+            glock19: { key: 'glock19', name: 'Glock 19 Gen5 (Súng lục 9mm NATO)', short: 'Glock-19', damage: 28, range: 145, fireRate: 0.36, ammo: 68, isPistol: true, speedMult: 1.24, desc: '🇺🇸 Súng lục đặc nhiệm 9mm (28 DMG • Tầm 145m • 0.36s) — Nhẹ, tăng +24% tốc độ di chuyển (không dùng cho Bắn tỉa/Đại liên/AT).' },
+            makarov: { key: 'makarov', name: 'PB / PM Makarov (Súng lục Nga)', short: 'Makarov', damage: 26, range: 135, fireRate: 0.40, ammo: 56, isPistol: true, speedMult: 1.26, desc: '🇷🇺 Súng lục giảm thanh Nga 9×18mm (26 DMG • Tầm 135m • Cực êm) — Gọn nhẹ nhất, tăng +26% tốc độ di chuyển (không dùng cho Bắn tỉa/Đại liên/AT).' },
+            qsz92: { key: 'qsz92', name: 'QSZ-92 / Type 92 (Súng lục Trung Quốc)', short: 'QSZ-92', damage: 31, range: 150, fireRate: 0.38, ammo: 60, isPistol: true, armorPiercing: true, speedMult: 1.22, desc: '🇨🇳 Súng lục đặc nhiệm 5.8×21mm xuyên giáp nhẹ (31 DMG • Tầm 150m) — Tăng +22% tốc độ di chuyển (không dùng cho Bắn tỉa/Đại liên/AT).' }
         };
         const DEFAULT_PROFILE = {
             credits: 450,
@@ -2131,7 +2131,7 @@
 
             // OP-05: CHIẾN DỊCH ARGO ZERO (2000 x 1300)
             {
-                id: 5, code: 'OP-05', baseReward: 750, fogOfWar: false,
+                id: 5, code: 'OP-05', samDoctrine: 'ru_soviet', baseReward: 750, fogOfWar: false,
                 worldW: 2000, worldH: 1300,
                 name: 'CHIẾN DỊCH ARGO ZERO',
                 inspiration: 'Giải cứu Đại sứ quán quy mô lớn • 2 Hầm ngầm • 2 Cánh Laser • Toàn bộ chủng địch',
@@ -2196,7 +2196,7 @@
 
             // OP-06: BÃO CÁT KANDAHAR — BẢN ĐỒ LỚN MÙ THÔNG TIN (2400 x 1500, FOG OF WAR)
             {
-                id: 6, code: 'OP-06', baseReward: 950, fogOfWar: true,
+                id: 6, code: 'OP-06', samDoctrine: 'ru_soviet', baseReward: 950, fogOfWar: true,
                 worldW: 2400, worldH: 1500,
                 name: 'BÃO CÁT KANDAHAR',
                 inspiration: '🌫️ MÙ THÔNG TIN (Cần UAV) • Căn cứ sa mạc khổng lồ • Pháo binh & Không kích CAS',
@@ -2284,7 +2284,7 @@
 
             // OP-07: PHÁO ĐÀI ĐEN — BẢN ĐỒ LỚN MÙ THÔNG TIN (2400 x 1500, FOG OF WAR)
             {
-                id: 7, code: 'OP-07', baseReward: 1200, fogOfWar: true,
+                id: 7, code: 'OP-07', samDoctrine: 'ru_soviet', baseReward: 1200, fogOfWar: true,
                 worldW: 2400, worldH: 1500,
                 name: 'PHÁO ĐÀI ĐEN',
                 inspiration: '🌫️ MÙ THÔNG TIN (Tối hậu) • 3 Hầm ngầm • 2 Lưới Laser • Tướng khủng bố & Lõi Tên lửa',
@@ -2675,7 +2675,7 @@
 
             // OP-11: BÌNH MINH BÁN ĐẢO — LIÊN QUÂN MỸ-HÀN VÔ HIỆU HÓA HẠT NHÂN (2400 x 1500)
             {
-                id: 11, code: 'OP-11', baseReward: 980, fogOfWar: false,
+                id: 11, code: 'OP-11', samDoctrine: 'ru_soviet', baseReward: 980, fogOfWar: false,
                 worldW: 2400, worldH: 1500,
                 name: 'BÌNH MINH BÁN ĐẢO',
                 inspiration: '🤝 Liên quân Mỹ–Hàn • ☢️ Hủy cơ sở hạt nhân trong núi • 🌊 Sông biên giới • ⛰️ Hầm địa đạo',
@@ -2778,7 +2778,7 @@
 
             // OP-12: MÙA ĐÔNG TAIGA — SEAL THÂM NHẬP SÂU RỪNG TUYẾT CỨU TÙ BINH (2400 x 1500, FOG)
             {
-                id: 12, code: 'OP-12', baseReward: 1150, fogOfWar: true,
+                id: 12, code: 'OP-12', samDoctrine: 'ru_soviet', baseReward: 1150, fogOfWar: true,
                 worldW: 2400, worldH: 1500,
                 name: 'MÙA ĐÔNG TAIGA',
                 inspiration: '🌫️ MÙ THÔNG TIN • ❄️ SEAL cứu 2 Tù binh sâu trong rừng tuyết • 🌊 Sông băng • ⛰️ Núi tuyết',
@@ -2875,7 +2875,7 @@
 
             // OP-13: GIẢI CỨU PHI CÔNG (EAGLE CSAR) — HẺM NÚI SA MẠC, ỐC ĐẢO & PHÒNG KHÔNG (2400 x 1500)
             {
-                id: 13, code: 'OP-13', baseReward: 1050, fogOfWar: false,
+                id: 13, code: 'OP-13', samDoctrine: 'ru_soviet', baseReward: 1050, fogOfWar: false,
                 worldW: 2400, worldH: 1500,
                 name: 'EAGLE CSAR: GIẢI CỨU PHI CÔNG',
                 inspiration: '🚁 CSAR Trung Đông • 🏜️ Hẻm núi sa mạc & Suối ốc đảo • 📡 Hủy SAM Phòng không • 👨‍✈️ Cứu Phi công',
@@ -3364,7 +3364,7 @@
 
             // OP-18 ĐỒN BIÊN PHÒNG SỐ 7 (DEFENSE MODE - 9 OPERATORS - ENDLESS 3/5/7 MIN)
             {
-                id: 18, code: 'OP-18', baseReward: 1500, fogOfWar: false,
+                id: 18, code: 'OP-18', samDoctrine: 'ru_soviet', baseReward: 1500, fogOfWar: false,
                 isDefense: true, defenseType: 'survive', waveInterval: 22,
                 worldW: 2400, worldH: 1500,
                 name: 'ĐỒN BIÊN PHÒNG BELARUS-223',
@@ -3438,7 +3438,7 @@
 
             // OP-19 CĂN CỨ TRUNG ĐÔNG AL-ASAD (DEFENSE MODE - 9 OPERATORS + APC - BOMBERS + WALL-BREACH AT + BRIBED POLICE MOLES)
             {
-                id: 19, code: 'OP-19', baseReward: 1750, fogOfWar: false,
+                id: 19, code: 'OP-19', samDoctrine: 'ru_soviet', baseReward: 1750, fogOfWar: false,
                 isDefense: true, defenseType: 'survive', waveInterval: 23,
                 hasBombers: true, hasBreachAt: true,
                 alliedApcSpawn: { x: 1200, y: 940 },
@@ -3762,7 +3762,7 @@
 
             // OP-22 ANTONOV 2022 — ĐỔ BỘ TỪ BELARUS (PHE NGA / VDV TẤN CÔNG SÂN BAY)
             {
-                id: 22, code: 'OP-22', baseReward: 1850, fogOfWar: false,
+                id: 22, code: 'OP-22', samDoctrine: 'ru_soviet', baseReward: 1850, fogOfWar: false,
                 alliedApcSpawn: { x: 340, y: 230 },
                 worldW: 2800, worldH: 1700,
                 name: 'ANTONOV 2022: ĐỔ BỘ TỪ BELARUS',
@@ -5165,7 +5165,7 @@
             // =========================================================================
             {
                 id: 32,
-                code: 'OP-32',
+                code: 'OP-32', samDoctrine: 'ru_soviet',
                 baseReward: 3200,
                 fogOfWar: true,
                 worldW: 5000, worldH: 3200,
@@ -6088,7 +6088,7 @@
             // =========================================================================
             {
                 id: 36,
-                code: 'OP-36',
+                code: 'OP-36', samDoctrine: 'ru_soviet',
                 baseReward: 6200,
                 fogOfWar: true,
                 enemyFaction: 'iran_militia',
@@ -6327,7 +6327,7 @@
             // =========================================================================
             {
                 id: 37,
-                code: 'OP-37',
+                code: 'OP-37', samDoctrine: 'ru_soviet',
                 baseReward: 6800,
                 fogOfWar: true,
                 requireSquadExtract: true,
@@ -7165,7 +7165,7 @@
             // =========================================================================
             {
                 id: 40,
-                code: 'OP-40',
+                code: 'OP-40', samDoctrine: 'ru_soviet',
                 baseReward: 9800,
                 fogOfWar: true,
                 isNight: true,
@@ -7944,7 +7944,9 @@
                     ...(() => {
                         const lo = profile.loadout || { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false };
                         const perUnitChoice = (lo.perUnit && lo.perUnit[tpl.id]) ? lo.perUnit[tpl.id] : lo.weapon;
-                        const wSpec = (!m.isTutorial && perUnitChoice && perUnitChoice !== 'default' && WEAPON_CATALOG[perUnitChoice]) ? WEAPON_CATALOG[perUnitChoice] : null;
+                        const rawSpec = (!m.isTutorial && perUnitChoice && perUnitChoice !== 'default' && WEAPON_CATALOG[perUnitChoice]) ? WEAPON_CATALOG[perUnitChoice] : null;
+                        const pistolRestricted = ['sniper', 'sniper2', 'mg', 'at', 'at2'].includes(tpl.id);
+                        const wSpec = (rawSpec && rawSpec.isPistol && pistolRestricted) ? null : rawSpec;
                         const wSpdMult = (wSpec && wSpec.speedMult) ? wSpec.speedMult : 1.0;
                         const baseSpd = Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult));
                         const baseStealthSpd = Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult) * (m.historical1979 ? 1.16 : 1.0));
@@ -8371,8 +8373,7 @@
             }
             // Deploy Enemy SAM Air-Defense Batteries on CAS-enabled maps (Layered S-300 / Buk / S-125 on US/NATO vs Russia/Soviet-aligned theaters!)
             if (!m.isTutorial && !m.historical1979) {
-                const ruSovietAllyIds = new Set([5, 6, 7, 11, 12, 13, 18, 19, 22]);
-                const isRuSovietTheater = ruSovietAllyIds.has(m.id);
+                const isRuSovietTheater = (m.samDoctrine === 'ru_soviet');
                 const ruSamNames = ['S-300PMU PHÒNG KHÔNG', 'BUK-M2E PHÒNG KHÔNG', 'S-125 PECHORA'];
                 const samCount = isRuSovietTheater ? 3 : ((WORLD_W >= 2900) ? 2 : 1);
                 const sp0 = (state.squad && state.squad[0]) ? state.squad[0] : { x: 200, y: 200 };
@@ -17577,8 +17578,10 @@
             SQUAD_TEMPLATES.filter(tpl => m.isDefense ? true : !tpl.defenseOnly).forEach(tpl => {
                 const active = selectedDeployIds.includes(tpl.id);
                 const cost = tpl.slotCost || 1;
-                const unitWKey = profile.loadout.perUnit[tpl.id] || profile.loadout.weapon || 'default';
-                const wOpts = Object.values(WEAPON_CATALOG).map(w => `<option value="${w.key}" ${w.key === unitWKey ? 'selected' : ''}>🔫 ${w.short}</option>`).join('');
+                const noPistolRole = ['sniper', 'sniper2', 'mg', 'at', 'at2'].includes(tpl.id);
+                const rawUnitWKey = profile.loadout.perUnit[tpl.id] || profile.loadout.weapon || 'default';
+                const unitWKey = (noPistolRole && WEAPON_CATALOG[rawUnitWKey] && WEAPON_CATALOG[rawUnitWKey].isPistol) ? 'default' : rawUnitWKey;
+                const wOpts = Object.values(WEAPON_CATALOG).filter(w => !(noPistolRole && w.isPistol)).map(w => `<option value="${w.key}" ${w.key === unitWKey ? 'selected' : ''}>🔫 ${w.short}</option>`).join('');
                 const card = document.createElement('div');
                 card.className = `rounded-xl p-2.5 text-left border transition flex flex-col gap-1.5 cursor-pointer ${active ? 'bg-emerald-950/60 border-amber-400 shadow-lg' : 'bg-black/40 border-white/10 opacity-55 hover:opacity-80'}`;
                 card.innerHTML = `
