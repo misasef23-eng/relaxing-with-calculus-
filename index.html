@@ -592,16 +592,21 @@
                         <button id="btn-sup-artillery" data-tip="Gọi pháo binh dội 5 quả đạn hạng nặng xuống vùng 170m, phá tường yếu & xe giáp." data-key="X" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-orange-200 flex items-center gap-1 shrink-0">
                             <span>💥</span><span>Pháo</span><span id="sup-art-cnt" class="font-mono-tech text-[9.5px] text-orange-300">x2</span>
                         </button>
-                        <button id="btn-sup-cas" data-tip="Gọi không kích tiêm kích Su-30MK2 hoặc cường kích Su-22M3 (cẩn thận SAM đánh chặn!)." data-key="V" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-red-200 flex items-center gap-1 shrink-0">
-                            <span>✈️</span><span>CAS</span><span id="sup-cas-cnt" class="font-mono-tech text-[9.5px] text-red-300">x2</span>
+                        <button id="btn-sup-s125" data-tip="Triển khai Tổ hợp Phòng không S-125-2TM Pechora (4 quả V-601P): tự bắn hạ UAV trinh sát địch (1100m), giảm 15% SAM địch & phóng tên lửa diệt tăng/SAM (580m)." data-key="N" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
+                            <span>🚀</span><span>S-125</span><span id="sup-s125-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">$620</span>
+                        </button>
+                        <button id="btn-sup-cas" data-tip="Gọi không kích (Su-30, Su-22, MQ-9 Reaper, Su-34 Siêu CAS, F-35, F-22, B-2 — cân nhắc ngân sách & SAM!)." data-key="V" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-red-200 flex items-center gap-1 shrink-0">
+                            <span>✈️</span><span>CAS</span><span id="sup-cas-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
                         </button>
                         <select id="cas-loadout-select" class="bg-slate-900/90 border border-red-500/40 rounded-lg px-1.5 py-1 text-[10px] font-semibold text-red-200 focus:outline-none shrink-0" title="Chọn máy bay & vũ khí Không kích CAS">
-                            <option value="su30_bomb">Su-30MK2 • Bom KAB</option>
-                            <option value="su30_atgm">Su-30MK2 • Tên lửa AT</option>
-                            <option value="su22_carpet">Su-22M3 • Rải thảm (50% SAM)</option>
-                            <option value="f35_jdam">✈️ F-35 Tàng hình • 3× JDAM ($650 | 15% SAM)</option>
-                            <option value="f22_intercept">🦅 F-22 Raptor • Diệt J-20/UAV/SAM ($850 | 10% SAM)</option>
-                            <option value="b2_spirit">🦇 B-2 Spirit • Rải thảm 14 Bom ($1450 | 5% SAM)</option>
+                            <option value="su30_bomb">Su-30MK2 • Bom KAB ($450 | 50% SAM)</option>
+                            <option value="su30_atgm">Su-30MK2 • Tên lửa AT ($450 | 50% SAM)</option>
+                            <option value="su22_carpet">Su-22M3 • Rải thảm ($450 | 50% SAM)</option>
+                            <option value="mq9_reaper">🛸 MQ-9 Reaper • Trinh sát + 4× Hellfire ($780 | 28% SAM)</option>
+                            <option value="su34_supercas">⚡ Su-34 Fullback • Siêu CAS 2× Kh-59M + 6× FAB-500 ($1150 | 30% SAM)</option>
+                            <option value="f35_jdam">✈️ F-35 Tàng hình • 3× JDAM ($1450 | 15% SAM)</option>
+                            <option value="f22_intercept">🦅 F-22 Raptor • Diệt J-20/UAV/SAM ($1750 | 10% SAM)</option>
+                            <option value="b2_spirit">🦇 B-2 Spirit • Rải thảm 14 Bom ($2900 | 5% SAM)</option>
                         </select>
                     </div>
                 </div>
@@ -1331,11 +1336,14 @@
             svd: { key: 'svd', name: 'SVD Dragunov', short: 'SVD', damage: 118, range: 445, fireRate: 1.85, ammo: 30, armorPiercing: true, desc: 'Bắn tỉa 118 DMG • Tầm 445m • Xuyên giáp' },
             stv025: { key: 'stv025', name: 'STV-025 (7.62mm + Phóng lựu 40mm)', short: 'STV-025', damage: 54, range: 480, fireRate: 0.42, ammo: 72, hasUgl: true, uglAmmo: 4, desc: '🇻🇳 STV-025 cải tiến cơ động (54 DMG • Tầm 480m • 0.42s) + Ống phóng lựu 40mm SPL-40 (4 quả • tầm 410m)!' },
             stv215: { key: 'stv215', name: 'STV-215 (Carbine + Phóng lựu 40mm)', short: 'STV-215', damage: 52, range: 400, fireRate: 0.39, ammo: 78, hasUgl: true, uglAmmo: 4, desc: '🇻🇳 STV-215 nòng ngắn CQB siêu nhanh (52 DMG • Tầm 400m • 0.39s) + Ống phóng lựu 40mm SPL-40 (4 quả • tầm 410m)!' },
-            stv380: { key: 'stv380', name: 'STV-380 (Tiêu chuẩn + Phóng lựu 40mm)', short: 'STV-380', damage: 62, range: 600, fireRate: 0.47, ammo: 68, armorPiercing: true, hasUgl: true, uglAmmo: 5, desc: '🇻🇳 STV-380 nòng dài tiêu chuẩn QĐND (62 DMG • Tầm hiệu quả 600m • Xuyên giáp) + Ống phóng lựu 40mm SPL-40 (5 quả • tầm 410m)!' }
+            stv380: { key: 'stv380', name: 'STV-380 (Tiêu chuẩn + Phóng lựu 40mm)', short: 'STV-380', damage: 62, range: 600, fireRate: 0.47, ammo: 68, armorPiercing: true, hasUgl: true, uglAmmo: 5, desc: '🇻🇳 STV-380 nòng dài tiêu chuẩn QĐND (62 DMG • Tầm hiệu quả 600m • Xuyên giáp) + Ống phóng lựu 40mm SPL-40 (5 quả • tầm 410m)!' },
+            glock19: { key: 'glock19', name: 'Glock 19 Gen5 (Súng lục 9mm NATO)', short: 'Glock-19', damage: 28, range: 145, fireRate: 0.36, ammo: 68, isPistol: true, speedMult: 1.38, desc: '🇺🇸 Súng lục đặc nhiệm 9mm (28 DMG • Tầm 145m • 0.36s) — Sát thương/tầm kém hơn súng trường & SMG nhưng siêu nhẹ, tăng +38% tốc độ di chuyển!' },
+            makarov: { key: 'makarov', name: 'PB / PM Makarov (Súng lục Nga)', short: 'Makarov', damage: 26, range: 135, fireRate: 0.40, ammo: 56, isPistol: true, speedMult: 1.42, desc: '🇷🇺 Súng lục giảm thanh Nga 9×18mm (26 DMG • Tầm 135m • Cực êm) — Gọn nhẹ nhất game, tăng +42% tốc độ chạy & lén lút!' },
+            qsz92: { key: 'qsz92', name: 'QSZ-92 / Type 92 (Súng lục Trung Quốc)', short: 'QSZ-92', damage: 31, range: 150, fireRate: 0.38, ammo: 60, isPistol: true, armorPiercing: true, speedMult: 1.35, desc: '🇨🇳 Súng lục đặc nhiệm 5.8×21mm xuyên giáp nhẹ (31 DMG • Tầm 150m) — Cơ động cao, tăng +35% tốc độ di chuyển!' }
         };
         const DEFAULT_PROFILE = {
-            credits: 600,
-            supports: { uav: 3, artillery: 2, cas: 2, f35: 0, f22: 0, b2: 0 },
+            credits: 450,
+            supports: { uav: 2, artillery: 1, cas: 1, mq9: 0, s125: 0, su34: 0, f35: 0, f22: 0, b2: 0 },
             upgrades: { armor: 0, firepower: 0, suppressor: 0, mobility: 0, optics: 0, tacticalCd: 0 },
             loadout: { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false },
             completedMissions: []
@@ -1373,12 +1381,15 @@
         ];
 
         const SUPPORT_CATALOG = [
-            { id: 'uav', icon: '🛸', name: 'UAV Trinh Sát', cost: 110, maxStock: 6, color: 'text-cyan-300', desc: 'Bay vòng 18s quét sạch Sương mù bán kính 410m, lộ địch, camera, laser & thùng nổ.' },
-            { id: 'artillery', icon: '💥', name: 'Đạn Pháo Binh', cost: 175, maxStock: 5, color: 'text-orange-300', desc: 'Dội 5 quả pháo hạng nặng xuống vùng 170m, phá luôn tường yếu & mục tiêu C4!' },
-            { id: 'cas', icon: '✈️', name: 'Không Kích Su-30 / Su-22', cost: 230, maxStock: 4, color: 'text-red-300', desc: 'Không kích tiêu chuẩn (50% nguy cơ bị SAM/HQ đánh chặn khi chưa phá phòng không).' },
-            { id: 'f35', icon: '✈️', name: 'F-35 Lightning II (Tàng hình)', cost: 650, maxStock: 4, color: 'text-sky-300', desc: 'Tàng hình cao (chỉ 15% bị SAM chặn!). Cắt 3 quả bom lượn JDAM xuyên boong-ke & diệt SAM.' },
-            { id: 'f22', icon: '🦅', name: 'F-22 Raptor (Đánh chặn)', cost: 850, maxStock: 4, color: 'text-indigo-300', desc: 'Thống trị bầu trời (chỉ 10% bị SAM chặn!). Quét 650m diệt tới 3 J-20/Su-30, UAV địch & SAM!' },
-            { id: 'b2',  icon: '🦇', name: 'B-2 Spirit (Oanh tạc cơ)', cost: 1450, maxStock: 3, color: 'text-amber-300', desc: 'Oanh tạc cơ tàng hình chiến lược (chỉ 5% bị SAM chặn!). Rải thảm 14 quả bom hạng nặng san phẳng căn cứ!' }
+            { id: 'uav', icon: '🛸', name: 'UAV Trinh Sát', cost: 160, maxStock: 5, color: 'text-cyan-300', desc: 'Bay vòng 18s quét sạch Sương mù bán kính 410m, lộ địch, camera, laser & thùng nổ.' },
+            { id: 'artillery', icon: '💥', name: 'Đạn Pháo Binh', cost: 280, maxStock: 4, color: 'text-orange-300', desc: 'Dội 5 quả pháo hạng nặng xuống vùng 170m, phá luôn tường yếu & mục tiêu C4!' },
+            { id: 'cas', icon: '✈️', name: 'Không Kích Su-30 / Su-22', cost: 450, maxStock: 4, color: 'text-red-300', desc: 'Không kích tiêu chuẩn (50% nguy cơ bị SAM/HQ đánh chặn khi chưa phá phòng không).' },
+            { id: 's125', icon: '🚀', name: 'Tổ hợp S-125-2TM Pechora', cost: 620, maxStock: 3, color: 'text-emerald-300', desc: 'Triển khai trận địa phòng không S-125-2TM (4 quả V-601P): tự bắn hạ UAV trinh sát địch (1100m), giảm 15% SAM địch & diệt tăng/SAM trong 580m!' },
+            { id: 'mq9', icon: '🛸', name: 'MQ-9 Reaper (UCAV 4× Hellfire)', cost: 780, maxStock: 3, color: 'text-teal-300', desc: 'UCAV bay vòng 16s vừa quét sạch Sương mù (440m) vừa tự khóa & phóng 4 tên lửa AGM-114 Hellfire diệt tăng/SAM/địch (28% bị SAM chặn).' },
+            { id: 'su34', icon: '⚡', name: 'Su-34 Fullback (Siêu CAS)', cost: 1150, maxStock: 3, color: 'text-cyan-300', desc: 'Siêu tiêm kích bom bọc giáp & tác chiến điện tử Khibiny (30% SAM chặn). Phóng 2 tên lửa Kh-59M diệt SAM/Tăng + rải 6 quả bom lượn FAB-500 UMPK san phẳng tuyến 820m!' },
+            { id: 'f35', icon: '✈️', name: 'F-35 Lightning II (Tàng hình)', cost: 1450, maxStock: 3, color: 'text-sky-300', desc: 'Tàng hình cao (chỉ 15% bị SAM chặn!). Cắt 3 quả bom lượn JDAM xuyên boong-ke & diệt SAM.' },
+            { id: 'f22', icon: '🦅', name: 'F-22 Raptor (Đánh chặn)', cost: 1750, maxStock: 3, color: 'text-indigo-300', desc: 'Thống trị bầu trời (chỉ 10% bị SAM chặn!). Quét 650m diệt tới 3 J-20/Su-30, UAV địch & SAM!' },
+            { id: 'b2',  icon: '🦇', name: 'B-2 Spirit (Oanh tạc cơ)', cost: 2900, maxStock: 2, color: 'text-amber-300', desc: 'Oanh tạc cơ tàng hình chiến lược (chỉ 5% bị SAM chặn!). Rải thảm 14 quả bom hạng nặng san phẳng căn cứ!' }
         ];
 
         const canvas = document.getElementById('gameCanvas');
@@ -5167,8 +5178,8 @@
                 flagPole: { x: 2560, y: 1240, label: '🚩 Cắm Cờ Kiểm Soát Quảng Trường Nhà Ga Slatina' },
                 samSites: [
                     { x: 1120, y: 1360, label: 'BUK-M1 (ĐẦU ĐƯỜNG BĂNG TÂY)' },
-                    { x: 2140, y: 920, label: 'TOR-M1 (CỬA HẦM NÚI #1)' },
-                    { x: 3260, y: 920, label: 'TOR-M1 (CỬA HẦM NÚI #2)' },
+                    { x: 2140, y: 920, label: 'S-125 NEVA/PECHORA (CỬA HẦM NÚI #1)' },
+                    { x: 3260, y: 920, label: 'S-125 NEVA/PECHORA (CỬA HẦM NÚI #2)' },
                     { x: 4160, y: 1360, label: 'BUK-M1 (ĐẦU ĐƯỜNG BĂNG ĐÔNG)' },
                     { x: 2680, y: 2240, label: 'TOR-M1 (KHO NHIÊN LIỆU NAM)' },
                     { x: 3780, y: 2240, label: 'S-300P (ĐỒI PHÒNG KHÔNG ĐÔNG NAM)' }
@@ -6096,11 +6107,11 @@
                 // 6 Mobile Desert SAM Launchers guarding Iranian plateau airspace
                 samSites: [
                     { id: 'sam36_1', x: 2660, y: 1220, label: 'SAM BAVAR-373 TÂY BẮC' },
-                    { id: 'sam36_2', x: 4120, y: 820,  label: 'SAM KHORDAD BẮC' },
-                    { id: 'sam36_3', x: 5360, y: 780,  label: 'SAM PHÁO ĐÀI ĐÔNG BẮC' },
+                    { id: 'sam36_2', x: 4120, y: 820,  label: 'S-300PMU-2 ZAGROS BẮC' },
+                    { id: 'sam36_3', x: 5360, y: 780,  label: 'BUK-M2E PHÁO ĐÀI ĐÔNG BẮC' },
                     { id: 'sam36_4', x: 6780, y: 1460, label: 'SAM CỰC ĐÔNG' },
                     { id: 'sam36_5', x: 4580, y: 3180, label: 'SAM THUNG LŨNG NAM' },
-                    { id: 'sam36_6', x: 5940, y: 3240, label: 'SAM ĐÔNG NAM' }
+                    { id: 'sam36_6', x: 5940, y: 3240, label: 'S-125 PECHORA ĐÔNG NAM' }
                 ],
                 // 6 Crenellated Zigzag Desert Defense Trenches (gấp khúc chữ chi chống sóng xung kích!)
                 trenches: [
@@ -6334,7 +6345,7 @@
                 // 6 Historical SAM-2 (S-75 Dvina) Sites ringing Son Tay
                 samSites: [
                     { id: 'sam37_1', x: 3560, y: 880,  label: 'SAM-2 S-75 DVINA TÂY BẮC' },
-                    { id: 'sam37_2', x: 5180, y: 840,  label: 'SAM-2 S-75 DVINA BẮC' },
+                    { id: 'sam37_2', x: 5180, y: 840,  label: 'S-125 NEVA (SAM-3) BẮC' },
                     { id: 'sam37_3', x: 6640, y: 1120, label: 'SAM-2 S-75 DVINA ĐÔNG BẮC' },
                     { id: 'sam37_4', x: 6960, y: 2460, label: 'SAM-2 S-75 DVINA ĐÔNG' },
                     { id: 'sam37_5', x: 5360, y: 3860, label: 'SAM-2 S-75 DVINA NAM' },
@@ -7185,10 +7196,10 @@
                 samSites: [
                     { id: 'sam40_1', x: 1460, y: 2120, label: 'S-300VM FUERTE TIUNA TÂY' },
                     { id: 'sam40_2', x: 2420, y: 1940, label: 'S-300VM FUERTE TIUNA BẮC' },
-                    { id: 'sam40_3', x: 3220, y: 2560, label: 'BUK-M2E ĐẠI LỘ TÂY' },
+                    { id: 'sam40_3', x: 3220, y: 2560, label: 'S-125 PECHORA-2M ĐẠI LỘ TÂY' },
                     { id: 'sam40_4', x: 5620, y: 2560, label: 'BUK-M2E ĐẠI LỘ ĐÔNG' },
                     { id: 'sam40_5', x: 6980, y: 2040, label: 'S-300VM TRUNG TÂM LIÊN LẠC' },
-                    { id: 'sam40_6', x: 7780, y: 2680, label: 'BUK-M2E VÀNH ĐAI ĐÔNG' },
+                    { id: 'sam40_6', x: 7780, y: 2680, label: 'S-125 PECHORA-2M VÀNH ĐAI ĐÔNG' },
                     { id: 'sam40_7', x: 3180, y: 1120, label: 'S-300VM BẢO VỆ MIRAFLORES TÂY' },
                     { id: 'sam40_8', x: 5620, y: 1120, label: 'S-300VM BẢO VỆ MIRAFLORES ĐÔNG' },
                     { id: 'sam40_9', x: 4400, y: 1020, label: 'BUK-M2E ĐỒI ÁVILA' }
@@ -7930,17 +7941,18 @@
                     ...tpl,
                     x: sp.x, y: sp.y, angle: -Math.PI / 2,
                     hp: maxHp, maxHp,
-                    speed: Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult)),
-                    stealthSpeed: Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult) * (m.historical1979 ? 1.16 : 1.0)),
                     ...(() => {
                         const lo = profile.loadout || { weapon: 'default', perUnit: {}, suppressor: true, acog: false, extMag: false };
                         const perUnitChoice = (lo.perUnit && lo.perUnit[tpl.id]) ? lo.perUnit[tpl.id] : lo.weapon;
                         const wSpec = (!m.isTutorial && perUnitChoice && perUnitChoice !== 'default' && WEAPON_CATALOG[perUnitChoice]) ? WEAPON_CATALOG[perUnitChoice] : null;
+                        const wSpdMult = (wSpec && wSpec.speedMult) ? wSpec.speedMult : 1.0;
+                        const baseSpd = Math.round(tpl.speed * (m.isTutorial ? 1 : spdMult));
+                        const baseStealthSpd = Math.round(tpl.stealthSpeed * (m.isTutorial ? 1 : spdMult) * (m.historical1979 ? 1.16 : 1.0));
                         const baseRange = wSpec ? wSpec.range : tpl.range;
                         const baseDmg = wSpec ? wSpec.damage : tpl.damage;
                         const baseRate = wSpec ? wSpec.fireRate : tpl.fireRate;
                         const baseAmmo = wSpec ? wSpec.ammo : (tpl.id === 'mg' ? 120 : (tpl.id === 'sniper' || tpl.id === 'sniper2' ? 32 : 64));
-                        const acogMult = (!m.isTutorial && lo.acog) ? 1.18 : 1.0;
+                        const acogMult = (!m.isTutorial && lo.acog && !(wSpec && wSpec.isPistol)) ? 1.18 : 1.0;
                         const magMult = (!m.isTutorial && lo.extMag) ? 1.5 : 1.0;
                         const maxAmmo = Math.round(baseAmmo * magMult);
                         const primaryW = {
@@ -7951,10 +7963,17 @@
                             damage: Math.round(baseDmg * (m.isTutorial ? 1 : dmgMult) * (m.historical1979 ? 0.86 : 1.0)),
                             fireRate: baseRate,
                             armorPiercing: !!(wSpec && wSpec.armorPiercing),
+                            isPistol: !!(wSpec && wSpec.isPistol),
+                            speedMult: wSpdMult,
                             isRocket: false,
                             ammo: maxAmmo, maxAmmo
                         };
                         return {
+                            baseSpeed: baseSpd,
+                            baseStealthSpeed: baseStealthSpd,
+                            speed: Math.round(baseSpd * wSpdMult),
+                            stealthSpeed: Math.round(baseStealthSpd * wSpdMult),
+                            isPistol: primaryW.isPistol,
                             weapon: primaryW.name,
                             weaponKey: primaryW.key,
                             range: primaryW.range,
@@ -8063,6 +8082,7 @@
                 samSites: [],
                 samMissiles: [],
                 casAtgms: [],
+                friendlySams: [],
                 casLoadout: (document.getElementById('cas-loadout-select') && document.getElementById('cas-loadout-select').value) || 'su30_bomb',
                 targetingSupport: null, // 'uav' | 'artillery' | 'cas'
                 alarmsCount: 0,
@@ -8349,9 +8369,12 @@
                     }
                 }
             }
-            // Deploy Enemy SAM Air-Defense Batteries on CAS-enabled maps (1 on standard, 2 on large maps >= 2900px)
+            // Deploy Enemy SAM Air-Defense Batteries on CAS-enabled maps (Layered S-300 / Buk / S-125 on US/NATO vs Russia/Soviet-aligned theaters!)
             if (!m.isTutorial && !m.historical1979) {
-                const samCount = (WORLD_W >= 2900) ? 2 : 1;
+                const ruSovietAllyIds = new Set([5, 6, 7, 11, 12, 13, 18, 19, 22]);
+                const isRuSovietTheater = ruSovietAllyIds.has(m.id);
+                const ruSamNames = ['S-300PMU PHÒNG KHÔNG', 'BUK-M2E PHÒNG KHÔNG', 'S-125 PECHORA'];
+                const samCount = isRuSovietTheater ? 3 : ((WORLD_W >= 2900) ? 2 : 1);
                 const sp0 = (state.squad && state.squad[0]) ? state.squad[0] : { x: 200, y: 200 };
                 const anchors = [];
                 if (m.samSites && m.samSites.length > 0) {
@@ -8367,26 +8390,32 @@
                     candidates.push(
                         { x: Math.round(WORLD_W * 0.72), y: Math.round(WORLD_H * 0.28) },
                         { x: Math.round(WORLD_W * 0.62), y: Math.round(WORLD_H * 0.68) },
-                        { x: Math.round(WORLD_W * 0.48), y: Math.round(WORLD_H * 0.32) }
+                        { x: Math.round(WORLD_W * 0.48), y: Math.round(WORLD_H * 0.32) },
+                        { x: Math.round(WORLD_W * 0.80), y: Math.round(WORLD_H * 0.52) }
                     );
                     for (const c of candidates) {
                         if (anchors.length >= samCount) break;
                         if (dist(c.x, c.y, sp0.x, sp0.y) < 520) continue;
-                        if (anchors.some(a => dist(a.x, a.y, c.x, c.y) < 420)) continue;
+                        if (anchors.some(a => dist(a.x, a.y, c.x, c.y) < 380)) continue;
                         if (isPointInDeepWater(c.x, c.y)) continue;
                         const insideFloor = (m.floors || []).some(fl => c.x >= fl.x - 16 && c.x <= fl.x + fl.w + 16 && c.y >= fl.y - 16 && c.y <= fl.y + fl.h + 16);
                         if (insideFloor) continue;
-                        anchors.push({ x: c.x, y: c.y, label: `PHÒNG KHÔNG SAM-${anchors.length + 1}` });
+                        const samLbl = isRuSovietTheater ? ruSamNames[anchors.length % ruSamNames.length] : `PHÒNG KHÔNG SAM-${anchors.length + 1}`;
+                        anchors.push({ x: c.x, y: c.y, label: samLbl });
                     }
                 }
-                state.samSites = anchors.map((a, idx) => ({
+                state.samSites = anchors.map((a, idx) => {
+                    const upLbl = (a.label || '').toUpperCase();
+                    const samHp = upLbl.includes('S-300') ? 340 : (upLbl.includes('BUK') ? 290 : (upLbl.includes('S-125') ? 240 : 260));
+                    return {
                     id: `sam_${m.id}_${idx + 1}`,
                     x: a.x, y: a.y,
-                    hp: 260, maxHp: 260,
+                    hp: samHp, maxHp: samHp,
                     alive: true,
                     radarAngle: idx * 1.8,
                     label: a.label
-                }));
+                    };
+                });
             }
             document.getElementById('btn-close-dossier').classList.remove('hidden');
 
@@ -11181,9 +11210,84 @@
                         e.intelTimer = Math.max(e.intelTimer, 10);
                     }
                 }
+                // MQ-9 Reaper UCAV: Auto-locks & fires up to 4 precision AGM-114 Hellfire missiles!
+                if (uav.isMq9 && (uav.hellfiresLeft || 0) > 0) {
+                    uav.fireCd = Math.max(0, (uav.fireCd || 0) - dt);
+                    if (uav.fireCd <= 0) {
+                        const candidates = [
+                            ...(state.samSites || []).filter(s => s.alive && dist(s.x, s.y, uav.cx, uav.cy) <= uav.radius + 40).map(s => ({ obj: s, x: s.x, y: s.y, prio: 600 - dist(s.x, s.y, uav.cx, uav.cy) * 0.2, isSam: true })),
+                            ...state.enemies.filter(e => e.alive && !e.moleDisguised && dist(e.x, e.y, uav.cx, uav.cy) <= uav.radius + 40).map(e => ({
+                                obj: e, x: e.x, y: e.y,
+                                prio: (e.role === 'landing_ship' ? 580 : ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'speed_boat') ? 480 : (e.role === 'turret' || e.role === 'robodog' ? 380 : (e.isBoss ? 350 : (e.role === 'officer' || e.role === 'sniper' ? 240 : 120))))) - dist(e.x, e.y, uav.cx, uav.cy) * 0.2,
+                                isSam: false
+                            }))
+                        ].sort((a, b) => b.prio - a.prio);
+                        if (candidates.length > 0) {
+                            const pick = candidates[0];
+                            uav.hellfiresLeft--;
+                            uav.fireCd = 2.6;
+                            sfx.shellWhistle();
+                            state.casAtgms.push({
+                                x: uav.x, y: uav.y, tx: pick.x, ty: pick.y,
+                                target: pick.isSam ? null : pick.obj,
+                                angle: Math.atan2(pick.y - uav.y, pick.x - uav.x),
+                                speed: 740, isHellfire: true
+                            });
+                            addFloatingText(uav.x, uav.y - 22, `🎯 MQ-9 HELLFIRE (${uav.hellfiresLeft} CÒN)!`, '#2dd4bf');
+                        } else {
+                            uav.fireCd = 0.6;
+                        }
+                    }
+                }
                 if (uav.life <= 0) {
                     state.uavs.splice(i, 1);
-                    showToast('🛸 UAV Trinh Sát đã hết nhiên liệu và rời khu vực.', 'amber');
+                    showToast(uav.isMq9 ? '🛸 MQ-9 Reaper đã hoàn tất tuần tra & rời khu vực.' : '🛸 UAV Trinh Sát đã hết nhiên liệu và rời khu vực.', 'amber');
+                }
+            }
+
+            // 1.5 Friendly S-125-2TM Pechora Air-Defense Batteries (Auto-intercepts Enemy UAVs & engages heavy threats!)
+            for (let i = (state.friendlySams || []).length - 1; i >= 0; i--) {
+                const fs = state.friendlySams[i];
+                if (!fs.alive) continue;
+                fs.radarAngle = (fs.radarAngle || 0) + dt * 3.1;
+                fs.fireCd = Math.max(0, (fs.fireCd || 0) - dt);
+                if (fs.fireCd <= 0 && fs.ammo > 0) {
+                    // Priority 1: Intercept Hostile Enemy Counter-Recon UAVs within 1100m!
+                    const euIdx = (state.enemyUavs || []).findIndex(eu => dist(fs.x, fs.y, eu.x, eu.y) <= 1100);
+                    if (euIdx >= 0) {
+                        const eu = state.enemyUavs[euIdx];
+                        fs.ammo--;
+                        fs.fireCd = 1.6;
+                        sfx.shellWhistle();
+                        state.samMissiles.push({
+                            x: fs.x, y: fs.y, tx: eu.x, ty: eu.y,
+                            friendly: true, angle: Math.atan2(eu.y - fs.y, eu.x - fs.x),
+                            speed: 980, life: 1.4
+                        });
+                        triggerHeavyBlast(eu.x, eu.y, 70, 0, 0, false, false);
+                        state.enemyUavs.splice(euIdx, 1);
+                        addFloatingText(fs.x, fs.y - 28, '🚀 S-125 BẮN HẠ UAV ĐỊCH!', '#34d399');
+                        showToast('🚀 Tổ hợp phòng không S-125-2TM đã phóng V-601P bắn hạ UAV trinh sát địch!', 'emerald');
+                        continue;
+                    }
+                    // Priority 2: Secondary surface-to-surface radar-guided strike on Enemy Armor / SAMs / Turrets within 580m
+                    const gTargets = [
+                        ...(state.samSites || []).filter(s => s.alive && dist(fs.x, fs.y, s.x, s.y) <= 580 && isPointRevealed(s.x, s.y)).map(s => ({ obj: s, x: s.x, y: s.y, prio: 500, isSam: true })),
+                        ...state.enemies.filter(e => e.alive && !e.moleDisguised && (e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'landing_ship' || e.role === 'patrol_boat' || e.role === 'turret') && dist(fs.x, fs.y, e.x, e.y) <= 580 && isPointRevealed(e.x, e.y, e.intelTimer)).map(e => ({ obj: e, x: e.x, y: e.y, prio: 420 - dist(fs.x, fs.y, e.x, e.y) * 0.2, isSam: false }))
+                    ].sort((a, b) => b.prio - a.prio);
+                    if (gTargets.length > 0) {
+                        const gt = gTargets[0];
+                        fs.ammo--;
+                        fs.fireCd = 2.8;
+                        sfx.shellWhistle();
+                        state.casAtgms.push({
+                            x: fs.x, y: fs.y, tx: gt.x, ty: gt.y,
+                            target: gt.isSam ? null : gt.obj,
+                            angle: Math.atan2(gt.y - fs.y, gt.x - fs.x),
+                            speed: 820, isS125: true
+                        });
+                        addFloatingText(fs.x, fs.y - 26, `🚀 S-125 PHÓNG V-601P (${fs.ammo}/4)!`, '#34d399');
+                    }
                 }
             }
 
@@ -11242,7 +11346,7 @@
                         }
                     }
                     damageSamSitesInRadius(tx, ty, 78, 220);
-                    addFloatingText(tx, ty - 26, '🚀 KH-29T XUYÊN GIÁP!', '#fbbf24');
+                    addFloatingText(tx, ty - 26, msl.isHellfire ? '🎯 AGM-114 HELLFIRE!' : (msl.isS125 ? '🚀 S-125 V-601P!' : (msl.isKh59 ? '⚡ KH-59M XUYÊN BOONG-KE!' : '🚀 KH-29T XUYÊN GIÁP!')), msl.isHellfire ? '#2dd4bf' : (msl.isS125 ? '#34d399' : '#fbbf24'));
                     state.casAtgms.splice(i, 1);
                 } else {
                     msl.x += Math.cos(ang) * step;
@@ -11259,7 +11363,8 @@
                         cas.started = true;
                         sfx.jetPass();
                         const activeSams = (state.samSites || []).filter(s => s.alive);
-                        const iChance = cas.interceptChance != null ? cas.interceptChance : 0.5;
+                        const s125Bonus = (state.friendlySams || []).some(fs => fs.alive) ? 0.15 : 0;
+                        const iChance = Math.max(0.02, (cas.interceptChance != null ? cas.interceptChance : 0.5) - s125Bonus);
                         if (activeSams.length > 0 && Math.random() < iChance) {
                             cas.intercepted = true;
                             // Nearest active SAM fires an interceptor missile!
@@ -11277,7 +11382,7 @@
                             showToast(`✈️ ${cas.aircraft} cơ động né tên lửa SAM thành công — đang cắt bom/phóng đạn!`, 'amber');
                         }
                     }
-                    const runDur = cas.loadout === 'b2_spirit' ? 1.45 : (cas.loadout === 'su22_carpet' ? 1.15 : (cas.loadout === 'f22_intercept' ? 0.72 : 0.85));
+                    const runDur = cas.loadout === 'b2_spirit' ? 1.45 : (cas.loadout === 'su34_supercas' ? 1.18 : (cas.loadout === 'su22_carpet' ? 1.15 : (cas.loadout === 'f22_intercept' ? 0.72 : 0.85)));
                     cas.progress += dt / runDur;
                     const curX = lerp(cas.x1, cas.x2, clamp(cas.progress, 0, 1));
                     const curY = lerp(cas.y1, cas.y2, clamp(cas.progress, 0, 1)) - (cas.intercepted ? Math.max(0, cas.progress - 0.25) * 140 : 0);
@@ -11296,6 +11401,55 @@
                             cas.payloadReleased = true;
                             triggerHeavyBlast(cas.cx, cas.cy, 165, 380, 650, true, true);
                             addFloatingText(cas.cx, cas.cy - 28, '💣 SU-30MK2: BOM KAB-500!', '#fb923c');
+                        }
+                    } else if (cas.loadout === 'mq9_reaper') {
+                        // MQ-9 Reaper UCAV enters loiter orbit: clears Fog of War (440m) for 16s & fires 4 AGM-114 Hellfires!
+                        if (!cas.payloadReleased && cas.progress >= 0.35) {
+                            cas.payloadReleased = true;
+                            sfx.uavPing();
+                            state.uavs.push({
+                                cx: cas.cx, cy: cas.cy, x: cas.cx + 125, y: cas.cy,
+                                orbitAngle: 0, radius: 440, life: 16, maxLife: 16,
+                                isMq9: true, hellfiresLeft: 4, fireCd: 0.9
+                            });
+                            addFloatingText(cas.cx, cas.cy - 28, '🛸 MQ-9 REAPER VÀO QUỸ ĐẠO (4× HELLFIRE)!', '#2dd4bf');
+                            showToast('🛸 MQ-9 Reaper đã vào vùng tác chiến! Đang quét sương mù 440m & tự khóa 4 tên lửa Hellfire!', 'cyan');
+                        }
+                    } else if (cas.loadout === 'su34_supercas') {
+                        // Su-34 Fullback SUPER CAS: Phase A fires 2x Kh-59M/Kh-31P precision missiles at SAMs/Armor, Phase B drops 6x heavy FAB-500 UMPK glide bombs!
+                        if (!cas.payloadReleased && cas.progress >= 0.16) {
+                            cas.payloadReleased = true;
+                            const prioTargets = [
+                                ...(state.samSites || []).filter(s => s.alive && dist(s.x, s.y, cas.cx, cas.cy) <= 480),
+                                ...state.enemies.filter(e => e.alive && !e.moleDisguised && dist(e.x, e.y, cas.cx, cas.cy) <= 480)
+                                    .sort((a, b) => {
+                                        const sc = (x) => (x.role === 'landing_ship' ? 600 : ((x.role === 'apc' || x.role === 'amphib_zbd' || x.role === 'patrol_boat') ? 440 : (x.role === 'turret' ? 360 : (x.isBoss ? 320 : 100)))) - dist(x.x, x.y, cas.cx, cas.cy) * 0.2;
+                                        return sc(b) - sc(a);
+                                    })
+                            ];
+                            for (let k = 0; k < 2; k++) {
+                                const tgt = prioTargets[k] || prioTargets[0] || null;
+                                const tx = tgt ? tgt.x : cas.cx + (k === 0 ? -70 : 70);
+                                const ty = tgt ? tgt.y : cas.cy + (k === 0 ? -25 : 25);
+                                state.casAtgms.push({
+                                    x: curX + (k === 0 ? -14 : 14), y: curY + (k === 0 ? -10 : 10),
+                                    tx, ty, target: (tgt && tgt.role) ? tgt : null,
+                                    angle: Math.atan2(ty - curY, tx - curX),
+                                    speed: 760, isKh59: true
+                                });
+                            }
+                            addFloatingText(curX, curY - 28, '⚡ SU-34 FULLBACK: 2× KH-59M + 6× FAB-500!', '#38bdf8');
+                        }
+                        cas.burstCd -= dt;
+                        if (cas.burstCd <= 0 && cas.bombsDropped < 6 && cas.progress >= 0.12 && cas.progress <= 0.96) {
+                            cas.burstCd = 0.095;
+                            cas.bombsDropped++;
+                            const perpAng = Math.atan2(cas.y2 - cas.y1, cas.x2 - cas.x1) + Math.PI / 2;
+                            const lateral = (cas.bombsDropped % 2 === 0 ? -1 : 1) * (24 + Math.random() * 38);
+                            const bx = curX + Math.cos(perpAng) * lateral;
+                            const by = curY + Math.sin(perpAng) * lateral;
+                            triggerHeavyBlast(bx, by, 145, 340, 740, true, true);
+                            damageSamSitesInRadius(bx, by, 155, 420);
                         }
                     } else if (cas.loadout === 'f35_jdam') {
                         // F-35 Lightning II Stealth: 3 Precision Guided GBU-39/JDAM bombs + direct SAM suppression!
@@ -13742,12 +13896,14 @@
 
         // --- SUPPORT CALLS (UAV, ARTILLERY, CAS) ---
         function getCasMeta(loadout) {
-            if (loadout === 'f35_jdam') return { stockKey: 'f35', cost: 650, interceptChance: 0.15, aircraft: 'F-35 Lightning II', label: 'F-35 TÀNG HÌNH (3× JDAM)' };
-            if (loadout === 'f22_intercept') return { stockKey: 'f22', cost: 850, interceptChance: 0.10, aircraft: 'F-22 Raptor', label: 'F-22 RAPTOR (ĐÁNH CHẶN)' };
-            if (loadout === 'b2_spirit') return { stockKey: 'b2', cost: 1450, interceptChance: 0.05, aircraft: 'B-2 Spirit', label: 'B-2 SPIRIT (14 BOM CHIẾN LƯỢC)' };
-            if (loadout === 'su22_carpet') return { stockKey: 'cas', cost: 230, interceptChance: 0.50, aircraft: 'Su-22M3', label: 'Su-22M3 RẢI THẢM' };
-            if (loadout === 'su30_atgm') return { stockKey: 'cas', cost: 230, interceptChance: 0.50, aircraft: 'Su-30MK2', label: 'Su-30MK2 TÊN LỬA AT' };
-            return { stockKey: 'cas', cost: 230, interceptChance: 0.50, aircraft: 'Su-30MK2', label: 'Su-30MK2 BOM KAB' };
+            if (loadout === 'mq9_reaper') return { stockKey: 'mq9', cost: 780, interceptChance: 0.28, aircraft: 'MQ-9 Reaper', label: 'MQ-9 REAPER (TRINH SÁT + 4× HELLFIRE)' };
+            if (loadout === 'su34_supercas') return { stockKey: 'su34', cost: 1150, interceptChance: 0.30, aircraft: 'Su-34 Fullback', label: 'SU-34 SIÊU CAS (2× KH-59M + 6× FAB-500)' };
+            if (loadout === 'f35_jdam') return { stockKey: 'f35', cost: 1450, interceptChance: 0.15, aircraft: 'F-35 Lightning II', label: 'F-35 TÀNG HÌNH (3× JDAM)' };
+            if (loadout === 'f22_intercept') return { stockKey: 'f22', cost: 1750, interceptChance: 0.10, aircraft: 'F-22 Raptor', label: 'F-22 RAPTOR (ĐÁNH CHẶN)' };
+            if (loadout === 'b2_spirit') return { stockKey: 'b2', cost: 2900, interceptChance: 0.05, aircraft: 'B-2 Spirit', label: 'B-2 SPIRIT (14 BOM CHIẾN LƯỢC)' };
+            if (loadout === 'su22_carpet') return { stockKey: 'cas', cost: 450, interceptChance: 0.50, aircraft: 'Su-22M3', label: 'Su-22M3 RẢI THẢM' };
+            if (loadout === 'su30_atgm') return { stockKey: 'cas', cost: 450, interceptChance: 0.50, aircraft: 'Su-30MK2', label: 'Su-30MK2 TÊN LỬA AT' };
+            return { stockKey: 'cas', cost: 450, interceptChance: 0.50, aircraft: 'Su-30MK2', label: 'Su-30MK2 BOM KAB' };
         }
 
         function toggleSupportTargeting(type) {
@@ -13765,6 +13921,12 @@
                     showToast(`⚠ Cần 1 lượt ${meta0.aircraft} trong Kho hoặc $${meta0.cost} để gọi khẩn cấp (hiện có $${profile.credits})!`, 'red');
                     return;
                 }
+            } else if (type === 's125') {
+                const sStock = profile.supports.s125 || 0;
+                if (sStock <= 0 && profile.credits < 620) {
+                    showToast(`⚠ Cần 1 tổ hợp S-125-2TM trong Kho hoặc $620 để triển khai khẩn (hiện có $${profile.credits})!`, 'red');
+                    return;
+                }
             } else if ((profile.supports[type] || 0) <= 0) {
                 showToast('⚠ Hết lượt hỗ trợ này! Hãy mua thêm trong 🛒 Kho Vũ Khí.', 'red');
                 return;
@@ -13775,6 +13937,7 @@
             sfx.click();
             if (state.targetingSupport === 'uav') showToast('🛸 Chạm/click vị trí trên bản đồ để phóng UAV Trinh Sát (quét 18s).', 'cyan');
             if (state.targetingSupport === 'artillery') showToast('💥 Chạm/click tâm vùng mục tiêu để gọi 5 quả Đạn Pháo Binh!', 'amber');
+            if (state.targetingSupport === 's125') showToast('🚀 Chạm/click vị trí trên đất liền để triển khai Tổ hợp Phòng không S-125-2TM Pechora (bắn hạ UAV địch 1100m + 4 quả V-601P)!', 'emerald');
                         if (state.targetingSupport === 'cas') {
                 const selEl = document.getElementById('cas-loadout-select');
                 const mode = (selEl && selEl.value) || state.casLoadout || 'su30_bomb';
@@ -13786,10 +13949,12 @@
                 const costNote = (profile.supports[meta.stockKey] || 0) > 0 ? '' : ` [Chi trực tiếp $${meta.cost}]`;
                 const modeTxt = mode === 'b2_spirit' ? '🦇 B-2 Spirit (14 Bom chiến lược tàng hình): Click tâm hành lang cần san phẳng!'
                     : (mode === 'f22_intercept' ? '🦅 F-22 Raptor (Đánh chặn): Click vùng có J-20/Su-30, UAV địch hoặc SAM!'
+                    : (mode === 'su34_supercas' ? '⚡ Su-34 Fullback (Siêu CAS — 2× Kh-59M + 6× Bom lượn FAB-500 UMPK): Click tâm phòng tuyến cần nghiền nát!'
+                    : (mode === 'mq9_reaper' ? '🛸 MQ-9 Reaper (Trinh sát 440m + 4× Hellfire): Click vùng cần tuần tra & diệt mục tiêu!'
                     : (mode === 'f35_jdam' ? '✈️ F-35 Lightning II (3× JDAM tàng hình): Click mục tiêu cần oanh kích chính xác!'
                     : (mode === 'su30_bomb' ? '✈️ Su-30MK2 (Bom KAB-500): Click vị trí cần đánh bom chính xác!'
                     : (mode === 'su30_atgm' ? '🚀 Su-30MK2 (Tên lửa ATGM): Click khu vực có Xe bọc thép/SAM/Boss!'
-                    : '💣 Su-22M3 (Rải thảm 10 quả FAB-250): Click tâm tuyến cần rải bom!'))));
+                    : '💣 Su-22M3 (Rải thảm 10 quả FAB-250): Click tâm tuyến cần rải bom!'))))));
                 showToast(modeTxt + costNote + samWarn, (activeSams > 0 && pct >= 50) ? 'red' : 'amber');
             }
             updateHUD();
@@ -13808,6 +13973,15 @@
                 } else {
                     state.targetingSupport = null; updateHUD(); return;
                 }
+            } else if (type === 's125') {
+                if ((profile.supports.s125 || 0) > 0) {
+                    profile.supports.s125--;
+                } else if (profile.credits >= 620) {
+                    profile.credits -= 620;
+                    addFloatingText(wx, wy - 44, '-$620 TRIỂN KHAI S-125!', '#34d399');
+                } else {
+                    state.targetingSupport = null; updateHUD(); return;
+                }
             } else {
                 if ((profile.supports[type] || 0) <= 0) { state.targetingSupport = null; updateHUD(); return; }
                 profile.supports[type]--;
@@ -13815,7 +13989,17 @@
             saveProfile();
             state.targetingSupport = null;
 
-            if (type === 'uav') {
+            if (type === 's125') {
+                sfx.radioCall();
+                state.friendlySams = state.friendlySams || [];
+                state.friendlySams.push({
+                    id: `fs125_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+                    x: wx, y: wy, alive: true, ammo: 4, maxAmmo: 4,
+                    radarAngle: 0, fireCd: 0.4, label: 'S-125-2TM PECHORA'
+                });
+                addFloatingText(wx, wy - 24, '🚀 ĐÃ TRIỂN KHAI S-125-2TM!', '#34d399');
+                showToast('🚀 Tổ hợp phòng không S-125-2TM Pechora đã sẵn sàng! Tự động bắn hạ UAV địch (1100m), giảm 15% SAM địch & yểm trợ 4 quả V-601P!', 'emerald');
+            } else if (type === 'uav') {
                 sfx.uavPing();
                 state.uavs.push({ cx: wx, cy: wy, x: wx + 115, y: wy, orbitAngle: 0, radius: 410, life: 18, maxLife: 18 });
                 addFloatingText(wx, wy - 20, '🛸 UAV TRINH SÁT!', '#22d3ee');
@@ -13833,7 +14017,7 @@
                 state.casLoadout = loadout;
                 const meta = getCasMeta(loadout);
                 const aircraft = meta.aircraft;
-                const halfLen = loadout === 'b2_spirit' ? 480 : (loadout === 'su22_carpet' ? 360 : (loadout === 'f22_intercept' ? 420 : 260));
+                const halfLen = loadout === 'b2_spirit' ? 480 : (loadout === 'su34_supercas' ? 410 : (loadout === 'su22_carpet' ? 360 : (loadout === 'f22_intercept' ? 420 : 260)));
                 const casDelay = state.squad.some(s => s.id === 'comms' && s.alive) ? 1.05 : 1.65;
                 state.casStrikes.push({
                     cx: wx, cy: wy,
@@ -14434,7 +14618,16 @@
             if (!state.targetingSupport) return;
             const mx = mouseWorld.x, my = mouseWorld.y;
             ctx.save();
-            if (state.targetingSupport === 'uav') {
+            if (state.targetingSupport === 's125') {
+                ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+                ctx.beginPath(); ctx.arc(mx, my, 580, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)'; ctx.lineWidth = 2; ctx.setLineDash([10, 6]);
+                ctx.beginPath(); ctx.arc(mx, my, 580, 0, Math.PI * 2); ctx.stroke();
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(mx, my, 1100, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText('🚀 TRIỂN KHAI S-125-2TM (PHÒNG KHÔNG 1100m • HỎA LỰC 580m)', mx, my - 24);
+            } else if (state.targetingSupport === 'uav') {
                 ctx.strokeStyle = 'rgba(34, 211, 238, 0.9)'; ctx.fillStyle = 'rgba(34, 211, 238, 0.1)';
                 ctx.lineWidth = 2.5; ctx.setLineDash([10, 6]);
                 ctx.beginPath(); ctx.arc(mx, my, 410, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -14541,13 +14734,36 @@
                 const sw = (t * 1.4) % (Math.PI * 2);
                 ctx.strokeStyle = 'rgba(34, 211, 238, 0.7)'; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(uav.cx, uav.cy); ctx.lineTo(uav.cx + Math.cos(sw) * uav.radius, uav.cy + Math.sin(sw) * uav.radius); ctx.stroke();
-                // Drone icon
+                // Drone icon (Distinct MQ-9 Reaper Long-Wing V-Tail Silhouette vs Recon UAV)
                 ctx.translate(uav.x, uav.y); ctx.rotate(uav.orbitAngle + Math.PI / 2);
-                ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -18); ctx.lineTo(-6, 0); ctx.lineTo(-10, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+                if (uav.isMq9) {
+                    // Ground shadow
+                    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+                    ctx.fillRect(-3, -28 + 10, 8, 56);
+                    // Slender fuselage + EO/IR sensor nose ball
+                    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(14, -3.5); ctx.lineTo(-18, -2.5); ctx.lineTo(-22, 0); ctx.lineTo(-18, 2.5); ctx.lineTo(14, 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    // High-aspect-ratio long straight Reaper wings
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(-2, -30, 7, 60); ctx.strokeRect(-2, -30, 7, 60);
+                    // V-Tail stabilizers
+                    ctx.beginPath(); ctx.moveTo(-14, -2); ctx.lineTo(-21, -11); ctx.lineTo(-18, -11); ctx.lineTo(-11, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(-14, 2); ctx.lineTo(-21, 11); ctx.lineTo(-18, 11); ctx.lineTo(-11, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    // Underwing Hellfire pylons
+                    if ((uav.hellfiresLeft || 0) > 0) {
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.fillRect(1, -14, 6, 2.2); ctx.fillRect(1, 11.8, 6, 2.2);
+                    }
+                    // Rear pusher prop blur
+                    ctx.strokeStyle = 'rgba(226, 232, 240, 0.7)'; ctx.lineWidth = 1.4;
+                    ctx.beginPath(); ctx.moveTo(-23, -6); ctx.lineTo(-23, 6); ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -18); ctx.lineTo(-6, 0); ctx.lineTo(-10, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+                }
                 ctx.restore();
-                ctx.save(); ctx.fillStyle = '#67e8f9'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-                ctx.fillText(`🛸 UAV ${Math.ceil(uav.life)}s`, uav.cx, uav.cy - 10); ctx.restore();
+                ctx.save(); ctx.fillStyle = uav.isMq9 ? '#5eead4' : '#67e8f9'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText(uav.isMq9 ? `🛸 MQ-9 REAPER ${Math.ceil(uav.life)}s • 🔥${uav.hellfiresLeft || 0}× HELLFIRE` : `🛸 UAV ${Math.ceil(uav.life)}s`, uav.cx, uav.cy - 10); ctx.restore();
             }
 
             // Incoming Artillery warnings
@@ -14561,6 +14777,42 @@
                 ctx.setLineDash([]);
                 ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 13px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                 ctx.fillText(art.delay > 0 ? `💥 PHÁO ĐẾN SAU ${art.delay.toFixed(1)}s` : `💥 ĐANG DỘI PHÁO (${art.shellsLeft})`, art.x, art.y);
+                ctx.restore();
+            }
+
+            // Friendly Deployed S-125-2TM Pechora Air-Defense Batteries
+            for (const fs of (state.friendlySams || [])) {
+                if (!fs.alive) continue;
+                ctx.save();
+                ctx.translate(fs.x, fs.y);
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.005);
+                // Green Air-Defense radar ring
+                ctx.strokeStyle = `rgba(52, 211, 153, ${0.22 + pulse * 0.18})`; ctx.lineWidth = 1.6; ctx.setLineDash([8, 6]);
+                ctx.beginPath(); ctx.arc(0, 0, 115, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                // Concrete octagon pad + 5P73 4-rail S-125-2TM Pechora pedestal
+                ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#14532d'; ctx.strokeStyle = '#86efac'; ctx.lineWidth = 1.5;
+                ctx.fillRect(-15, -12, 30, 24); ctx.strokeRect(-15, -12, 30, 24);
+                // 4 Angled V-601P Missiles on rails (draw remaining ammo!)
+                for (let k = 0; k < 4; k++) {
+                    const oy = -7.5 + k * 5;
+                    ctx.fillStyle = '#475569'; ctx.fillRect(-12, oy - 1.2, 22, 2.4);
+                    if (k < fs.ammo) {
+                        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-10, oy - 1.5, 19, 3);
+                        ctx.fillStyle = '#34d399'; ctx.fillRect(9, oy - 1.5, 4, 3);
+                    }
+                }
+                // Rotating SNR-125 "Low Blow" radar dish + sweep beam
+                ctx.save();
+                ctx.rotate(fs.radarAngle || 0);
+                ctx.fillStyle = 'rgba(52, 211, 153, 0.18)';
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 72, -0.32, 0.32); ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
+                ctx.beginPath(); ctx.arc(0, 0, 9, -0.95, 0.95); ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillText(`🚀 S-125-2TM (${fs.ammo}/4 V-601P)`, 0, -32);
                 ctx.restore();
             }
 
@@ -14587,10 +14839,38 @@
                 // Tracked TELAR chassis
                 ctx.fillStyle = '#3f4f32'; ctx.strokeStyle = '#1e2918'; ctx.lineWidth = 1.5;
                 ctx.fillRect(-16, -11, 32, 22); ctx.strokeRect(-16, -11, 32, 22);
-                // 4 White-tipped SAM launch tubes
-                for (let k = -6; k <= 6; k += 4) {
-                    ctx.fillStyle = '#64748b'; ctx.fillRect(-10, k - 1.5, 18, 3);
-                    ctx.fillStyle = '#f8fafc'; ctx.fillRect(8, k - 1.5, 4, 3);
+                // Distinct Russian/Soviet SAM Silhouettes: S-300 (4 giant canisters), Buk (4 open white 9M38 missiles + dome), S-125 (4-rail V-601)
+                const uLbl = (s.label || '').toUpperCase();
+                if (uLbl.includes('S-300')) {
+                    // Long 8x8 MAZ-543 Heavy TEL + 4 large cylindrical S-300 launch canisters
+                    ctx.fillStyle = '#365314'; ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 1.4;
+                    ctx.fillRect(-20, -11, 40, 22); ctx.strokeRect(-20, -11, 40, 22);
+                    for (let k = -7.5; k <= 7.5; k += 5) {
+                        ctx.fillStyle = '#4d7c0f'; ctx.fillRect(-16, k - 1.8, 28, 3.6);
+                        ctx.fillStyle = '#f8fafc'; ctx.fillRect(12, k - 1.8, 5, 3.6);
+                    }
+                } else if (uLbl.includes('BUK')) {
+                    // Tracked GM-569 Buk TELAR with 4 open white 9M38/9M317 missiles + front Fire Dome radar
+                    ctx.fillStyle = '#3f6212'; ctx.strokeStyle = '#bef264'; ctx.lineWidth = 1.3;
+                    ctx.fillRect(-17, -12, 34, 24); ctx.strokeRect(-17, -12, 34, 24);
+                    for (let k = -7.5; k <= 7.5; k += 5) {
+                        ctx.fillStyle = '#f8fafc'; ctx.fillRect(-12, k - 1.3, 20, 2.6);
+                        ctx.fillStyle = '#f97316'; ctx.fillRect(8, k - 1.3, 4.5, 2.6);
+                    }
+                    ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(13, 0, 4, 0, Math.PI * 2); ctx.fill();
+                } else if (uLbl.includes('S-125')) {
+                    // 5P73 S-125 Pechora 4-rail angled launcher with red-tipped V-601 missiles
+                    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+                    ctx.strokeRect(-14, -10, 28, 20);
+                    for (let k = -7; k <= 7; k += 4.6) {
+                        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-12, k - 1.3, 21, 2.6);
+                        ctx.fillStyle = '#ef4444'; ctx.fillRect(9, k - 1.3, 4.5, 2.6);
+                    }
+                } else {
+                    for (let k = -6; k <= 6; k += 4) {
+                        ctx.fillStyle = '#64748b'; ctx.fillRect(-10, k - 1.5, 18, 3);
+                        ctx.fillStyle = '#f8fafc'; ctx.fillRect(8, k - 1.5, 4, 3);
+                    }
                 }
                 // Rotating green radar dish + sweep beam
                 ctx.save();
@@ -14644,7 +14924,28 @@
                     ctx.fillText(`✈️ ${cas.aircraft} (${cas.delay.toFixed(1)}s)`, cas.cx, cas.cy - 14);
                 } else {
                     ctx.translate(cas.jetX, cas.jetY); ctx.rotate(ang);
-                    if (cas.aircraft === 'Su-22M3') {
+                    if (cas.aircraft === 'Su-34 Fullback') {
+                        // Su-34 Fullback "Duckbill" Twin-Engine Heavy Strike Fighter (Turquoise-Blue VKS Camo + Wide Nose + Canards + Twin Tails)
+                        ctx.fillStyle = 'rgba(0,0,0,0.46)';
+                        ctx.beginPath(); ctx.moveTo(50, 18); ctx.lineTo(-10, -44); ctx.lineTo(-24, -36); ctx.lineTo(-8, 18); ctx.lineTo(-24, 72); ctx.lineTo(-10, 80); ctx.closePath(); ctx.fill();
+                        // Twin fierce afterburners
+                        ctx.fillStyle = 'rgba(251, 146, 60, 0.92)';
+                        ctx.beginPath(); ctx.moveTo(-36, -8); ctx.lineTo(-62, -5); ctx.lineTo(-36, -2); ctx.closePath(); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(-36, 2); ctx.lineTo(-62, 5); ctx.lineTo(-36, 8); ctx.closePath(); ctx.fill();
+                        // Flattened Duckbill Fuselage & Swept Wings
+                        ctx.fillStyle = '#0e7490'; ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(46, -4); ctx.lineTo(48, 0); ctx.lineTo(46, 4); // iconic wide duckbill radome!
+                        ctx.lineTo(22, 8); ctx.lineTo(14, 18); ctx.lineTo(6, 10); // right canard
+                        ctx.lineTo(-10, 44); ctx.lineTo(-24, 38); ctx.lineTo(-18, 12);
+                        ctx.lineTo(-36, 20); ctx.lineTo(-40, 7); ctx.lineTo(-30, 0);
+                        ctx.lineTo(-40, -7); ctx.lineTo(-36, -20); ctx.lineTo(-18, -12);
+                        ctx.lineTo(-24, -38); ctx.lineTo(-10, -44); ctx.lineTo(6, -10);
+                        ctx.lineTo(14, -18); ctx.lineTo(22, -8); // left canard
+                        ctx.closePath(); ctx.fill(); ctx.stroke();
+                        // Wide side-by-side armored cockpit canopy
+                        ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.ellipse(22, 0, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+                    } else if (cas.aircraft === 'Su-22M3') {
                         // Su-22M3 Swept-Wing Fitter Silhouette (Olive-tan + single fiery afterburner)
                         ctx.fillStyle = 'rgba(0,0,0,0.42)';
                         ctx.beginPath(); ctx.moveTo(42, 16); ctx.lineTo(-6, -34); ctx.lineTo(-18, -28); ctx.lineTo(-6, 16); ctx.lineTo(-18, 60); ctx.lineTo(-6, 66); ctx.closePath(); ctx.fill();
@@ -14853,8 +15154,12 @@
             u.hasRpg = !!w.isRocket;
             u.ammo = w.ammo;
             u.maxAmmo = w.maxAmmo;
+            u.isPistol = !!w.isPistol;
+            const swMult = w.speedMult || 1.0;
+            if (u.baseSpeed) u.speed = Math.round(u.baseSpeed * swMult);
+            if (u.baseStealthSpeed) u.stealthSpeed = Math.round(u.baseStealthSpeed * swMult);
             sfx.click();
-            addFloatingText(u.x, u.y - 24, `🔄 ${w.short} (${w.ammo})`, '#fde047');
+            addFloatingText(u.x, u.y - 24, `🔄 ${w.short} (${w.ammo})${w.isPistol ? ' 🏃+' + Math.round((swMult - 1) * 100) + '% TỐC' : ''}`, '#fde047');
             updateHUD();
             return true;
         }
@@ -17892,8 +18197,14 @@
             if (artC <= 0) document.getElementById('sup-art-cnt').textContent = 'Hết lượt';
             const canAffordCas = curCasStock > 0 || profile.credits >= curCasMeta.cost;
             const bCas = document.getElementById('btn-sup-cas'); bCas.disabled = !canAffordCas; bCas.dataset.lockReason = !canAffordCas ? `Cần $${curCasMeta.cost} hoặc mua ${curCasMeta.aircraft} ở Kho` : ''; bCas.classList.toggle('active-red', state.targetingSupport === 'cas');
+            const s125Stock = profile.supports.s125 || 0;
+            const canAffordS125 = s125Stock > 0 || profile.credits >= 620;
+            const bS125 = document.getElementById('btn-sup-s125');
+            const s125CntEl = document.getElementById('sup-s125-cnt');
+            if (s125CntEl) s125CntEl.textContent = s125Stock > 0 ? `x${s125Stock}` : '$620';
+            if (bS125) { bS125.disabled = !canAffordS125; bS125.dataset.lockReason = !canAffordS125 ? 'Cần $620 hoặc mua S-125-2TM ở Kho' : ''; bS125.classList.toggle('active-emerald', state.targetingSupport === 's125'); }
             const casSel = document.getElementById('cas-loadout-select'); if (casSel) casSel.classList.remove('hidden');
-            const supTotal = uavC + artC + casC + (profile.supports.f35 || 0) + (profile.supports.f22 || 0) + (profile.supports.b2 || 0);
+            const supTotal = uavC + artC + casC + (profile.supports.mq9 || 0) + s125Stock + (profile.supports.su34 || 0) + (profile.supports.f35 || 0) + (profile.supports.f22 || 0) + (profile.supports.b2 || 0);
             const grpSup = document.getElementById('btn-grp-support');
             if (grpSup) {
                 grpSup.classList.toggle('hidden', false);
@@ -18235,6 +18546,8 @@
         document.getElementById('btn-sup-uav').addEventListener('click', () => toggleSupportTargeting('uav'));
         document.getElementById('btn-sup-artillery').addEventListener('click', () => toggleSupportTargeting('artillery'));
         document.getElementById('btn-sup-cas').addEventListener('click', () => toggleSupportTargeting('cas'));
+        const btnS125El = document.getElementById('btn-sup-s125');
+        if (btnS125El) btnS125El.addEventListener('click', () => toggleSupportTargeting('s125'));
 
         document.getElementById('btn-stance-toggle').addEventListener('click', () => {
             const u = getSelectedUnit();
