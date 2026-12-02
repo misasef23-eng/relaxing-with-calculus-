@@ -1,7 +1,7 @@
 {
   "name": "Chiến Dịch Bóng Ma — Game Chiến Thuật 2D",
   "short_name": "Bóng Ma",
-  "description": "Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống — 20 chiến dịch, Chế độ Phòng Thủ 9 người, UAV & Pháo binh.",
+  "description": "Game chiến thuật đặc nhiệm 2D góc nhìn từ trên xuống — 41 chiến dịch (OP-00 → OP-40), Chế độ Phòng Thủ, Không quân tàng hình, S-125/S-300/Buk & AI chiến thuật.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
