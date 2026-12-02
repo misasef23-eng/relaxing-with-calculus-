@@ -466,9 +466,9 @@
                         </div>
 
                         <!-- Active Targeting Mode Banner + Cancel Button -->
-                        <div id="targeting-banner" class="hidden pointer-events-auto hud-panel rounded-xl px-3 py-1.5 border-amber-400/70 bg-amber-950/90 flex items-center gap-2.5 shadow-xl">
-                            <span id="targeting-label" class="text-[11px] sm:text-xs font-extrabold text-amber-200">🎯 ĐANG NGẮM MỤC TIÊU</span>
-                            <button id="btn-cancel-targeting" type="button" class="px-2.5 py-1 rounded-lg bg-red-600/85 hover:bg-red-500 text-white font-black text-[10.5px] tracking-wide border border-red-300/50 transition">✕ HỦY</button>
+                        <div id="targeting-banner" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-40 pointer-events-auto rounded-full px-2.5 py-1 border border-amber-400/65 bg-slate-950/88 backdrop-blur-sm flex items-center gap-2 shadow-lg max-w-[92vw]">
+                            <span id="targeting-label" class="text-[10.5px] font-bold text-amber-200 truncate">🎯 Đang ngắm mục tiêu</span>
+                            <button id="btn-cancel-targeting" type="button" class="px-2 py-0.5 rounded-full bg-red-600/85 hover:bg-red-500 text-white font-black text-[10px] tracking-wide border border-red-300/50 transition shrink-0">✕ Hủy</button>
                         </div>
 
                         <!-- Tactical Toast Stack -->
@@ -611,6 +611,9 @@
                         <button id="btn-tb1-memorial" data-key="I" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-yellow-200 border border-yellow-400/70 bg-stone-900/95 flex items-center gap-1 shadow-lg shrink-0" title="Đọc Bia Tưởng Niệm tại Trường bắn TB1">
                             <span>🕯️</span><span>Đọc Bia Tưởng Niệm [I]</span>
                         </button>
+                        <button id="btn-tb1-veh-info" type="button" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-sky-200 border border-sky-400/60 bg-slate-900/92 flex items-center gap-1 shadow-lg shrink-0" title="Xem hồ sơ kỹ thuật 5 xe thiết giáp TB1 (BMP-1, XCB-01, Stryker, ZBD-05, T-90S)">
+                            <span>ℹ️</span><span>Thông số xe</span>
+                        </button>
                         <button id="btn-tb1-reset" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-amber-200 border border-amber-400/60 bg-amber-950/90 flex items-center gap-1 shadow-lg shrink-0" title="Tái tạo toàn bộ mục tiêu, xe tăng bia và dàn SAM tập bắn trên TB1">
                             <span>🔄</span><span>Nạp lại Bia TB1</span>
                         </button>
@@ -625,17 +628,17 @@
                         <button id="btn-emp-grenade" data-tip="Ném lựu đạn EMP làm tê liệt Ụ súng tự động, Chó Robot, Camera và Laser trong 12 giây." data-key="Y" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-cyan-200 flex items-center gap-1 shrink-0">
                             <span>⚡</span><span>EMP</span><span id="btn-emp-grenade-cnt" class="font-mono-tech text-[9.5px] text-cyan-300">x3</span>
                         </button>
-                        <button id="btn-ugl" data-tip="Ống phóng lựu 40mm SPL-40 gắn trên súng STV: tầm bắn 410m, nổ ngay khi chạm đích." data-key="U" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-amber-200 flex items-center gap-1 shrink-0">
+                        <button id="btn-ugl" data-tip="Ống phóng lựu 40mm SPL-40 gắn trên súng STV: tầm bắn 480m, nổ ngay khi chạm đích." data-key="U" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-amber-200 flex items-center gap-1 shrink-0">
                             <span>💥</span><span>40mm</span><span id="btn-ugl-cnt" class="font-mono-tech text-[9.5px] text-amber-300">x5</span>
-                        </button>
-                        <button id="btn-law" data-tip="Súng chống tăng cá nhân LAW: xuyên giáp cực mạnh diệt xe bọc thép ZBD-05 và tàu đổ bộ." data-key="L" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
-                            <span>🚀</span><span>LAW</span><span id="btn-law-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
                         </button>
                         <button id="btn-tandem" data-tip="Chống tăng 2 tầng nổ (RPG-29 / Javelin Tandem — mua ở Kho Vũ Khí hoặc chi $220): Tầng 1 kích nổ phá giáp ERA, Tầng 2 xuyên giáp diệt T-90S/T-90M chỉ trong 1 phát (440m)!" data-key="J" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-amber-200 flex items-center gap-1 shrink-0">
                             <span>🎯</span><span>Tandem</span><span id="btn-tandem-cnt" class="font-mono-tech text-[9.5px] text-amber-300">$220</span>
                         </button>
-                        <button id="btn-mine" data-tip="Công binh cài Mìn chống tăng/bộ binh (cài được ngay cả trước khi ấn Thực thi)." data-key="M" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-200 flex items-center gap-1 shrink-0">
-                            <span>💣</span><span>Mìn</span><span id="btn-mine-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">x4</span>
+                        <button id="btn-mine" data-tip="Cài Mìn bộ binh / chống tăng không giới hạn tầm — click vị trí bất kỳ để lính tự di chuyển tới cài mìn theo kế hoạch." data-key="M" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-200 flex items-center gap-1 shrink-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#3f6212" stroke="#a3e635" stroke-width="1.8"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M18.9 5.1l-2.1 2.1M7.2 16.8l-2.1 2.1" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#1e293b" stroke="#facc15" stroke-width="1.4"/><circle cx="12" cy="12" r="1.2" fill="#ef4444"/></svg><span>Mìn</span><span id="btn-mine-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">x4</span>
+                        </button>
+                        <button id="btn-law" data-tip="Súng chống tăng cá nhân LAW: xuyên giáp cực mạnh diệt xe bọc thép ZBD-05 và tàu đổ bộ." data-key="L" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
+                            <span>🚀</span><span>LAW</span><span id="btn-law-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
                         </button>
                     </div>
 
@@ -653,10 +656,7 @@
                             <option value="tos1a_thermo">☄️ TOS-1A Nhiệt áp • 12 quả ($680 | R=260m)</option>
                             <option value="himars_gmlrs">🎯 M142 HIMARS • 6 quả dẫn đường ($720 | R=105m)</option>
                         </select>
-                        <button id="btn-sup-s125" data-tip="Triển khai Tổ hợp Phòng không S-125-2TM Pechora (4 quả V-601P): tự bắn hạ UAV trinh sát địch (1100m), giảm 15% SAM địch & phóng tên lửa diệt tăng/SAM (580m)." data-key="N" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
-                            <span>🚀</span><span>S-125</span><span id="sup-s125-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">$520</span>
-                        </button>
-                        <button id="btn-sup-cas" data-tip="Gọi không kích (Su-30, Su-22, MQ-9, Su-34, F-35, F-22, Tu-160 Thiên Nga Trắng, B-2)." data-key="V" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-red-200 flex items-center gap-1 shrink-0">
+                        <button id="btn-sup-cas" data-tip="Gọi không kích (Su-30, Su-22, MQ-9, Su-34, F-35, F-22, B-52, Tu-160 Thiên Nga Trắng, B-2)." data-key="V" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-red-200 flex items-center gap-1 shrink-0">
                             <span>✈️</span><span>CAS</span><span id="sup-cas-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
                         </button>
                         <select id="cas-loadout-select" class="bg-slate-900/90 border border-red-500/40 rounded-lg px-1.5 py-1 text-[10px] font-semibold text-red-200 focus:outline-none shrink-0" title="Chọn máy bay & vũ khí Không kích CAS">
@@ -671,6 +671,9 @@
                             <option value="tu160_swan">🦢 Tu-160 Thiên Nga Trắng • 4× Kh-101 + 10 Bom ($2150 | 18% SAM)</option>
                             <option value="b2_spirit">🦇 B-2 Spirit • Rải thảm 14 Bom ($2350 | 5% SAM)</option>
                         </select>
+                        <button id="btn-sup-s125" data-tip="Triển khai Tổ hợp Phòng không S-125-2TM Pechora (4 quả V-601P, có IFF nhận diện địch-ta): chỉ bắn UAV/SAM/thiết giáp địch, không bắn máy bay quân mình!" data-key="P" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
+                            <span>🚀</span><span>S-125</span><span id="sup-s125-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">$520</span>
+                        </button>
                     </div>
                 </div>
 
@@ -729,6 +732,35 @@
                     <span class="hidden sm:inline text-[9px] font-mono-tech opacity-75">[SPACE]</span>
                 </button>
             </div>
+        </div>
+
+        <!-- ==================== INTERACTIVE SPOTLIGHT ("CHIẾU ĐÈN") TUTORIAL OVERLAY ==================== -->
+        <div id="spotlight-overlay" class="hidden fixed inset-0 z-[55] pointer-events-none overflow-hidden">
+            <div id="spotlight-hole" class="fixed rounded-2xl border-[3px] border-yellow-300 transition-all duration-200 pointer-events-none" style="box-shadow: 0 0 0 9999px rgba(2, 8, 16, 0.66), 0 0 26px rgba(253, 224, 71, 0.9);"></div>
+            <div id="spotlight-callout" class="fixed z-[56] pointer-events-auto max-w-[320px] rounded-2xl border-2 border-yellow-300/85 bg-slate-950/95 backdrop-blur-md px-3.5 py-2.5 shadow-2xl text-slate-100">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span id="spotlight-step-badge" class="text-[10px] font-mono-tech font-black px-2 py-0.5 rounded bg-yellow-400 text-black uppercase">BƯỚC 1/6</span>
+                    <div class="flex items-center gap-1">
+                        <button id="btn-next-spotlight" type="button" class="text-[10px] font-bold text-emerald-200 hover:text-white px-2 py-0.5 rounded bg-emerald-600/50 border border-emerald-400/40">Tiếp ➔</button>
+                        <button id="btn-skip-spotlight" type="button" class="text-[10px] font-bold text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-white/10">Tắt ✕</button>
+                    </div>
+                </div>
+                <div id="spotlight-title" class="text-xs sm:text-sm font-black text-yellow-200 leading-snug">Hướng dẫn cơ bản</div>
+                <div id="spotlight-desc" class="text-[11px] text-slate-200 leading-relaxed mt-0.5">Làm theo vùng sáng trên màn hình.</div>
+            </div>
+        </div>
+
+        <!-- ==================== TB1 VEHICLE TECH SPEC CARD ==================== -->
+        <div id="tb1-veh-info-card" class="hidden fixed right-3 top-14 z-40 w-[300px] sm:w-[330px] max-w-[92vw] hud-panel rounded-2xl border border-sky-400/60 bg-slate-950/94 backdrop-blur-md shadow-2xl overflow-hidden pointer-events-auto">
+            <div class="px-3 py-2 bg-gradient-to-r from-slate-900 to-emerald-950/80 border-b border-sky-500/30 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div id="tb1-vi-sub" class="text-[9.5px] font-mono-tech font-bold text-sky-300 uppercase tracking-wider truncate">HỒ SƠ KỸ THUẬT THIẾT GIÁP</div>
+                    <div id="tb1-vi-title" class="text-sm font-black text-white truncate">XCB-01 (VN)</div>
+                </div>
+                <button id="btn-close-veh-info" type="button" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-red-700/80 text-xs font-bold text-slate-200 border border-white/15 shrink-0">✕</button>
+            </div>
+            <div id="tb1-vi-tabs" class="px-2 py-1.5 bg-black/45 border-b border-white/10 flex flex-wrap gap-1"></div>
+            <div id="tb1-vi-body" class="p-3 space-y-2 text-[11px] text-slate-200 max-h-[58vh] overflow-y-auto"></div>
         </div>
 
         <!-- ==================== TB1 MEMORIAL STELE MODAL ==================== -->
@@ -895,7 +927,10 @@
                                 </div>
                         </div>
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto shrink-0">
-                            <button id="btn-start-bootcamp" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-black font-black text-xs tracking-wide shadow-lg transition whitespace-nowrap">
+                            <button id="btn-start-bootcamp" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-yellow-300 to-amber-300 hover:from-yellow-200 hover:to-amber-200 text-black font-black text-xs tracking-wide shadow-lg transition whitespace-nowrap" title="Map cơ bản 1400×900 có chế độ chiếu đèn từng nút cho người mới">
+                                🎓 HUẤN LUYỆN NHANH - TUTORIAL
+                            </button>
+                            <button id="btn-start-tb1" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-black font-black text-xs tracking-wide shadow-lg transition whitespace-nowrap" title="Trường bắn tổng hợp TB1 6400×4000 — Đạn vô hạn & 5 xe thiết giáp tập lái">
                                 🎯 VÀO TRƯỜNG BẮN TB1
                             </button>
                             <button id="btn-skip-to-op01" class="hud-btn flex-1 md:flex-none px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-300 whitespace-nowrap">
@@ -1608,6 +1643,28 @@
             alarm() { this.playTone(760, 560, 0.15, 'sawtooth', 0.09); }
             radioCall() { this.playTone(920, 1280, 0.14, 'square', 0.08); setTimeout(() => this.playTone(1280, 920, 0.14, 'square', 0.08), 160); }
             victory() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, f * 1.02, 0.24, 'triangle', 0.11), i * 115)); }
+            tinnitus(intensity = 0.7, duration = 3.2) {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const dur = Math.max(1.2, Math.min(6.5, duration));
+                    const vol = Math.min(0.11, 0.025 + intensity * 0.085);
+                    [3820, 4095].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.linearRampToValueAtTime(freq - 95, now + dur);
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.linearRampToValueAtTime(idx === 0 ? vol : vol * 0.42, now + 0.06);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                        osc.connect(gain); gain.connect(this.ctx.destination);
+                        osc.start(now); osc.stop(now + dur + 0.05);
+                    });
+                } catch (e) {}
+            }
         }
         const sfx = new SoundEngine();
 
@@ -1932,6 +1989,42 @@
         // 8 MISSIONS: OP-00 BOOTCAMP + OP-01..05 (2000x1300) + OP-06..07 (2400x1500 FOG)
         // =========================================================================
         const MISSIONS = [
+            // TUT-00: HUẤN LUYỆN NHANH CƠ BẢN (CHIẾU ĐÈN TỪNG BƯỚC CHO NGƯỜI MỚI - 1400 x 900)
+            {
+                id: 99, code: 'TUT-00', isTutorial: true, isSpotlightTutorial: true, baseReward: 250, fogOfWar: false,
+                worldW: 1400, worldH: 900,
+                name: 'HUẤN LUYỆN NHANH - CƠ BẢN',
+                inspiration: 'Hướng dẫn chiếu đèn từng nút cho người mới làm quen (2 phút)',
+                terrain: 'bootcamp', terrainLabel: 'Sân tập cơ bản (1400×900)',
+                weather: 'clear', difficulty: '★☆☆☆☆ (Người mới)', diffColor: 'text-emerald-300',
+                briefing: 'Bản đồ thu gọn cơ bản có chế độ CHIẾU ĐÈN hướng dẫn từng thao tác: Chọn lính → Vẽ đường di chuyển → Ấn Thực thi → Mở khóa Bắn → Mở khay Vũ khí → Rút về LZ.',
+                extraction: { x: 1150, y: 760, r: 72, label: 'VÙNG RÚT QUÂN (LZ)', type: 'heli' },
+                requireSquadExtract: false,
+                trenchWater: { x: 525, y: 110, w: 72, h: 325 },
+                squadSpawns: [{ x: 165, y: 730 }, { x: 225, y: 730 }],
+                coverZones: [
+                    { x: 290, y: 560, r: 52, style: 'bush' },
+                    { x: 420, y: 420, r: 48, style: 'bush' },
+                    { x: 760, y: 520, r: 48, style: 'bush' }
+                ],
+                trees: [{ x: 65, y: 85, r: 44 }, { x: 1335, y: 95, r: 44 }, { x: 1335, y: 820, r: 46 }],
+                vantagePoints: [{ x: 455, y: 260, r: 34, label: 'ĐÀI QUAN SÁT' }],
+                barrels: [{ id: 'brl_sp_1', x: 710, y: 255 }],
+                tunnels: [], lasers: [],
+                walls: [
+                    ...boxWalls('tut_kh', 950, 150, 300, 280, [
+                        { side: 'left', start: 195, end: 285, weakId: 'weak_tut_1' },
+                        { side: 'bottom', start: 1065, end: 1135 }
+                    ], 'wall')
+                ],
+                hostages: [], c4Targets: [], intels: [], breakers: [], cameras: [],
+                reinforcementSpawns: [],
+                enemies: [
+                    { id: 'tut_sp_1', role: 'rifle', x: 460, y: 540, hp: 65, damage: 4, visionRange: 145, fov: 0.85, patrol: [{ x: 460, y: 540 }], lookAngle: 0 },
+                    { id: 'tut_sp_2', role: 'rifle', x: 745, y: 255, hp: 70, damage: 4, visionRange: 165, fov: 0.9, patrol: [{ x: 745, y: 255 }], lookAngle: Math.PI }
+                ]
+            },
+
             // OP-00: TRƯỜNG BẮN QUỐC GIA KHU VỰC 1 (TB1) - 6400 x 4000
             {
                 id: 0, code: 'OP-00', isTutorial: false, isTrainingRange: true, baseReward: 350, fogOfWar: false,
@@ -9027,15 +9120,16 @@
         // --- INITIALIZE MISSION WITH DEPLOYED SQUAD & UPGRADES ---
         function loadMission(idx, deployIds = null, fogChoice = null, nightChoice = null) {
             currentMissionIdx = idx;
+            spotlightDismissed = false;
             const m = MISSIONS[idx];
             const diff = m.isTutorial ? DIFFICULTIES.normal : DIFFICULTIES[currentDifficulty];
-            const jailedMap = (profile && profile.jailedUnits) || {};
+            pruneExpiredJailSentences();
             let activeIds = (m.isTutorial || !deployIds || deployIds.length === 0)
                 ? ['leader', 'sniper', 'demo', 'comms', 'medic']
                 : deployIds.slice();
-            activeIds = activeIds.filter(id => !(jailedMap[id] > 0));
+            activeIds = activeIds.filter(id => !getUnitJailInfo(id));
             if (activeIds.length === 0) {
-                const fallback = SQUAD_TEMPLATES.find(t => !t.defenseOnly && !(jailedMap[t.id] > 0));
+                const fallback = SQUAD_TEMPLATES.find(t => !t.defenseOnly && !getUnitJailInfo(t.id));
                 activeIds = [fallback ? fallback.id : 'sniper'];
             }
             const fogEnabled = m.isTutorial ? false : (m.fogOfWar ? true : !!fogChoice);
@@ -9253,6 +9347,7 @@
                 targetingVehFire: false,
                 tb1Checkpoints: m.tb1Checkpoints ? m.tb1Checkpoints.map(c => ({ ...c, done: false })) : [],
                 memorialReadOnce: false,
+                tb1MpSquad: [],
                 tb1GarrisonNpcs: m.isTrainingRange ? [
                     // Đài Chỉ Huy & Bia Tưởng Niệm (Đồi 180m)
                     { name: '⭐ THỦ TRƯỞNG', role: 'commander', x: 3668, y: 2488, angle: -2.4, baseAngle: -2.4, anim: 'scan', chat: 'Toàn trường bắn thực hành đúng đội hình!' },
@@ -9901,6 +9996,40 @@
 
         function hasLineOfSight(x1, y1, x2, y2, isBullet = false, blockSandbags = false) {
             return castRayT(x1, y1, x2, y2, isBullet, blockSandbags) >= 0.999;
+        }
+
+        // Exact sampled polyline of the TB1 Mountain Switchback Trail (foot 1540,1280 -> Đỉnh 500m 1180,420)
+        const TB1_MOUNTAIN_TRAIL_PTS = (() => {
+            const segs = [
+                [[1540, 1280], [1920, 960], [1660, 760]],
+                [[1660, 760], [1320, 680], [920, 820]],
+                [[920, 820], [660, 640], [860, 480]],
+                [[860, 480], [1020, 390], [1180, 420]]
+            ];
+            const pts = [];
+            for (const [p0, p1, p2] of segs) {
+                for (let s = 0; s <= 10; s++) {
+                    const t = s / 10, mt = 1 - t;
+                    pts.push({
+                        x: mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0],
+                        y: mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1]
+                    });
+                }
+            }
+            return pts;
+        })();
+
+        function isBlockedByTb1MountainCliff(x, y) {
+            const mt = state && state.mission && state.mission.tb1MountainZone;
+            if (!mt) return false;
+            const dx = (x - mt.cx) / mt.rx, dy = (y - mt.cy) / mt.ry;
+            if (dx * dx + dy * dy > 0.88) return false; // Outside steep mountain slopes
+            if (dist(x, y, mt.summitX, mt.summitY) <= 148) return false; // Summit plateau is passable
+            for (let i = 0; i < TB1_MOUNTAIN_TRAIL_PTS.length - 1; i++) {
+                const a = TB1_MOUNTAIN_TRAIL_PTS[i], b = TB1_MOUNTAIN_TRAIL_PTS[i + 1];
+                if (pointToSegDist(x, y, a.x, a.y, b.x, b.y) <= 56) return false; // On mountain trail!
+            }
+            return true; // Steep cliff face — must stay on trail!
         }
 
         function canMoveTo(x, y, radius = 11, allowWater = false) {
@@ -13978,7 +14107,7 @@
                     if (!cas.started) {
                         cas.started = true;
                         sfx.jetPass();
-                        const activeSams = (state.samSites || []).filter(s => s.alive);
+                        const activeSams = (state.samSites || []).filter(s => s.alive && !s.isTrainingSam);
                         const s125Bonus = (state.friendlySams || []).some(fs => fs.alive) ? 0.15 : 0;
                         const iChance = Math.max(0.02, (cas.interceptChance != null ? cas.interceptChance : 0.5) - s125Bonus);
                         if (activeSams.length > 0 && Math.random() < iChance) {
@@ -14252,21 +14381,88 @@
             state.effects.push({ type: 'explosion', x, y, r: 12, maxR: radius, life: 0.58, maxLife: 0.58 });
             state.effects.push({ type: 'noise', x, y, r: 16, maxR: noiseR, life: 0.85, maxLife: 0.85, color: 'rgba(239,68,68,0.6)' });
 
-            // Any heavy blast (Grenade [G], 40mm [U], C4, LAW, Tandem, Artillery, CAS) shreds Barbed Wire Fences to breach a path!
+            // Exact partial barbed-wire breaching: blasts only blow away the section of fence inside the blast radius!
             let breachedFences = 0;
-            state.walls = state.walls.filter(w => {
-                if (w.type === 'fence' && pointToSegDist(x, y, w.x1, w.y1, w.x2, w.y2) <= radius + 16) {
-                    breachedFences++;
-                    const fx = (w.x1 + w.x2) * 0.5, fy = (w.y1 + w.y2) * 0.5;
-                    state.effects.push({ type: 'spark', x: fx, y: fy, r: 4, maxR: 28, life: 0.4, maxLife: 0.4, color: '#fbbf24' });
-                    return false;
+            const nextWalls = [];
+            const cutR = radius + 8;
+            for (const w of state.walls) {
+                if (w.type === 'fence' && pointToSegDist(x, y, w.x1, w.y1, w.x2, w.y2) <= cutR) {
+                    const dx = w.x2 - w.x1, dy = w.y2 - w.y1;
+                    const lenSq = dx * dx + dy * dy;
+                    if (lenSq < 1) { breachedFences++; continue; }
+                    const fx0 = w.x1 - x, fy0 = w.y1 - y;
+                    const b = 2 * (fx0 * dx + fy0 * dy);
+                    const c = fx0 * fx0 + fy0 * fy0 - cutR * cutR;
+                    const disc = Math.max(0, b * b - 4 * lenSq * c);
+                    const sqrtD = Math.sqrt(disc);
+                    const t1 = Math.max(0, Math.min(1, (-b - sqrtD) / (2 * lenSq)));
+                    const t2 = Math.max(0, Math.min(1, (-b + sqrtD) / (2 * lenSq)));
+                    if (t2 > t1) {
+                        breachedFences++;
+                        const midT = (t1 + t2) * 0.5;
+                        state.effects.push({ type: 'spark', x: w.x1 + dx * midT, y: w.y1 + dy * midT, r: 4, maxR: 30, life: 0.42, maxLife: 0.42, color: '#fbbf24' });
+                        const segLen = Math.sqrt(lenSq);
+                        if (t1 * segLen >= 16) {
+                            nextWalls.push({ ...w, id: `${w.id || 'fw'}_L${Math.floor(t1 * 100)}`, x2: w.x1 + dx * t1, y2: w.y1 + dy * t1 });
+                        }
+                        if ((1 - t2) * segLen >= 16) {
+                            nextWalls.push({ ...w, id: `${w.id || 'fw'}_R${Math.floor(t2 * 100)}`, x1: w.x1 + dx * t2, y1: w.y1 + dy * t2 });
+                        }
+                        continue;
+                    }
                 }
                 if (breaksWalls && w.type === 'weak_wall') {
                     const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
-                    return dist(x, y, mx, my) > radius + 12;
+                    if (dist(x, y, mx, my) <= radius + 12) continue;
                 }
-                return true;
-            });
+                nextWalls.push(w);
+            }
+            state.walls = nextWalls;
+
+            // Blast Concussion / Ear-Ringing (Ù tai sóng xung kích) per squad member based on role, stamina/HP, armor & distance!
+            const earRange = radius * 2.5 + 105;
+            const selUnitNow = getSelectedUnit();
+            for (const su of state.squad) {
+                if (!su.alive || su.isVehicle) continue;
+                const dEar = dist(x, y, su.x, su.y);
+                if (dEar >= earRange) continue;
+                const distFactor = Math.pow(Math.max(0, 1 - dEar / earRange), 1.25);
+                // Role & physical blast-hardening factor
+                let roleMult = 0.92;
+                if (['demo', 'demo2', 'at', 'at2', 'mg'].includes(su.id)) roleMult = 0.60; // Công binh / Chống tăng / Đại liên lì đòn, quen thuốc nổ
+                else if (['leader', 'assault2'].includes(su.id)) roleMult = 0.78;          // Chỉ huy / Đột kích thể lực cao
+                else if (['sniper', 'sniper2', 'scout', 'comms'].includes(su.id)) roleMult = 1.15; // Tai nghe nhạy / Bắn tỉa / Liên lạc dễ bị ù tai
+                else if (['medic', 'loader1', 'loader2'].includes(su.id)) roleMult = 1.05;
+                // Stamina / Current HP fatigue factor (wounded soldiers suffer stronger ear-ringing)
+                const hpRatio = clamp((su.hp || 100) / Math.max(1, su.maxHp || 100), 0.15, 1.0);
+                const staminaMult = 1.0 + (1.0 - hpRatio) * 0.32;
+                // Armored vehicle cabin dampens shockwave by 65%
+                const vehMult = su.inVehicleId ? 0.35 : 1.0;
+                const yieldMult = damage >= 260 ? 1.18 : (damage >= 160 ? 1.0 : 0.85);
+                const intensity = clamp(distFactor * roleMult * staminaMult * vehMult * yieldMult, 0, 1);
+                if (intensity >= 0.16) {
+                    const dur = 1.5 + intensity * 4.6;
+                    su.tinnitusTimer = Math.max(su.tinnitusTimer || 0, dur);
+                    su.tinnitusMaxDur = Math.max(su.tinnitusMaxDur || dur, dur);
+                    su.tinnitusIntensity = Math.max(su.tinnitusIntensity || 0, intensity);
+                    if (selUnitNow && selUnitNow.id === su.id) {
+                        sfx.tinnitus(intensity, dur);
+                        addFloatingText(su.x, su.y - 32, `👂 Ù TAI (${dur.toFixed(1)}s)!`, '#fde68a');
+                    }
+                }
+            }
+
+            // Staggered domino chain-reaction detonation: blasts ignite nearby mines with a realistic ripple delay (0.12s - 0.28s)!
+            if (state.mines && state.mines.length > 0) {
+                for (const mn of state.mines) {
+                    if (mn.armed && !mn.detonated && mn.chainFuse === undefined) {
+                        const md = dist(x, y, mn.x, mn.y);
+                        if (md <= radius + 22) {
+                            mn.chainFuse = 0.12 + (md / Math.max(1, radius + 22)) * 0.16;
+                        }
+                    }
+                }
+            }
             if (breachedFences > 0) {
                 addFloatingText(x, y - 30, `✂️💥 PHÁ ${breachedFences} DÂY THÉP GAI MỞ ĐƯỜNG!`, '#34d399');
                 showToast(`✂️💥 Vụ nổ đã xé toạc ${breachedFences} hàng rào dây thép gai — đã mở đường đột kích!`, 'emerald');
@@ -14333,6 +14529,25 @@
         }
 
         function updateC4s(dt) {
+            // Tick staggered domino chain-reaction landmine fuses
+            if (state.mines && state.mines.length > 0) {
+                const readyDetonate = [];
+                state.mines = state.mines.filter(mn => {
+                    if (mn.chainFuse !== undefined) {
+                        mn.chainFuse -= dt;
+                        if (mn.chainFuse <= 0) {
+                            mn.detonated = true;
+                            readyDetonate.push(mn);
+                            return false;
+                        }
+                    }
+                    return true;
+                });
+                for (const mn of readyDetonate) {
+                    addFloatingText(mn.x, mn.y - 22, '💥 NỔ DÂY CHUYỀN!', '#fb923c');
+                    triggerHeavyBlast(mn.x, mn.y, 118, 285, 620, true, true);
+                }
+            }
             // Real-Time Terrain-Aware Recon & Binoculars Tracking by alive Scouts (Lính Trinh Sát)
             for (const u of state.squad) {
                 if (!u.isScout) continue;
@@ -14554,6 +14769,7 @@
             for (const u of state.squad) {
                 if (!u.alive) continue;
                 if (u.fireCd > 0) u.fireCd = Math.max(0, u.fireCd - dt);
+                if (u.underArrest) { u.waypoints = []; u.freeFireTarget = null; continue; }
                 if (u.inVehicleId) {
                     const tv = (state.trainingVehicles || []).find(v => v.id === u.inVehicleId);
                     if (tv) {
@@ -14561,6 +14777,23 @@
                         continue;
                     } else {
                         u.inVehicleId = null;
+                    }
+                }
+                // Auto-plant planned mines when soldier reaches each scheduled spot!
+                if (u.pendingMines && u.pendingMines.length > 0 && !u.isVehicle && !u.inVehicleId) {
+                    const isFreeM = !!(state.mission && state.mission.isTrainingRange);
+                    for (let pi = u.pendingMines.length - 1; pi >= 0; pi--) {
+                        const pm = u.pendingMines[pi];
+                        if (dist(u.x, u.y, pm.x, pm.y) <= 36) {
+                            u.pendingMines.splice(pi, 1);
+                            if (isFreeM || (u.mines && u.mines > 0)) {
+                                if (!isFreeM) u.mines--;
+                                state.mines.push({ id: `mine_${Date.now()}_${Math.random()}`, x: pm.x, y: pm.y, armed: true, ownerId: u.id });
+                                sfx.click();
+                                addFloatingText(pm.x, pm.y - 18, '✳️ ĐÃ CÀI MÌN!', '#34d399');
+                                updateHUD();
+                            }
+                        }
                     }
                 }
                 if (state.mission && state.mission.isTrainingRange && !u.isVehicle) {
@@ -14582,6 +14815,11 @@
                     }
                 }
                 if (u.skillCd > 0) u.skillCd = Math.max(0, u.skillCd - dt);
+                if (u.tinnitusTimer > 0) {
+                    u.tinnitusTimer = Math.max(0, u.tinnitusTimer - dt);
+                    u.tinnitusIntensity = u.tinnitusMaxDur ? clamp((u.tinnitusTimer / u.tinnitusMaxDur) * (u.tinnitusIntensity || 0.5), 0, 1) : 0;
+                    if (u.tinnitusTimer <= 0) u.tinnitusIntensity = 0;
+                }
                 if (u.tunnelCd > 0) u.tunnelCd = Math.max(0, u.tunnelCd - dt);
 
                 if (!u.isVehicle && !canMoveTo(u.x, u.y, 11, true)) nudgeUnitOutOfWall(u);
@@ -14590,6 +14828,12 @@
                 u.inCover = !u.isSwimming && (isPointInCover(u.x, u.y) || (u.behindSandbag && u.stance === 'stealth'));
                 u.onVantage = !u.isSwimming && isOnVantage(u.x, u.y);
                 u.isClimbing = false;
+                const onCliffNow = !u.isVehicle && !u.inVehicleId && !u.isSwimming && isBlockedByTb1MountainCliff(u.x, u.y);
+                if (onCliffNow && !u.isCliffClimbing) {
+                    sfx.click();
+                    addFloatingText(u.x, u.y - 24, '🧗 THẢ DÂY LEO VÁCH NÚI!', '#fde047');
+                }
+                u.isCliffClimbing = onCliffNow;
                 if (!u.isVehicle && !u.isSwimming) {
                     for (const vp of state.vantagePoints) {
                         const dv = dist(u.x, u.y, vp.x, vp.y);
@@ -14624,10 +14868,11 @@
                     const d = dist(u.x, u.y, wp.x, wp.y);
                     const inFord = isPointInShallowFord(state.mission, u.x, u.y);
                     const waterMult = u.isSwimming ? 0.52 : (inFord ? 0.68 : 1);
-                    const climbMult = u.isClimbing ? 0.46 : 1;
+                    const climbMult = u.isCliffClimbing ? 0.34 : (u.isClimbing ? 0.46 : 1);
                     const carryMult = u.carryingId ? 0.72 : 1;
                     const turboMult = (u.isAlliedBoat && u.turboTimer > 0) ? 1.65 : 1;
-                    const spd = (u.stance === 'stealth' ? u.stealthSpeed : u.speed) * waterMult * climbMult * carryMult * turboMult;
+                    const tinMult = (u.tinnitusTimer > 0) ? Math.max(0.78, 1 - (u.tinnitusIntensity || 0) * 0.22) : 1;
+                    const spd = (u.stance === 'stealth' ? u.stealthSpeed : u.speed) * waterMult * climbMult * carryMult * turboMult * tinMult;
                     if (d < 10) u.waypoints.shift();
                     else if (u.isAlliedBoat) {
                         // Controllable Allied Speedboat glides strictly on water & carries deck crew smoothly!
@@ -14904,7 +15149,7 @@
                 emitNoise(mannedNest.x, mannedNest.y, 260, 55, false);
                 return;
             }
-            u.fireCd = u.fireRate;
+            u.fireCd = u.fireRate * (u.isCliffClimbing ? 2.25 : 1);
             const vantageMult = u.onVantage ? 1.22 : 1.0;
             const dmg = Math.round((isSnipeSkill ? 195 * (1 + profile.upgrades.firepower * 0.1) : u.damage) * vantageMult);
             if (u.id === 'sniper' || isSnipeSkill) sfx.sniperShot(); else sfx.silencedShot();
@@ -14918,9 +15163,11 @@
                 }
             }
             const isLootRpg = !isSnipeSkill && !!u.hasRpg;
+            const tinSpread = (u.tinnitusTimer > 0) ? (u.tinnitusIntensity || 0) * 0.22 : 0;
+            const shotAng = u.angle + (u.isCliffClimbing ? (Math.random() - 0.5) * 0.34 : 0) + (tinSpread ? (Math.random() - 0.5) * tinSpread : 0);
             state.bullets.push({
-                x: u.x + Math.cos(u.angle) * 14, y: u.y + Math.sin(u.angle) * 14,
-                vx: Math.cos(u.angle) * (isLootRpg ? 580 : 1040), vy: Math.sin(u.angle) * (isLootRpg ? 580 : 1040),
+                x: u.x + Math.cos(shotAng) * 14, y: u.y + Math.sin(shotAng) * 14,
+                vx: Math.cos(shotAng) * (isLootRpg ? 580 : 1040), vy: Math.sin(shotAng) * (isLootRpg ? 580 : 1040),
                 fromPlayer: true, damage: dmg, armorPiercing: isSnipeSkill || !!u.isVehicle || !!u.armorPiercingDefault,
                 isRocket: isLootRpg, blastR: isLootRpg ? 88 : 0,
                 shooter: u, life: isLootRpg ? 0.95 : 0.78,
@@ -16427,7 +16674,7 @@
 
         // --- OBJECTIVES & BOUNTY CALCULATION ---
         function getTutorialStep() {
-            if (!state || !state.mission.isTutorial) return null;
+            if (!state || !state.mission.isTutorial || state.mission.isSpotlightTutorial) return null;
             const g1 = state.enemies.find(e => e.id === 'tut_guard_1');
             if (g1 && g1.alive) return { step: 1, title: 'KHU 1: Ẩn nấp & Hạ gục lén', desc: 'Chọn [1] CHỈ HUY, vẽ đường vòng qua bụi rậm để áp sát sau lưng tên lính gác.', hint: '📱 Chạm [1] kéo vẽ đường → THỰC THI | 💻 Kéo/Click → SPACE', target: { x: g1.x, y: g1.y, label: 'ÁP SÁT LƯNG ĐỊCH' } };
             const g2 = state.enemies.find(e => e.id === 'tut_guard_2');
@@ -16443,6 +16690,14 @@
         }
 
         function getObjectivesStatus() {
+            if (state.mission && state.mission.isSpotlightTutorial) {
+                const remEn = state.enemies.filter(e => e.alive).length;
+                const inLz = state.squad.some(u => u.alive && dist(u.x, u.y, state.mission.extraction.x, state.mission.extraction.y) <= state.mission.extraction.r);
+                return [
+                    { text: remEn > 0 ? `🎯 Hạ ${remEn} bia địch tập bắn` : '🎯 Đã hạ toàn bộ bia địch!', done: remEn === 0 },
+                    { text: '🚁 Đưa chiến sĩ vào Vùng rút quân (LZ) xanh lá', done: remEn === 0 && inLz }
+                ];
+            }
             if (state.mission && state.mission.isTrainingRange) {
                 const cps = state.tb1Checkpoints || [];
                 const cpDone = cps.filter(c => c.done).length;
@@ -16585,13 +16840,16 @@
                 if (!state.mission.isTrainingRange && profile.jailedUnits && Object.keys(profile.jailedUnits).length > 0) {
                     const released = [];
                     for (const uid of Object.keys(profile.jailedUnits)) {
-                        if (profile.jailedUnits[uid] > 0) {
-                            profile.jailedUnits[uid]--;
-                            if (profile.jailedUnits[uid] <= 0) {
-                                delete profile.jailedUnits[uid];
-                                const t = SQUAD_TEMPLATES.find(x => x.id === uid);
-                                released.push(t ? t.name : uid);
-                            }
+                        const raw = profile.jailedUnits[uid];
+                        const rem = (typeof raw === 'object' && raw !== null) ? (raw.missions || 1) - 1 : (raw - 1);
+                        if (rem <= 0) {
+                            delete profile.jailedUnits[uid];
+                            const t = SQUAD_TEMPLATES.find(x => x.id === uid);
+                            released.push(t ? t.name : uid);
+                        } else if (typeof raw === 'object' && raw !== null) {
+                            raw.missions = rem;
+                        } else {
+                            profile.jailedUnits[uid] = rem;
                         }
                     }
                     saveProfile();
@@ -16761,7 +17019,7 @@
                 const selEl = document.getElementById('cas-loadout-select');
                 const mode = (selEl && selEl.value) || state.casLoadout || 'su30_bomb';
                 state.casLoadout = mode;
-                const activeSams = (state.samSites || []).filter(s => s.alive).length;
+                const activeSams = (state.samSites || []).filter(s => s.alive && !s.isTrainingSam).length;
                 const meta = getCasMeta(mode);
                 const pct = Math.round(meta.interceptChance * 100);
                 const samWarn = activeSams > 0 ? ` ⚠️ Còn ${activeSams} SAM: chỉ ${pct}% bị đánh chặn!` : ' ✅ Không phận sạch (100% thành công)!';
@@ -16876,7 +17134,7 @@
                 });
                 const lbl = meta.label;
                 addFloatingText(wx, wy - 22, `✈️ ${lbl} (${casDelay.toFixed(1)}s)!`, '#f87171');
-                const activeSams = (state.samSites || []).filter(s => s.alive).length;
+                const activeSams = (state.samSites || []).filter(s => s.alive && !s.isTrainingSam).length;
                 const pct = Math.round(meta.interceptChance * 100);
                 if (activeSams > 0) {
                     showToast(`✈️ Đã gọi ${lbl}! ⚠️ Còn ${activeSams} SAM — xác suất bị đánh chặn: ${pct}%!`, pct >= 50 ? 'red' : 'amber');
@@ -16911,7 +17169,7 @@
             if (checkTb1CommandPavilionFire(wx, wy, u)) { state.targetingGrenade = false; return; }
             if (!u || !u.alive || u.grenades <= 0) { state.targetingGrenade = false; updateHUD(); return; }
             if (u.isSwimming) { showToast('🏊 Đang bơi không thể ném lựu đạn!', 'red'); state.targetingGrenade = false; updateHUD(); return; }
-            if (dist(u.x, u.y, wx, wy) > 235) { showToast('Ngoài tầm ném lựu đạn (235m)!', 'red'); return; }
+            if (dist(u.x, u.y, wx, wy) > 145) { showToast('Ngoài tầm ném tay lựu đạn (tối đa 145m)!', 'red'); return; }
             if (!(state.mission && state.mission.isTrainingRange)) u.grenades--;
             u.angle = Math.atan2(wy - u.y, wx - u.x);
             state.targetingGrenade = false;
@@ -16924,6 +17182,7 @@
 
         function toggleLawTargeting() {
             const u = getSelectedUnit();
+            if (u && u.isCliffClimbing) { showToast('🧗 Đang leo dây vách núi — không thể bắn LAW, chỉ bắn được súng cá nhân (chậm & kém chính xác)!', 'amber'); return; }
             if (!u || !u.alive) return;
             if (u.id !== 'leader' && u.id !== 'demo' && u.id !== 'demo2') {
                 showToast('🚀 Chỉ CHỈ HUY và CÔNG BINH mới mang súng chống tăng cá nhân LAW!', 'amber');
@@ -16990,6 +17249,7 @@
 
         function toggleTandemTargeting() {
             const u = getSelectedUnit();
+            if (u && u.isCliffClimbing) { showToast('🧗 Đang leo dây vách núi — không thể bắn Tandem AT, chỉ bắn được súng cá nhân (chậm & kém chính xác)!', 'amber'); return; }
             if (!u || !u.alive || u.isVehicle) return;
             if (u.isSwimming) { showToast('🏊 Đang bơi không thể bắn chống tăng 2 tầng!', 'red'); return; }
             const stock = profile.supports.tandem || 0;
@@ -17067,26 +17327,41 @@
         }
 
         function executePlantMine(u, wx, wy) {
-            if (!u || !u.alive || !u.mines || u.mines <= 0) { state.targetingMine = false; updateHUD(); return; }
+            const isFreeTb1 = !!(state.mission && state.mission.isTrainingRange);
+            if (!u || !u.alive || (!isFreeTb1 && (!u.mines || u.mines <= 0))) { state.targetingMine = false; updateHUD(); return; }
             if (isPointInDeepWater(wx, wy)) {
                 showToast('🌊 Không thể cài mìn dưới nước sâu — hãy chọn mặt đất / bãi biển!', 'red');
                 return;
             }
-            const preStart = state.paused && state.time < 0.5;
-            if (!preStart && dist(u.x, u.y, wx, wy) > 185) {
-                showToast('⚠️ Quá xa Công binh! Hãy click trong vòng 185m (hoặc cài trước khi ấn Thực thi).', 'amber');
+            const gx = clamp(wx, 24, WORLD_W - 24), gy = clamp(wy, 24, WORLD_H - 24);
+            // If soldier is already right at the spot (<= 46px), plant immediately!
+            if (dist(u.x, u.y, gx, gy) <= 46) {
+                if (!isFreeTb1) u.mines--;
+                state.mines.push({ id: `mine_${Date.now()}_${Math.random()}`, x: gx, y: gy, armed: true, ownerId: u.id });
+                sfx.click();
+                addFloatingText(gx, gy - 16, '✳️ ĐÃ CÀI MÌN!', '#34d399');
+                if (!isFreeTb1 && u.mines <= 0) {
+                    state.targetingMine = false;
+                    showToast(`✳️ ${u.name} đã cài hết mìn!`, 'emerald');
+                } else {
+                    showToast(`✳️ Đã cài 1 quả Mìn (còn ${isFreeTb1 ? '∞' : u.mines} quả — click tiếp để lập kế hoạch cài thêm).`, 'emerald');
+                }
+                updateHUD();
                 return;
             }
-            if (!(state.mission && state.mission.isTrainingRange)) u.mines--;
-            state.mines.push({ id: `mine_${Date.now()}_${Math.random()}`, x: wx, y: wy, armed: true, ownerId: u.id });
-            sfx.click();
-            addFloatingText(wx, wy - 16, '💣 ĐÃ CÀI MÌN!', '#34d399');
-            if (u.mines <= 0) {
-                state.targetingMine = false;
-                showToast(`💣 ${u.name} đã cài hết 4 quả Mìn chống tăng!`, 'emerald');
-            } else {
-                showToast(`💣 Đã cài 1 quả Mìn chống tăng (còn ${u.mines} quả — tiếp tục click để cài thêm hoặc bấm Esc).`, 'emerald');
+            // Otherwise: Unlimited-range planned mine-laying! Queue the spot & auto-route soldier there!
+            u.pendingMines = u.pendingMines || [];
+            if (!isFreeTb1 && u.pendingMines.length >= u.mines) {
+                showToast(`⚠️ Đã lên kế hoạch dùng hết ${u.mines} quả mìn hiện có của ${u.name}!`, 'amber');
+                state.targetingMine = false; updateHUD(); return;
             }
+            u.pendingMines.push({ x: gx, y: gy });
+            const fromPt = (u.waypoints && u.waypoints.length > 0) ? u.waypoints[u.waypoints.length - 1] : { x: u.x, y: u.y };
+            const leg = findSmartPath(u, fromPt.x, fromPt.y, gx, gy);
+            u.waypoints = (u.waypoints || []).concat(leg);
+            sfx.waypoint();
+            addFloatingText(gx, gy - 18, `📍 KẾ HOẠCH CÀI MÌN #${u.pendingMines.length}`, '#fde047');
+            showToast(`📍 Đã lên kế hoạch để ${u.name} tự di chuyển tới cài mìn #${u.pendingMines.length} (bấm Space để Thực thi hoặc click thêm vị trí)!`, 'emerald');
             updateHUD();
         }
 
@@ -17112,7 +17387,7 @@
 
         function executeEmpGrenadeThrow(u, wx, wy) {
             if (!u || !u.alive || u.isVehicle || !u.empGrenades || u.empGrenades <= 0) { state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false; updateHUD(); return; }
-            if (dist(u.x, u.y, wx, wy) > 240) { showToast('⚡ Quá tầm ném Lựu đạn EMP (tối đa 235m)!', 'red'); return; }
+            if (dist(u.x, u.y, wx, wy) > 155) { showToast('⚡ Quá tầm ném tay Lựu đạn EMP (tối đa 155m)!', 'red'); return; }
             if (!(state.mission && state.mission.isTrainingRange)) u.empGrenades--;
             u.angle = Math.atan2(wy - u.y, wx - u.x);
             state.targetingEmpGrenade = false; state.targetingUgl = false; state.targetingFreeFire = false;
@@ -17124,6 +17399,7 @@
 
         function toggleUglTargeting() {
             const u = getSelectedUnit();
+            if (u && u.isCliffClimbing) { showToast('🧗 Đang leo dây vách núi — không thể bắn 40mm SPL-40, chỉ bắn được súng cá nhân (chậm & kém chính xác)!', 'amber'); return; }
             if (!u || !u.alive || u.isVehicle || !u.hasUgl || !u.uglAmmo || u.uglAmmo <= 0) {
                 showToast('💥 Thành viên này không mang súng STV phóng lựu hoặc đã hết đạn 40mm!', 'amber');
                 return;
@@ -17149,7 +17425,7 @@
         function executeUglFire(u, wx, wy) {
             if (checkTb1CommandPavilionFire(wx, wy, u)) { state.targetingUgl = false; return; }
             if (!u || !u.alive || u.isVehicle || !u.hasUgl || !u.uglAmmo || u.uglAmmo <= 0) { state.targetingUgl = false; updateHUD(); return; }
-            if (dist(u.x, u.y, wx, wy) > 415) { showToast('💥 Quá tầm bắn ống phóng lựu 40mm (tối đa 410m)!', 'red'); return; }
+            if (dist(u.x, u.y, wx, wy) > 485) { showToast('💥 Quá tầm bắn ống phóng lựu 40mm SPL-40 (tối đa 480m)!', 'red'); return; }
             if (!(state.mission && state.mission.isTrainingRange)) u.uglAmmo--;
             u.angle = Math.atan2(wy - u.y, wx - u.x);
             state.targetingUgl = false;
@@ -17443,37 +17719,86 @@
             return null;
         }
 
+        function pruneExpiredJailSentences() {
+            if (!profile || !profile.jailedUnits || typeof profile.jailedUnits !== 'object') return [];
+            const now = Date.now();
+            const released = [];
+            for (const uid of Object.keys(profile.jailedUnits)) {
+                const raw = profile.jailedUnits[uid];
+                if (typeof raw === 'object' && raw !== null) {
+                    if ((raw.releaseAt && now >= raw.releaseAt) || (raw.missions !== undefined && raw.missions <= 0)) {
+                        delete profile.jailedUnits[uid];
+                        const t = SQUAD_TEMPLATES.find(x => x.id === uid);
+                        released.push(t ? t.name : uid);
+                    }
+                } else if (!(raw > 0)) {
+                    delete profile.jailedUnits[uid];
+                }
+            }
+            if (released.length > 0) saveProfile();
+            return released;
+        }
+
+        function getUnitJailInfo(uid) {
+            pruneExpiredJailSentences();
+            if (!profile || !profile.jailedUnits || !profile.jailedUnits[uid]) return null;
+            const raw = profile.jailedUnits[uid];
+            if (typeof raw === 'number') return raw > 0 ? { missions: raw, releaseAt: Date.now() + 600000 } : null;
+            return { missions: raw.missions || 1, releaseAt: raw.releaseAt || (Date.now() + 600000) };
+        }
+
+        function formatJailRemaining(releaseAt) {
+            const sec = Math.max(0, Math.ceil((releaseAt - Date.now()) / 1000));
+            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+            const ss = String(sec % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
+
         function checkTb1CommandPavilionFire(wx, wy, offenderUnit) {
             if (!state || !state.mission || !state.mission.isTrainingRange) return false;
-            // Hitbox of ★ ĐÀI CHỈ HUY & QUAN SÁT TB1 ★ (x: 3545..3795, y: 2370..2530)
-            if (wx < 3545 || wx > 3795 || wy < 2370 || wy > 2530) return false;
+            // Hitbox covering BOTH ★ ĐÀI CHỈ HUY & QUAN SÁT TB1 ★ AND 🕯️ BIA TƯỞNG NIỆM LIỆT SĨ (x: 3410..3800, y: 2370..2530)
+            if (wx < 3410 || wx > 3800 || wy < 2370 || wy > 2530) return false;
+            const hitMemorial = wx < 3540;
             const u = (offenderUnit && offenderUnit.alive && !offenderUnit.isVehicle)
                 ? offenderUnit
-                : (getSelectedUnit() || state.squad.find(s => s.alive && !s.isVehicle));
-            if (!u) return false;
+                : (getSelectedUnit() || state.squad.find(s => s.alive && !s.isVehicle && !s.underArrest));
+            if (!u || u.underArrest) return false;
 
-            // Remove from any vehicle & arrest immediately
+            // Pull offender out of any vehicle and freeze them in surrender pose awaiting MP arrest!
             if (u.inVehicleId) {
                 const tv = (state.trainingVehicles || []).find(v => v.id === u.inVehicleId);
-                if (tv && tv.occupants) tv.occupants = tv.occupants.filter(id => id !== u.id);
+                if (tv && tv.occupants) {
+                    tv.occupants = tv.occupants.filter(id => id !== u.id);
+                    u.x = clamp(tv.x + 36, 40, WORLD_W - 40);
+                    u.y = clamp(tv.y + 36, 40, WORLD_H - 40);
+                }
                 u.inVehicleId = null;
             }
-            u.alive = false;
-            u.jailed = true;
-            u.bodyStatus = 'jailed';
+            u.underArrest = true;
             u.waypoints = [];
             u.freeFireTarget = null;
 
+            // Record persistent Tù Án Binh sentence immediately (1 combat mission OR 10 minutes real-time)
             if (!profile.jailedUnits || typeof profile.jailedUnits !== 'object') profile.jailedUnits = {};
-            profile.jailedUnits[u.id] = 1;
+            profile.jailedUnits[u.id] = { missions: 1, releaseAt: Date.now() + 10 * 60 * 1000 };
             saveProfile();
 
-            sfx.alarm();
-            addFloatingText(3670, 2365, `🚓 ${u.name} BỊ BẮT TÙ ÁN BINH!`, '#f87171');
-            showToast(`🚨 KỶ LUẬT QUÂN ĐỘI: ${u.name} cố tình bắn vào Đài Chỉ Huy TB1! Đã bị Kiểm soát Quân sự bắt giam TÙ ÁN BINH — hoàn thành 1 nhiệm vụ chiến dịch bất kỳ (thiếu ${u.name}) để được ra tù!`, 'red');
+            // Dispatch 2 friendly Military Police (Kiểm soát Quân sự) from Đài Chỉ Huy to physically run out & arrest offender!
+            state.tb1MpSquad = state.tb1MpSquad || [];
+            [-22, 22].forEach((ox, idx) => {
+                state.tb1MpSquad.push({
+                    x: 3600 + ox, y: 2565, homeX: 3600 + ox, homeY: 2565,
+                    targetUnitId: u.id, phase: 'chase', speed: 245, angle: Math.PI / 2,
+                    label: idx === 0 ? '🚓 KSQS #1' : '🚓 KSQS #2'
+                });
+            });
 
-            // Switch selection to another alive squad member if available
-            const nextAlive = state.squad.find(s => s.alive && !s.isVehicle);
+            sfx.alarm();
+            const targetPlace = hitMemorial ? 'Bia Tưởng Niệm Liệt sĩ' : 'Đài Chỉ Huy TB1';
+            addFloatingText(u.x, u.y - 34, `🚓 KSQS ĐANG RA BẮT ${u.name}!`, '#f87171');
+            showToast(`🚨 KỶ LUẬT QUÂN ĐỘI: ${u.name} cố tình bắn vào ${targetPlace}! Lực lượng Kiểm soát Quân sự đang chạy ra bắt giam TÙ ÁN BINH — hoàn thành 1 nhiệm vụ (thiếu ${u.name}) HOẶC đợi 10 phút để ra tù!`, 'red');
+
+            const nextAlive = state.squad.find(s => s.alive && !s.isVehicle && !s.underArrest);
             if (nextAlive) {
                 state.selectedId = nextAlive.id;
                 state.selectedIds = [nextAlive.id];
@@ -17615,6 +17940,109 @@
             boardUnitsIntoVehicle(nearUnits.length ? nearUnits : [lead], best);
         }
 
+        const TB1_VEH_META = {
+            tb1_bmp1: {
+                role: 'Xe chiến đấu bộ binh lội nước (IFV)', origin: 'Liên Xô / Việt Nam',
+                mobility: '⛓️ Bánh xích • 🌊 Bơi vượt sông • Vượt hào chống tăng tốt',
+                armor: 'Giáp thép hàn 33mm (chống đạn bộ binh & mảnh pháo)',
+                tip: 'Cân bằng toàn diện: chở 8 lính, bơi sông tốt, có pháo 73mm và tên lửa Malyutka.'
+            },
+            tb1_xcb01: {
+                role: 'Xe chiến đấu bộ binh hiện đại (IFV)', origin: 'Việt Nam (Tổng cục CNQP)',
+                mobility: '⛓️ Bánh xích • 🌊 Bơi vượt sông nhanh • Leo dốc 500m khỏe',
+                armor: 'Giáp composite cải tiến + Hệ thống cảnh báo laser',
+                tip: 'Chủ lực cơ giới Việt Nam: chở 8 lính, súng 12.7mm NSV và tên lửa CTV-2 Tandem 1 phát diệt T-90.'
+            },
+            tb1_stryker: {
+                role: 'Xe bọc thép chở quân bánh lốp 8×8 (APC)', origin: 'Hoa Kỳ / NATO',
+                mobility: '🛞 Bánh lốp 8×8 • Tốc độ đường trường & cua Slalom nhanh nhất',
+                armor: 'Giáp thép cường độ cao chống đạn 14.5mm',
+                tip: 'Chở tới 9 lính, chạy đường trường & cua cực bốc, trang bị 12.7mm RWS, phóng lựu 40mm Mk-19 & Javelin.'
+            },
+            tb1_zbd05: {
+                role: 'Xe chiến đấu đổ bộ lưỡng cư tốc độ cao', origin: 'Lực lượng Đổ bộ đường biển',
+                mobility: '⛓️ Bánh xích + Phản lực nước • 🌊 Bơi vượt sông NHANH NHẤT',
+                armor: 'Giáp hợp kim nhôm nhẹ + Tấm chắn sóng mũi xe',
+                tip: 'Chuyên gia vượt sông (tốc độ bơi 142), pháo tự động 30mm bắn liên thanh rất rát + ATGM HJ-73C.'
+            },
+            tb1_t90s: {
+                role: 'Xe tăng chiến đấu chủ lực (MBT)', origin: 'Nga / Việt Nam',
+                mobility: '⛓️ Bánh xích hạng nặng • Vượt hào & Leo núi Đỉnh 500m mạnh nhất',
+                armor: 'Giáp composite + Giáp phản ứng nổ Kontakt-5 ERA',
+                tip: 'Kíp xe 3 người, hỏa lực hủy diệt với pháo nòng trơn 125mm & tên lửa qua nòng 9M119 Refleks (900m).'
+            }
+        };
+        let tb1VehInfoPinned = false;
+        let tb1VehInfoActiveId = null;
+
+        function renderTb1VehicleInfoCard(vehId, pinned = false) {
+            const card = document.getElementById('tb1-veh-info-card');
+            if (!card || !state || !state.mission || !state.mission.isTrainingRange || !state.trainingVehicles) return;
+            const v = state.trainingVehicles.find(x => x.id === vehId) || getActivePlayerVehicle() || state.trainingVehicles[0];
+            if (!v) return;
+            tb1VehInfoActiveId = v.id;
+            if (pinned) tb1VehInfoPinned = true;
+            const meta = TB1_VEH_META[v.id] || {};
+            document.getElementById('tb1-vi-title').textContent = `${v.name}  [${(v.occupants || []).length}/${v.capacity} người]`;
+            document.getElementById('tb1-vi-sub').textContent = `${meta.role || 'Thiết giáp'} • ${meta.origin || 'TB1'}`;
+
+            const tabs = document.getElementById('tb1-vi-tabs');
+            tabs.innerHTML = '';
+            state.trainingVehicles.forEach(tv => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = `px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold border transition ${tv.id === v.id ? 'bg-sky-500/30 border-sky-300 text-white' : 'bg-slate-900/80 border-white/10 text-slate-400 hover:text-white'}`;
+                b.textContent = tv.name.replace(' (VN)', '').replace(' (MBT)', '').replace('M1126 ', '');
+                b.addEventListener('click', () => { sfx.click(); renderTb1VehicleInfoCard(tv.id, true); });
+                tabs.appendChild(b);
+            });
+
+            const spdPct = Math.min(100, Math.round((v.maxSpeed / 225) * 100));
+            const watPct = Math.min(100, Math.round((v.waterSpeed / 142) * 100));
+            const clmPct = Math.min(100, Math.round(v.climbPower * 100));
+            const wepsHtml = (v.weapons || []).map((w, wi) => `
+                <div class="rounded-lg bg-slate-900/85 border ${(v.weaponIdx || 0) === wi ? 'border-amber-400/60' : 'border-white/10'} px-2 py-1.5 flex items-center justify-between gap-2">
+                    <div class="font-bold text-amber-200">${w.label} ${w.isTandem ? '<span class="text-[9px] px-1 rounded bg-orange-500/30 text-orange-200">Xuyên ERA</span>' : ''}</div>
+                    <div class="text-[10px] font-mono-tech text-slate-300 shrink-0">DMG ${w.dmg} • ${w.range}m</div>
+                </div>
+            `).join('');
+
+            document.getElementById('tb1-vi-body').innerHTML = `
+                <div class="text-[10.5px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-2 py-1.5">${meta.mobility || ''}</div>
+                <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-tech">
+                    <div class="bg-black/40 rounded-lg p-1.5 border border-white/10">
+                        <div class="text-slate-400">ĐƯỜNG TRƯỜNG</div>
+                        <div class="text-amber-300 font-bold">${Math.round(v.maxSpeed * 0.36)} km/h</div>
+                        <div class="h-1 bg-slate-800 rounded mt-1"><div class="h-1 bg-amber-400 rounded" style="width:${spdPct}%"></div></div>
+                    </div>
+                    <div class="bg-black/40 rounded-lg p-1.5 border border-white/10">
+                        <div class="text-slate-400">BƠI / LỘI SÔNG</div>
+                        <div class="text-cyan-300 font-bold">${v.amphibious ? 'Bơi ' + Math.round(v.waterSpeed * 0.36) + ' km/h' : 'Lội cạn'}</div>
+                        <div class="h-1 bg-slate-800 rounded mt-1"><div class="h-1 bg-cyan-400 rounded" style="width:${watPct}%"></div></div>
+                    </div>
+                    <div class="bg-black/40 rounded-lg p-1.5 border border-white/10">
+                        <div class="text-slate-400">LEO NÚI 500m</div>
+                        <div class="text-emerald-300 font-bold">${clmPct}% lực</div>
+                        <div class="h-1 bg-slate-800 rounded mt-1"><div class="h-1 bg-emerald-400 rounded" style="width:${clmPct}%"></div></div>
+                    </div>
+                </div>
+                <div class="text-[10.5px] text-slate-300"><b class="text-sky-300">🛡️ Giáp bảo vệ:</b> ${meta.armor || ''}</div>
+                <div class="space-y-1">
+                    <div class="text-[10px] font-mono-tech font-bold text-amber-300 uppercase">Vũ khí trang bị (${(v.weapons || []).length} loại)</div>
+                    ${wepsHtml}
+                </div>
+                <div class="text-[10.5px] italic text-slate-300 border-t border-white/10 pt-1.5">💡 ${meta.tip || ''}</div>
+            `;
+            card.classList.remove('hidden');
+        }
+
+        function closeTb1VehicleInfoCard() {
+            tb1VehInfoPinned = false;
+            tb1VehInfoActiveId = null;
+            const card = document.getElementById('tb1-veh-info-card');
+            if (card) card.classList.add('hidden');
+        }
+
         function openTb1Memorial() {
             const modal = document.getElementById('modal-tb1-memorial');
             if (!modal) return;
@@ -17661,6 +18089,43 @@
                 }
             }
             if (!state || !state.trainingVehicles || state.trainingVehicles.length === 0) return;
+
+            // Update Military Police (Kiểm soát Quân sự) physically sprinting out to arrest & escort offenders!
+            for (let i = (state.tb1MpSquad || []).length - 1; i >= 0; i--) {
+                const mp = state.tb1MpSquad[i];
+                if (mp.phase === 'chase') {
+                    const tgt = state.squad.find(s => s.id === mp.targetUnitId && s.alive);
+                    if (!tgt) { mp.phase = 'return'; continue; }
+                    const d = dist(mp.x, mp.y, tgt.x, tgt.y);
+                    if (d <= 28) {
+                        // Physically arrest & escort offender away to Military Brig!
+                        tgt.alive = false;
+                        tgt.jailed = true;
+                        tgt.underArrest = false;
+                        tgt.bodyStatus = 'jailed';
+                        sfx.click();
+                        addFloatingText(tgt.x, tgt.y - 30, `🔒 ĐÃ ÁP GIẢI ${tgt.name} VÀO TÙ ÁN BINH!`, '#f87171');
+                        // All MPs chasing this unit switch to returning back to Đài Chỉ Huy
+                        state.tb1MpSquad.forEach(m2 => { if (m2.targetUnitId === mp.targetUnitId) m2.phase = 'return'; });
+                        updateHUD();
+                    } else {
+                        const ang = Math.atan2(tgt.y - mp.y, tgt.x - mp.x);
+                        mp.angle = ang;
+                        mp.x += Math.cos(ang) * mp.speed * dt;
+                        mp.y += Math.sin(ang) * mp.speed * dt;
+                    }
+                } else {
+                    const d = dist(mp.x, mp.y, mp.homeX, mp.homeY);
+                    if (d <= 18) {
+                        state.tb1MpSquad.splice(i, 1);
+                    } else {
+                        const ang = Math.atan2(mp.homeY - mp.y, mp.homeX - mp.x);
+                        mp.angle = ang;
+                        mp.x += Math.cos(ang) * (mp.speed * 0.72) * dt;
+                        mp.y += Math.sin(ang) * (mp.speed * 0.72) * dt;
+                    }
+                }
+            }
 
             // Animate friendly TB1 garrison NPCs (guards, cooks, medics, spotters, commander)
             const nowT = state.time || 0;
@@ -17771,8 +18236,13 @@
                 }
 
                 if (Math.abs(v.speed) > 1) {
-                    v.x = clamp(v.x + Math.cos(v.angle) * v.speed * dt, 45, WORLD_W - 45);
-                    v.y = clamp(v.y + Math.sin(v.angle) * v.speed * dt, 45, WORLD_H - 45);
+                    const nxV = clamp(v.x + Math.cos(v.angle) * v.speed * dt, 45, WORLD_W - 45);
+                    const nyV = clamp(v.y + Math.sin(v.angle) * v.speed * dt, 45, WORLD_H - 45);
+                    if (!isBlockedByTb1MountainCliff(nxV, nyV)) {
+                        v.x = nxV; v.y = nyV;
+                    } else {
+                        v.speed *= 0.25;
+                    }
                     if (Math.random() < 0.35) {
                         const pCol = terr === 'water' ? 'rgba(186,230,253,0.75)' : (terr === 'mountain' ? 'rgba(148,163,184,0.65)' : 'rgba(180,155,115,0.55)');
                         state.effects.push({
@@ -17916,7 +18386,7 @@
                 ctx.save();
                 ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                 ctx.fillStyle = occCount > 0 ? '#22d3ee' : '#fef08a';
-                ctx.fillText(occCount > 0 ? `🚜 ${v.name} [${occCount}/${v.capacity} người]` : `🚜 ${v.name} (0/${v.capacity} • Click / [O])`, v.x, v.y - 28);
+                ctx.fillText(occCount > 0 ? `🚜 ${v.name} [${occCount}/${v.capacity}]` : `${v.name} [${occCount}/${v.capacity}]`, v.x, v.y - 25);
                 ctx.restore();
             }
 
@@ -17969,6 +18439,30 @@
                     ctx.fillStyle = '#ecfdf5'; ctx.font = '600 9.5px Inter, sans-serif';
                     ctx.fillText(npc.chat, npc.x, npc.y - 32);
                 }
+                ctx.restore();
+            }
+
+            // Draw Military Police (Kiểm soát Quân sự) sprinting to arrest offenders
+            for (const mp of (state.tb1MpSquad || [])) {
+                ctx.save();
+                ctx.translate(mp.x, mp.y);
+                // Flashing red-blue MP ring
+                const flash = Math.floor(performance.now() / 160) % 2 === 0;
+                ctx.strokeStyle = flash ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.stroke();
+                ctx.rotate(mp.angle);
+                // Olive MP uniform + red armband
+                ctx.fillStyle = '#365314'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.ellipse(0, 0, 8, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(-3, -11, 6, 4);
+                // White Military Police helmet
+                ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.arc(0, 0, 6.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.restore();
+                ctx.save();
+                ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                ctx.fillStyle = '#fca5a5';
+                ctx.fillText(mp.phase === 'chase' ? '🚓 KSQS (BẮT GIAM!)' : '🚓 KSQS (ÁP GIẢI)', mp.x, mp.y - 18);
                 ctx.restore();
             }
 
@@ -18047,12 +18541,38 @@
                 ctx.restore();
             }
             drawTutorialBeacon();
+            updateSpotlightUI();
             drawFloatingTexts();
 
             ctx.strokeStyle = state.paused ? 'rgba(245, 158, 11, 0.5)' : 'rgba(52, 211, 153, 0.25)';
             ctx.lineWidth = 5 / camera.zoom;
             ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
             ctx.restore();
+
+            // Blast Tinnitus / Concussion screen edge pulse when selected soldier is ringing
+            const selTinU = getSelectedUnit();
+            if (selTinU && selTinU.alive && selTinU.tinnitusTimer > 0) {
+                const tInt = clamp(selTinU.tinnitusIntensity || 0.3, 0.08, 1);
+                const pulse = 0.75 + 0.25 * Math.sin(performance.now() * 0.025);
+                ctx.save();
+                const rg = ctx.createRadialGradient(vw / 2, vh / 2, Math.min(vw, vh) * 0.22, vw / 2, vh / 2, Math.max(vw, vh) * 0.65);
+                rg.addColorStop(0, 'rgba(255, 250, 235, 0)');
+                rg.addColorStop(1, `rgba(254, 240, 195, ${(0.28 * tInt * pulse).toFixed(3)})`);
+                ctx.fillStyle = rg;
+                ctx.fillRect(0, 0, vw, vh);
+                // Compact status pill at top-center below edge
+                const lbl = `👂 ${selTinU.name} ĐANG BỊ Ù TAI (${selTinU.tinnitusTimer.toFixed(1)}s)`;
+                ctx.font = 'bold 11px "JetBrains Mono", monospace';
+                const bw = Math.max(190, lbl.length * 7 + 20);
+                ctx.fillStyle = 'rgba(28, 25, 23, 0.82)';
+                ctx.strokeStyle = `rgba(253, 224, 71, ${(0.5 + 0.4 * pulse).toFixed(2)})`;
+                ctx.lineWidth = 1.5;
+                ctx.fillRect(vw / 2 - bw / 2, 46, bw, 22);
+                ctx.strokeRect(vw / 2 - bw / 2, 46, bw, 22);
+                ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(lbl, vw / 2, 57);
+                ctx.restore();
+            }
 
             // Subtle warm tactical diorama vignette & top-left atmospheric light
             ctx.save();
@@ -19309,8 +19829,8 @@
                     ctx.save();
                     ctx.strokeStyle = 'rgba(251, 146, 60, 0.85)'; ctx.fillStyle = 'rgba(251, 146, 60, 0.08)';
                     ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
-                    ctx.beginPath(); ctx.arc(u.x, u.y, 235, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                    if (dist(u.x, u.y, mouseWorld.x, mouseWorld.y) <= 235) {
+                    ctx.beginPath(); ctx.arc(u.x, u.y, 145, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    if (dist(u.x, u.y, mouseWorld.x, mouseWorld.y) <= 145) {
                         ctx.fillStyle = 'rgba(239, 68, 68, 0.18)'; ctx.strokeStyle = 'rgba(248, 113, 113, 0.9)';
                         ctx.setLineDash([]);
                         ctx.beginPath(); ctx.arc(mouseWorld.x, mouseWorld.y, 102, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -19324,8 +19844,8 @@
                     ctx.save();
                     ctx.strokeStyle = 'rgba(245, 158, 11, 0.88)'; ctx.fillStyle = 'rgba(245, 158, 11, 0.06)';
                     ctx.lineWidth = 2.2; ctx.setLineDash([9, 5]);
-                    ctx.beginPath(); ctx.arc(u.x, u.y, 410, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                    if (dist(u.x, u.y, mouseWorld.x, mouseWorld.y) <= 410) {
+                    ctx.beginPath(); ctx.arc(u.x, u.y, 480, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    if (dist(u.x, u.y, mouseWorld.x, mouseWorld.y) <= 480) {
                         ctx.strokeStyle = 'rgba(251, 146, 60, 0.9)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
                         ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(mouseWorld.x, mouseWorld.y); ctx.stroke();
                         ctx.fillStyle = 'rgba(239, 68, 68, 0.22)'; ctx.strokeStyle = 'rgba(251, 146, 60, 0.95)';
@@ -20094,6 +20614,18 @@
                 if (!u.alive || u.inVehicleId) continue;
                 const isSel = u.id === state.selectedId || (state.selectedIds && state.selectedIds.includes(u.id));
                 const effRange = u.onVantage ? u.range * 1.3 : u.range;
+                if (u.isCliffClimbing && state.mission && state.mission.tb1MountainZone) {
+                    const mt = state.mission.tb1MountainZone;
+                    const rAng = Math.atan2(mt.summitY - u.y, mt.summitX - u.x);
+                    const rx2 = u.x + Math.cos(rAng) * 76, ry2 = u.y + Math.sin(rAng) * 76;
+                    ctx.save();
+                    ctx.strokeStyle = '#d6b97a'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]);
+                    ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(rx2, ry2); ctx.stroke(); ctx.setLineDash([]);
+                    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(rx2, ry2, 3.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('🧗 LEO DÂY', u.x, u.y - 24);
+                    ctx.restore();
+                }
                 ctx.save(); ctx.translate(u.x, u.y);
 
                 if (u.isScout && u.binocTarget) {
@@ -20223,16 +20755,45 @@
         }
 
         function drawC4AndDecoys() {
+            // Draw planned mine-laying waypoints (pendingMines)
+            for (const su of state.squad) {
+                if (!su.alive || !su.pendingMines || !su.pendingMines.length) continue;
+                su.pendingMines.forEach((pm, idx) => {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(250, 204, 21, 0.78)'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+                    ctx.beginPath(); ctx.arc(pm.x, pm.y, 12, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                    ctx.fillStyle = 'rgba(250, 204, 21, 0.22)'; ctx.fill();
+                    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(`MÌN #${idx + 1}`, pm.x, pm.y - 15);
+                    ctx.restore();
+                });
+            }
+            // Draw authentic military top-down landmines (TM-62 / ribbed pressure-plate casing + radial lugs + blinking fuze)
             for (const mn of (state.mines || [])) {
                 if (!mn.armed) continue;
                 ctx.save();
-                const mp = 0.5 + 0.5 * Math.sin(performance.now() * 0.006 + mn.x * 0.02);
-                ctx.strokeStyle = `rgba(52, 211, 153, ${0.32 + mp * 0.35})`; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
-                ctx.beginPath(); ctx.arc(mn.x, mn.y, 14, 0, Math.PI * 2); ctx.stroke();
+                const isIgnited = mn.chainFuse !== undefined;
+                const mp = 0.5 + 0.5 * Math.sin(performance.now() * (isIgnited ? 0.045 : 0.007) + mn.x * 0.02);
+                // Subtle tactical armed sensor ring (flashes bright orange-red when chain-reaction ignited!)
+                ctx.strokeStyle = isIgnited ? `rgba(239, 68, 68, ${0.65 + mp * 0.35})` : `rgba(163, 230, 53, ${0.28 + mp * 0.32})`;
+                ctx.lineWidth = isIgnited ? 2.4 : 1.4; ctx.setLineDash([4, 3]);
+                ctx.beginPath(); ctx.arc(mn.x, mn.y, isIgnited ? 16 : 13, 0, Math.PI * 2); ctx.stroke();
                 ctx.setLineDash([]);
-                ctx.fillStyle = '#365314'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.arc(mn.x, mn.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(mn.x, mn.y, 2.6, 0, Math.PI * 2); ctx.fill();
+                // 6 Radial metallic prongs / lugs
+                ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+                for (let k = 0; k < 6; k++) {
+                    const a = (k * Math.PI) / 3;
+                    ctx.beginPath(); ctx.moveTo(mn.x + Math.cos(a) * 5, mn.y + Math.sin(a) * 5);
+                    ctx.lineTo(mn.x + Math.cos(a) * 10.5, mn.y + Math.sin(a) * 10.5); ctx.stroke();
+                }
+                // Dark olive-steel ribbed mine casing
+                ctx.fillStyle = '#2d401c'; ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.arc(mn.x, mn.y, 7.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                // Metallic center pressure plate & armed red LED
+                ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.1;
+                ctx.beginPath(); ctx.arc(mn.x, mn.y, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = (isIgnited || mp > 0.55) ? '#ef4444' : '#7f1d1d';
+                ctx.beginPath(); ctx.arc(mn.x, mn.y, 1.8, 0, Math.PI * 2); ctx.fill();
                 ctx.restore();
             }
             for (const c4 of state.c4s) {
@@ -20532,6 +21093,134 @@
             ctx.restore();
         }
 
+        let spotlightDismissed = false;
+
+        function getSpotlightStep() {
+            if (!state || !state.mission || !state.mission.isSpotlightTutorial || spotlightDismissed || state.gameOver) return null;
+            // Never dim the main menu / deploy / armory / guide modals! Only activate spotlight inside live TUT-00 gameplay!
+            for (const mid of ['modal-dossier', 'modal-deploy', 'modal-armory', 'modal-guide']) {
+                const mel = document.getElementById(mid);
+                if (mel && !mel.classList.contains('hidden')) return null;
+            }
+            const leader = state.squad.find(u => u.id === 'leader' && u.alive) || state.squad.find(u => u.alive);
+            if (!leader) return null;
+            if (!state._spStep) state._spStep = 1;
+            const aliveEnemies = state.enemies.filter(e => e.alive).length;
+
+            // Auto-advance interactive steps reliably (even if player jumps ahead!)
+            if (state._spStep === 1 && (state._spSelectedClicked || (leader.waypoints && leader.waypoints.length > 0))) state._spStep = 2;
+            if (state._spStep === 2 && leader.waypoints && leader.waypoints.length > 0) state._spStep = 3;
+            if (state._spStep === 3 && !state.paused) state._spStep = 4;
+            if (state._spStep === 4 && leader.stance === 'fire') state._spStep = 5;
+            if (state._spStep === 5 && activeHudTray === 'weapons') state._spStep = 6;
+
+            if (state._spStep === 1) {
+                return {
+                    step: 1, badge: 'BƯỚC 1/6',
+                    title: 'Chọn chiến sĩ [1] CHỈ HUY',
+                    desc: 'Bấm vào thẻ sáng bên dưới (hoặc phím 1) để chọn đặc nhiệm của bạn.',
+                    targetElId: 'card-leader'
+                };
+            }
+            if (state._spStep === 2) {
+                return {
+                    step: 2, badge: 'BƯỚC 2/6',
+                    title: 'Vẽ đường ẩn nấp vào bụi cây',
+                    desc: 'Click thẳng vào vùng sáng tròn trên bản đồ để ra lệnh di chuyển tới bụi cây.',
+                    worldPt: { x: 290, y: 560, r: 58 }
+                };
+            }
+            if (state._spStep === 3) {
+                return {
+                    step: 3, badge: 'BƯỚC 3/6',
+                    title: 'Bấm THỰC THI để bắt đầu chạy',
+                    desc: 'Game đang tạm dừng để lên kế hoạch — bấm nút vàng sáng (hoặc Space) để đội bắt đầu hành động!',
+                    targetElId: 'btn-fab-play'
+                };
+            }
+            if (state._spStep === 4) {
+                return {
+                    step: 4, badge: 'BƯỚC 4/6',
+                    title: 'Chuyển sang chế độ BẮN [E]',
+                    desc: 'Mặc định lính đang Ẩn nấp (không tự nổ súng). Bấm nút sáng này (hoặc phím E) để mở khóa BẮN hạ mục tiêu!',
+                    targetElId: 'btn-stance-toggle'
+                };
+            }
+            if (state._spStep === 5) {
+                return {
+                    step: 5, badge: 'BƯỚC 5/6',
+                    title: 'Mở khay VŨ KHÍ (Lựu đạn / 40mm / Mìn)',
+                    desc: 'Bấm vào nút VŨ KHÍ đang sáng để xem kho lựu đạn [G], EMP [Y], súng phóng lựu [U]...',
+                    targetElId: 'btn-grp-weapons'
+                };
+            }
+            return {
+                step: 6, badge: 'BƯỚC 6/6 • HOÀN TẤT',
+                title: aliveEnemies > 0 ? `Hạ ${aliveEnemies} mục tiêu & rút về LZ!` : 'Đưa lính vào vòng LZ xanh để tốt nghiệp!',
+                desc: 'Bạn đã nắm đủ mọi thao tác cơ bản! Hãy hoàn tất bài tập hoặc vào Trường bắn TB1 để thử xe thiết giáp & B-52.',
+                noDim: true
+            };
+        }
+
+        function updateSpotlightUI() {
+            const ov = document.getElementById('spotlight-overlay');
+            const hole = document.getElementById('spotlight-hole');
+            const box = document.getElementById('spotlight-callout');
+            if (!ov || !hole || !box) return;
+            const sp = getSpotlightStep();
+            if (!sp) {
+                ov.classList.add('hidden');
+                return;
+            }
+            ov.classList.remove('hidden');
+            document.getElementById('spotlight-step-badge').textContent = sp.badge;
+            document.getElementById('spotlight-title').textContent = sp.title;
+            document.getElementById('spotlight-desc').textContent = sp.desc;
+
+            if (sp.noDim) {
+                hole.classList.add('hidden');
+                box.style.left = '50%';
+                box.style.top = '58px';
+                box.style.transform = 'translateX(-50%)';
+                return;
+            }
+
+            let rect = null;
+            if (sp.targetElId) {
+                const el = document.getElementById(sp.targetElId);
+                if (el && el.getBoundingClientRect) {
+                    const r = el.getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0) rect = { x: r.left - 6, y: r.top - 6, w: r.width + 12, h: r.height + 12 };
+                }
+            } else if (sp.worldPt) {
+                const vw = window.innerWidth, vh = window.innerHeight;
+                const sx = (sp.worldPt.x - camera.x) * camera.zoom + vw / 2;
+                const sy = (sp.worldPt.y - camera.y) * camera.zoom + vh / 2;
+                const sr = Math.max(46, sp.worldPt.r * camera.zoom);
+                rect = { x: sx - sr, y: sy - sr, w: sr * 2, h: sr * 2, round: true };
+            }
+
+            if (rect) {
+                hole.classList.remove('hidden');
+                hole.style.left = `${Math.round(rect.x)}px`;
+                hole.style.top = `${Math.round(rect.y)}px`;
+                hole.style.width = `${Math.round(rect.w)}px`;
+                hole.style.height = `${Math.round(rect.h)}px`;
+                hole.style.borderRadius = rect.round ? '9999px' : '14px';
+
+                // Smart callout placement: above target if target is in lower half, below if in upper half!
+                const vw = window.innerWidth, vh = window.innerHeight;
+                const cw = Math.min(310, vw - 24);
+                const cx = clamp(rect.x + rect.w / 2 - cw / 2, 12, Math.max(12, vw - cw - 12));
+                const aboveY = rect.y - 118;
+                const belowY = rect.y + rect.h + 14;
+                const cy = aboveY >= 14 ? aboveY : Math.min(vh - 120, belowY);
+                box.style.transform = 'none';
+                box.style.left = `${Math.round(cx)}px`;
+                box.style.top = `${Math.round(cy)}px`;
+            }
+        }
+
         function drawTutorialBeacon() {
             const tut = getTutorialStep();
             if (!tut || !tut.target) return;
@@ -20753,6 +21442,15 @@
         });
 
         window.addEventListener('mousemove', (e) => {
+            if (state && state.mission && state.mission.isTrainingRange && state.trainingVehicles && !tb1VehInfoPinned) {
+                const mw = screenToWorld(e.clientX, e.clientY);
+                const hov = state.trainingVehicles.find(v => dist(mw.x, mw.y, v.x, v.y) <= 44);
+                if (hov) {
+                    if (tb1VehInfoActiveId !== hov.id) renderTb1VehicleInfoCard(hov.id, false);
+                } else if (tb1VehInfoActiveId) {
+                    closeTb1VehicleInfoCard();
+                }
+            }
             if (!state) return;
             const w = screenToWorld(e.clientX, e.clientY); mouseWorld = w;
             if (input.mode === 'none') return;
@@ -20973,6 +21671,7 @@
             else if (e.key.toLowerCase() === 'z') toggleSupportTargeting('uav');
             else if (e.key.toLowerCase() === 'x') toggleSupportTargeting('artillery');
             else if (e.key.toLowerCase() === 'v') toggleSupportTargeting('cas');
+            else if (e.key.toLowerCase() === 'p') toggleSupportTargeting('s125');
             else if (e.key.toLowerCase() === 'o') toggleBoardNearestVehicle();
             else if (e.key.toLowerCase() === 'i') { if (isNearTb1Memorial()) openTb1Memorial(); }
             else if (e.key === 'ArrowUp') { driveKeys.up = true; if (state && state.mission && state.mission.isTrainingRange) e.preventDefault(); }
@@ -21065,10 +21764,10 @@
 
         function renderDeployModal() {
             const m = MISSIONS[pendingMissionIdx];
-            const jMap = (profile && profile.jailedUnits) || {};
-            selectedDeployIds = selectedDeployIds.filter(id => !(jMap[id] > 0));
+            pruneExpiredJailSentences();
+            selectedDeployIds = selectedDeployIds.filter(id => !getUnitJailInfo(id));
             if (selectedDeployIds.length === 0) {
-                const fb = SQUAD_TEMPLATES.find(t => (m.isDefense ? true : !t.defenseOnly) && !(jMap[t.id] > 0));
+                const fb = SQUAD_TEMPLATES.find(t => (m.isDefense ? true : !t.defenseOnly) && !getUnitJailInfo(t.id));
                 if (fb) selectedDeployIds = [fb.id];
             }
             const histBox = document.getElementById('dep-history-box');
@@ -21256,10 +21955,10 @@
             const grid = document.getElementById('dep-squad-grid');
             grid.innerHTML = '';
             if (!profile.loadout.perUnit) profile.loadout.perUnit = {};
-            const jailedMapDep = (profile && profile.jailedUnits) || {};
             SQUAD_TEMPLATES.filter(tpl => m.isDefense ? true : !tpl.defenseOnly).forEach(tpl => {
-                const jailLeft = jailedMapDep[tpl.id] || 0;
-                const isJailed = jailLeft > 0;
+                const jailInfo = getUnitJailInfo(tpl.id);
+                const isJailed = !!jailInfo;
+                const jailTimeTxt = jailInfo ? formatJailRemaining(jailInfo.releaseAt) : '';
                 const active = !isJailed && selectedDeployIds.includes(tpl.id);
                 const cost = tpl.slotCost || 1;
                 const noPistolRole = ['sniper', 'sniper2', 'mg', 'at', 'at2'].includes(tpl.id);
@@ -21294,12 +21993,12 @@
                 if (isJailed) {
                     card.className = 'rounded-xl p-2.5 text-left border transition flex flex-col gap-1.5 cursor-not-allowed bg-red-950/55 border-red-500/75 opacity-80';
                     const badgeSpan = card.querySelector('span:last-child');
-                    if (badgeSpan) { badgeSpan.textContent = `🔒 TÙ ÁN BINH (${jailLeft} trận)`; badgeSpan.className = 'text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white'; }
+                    if (badgeSpan) { badgeSpan.textContent = `🔒 TÙ (${jailInfo.missions} trận / ${jailTimeTxt})`; badgeSpan.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-red-600 text-white'; }
                 }
                 card.addEventListener('click', () => {
                     sfx.click();
                     if (isJailed) {
-                        showToast(`🔒 ${tpl.name} đang thụ án TÙ ÁN BINH (còn ${jailLeft} trận) vì cố tình bắn Đài Chỉ Huy TB1! Hãy thắng 1 nhiệm vụ bất kỳ (thiếu ${tpl.name}) để được ra tù!`, 'red');
+                        showToast(`🔒 ${tpl.name} đang thụ án TÙ ÁN BINH! Cách ra tù: Thắng ${jailInfo.missions} nhiệm vụ bất kỳ (thiếu ${tpl.name}) HOẶC đợi ${jailTimeTxt} nữa!`, 'red');
                         return;
                     }
                     if (active) {
@@ -21483,7 +22182,11 @@
             }
             sfx.click(); updateHUD();
         }
-        function selectUnitByKey(k) { const u = state.squad.find(s => s.key === k); if (u) selectUnit(u.id); }
+        function selectUnitByKey(k) {
+            if (k === '1' && state && state.mission && state.mission.isSpotlightTutorial) {
+                state._spSelectedClicked = true;
+                setTimeout(updateSpotlightUI, 10);
+            } const u = state.squad.find(s => s.key === k); if (u) selectUnit(u.id); }
         function togglePause() { if (!state || state.gameOver) return; state.paused = !state.paused; sfx.click(); updateHUD(); }
         function setSelectedStance(st) {
             const units = getSelectedUnits();
@@ -21837,7 +22540,7 @@
             // 3. Filter & Sort Missions
             let items = MISSIONS.map((m, idx) => ({ m, idx })).filter(({ m }) => {
                 if (dossierFilter.theater !== 'all' && getMissionTheater(m) !== dossierFilter.theater) return false;
-                if (m.id === 0 || m.isTrainingRange) return false;
+                if (m.id === 0 || m.isTrainingRange || m.isSpotlightTutorial) return false;
                 if (dossierFilter.mode === 'raid' && (m.isDefense || m.isTutorial)) return false;
                 if (dossierFilter.mode === 'defense' && !m.isDefense) return false;
                 if (dossierFilter.mode === 'history' && !HISTORICAL_DOSSIER[m.id]) return false;
@@ -21951,6 +22654,7 @@
             const btnVehLbl = document.getElementById('btn-vehicle-lbl');
             const vehHud = document.getElementById('tb1-veh-hud');
             if (tb1Bar) tb1Bar.classList.toggle('hidden', !isTb1);
+            if (!isTb1) closeTb1VehicleInfoCard();
             const btnMem = document.getElementById('btn-tb1-memorial');
             if (btnMem) btnMem.classList.toggle('hidden', !(isTb1 && isNearTb1Memorial()));
             const vehWepBar = document.getElementById('tb1-veh-weapons');
@@ -22262,11 +22966,11 @@
                 }
                 else if (state.targetingTandem) tLbl.textContent = '🎯 ĐANG NGẮM CHỐNG TĂNG 2 TẦNG TANDEM (PHÁ ERA + DIỆT T-90 1 PHÁT!)';
                 else if (state.targetingLaw) tLbl.textContent = '🚀 ĐANG NGẮM SÚNG CHỐNG TĂNG LAW (1 PHÁT — VỨT ỐNG)';
-                else if (state.targetingMine) tLbl.textContent = '💣 ĐANG CÀI MÌN CÔNG BINH (Click lên mặt đất để cài — Cài được trước khi ấn Thực thi!)';
-                else if (state.targetingEmpGrenade) tLbl.textContent = '⚡ ĐANG NGẮM LỰU ĐẠN EMP (Bán kính 175m — Tắt Ụ súng, Chó Robot, Camera/Laser 12s)';
-                else if (state.targetingUgl) tLbl.textContent = '💥 ĐANG NGẮM ỐNG PHÓNG LỰU 40mm SPL-40 (Tầm 410m — Nổ ngay khi chạm đích!)';
-                else if (state.targetingFreeFire) tLbl.textContent = '🔥 ĐANG CHỌN HƯỚNG BẮN ÁP CHẾ / ÁP CHẾ (Click hướng cần bắn — bấm Q lần nữa để hủy)';
-                else if (state.targetingGrenade) tLbl.textContent = '💣 ĐANG NGẮM NÉM LỰU ĐẠN';
+                else if (state.targetingMine) tLbl.textContent = '💣 Cài mìn công binh [M]';
+                else if (state.targetingEmpGrenade) tLbl.textContent = '⚡ Ngắm lựu đạn EMP [Y]';
+                else if (state.targetingUgl) tLbl.textContent = '💥 Phóng lựu 40mm SPL-40 [U]';
+                else if (state.targetingFreeFire) tLbl.textContent = '🔥 Chọn hướng Bắn áp chế [Q]';
+                else if (state.targetingGrenade) tLbl.textContent = '💣 Ngắm ném lựu đạn [G]';
                 else if (sel) tLbl.textContent = `🎯 ĐANG NGẮM: ${sel.skillName.toUpperCase()}`;
             } else if (sel && sel.alive && sel.targetQueue && sel.targetQueue.length > 0) {
                 tBanner.classList.remove('hidden');
@@ -22343,8 +23047,19 @@
             btn.textContent = hidden ? 'Xem chi tiết & Kỹ năng ▼' : 'Thu gọn ▲';
             sfx.click();
         });
-        document.getElementById('btn-start-bootcamp').addEventListener('click', () => { sfx.init(); sfx.click(); loadMission(0); });
-        document.getElementById('btn-skip-to-op01').addEventListener('click', () => { sfx.init(); sfx.click(); openDeployModal(1); });
+        document.getElementById('btn-start-bootcamp').addEventListener('click', () => {
+            sfx.click();
+            const tutIdx = MISSIONS.findIndex(m => m.isSpotlightTutorial);
+            document.getElementById('modal-dossier').classList.add('hidden');
+            loadMission(tutIdx >= 0 ? tutIdx : 0);
+        });
+        const btnStartTb1 = document.getElementById('btn-start-tb1');
+        if (btnStartTb1) btnStartTb1.addEventListener('click', () => {
+            sfx.click();
+            const tb1Idx = MISSIONS.findIndex(m => m.isTrainingRange);
+            openDeployModal(tb1Idx >= 0 ? tb1Idx : 0);
+        });
+        document.getElementById('btn-skip-to-op01').addEventListener('click', () => { sfx.init(); sfx.click(); const i1 = MISSIONS.findIndex(m => m.id === 1); openDeployModal(i1 >= 0 ? i1 : 2); });
         document.getElementById('btn-toggle-inst').addEventListener('click', () => { instCollapsed = !instCollapsed; document.getElementById('inst-body').classList.toggle('hidden', instCollapsed); document.getElementById('btn-toggle-inst').textContent = instCollapsed ? '▼' : '▲'; sfx.click(); });
         document.getElementById('btn-close-tooltip').addEventListener('click', (e) => { e.stopPropagation(); hideUnitTooltip(); sfx.click(); });
 
@@ -22577,6 +23292,35 @@
         [0, 1, 2].forEach(wi => { const wb = document.getElementById(`btn-veh-w${wi}`); if (wb) wb.addEventListener('click', () => setVehicleWeaponIdx(wi)); });
         const btnVehFire = document.getElementById('btn-veh-fire');
         if (btnVehFire) btnVehFire.addEventListener('click', toggleVehManualFire);
+        const btnTb1Vi = document.getElementById('btn-tb1-veh-info');
+        if (btnTb1Vi) btnTb1Vi.addEventListener('click', () => {
+            const card = document.getElementById('tb1-veh-info-card');
+            if (card && !card.classList.contains('hidden') && tb1VehInfoPinned) { closeTb1VehicleInfoCard(); sfx.click(); }
+            else {
+                const av = getActivePlayerVehicle();
+                sfx.click();
+                renderTb1VehicleInfoCard(av ? av.id : 'tb1_xcb01', true);
+            }
+        });
+        document.addEventListener('click', (ev) => {
+            if (state && state.mission && state.mission.isSpotlightTutorial && !state._spSelectedClicked) {
+                if (ev.target && ev.target.closest && ev.target.closest('#card-leader')) {
+                    state._spSelectedClicked = true;
+                    updateSpotlightUI();
+                }
+            }
+        });
+        const btnNextSp = document.getElementById('btn-next-spotlight');
+        if (btnNextSp) btnNextSp.addEventListener('click', () => {
+            if (!state) return;
+            state._spStep = (state._spStep || 1) + 1;
+            if (state._spStep > 6) spotlightDismissed = true;
+            updateSpotlightUI(); sfx.click();
+        });
+        const btnSkipSp = document.getElementById('btn-skip-spotlight');
+        if (btnSkipSp) btnSkipSp.addEventListener('click', () => { spotlightDismissed = true; updateSpotlightUI(); sfx.click(); });
+        const btnCloseVi = document.getElementById('btn-close-veh-info');
+        if (btnCloseVi) btnCloseVi.addEventListener('click', () => { sfx.click(); closeTb1VehicleInfoCard(); });
         const btnTb1Mem = document.getElementById('btn-tb1-memorial');
         if (btnTb1Mem) btnTb1Mem.addEventListener('click', openTb1Memorial);
         const btnCloseMem = document.getElementById('btn-close-tb1-memorial');
@@ -22689,6 +23433,7 @@
                 syncCreditsUI();
                 loadMission(0);
                 document.getElementById('modal-dossier').classList.remove('hidden');
+                updateSpotlightUI();
                 requestAnimationFrame(gameLoop);
             } catch (err) { console.error('Lỗi khởi tạo game:', err); }
         }
