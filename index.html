@@ -607,6 +607,7 @@
                             <button id="btn-veh-w1" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-bold text-yellow-200 shrink-0">🔫 12.7mm</button>
                             <button id="btn-veh-w2" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-bold text-red-200 shrink-0">🚀 ATGM</button>
                             <button id="btn-veh-fire" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-black text-white bg-red-700/85 border border-red-400/70 shrink-0" title="Click để ngắm bắn thủ công bằng vũ khí đang chọn của xe">🎯 Khai hỏa</button>
+                            <button id="btn-veh-cam-lock" type="button" class="hud-btn active-cyan rounded px-2 py-1 text-[10.5px] font-bold text-cyan-200 shrink-0" title="Bật/tắt cố định camera bám theo xe thiết giáp khi lái">🎥 Cam: BẬT</button>
                         </div>
                         <button id="btn-tb1-memorial" data-key="I" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-yellow-200 border border-yellow-400/70 bg-stone-900/95 flex items-center gap-1 shadow-lg shrink-0" title="Đọc Bia Tưởng Niệm tại Trường bắn TB1">
                             <span>🕯️</span><span>Đọc Bia Tưởng Niệm [I]</span>
@@ -716,7 +717,8 @@
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Nhiều lính</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Chạy thời gian</span></div>
-                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn áp chế ↔ Ẩn nấp</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E</kbd><span class="text-right text-slate-300">Đổi thế: Ẩn nấp ↔ Bắn</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">Q</kbd><span class="text-right text-slate-300">Bắn áp chế theo hướng</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">C</kbd><span class="text-right text-slate-300">Xóa đường đi đã vẽ</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">H</kbd><span class="text-right text-slate-300">Thu gọn thanh dưới</span></div>
@@ -813,7 +815,8 @@
                         </div>
                         <div class="pt-2 border-t border-slate-800 space-y-1.5">
                             <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-cyan-400">Chiến thuật &amp; Địa hình</div>
-                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E / Q</kbd><span class="text-right text-slate-300">Bắn áp chế ↔ Ẩn nấp</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E</kbd><span class="text-right text-slate-300">Đổi thế: Ẩn nấp ↔ Bắn</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">Q</kbd><span class="text-right text-slate-300">Bắn áp chế theo hướng</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[10px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 khẩu</span></div>
                             <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">N / Esc</kbd><span class="text-right text-slate-300">Kính đêm NVG / Hủy ngắm</span></div>
@@ -1925,6 +1928,17 @@
                 skillDesc: 'Hồi +65 HP diện rộng cho toàn bộ đồng đội trong bán kính 140m.',
                 passive: 'Chạy siêu nhanh, cứu thương chiến sĩ gục ngã.'
             }
+,
+            {
+                id: 'recruit1', svgKey: 'leader', key: '9', name: 'TÂN BINH 1', role: 'Tân binh chi viện (Thay thế khi đồng đội bị giam)',
+                recruitOnly: true, weapon: 'Súng trường AKM-VN', hp: 78, damage: 24, fireRate: 0.44, range: 235, speed: 88, stealthSpeed: 54,
+                visionRange: 215, color: '#94a3b8', skillName: 'Mồi nhử', skillCd: 14, skillDesc: 'Ném đá đánh lạc hướng địch gần đó.'
+            },
+            {
+                id: 'recruit2', svgKey: 'medic', key: '0', name: 'TÂN BINH 2', role: 'Tân binh yểm trợ (Thay thế khi đồng đội bị giam)',
+                recruitOnly: true, weapon: 'Súng trường AKM-VN', hp: 78, damage: 24, fireRate: 0.44, range: 235, speed: 88, stealthSpeed: 54,
+                visionRange: 215, color: '#cbd5e1', skillName: 'Băng bó nhanh', skillCd: 16, skillDesc: 'Tự sơ cứu hồi nhẹ HP cho bản thân.'
+            }
         ];
 
         function boxWalls(prefix, x, y, w, h, openings = [], type = 'wall') {
@@ -2100,7 +2114,12 @@
                     { x: 3440, y: 240, r: 50, style: 'bush' }, { x: 3520, y: 480, r: 52, style: 'peach' }, { x: 3460, y: 740, r: 48, style: 'pine' }, { x: 3540, y: 980, r: 50, style: 'bush' },
                     { x: 3480, y: 1280, r: 48, style: 'peach' }, { x: 3520, y: 1580, r: 50, style: 'pine' }, { x: 3480, y: 1840, r: 46, style: 'bush' },
                     { x: 2920, y: 2680, r: 50, style: 'peach' }, { x: 2960, y: 2940, r: 48, style: 'pine' }, { x: 2900, y: 3140, r: 46, style: 'bush' },
-                    { x: 3440, y: 2880, r: 48, style: 'peach' }, { x: 3400, y: 3120, r: 46, style: 'pine' }, { x: 2940, y: 3720, r: 52, style: 'bush' }, { x: 3420, y: 3740, r: 50, style: 'peach' },
+                    { x: 3440, y: 2880, r: 48, style: 'peach' },
+                    // Cây thông & đào rừng trang nghiêm bao quanh sườn Khu Tưởng Niệm TB1
+                    { x: 3348, y: 2378, r: 34, style: 'pine' }, { x: 3338, y: 2448, r: 32, style: 'peach' },
+                    { x: 3352, y: 2522, r: 34, style: 'pine' }, { x: 3425, y: 2305, r: 32, style: 'pine' },
+                    { x: 3502, y: 2298, r: 30, style: 'peach' }, { x: 3428, y: 2588, r: 32, style: 'pine' },
+                    { x: 3502, y: 2592, r: 30, style: 'peach' }, { x: 3400, y: 3120, r: 46, style: 'pine' }, { x: 2940, y: 3720, r: 52, style: 'bush' }, { x: 3420, y: 3740, r: 50, style: 'peach' },
                     // Hàng cây quanh Sở Chỉ Huy, Bãi đáp trực thăng & Trường bắn Bộ binh (West & SW)
                     { x: 120, y: 1520, r: 48, style: 'bush' }, { x: 120, y: 1820, r: 50, style: 'bush' }, { x: 120, y: 2140, r: 48, style: 'pine' }, { x: 120, y: 2480, r: 52, style: 'bush' },
                     { x: 100, y: 2860, r: 48, style: 'bush' }, { x: 95, y: 3220, r: 50, style: 'peach' }, { x: 105, y: 3620, r: 52, style: 'pine' }, { x: 220, y: 3910, r: 48, style: 'bush' },
@@ -2160,10 +2179,10 @@
                     // Hàng rào thép gai chắn mảnh bao quanh KHU F1 (Tác xạ Pháo phản lực: 3735..5085, 1275..2425)
                     { id: 'tb1_f1_n1', x1: 3735, y1: 1275, x2: 4320, y2: 1275, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     { id: 'tb1_f1_n2', x1: 4480, y1: 1275, x2: 5085, y2: 1275, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
-                    { id: 'tb1_f1_s1', x1: 3735, y1: 2425, x2: 4320, y2: 2425, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
+                    { id: 'tb1_f1_s1', x1: 3910, y1: 2425, x2: 4320, y2: 2425, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     { id: 'tb1_f1_s2', x1: 4480, y1: 2425, x2: 5085, y2: 2425, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     { id: 'tb1_f1_w1', x1: 3735, y1: 1275, x2: 3735, y2: 1780, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
-                    { id: 'tb1_f1_w2', x1: 3735, y1: 1940, x2: 3735, y2: 2425, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
+                    { id: 'tb1_f1_w2', x1: 3735, y1: 1940, x2: 3735, y2: 2265, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     { id: 'tb1_f1_e1', x1: 5085, y1: 1275, x2: 5085, y2: 1780, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     { id: 'tb1_f1_e2', x1: 5085, y1: 1940, x2: 5085, y2: 2425, type: 'fence', isBarbedWire: true, blocksSight: false, blocksMove: true },
                     // Hàng rào thép gai chắn mảnh bao quanh KHU F2 (Bãi ném bom rải thảm: 4095..6085, 215..1105)
@@ -9120,7 +9139,6 @@
         // --- INITIALIZE MISSION WITH DEPLOYED SQUAD & UPGRADES ---
         function loadMission(idx, deployIds = null, fogChoice = null, nightChoice = null) {
             currentMissionIdx = idx;
-            spotlightDismissed = false;
             const m = MISSIONS[idx];
             const diff = m.isTutorial ? DIFFICULTIES.normal : DIFFICULTIES[currentDifficulty];
             pruneExpiredJailSentences();
@@ -9129,8 +9147,8 @@
                 : deployIds.slice();
             activeIds = activeIds.filter(id => !getUnitJailInfo(id));
             if (activeIds.length === 0) {
-                const fallback = SQUAD_TEMPLATES.find(t => !t.defenseOnly && !getUnitJailInfo(t.id));
-                activeIds = [fallback ? fallback.id : 'sniper'];
+                const unjailed = SQUAD_TEMPLATES.filter(t => !t.defenseOnly && !t.recruitOnly && !getUnitJailInfo(t.id)).map(t => t.id);
+                activeIds = unjailed.length > 0 ? unjailed.slice(0, 2).concat(['recruit1', 'recruit2']) : ['recruit1', 'recruit2'];
             }
             const fogEnabled = m.isTutorial ? false : (m.fogOfWar ? true : !!fogChoice);
             const nightMode = m.isTutorial ? false : (m.weather === 'night' ? true : !!nightChoice);
@@ -9345,14 +9363,26 @@
                 ] : [],
                 vehProjectiles: [],
                 targetingVehFire: false,
+                vehCamLock: true,
                 tb1Checkpoints: m.tb1Checkpoints ? m.tb1Checkpoints.map(c => ({ ...c, done: false })) : [],
                 memorialReadOnce: false,
                 tb1MpSquad: [],
                 tb1GarrisonNpcs: m.isTrainingRange ? [
                     // Đài Chỉ Huy & Bia Tưởng Niệm (Đồi 180m)
-                    { name: '⭐ THỦ TRƯỞNG', role: 'commander', x: 3668, y: 2488, angle: -2.4, baseAngle: -2.4, anim: 'scan', chat: 'Toàn trường bắn thực hành đúng đội hình!' },
-                    { name: '🛡️ GÁC ĐÀI CHỈ HUY', role: 'guard', x: 3548, y: 2608, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'guard', chat: 'Chào đồng chí! Khu vực Đài Chỉ Huy!' },
-                    { name: '🛡️ GÁC ĐÀI CHỈ HUY', role: 'guard', x: 3652, y: 2608, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'guard', chat: 'Giữ nghiêm kỷ luật khu vực quan sát!' },
+                    // Hàng trên (Ban công Bắc & khán đài quan sát hướng bãi tác xạ): giãn cách đều ~65px
+                    { name: '🎖️ TÁC CHIẾN', role: 'comms', x: 3572, y: 2404, angle: -1.5, baseAngle: -1.5, anim: 'still', chat: 'Đang cập nhật sa bàn & báo cáo tọa độ mục tiêu!' },
+                    { name: '⭐ CHÍNH ỦY', role: 'commander', x: 3636, y: 2404, angle: -1.5, baseAngle: -1.5, anim: 'scan', chat: 'Giữ vững kỷ luật, đảm bảo an toàn tuyệt đối!' },
+                    { name: '⭐ TƯ LỆNH', role: 'commander', x: 3700, y: 2404, angle: -1.6, baseAngle: -1.6, anim: 'scan', chat: 'Toàn trường bắn thực hành đúng ý định tác chiến!' },
+                    { name: '🎖️ KHÔNG QUÂN', role: 'commander', x: 3762, y: 2404, angle: -0.9, baseAngle: -0.9, anim: 'scan', chat: 'Biên đội Su-30, B-52, Tu-160 đã vào tuyến ném bom!' },
+                    // Hàng dưới (Ban công VIP & sa bàn): so le gọn gàng, không đè chữ
+                    { name: '🎖️ PHÁO BINH', role: 'commander', x: 3566, y: 2472, angle: -0.9, baseAngle: -0.9, anim: 'scan', chat: 'Pháo phản lực BM-21, TOS-1A, HIMARS sẵn sàng!' },
+                    { name: '🎖️ TĂNG-TG', role: 'commander', x: 3618, y: 2508, angle: -2.2, baseAngle: -2.2, anim: 'scan', chat: 'Theo dõi đội hình XCB-01, BMP-1 vượt sông!' },
+                    { name: '⭐ THAM MƯU TRƯỞNG', role: 'commander', x: 3676, y: 2476, angle: -1.3, baseAngle: -1.3, anim: 'scan', chat: 'Hiệp đồng chặt giữa bộ binh, tăng thiết giáp & pháo!' },
+                    { name: '🎖️ TRỢ LÝ', role: 'commander', x: 3726, y: 2510, angle: -1.6, baseAngle: -1.6, anim: 'scan', chat: 'Ghi nhận kết quả bắn đạn thật các đơn vị!' },
+                    { name: '🎖️ THAM MƯU', role: 'comms', x: 3772, y: 2474, angle: -1.1, baseAngle: -1.1, anim: 'scan', chat: 'Các khu vực tác xạ đều đạt yêu cầu!' },
+                    // 2 Chiến sĩ gác chân cầu thang Nam (giãn rộng đều 2 bên)
+                    { name: '🛡️ GÁC ĐÀI CHỈ HUY', role: 'guard', x: 3530, y: 2610, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'guard', chat: 'Chào đồng chí! Khu vực Đài Chỉ Huy!' },
+                    { name: '🛡️ GÁC ĐÀI CHỈ HUY', role: 'guard', x: 3672, y: 2610, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'guard', chat: 'Giữ nghiêm kỷ luật khu vực quan sát!' },
                     { name: '🕯️ TIÊU BINH', role: 'guard', x: 3428, y: 2450, angle: Math.PI, baseAngle: Math.PI, anim: 'still', chat: 'Kính cẩn tưởng nhớ 06 đồng đội E102...' },
                     // Đỉnh cao 500m & Tháp Công sự
                     { name: '🔭 QUAN SÁT ĐIỂM CAO', role: 'spotter', x: 1165, y: 418, angle: 0.4, baseAngle: 0.4, anim: 'scan', chat: 'Đỉnh 500m quan sát rõ toàn trường bắn!' },
@@ -10265,7 +10295,7 @@
                 drawDirtTrail([[2740, 2200], [3020, 2200]], 32);
                 drawDirtTrail([[3340, 2220], [3440, 2580], [3600, 2630], [3740, 2720]], 30);
                 // Trail 4: Đồi Chỉ Huy -> Khu Tác Xạ MLRS & Bãi Ném Bom
-                drawDirtTrail([[3780, 2380], [3920, 2220], [4120, 2060]], 26);
+                drawDirtTrail([[3858, 2374], [3905, 2340], [3955, 2245], [4120, 2060]], 26);
                 // Trail 5: Đường Cua Slalom -> Góc Dưới Phải (Trận địa Pháo & Kho đạn SE)
                 drawDirtTrail([[4260, 3160], [4620, 3180], [5060, 3260], [5480, 3240]], 38);
                 drawDirtTrail([[5060, 3260], [5160, 2940], [5460, 2860]], 28);
@@ -10454,31 +10484,29 @@
                 tCtx.restore();
                 tCtx.restore();
 
-                // 8) ĐỒI CHỈ HUY CAO GẦN SÔNG — KHÁN ĐÀI QUAN SÁT & BIA TƯỞNG NIỆM TB1 (x:3350..3880, y:2280..2610)
+                // 8) ĐỒI CHỈ HUY 180m — KHÁN ĐÀI QUAN SÁT & KHU TƯỞNG NIỆM TRANG NGHIÊM TB1
                 tCtx.save();
                 const hillCx = 3600, hillCy = 2445;
-                // Directional hill shadow
-                tCtx.fillStyle = 'rgba(8, 14, 10, 0.42)';
-                tCtx.beginPath(); tCtx.ellipse(hillCx + 18, hillCy + 18, 295, 178, -0.05, 0, Math.PI * 2); tCtx.fill();
-                // 4 Layered topographic hill contour tiers (foot -> mid slope -> upper retaining terrace -> hilltop summit)
+                // Soft directional mountain drop shadow
+                tCtx.fillStyle = 'rgba(6, 12, 8, 0.46)';
+                tCtx.beginPath(); tCtx.ellipse(hillCx + 20, hillCy + 20, 300, 182, -0.04, 0, Math.PI * 2); tCtx.fill();
+                // 4 Layered topographic hill contour terraces
                 const hillTiers = [
-                    { rx: 292, ry: 174, fill: '#2c4228', stroke: '#4a6b40' },
-                    { rx: 254, ry: 150, fill: '#375232', stroke: '#5c824e' },
-                    { rx: 218, ry: 126, fill: '#45633d', stroke: '#739b60' },
-                    { rx: 186, ry: 102, fill: '#55734a', stroke: '#9ab886' }
+                    { rx: 296, ry: 176, fill: '#283d24', stroke: '#426139' },
+                    { rx: 258, ry: 152, fill: '#334d2d', stroke: '#547847' },
+                    { rx: 222, ry: 128, fill: '#415d39', stroke: '#6c915a' },
+                    { rx: 192, ry: 105, fill: '#4f6b44', stroke: '#8fae7c' }
                 ];
                 hillTiers.forEach((ht) => {
-                    tCtx.fillStyle = ht.fill; tCtx.strokeStyle = ht.stroke; tCtx.lineWidth = 2.5;
-                    tCtx.beginPath(); tCtx.ellipse(hillCx, hillCy, ht.rx, ht.ry, -0.04, 0, Math.PI * 2);
+                    tCtx.fillStyle = ht.fill; tCtx.strokeStyle = ht.stroke; tCtx.lineWidth = 2.2;
+                    tCtx.beginPath(); tCtx.ellipse(hillCx, hillCy, ht.rx, ht.ry, -0.03, 0, Math.PI * 2);
                     tCtx.fill(); tCtx.stroke();
                 });
-                // Military concrete tactical stairway with olive retaining parapets, mid-landing & dark handrails
-                // Retaining wall shadow & concrete base
+
+                // Military concrete tactical stairway ascending from southern road
                 tCtx.fillStyle = 'rgba(10, 14, 10, 0.45)'; tCtx.fillRect(3564, 2528, 80, 96);
-                // Side reinforced concrete parapet walls
                 tCtx.fillStyle = '#2d342c'; tCtx.fillRect(3560, 2524, 80, 96);
                 tCtx.strokeStyle = '#181e18'; tCtx.lineWidth = 2; tCtx.strokeRect(3560, 2524, 80, 96);
-                // Weathered military steps with alternating shadow risers
                 for (let si = 0; si < 9; si++) {
                     const sy = 2528 + si * 10;
                     tCtx.fillStyle = si === 4 ? '#3d453c' : (si % 2 === 0 ? '#464e44' : '#3a4239');
@@ -10486,42 +10514,96 @@
                     tCtx.fillStyle = 'rgba(15, 20, 15, 0.55)';
                     tCtx.fillRect(3570, sy + 7, 60, 2);
                 }
-                // Subtle olive-yellow tactical edge curb markings & dark steel handrails
-                tCtx.strokeStyle = 'rgba(196, 174, 86, 0.5)'; tCtx.lineWidth = 1.6;
+                tCtx.strokeStyle = 'rgba(196, 174, 86, 0.55)'; tCtx.lineWidth = 1.6;
                 tCtx.beginPath(); tCtx.moveTo(3570, 2526); tCtx.lineTo(3570, 2618); tCtx.moveTo(3630, 2526); tCtx.lineTo(3630, 2618); tCtx.stroke();
                 tCtx.strokeStyle = '#1e2620'; tCtx.lineWidth = 3;
                 tCtx.beginPath(); tCtx.moveTo(3565, 2524); tCtx.lineTo(3565, 2620); tCtx.moveTo(3635, 2524); tCtx.lineTo(3635, 2620); tCtx.stroke();
-                // Sandbag guard bollards at stairway foot
                 [3554, 3646].forEach(bx => {
                     tCtx.fillStyle = '#5c5342'; tCtx.strokeStyle = '#29251c'; tCtx.lineWidth = 1.6;
                     tCtx.beginPath(); tCtx.ellipse(bx, 2614, 11, 7, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
                 });
-                // Paved summit granite plaza spanning both Memorial Stele (left, facing river) & Command Pavilion (right)
-                tCtx.fillStyle = '#334155'; tCtx.fillRect(3415, 2372, 375, 152);
-                tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 2.5; tCtx.strokeRect(3415, 2372, 375, 152);
-                // Paved stone walkway connecting Memorial Stele to Command Pavilion
-                tCtx.fillStyle = '#475569'; tCtx.fillRect(3515, 2434, 46, 32);
-                // Command Observation Pavilion (Right side of hilltop: x:3560..3778, y:2384..2512)
-                tCtx.fillStyle = '#143326'; tCtx.fillRect(3562, 2386, 214, 84);
-                tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 2.8; tCtx.strokeRect(3562, 2386, 214, 84);
-                // Tiered observation seating lines inside pavilion
-                tCtx.strokeStyle = 'rgba(254, 240, 138, 0.35)'; tCtx.lineWidth = 1.8;
-                [2406, 2424, 2442, 2458].forEach(ry => { tCtx.beginPath(); tCtx.moveTo(3572, ry); tCtx.lineTo(3766, ry); tCtx.stroke(); });
-                // VIP Red-Carpet Observation Balcony overlooking River & Firing Ranges
-                tCtx.fillStyle = '#991b1b'; tCtx.fillRect(3634, 2470, 70, 44);
-                tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 2; tCtx.strokeRect(3634, 2470, 70, 44);
-                // Twin observation binocular tripods on balcony
-                [3648, 3690].forEach(bx => {
-                    tCtx.fillStyle = '#e2e8f0'; tCtx.beginPath(); tCtx.arc(bx, 2484, 4, 0, Math.PI * 2); tCtx.fill();
+
+                // Granite-tiled Summit Esplanade (x:3412..3792, y:2370..2526)
+                tCtx.fillStyle = 'rgba(8, 12, 16, 0.45)'; tCtx.fillRect(3418, 2376, 380, 156);
+                tCtx.fillStyle = '#2f373f'; tCtx.fillRect(3412, 2370, 380, 156);
+                // Subtle granite tile paving grid
+                tCtx.strokeStyle = 'rgba(203, 213, 225, 0.08)'; tCtx.lineWidth = 1;
+                for (let gx = 3428; gx < 3792; gx += 18) { tCtx.beginPath(); tCtx.moveTo(gx, 2370); tCtx.lineTo(gx, 2526); tCtx.stroke(); }
+                for (let gy = 2386; gy < 2526; gy += 18) { tCtx.beginPath(); tCtx.moveTo(3412, gy); tCtx.lineTo(3792, gy); tCtx.stroke(); }
+                // Coping stone parapet border
+                tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 2.6; tCtx.strokeRect(3412, 2370, 380, 156);
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.25)'; tCtx.lineWidth = 1; tCtx.strokeRect(3416, 2374, 372, 148);
+
+                // Ceremonial red-granite walkway connecting Memorial Sanctuary <-> Command Pavilion
+                tCtx.fillStyle = '#5c2b29'; tCtx.fillRect(3520, 2436, 34, 28);
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.45)'; tCtx.lineWidth = 1.2; tCtx.strokeRect(3520, 2436, 34, 28);
+
+                // Manicured dark-emerald cypress hedges flanking summit corners
+                [[3422, 2380], [3422, 2516], [3782, 2380], [3782, 2516]].forEach(([hx, hy]) => {
+                    tCtx.fillStyle = '#143822'; tCtx.beginPath(); tCtx.arc(hx, hy, 8, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#225937'; tCtx.beginPath(); tCtx.arc(hx - 1.5, hy - 1.5, 4.5, 0, Math.PI * 2); tCtx.fill();
                 });
-                // Vietnamese Red-Star Flagpole beside Pavilion
-                tCtx.fillStyle = '#ef4444'; tCtx.fillRect(3724, 2480, 32, 20);
-                tCtx.fillStyle = '#facc15'; tCtx.beginPath(); tCtx.arc(3740, 2490, 4.5, 0, Math.PI * 2); tCtx.fill();
-                // Clean unobstructed roof title
-                tCtx.fillStyle = '#fef08a'; tCtx.font = '900 12px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
-                tCtx.fillText('★ ĐÀI CHỈ HUY & QUAN SÁT TB1 ★', 3669, 2432);
-                tCtx.fillStyle = 'rgba(226, 232, 240, 0.85)'; tCtx.font = 'bold 11px "JetBrains Mono", monospace';
-                tCtx.fillText('ĐỒI CHỈ HUY (180m) • VIEW SÔNG & BÃI TÁC XẠ', hillCx, 2358);
+
+                // ARCHITECTURAL COMMAND PAVILION (Right side: x:3554..3780, y:2380..2516)
+                // Shadow under eaves
+                tCtx.fillStyle = 'rgba(5, 10, 8, 0.5)'; tCtx.fillRect(3560, 2386, 222, 86);
+                // 4-Facet Pitched Hip-Roof (Sunlit NW facet + Shaded SE facet + Central ridge beam!)
+                const rx1 = 3556, ry1 = 2382, rw = 222, rh = 84;
+                const ridgeX1 = rx1 + 36, ridgeX2 = rx1 + rw - 36, ridgeY = ry1 + rh / 2;
+                // North facet (sunlit military emerald)
+                tCtx.fillStyle = '#1c4532'; tCtx.beginPath(); tCtx.moveTo(rx1, ry1); tCtx.lineTo(rx1 + rw, ry1); tCtx.lineTo(ridgeX2, ridgeY); tCtx.lineTo(ridgeX1, ridgeY); tCtx.closePath(); tCtx.fill();
+                // South facet (deep shaded emerald)
+                tCtx.fillStyle = '#112e21'; tCtx.beginPath(); tCtx.moveTo(rx1, ry1 + rh); tCtx.lineTo(rx1 + rw, ry1 + rh); tCtx.lineTo(ridgeX2, ridgeY); tCtx.lineTo(ridgeX1, ridgeY); tCtx.closePath(); tCtx.fill();
+                // West & East hipped facets
+                tCtx.fillStyle = '#173a2a'; tCtx.beginPath(); tCtx.moveTo(rx1, ry1); tCtx.lineTo(ridgeX1, ridgeY); tCtx.lineTo(rx1, ry1 + rh); tCtx.closePath(); tCtx.fill();
+                tCtx.fillStyle = '#0e261b'; tCtx.beginPath(); tCtx.moveTo(rx1 + rw, ry1); tCtx.lineTo(ridgeX2, ridgeY); tCtx.lineTo(rx1 + rw, ry1 + rh); tCtx.closePath(); tCtx.fill();
+                // Architectural roof ribs & golden ridge beam + cornice
+                tCtx.strokeStyle = 'rgba(254, 240, 138, 0.22)'; tCtx.lineWidth = 1;
+                for (let ribX = rx1 + 22; ribX < rx1 + rw; ribX += 20) {
+                    tCtx.beginPath(); tCtx.moveTo(ribX, ry1 + 2); tCtx.lineTo(ribX, ry1 + rh - 2); tCtx.stroke();
+                }
+                tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 2.4; tCtx.strokeRect(rx1, ry1, rw, rh);
+                tCtx.strokeStyle = 'rgba(253, 224, 71, 0.65)'; tCtx.lineWidth = 2;
+                tCtx.beginPath(); tCtx.moveTo(ridgeX1, ridgeY); tCtx.lineTo(ridgeX2, ridgeY); tCtx.stroke();
+
+                // Front Observation Balcony (South-facing VIP Deck overlooking River, Slalom & Ranges)
+                tCtx.fillStyle = '#3b444d'; tCtx.fillRect(3564, 2466, 206, 50);
+                tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 1.6; tCtx.strokeRect(3564, 2466, 206, 50);
+                // VIP Red Ceremonial Carpet with Gold Border
+                tCtx.fillStyle = '#991b1b'; tCtx.fillRect(3632, 2468, 72, 46);
+                tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 1.6; tCtx.strokeRect(3634, 2470, 68, 42);
+                // Tactical Briefing Map Table + Twin Field Binocular Tripods
+                tCtx.fillStyle = '#1e293b'; tCtx.fillRect(3578, 2476, 40, 26);
+                tCtx.strokeStyle = '#38bdf8'; tCtx.lineWidth = 1.2; tCtx.strokeRect(3578, 2476, 40, 26);
+                [3648, 3688].forEach(bx => {
+                    tCtx.fillStyle = '#e2e8f0'; tCtx.beginPath(); tCtx.arc(bx, 2482, 3.8, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.strokeStyle = '#0f172a'; tCtx.lineWidth = 1; tCtx.stroke();
+                });
+                // Ceremonial Vietnamese Flagpole & Roof Comms Mast
+                tCtx.fillStyle = '#e2e8f0'; tCtx.beginPath(); tCtx.arc(3722, 2491, 4, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#dc2626'; tCtx.fillRect(3725, 2481, 34, 20);
+                tCtx.fillStyle = '#facc15'; tCtx.font = 'bold 12px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+                tCtx.fillText('★', 3742, 2491);
+                // North-East Military Concrete Exit Stairway descending from Đài Chỉ Huy toward Khu F1 trail!
+                tCtx.save();
+                tCtx.translate(3792, 2402);
+                tCtx.rotate(-0.42);
+                tCtx.fillStyle = 'rgba(10, 14, 10, 0.45)'; tCtx.fillRect(2, -16, 78, 38);
+                tCtx.fillStyle = '#2d342c'; tCtx.fillRect(0, -18, 76, 36);
+                tCtx.strokeStyle = '#181e18'; tCtx.lineWidth = 1.8; tCtx.strokeRect(0, -18, 76, 36);
+                for (let ni = 0; ni < 7; ni++) {
+                    const sx = 4 + ni * 10;
+                    tCtx.fillStyle = ni % 2 === 0 ? '#464e44' : '#3a4239';
+                    tCtx.fillRect(sx, -13, 9, 26);
+                    tCtx.fillStyle = 'rgba(15, 20, 15, 0.5)'; tCtx.fillRect(sx + 7, -13, 2, 26);
+                }
+                tCtx.strokeStyle = 'rgba(196, 174, 86, 0.55)'; tCtx.lineWidth = 1.4;
+                tCtx.beginPath(); tCtx.moveTo(2, -13); tCtx.lineTo(74, -13); tCtx.moveTo(2, 13); tCtx.lineTo(74, 13); tCtx.stroke();
+                tCtx.restore();
+
+                // Clean roof title
+                tCtx.fillStyle = '#fef08a'; tCtx.font = '900 11.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('★ ĐÀI CHỈ HUY & QUAN SÁT TB1 ★', rx1 + rw / 2, ridgeY);
                 tCtx.restore();
 
                 // 9) KHU TẬP HẬU CẦN & BẾP HOÀNG CẦM TB1 (x: 1380..1860, y: 2660..3120)
@@ -10625,10 +10707,10 @@
                 // Lưới ngụy trang & thành đất chắn mảnh bao quanh KHU F1 (Tác xạ Pháo phản lực)
                 drawCamoNet(3760, 1290, 520, 44, '');
                 drawCamoNet(4520, 1290, 530, 44, '');
-                drawCamoNet(3760, 2368, 520, 44, '');
+                drawCamoNet(3920, 2368, 360, 44, '');
                 drawCamoNet(4520, 2368, 530, 44, '');
                 drawCamoNet(3748, 1360, 44, 390, '');
-                drawCamoNet(3748, 1960, 44, 385, '');
+                drawCamoNet(3748, 1960, 44, 290, '');
                 drawCamoNet(5028, 1360, 44, 390, '');
                 drawCamoNet(5028, 1960, 44, 385, '');
                 // Lưới ngụy trang & thành đất chắn mảnh bao quanh KHU F2 (Bãi ném bom rải thảm)
@@ -10642,24 +10724,39 @@
                 drawCamoNet(6028, 740, 44, 285, '');
                 tCtx.restore();
 
-                // 11) BIA TƯỞNG NIỆM 06 LIỆT SĨ (Western riverbank beside amphibious crossing: x:2915, y:2200)
+                // 11) KHU TƯỞNG NIỆM 06 LIỆT SĨ TRANG NGHIÊM (Left Sanctuary on Command Hilltop: x:3465, y:2450)
                 if (m.tb1Memorial) {
                     const mm = m.tb1Memorial;
                     tCtx.save();
-                    // Dignified stone memorial courtyard on the Command Hilltop beside Đài Chỉ Huy
-                    tCtx.fillStyle = '#44403c'; tCtx.fillRect(mm.x - 42, mm.y - 58, 84, 116);
-                    tCtx.strokeStyle = '#d6d3d1'; tCtx.lineWidth = 2; tCtx.strokeRect(mm.x - 42, mm.y - 58, 84, 116);
-                    tCtx.fillStyle = '#57534e'; tCtx.fillRect(mm.x - 30, mm.y - 44, 60, 88);
-                    // Dark granite stele monolith
-                    tCtx.fillStyle = '#1c1917'; tCtx.fillRect(mm.x - 18, mm.y - 16, 36, 32);
-                    tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 2; tCtx.strokeRect(mm.x - 18, mm.y - 16, 36, 32);
-                    // Golden star emblem on granite stele
-                    tCtx.fillStyle = '#facc15'; tCtx.font = 'bold 16px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
-                    tCtx.fillText('★', mm.x, mm.y);
-                    // Two ceremonial floral wreaths flanking the stele
-                    [mm.y - 32, mm.y + 32].forEach(wy => {
-                        tCtx.fillStyle = '#dc2626'; tCtx.beginPath(); tCtx.arc(mm.x, wy, 8, 0, Math.PI * 2); tCtx.fill();
-                        tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 1.8; tCtx.stroke();
+                    // Solemn recessed stone sanctuary courtyard
+                    tCtx.fillStyle = '#332f2c'; tCtx.fillRect(mm.x - 46, mm.y - 68, 92, 134);
+                    tCtx.strokeStyle = '#a8a29e'; tCtx.lineWidth = 2; tCtx.strokeRect(mm.x - 46, mm.y - 68, 92, 134);
+                    // 3-Stepped Granite Plinth (Tam cấp)
+                    tCtx.fillStyle = '#44403c'; tCtx.fillRect(mm.x - 36, mm.y - 54, 72, 106);
+                    tCtx.strokeStyle = '#78716c'; tCtx.lineWidth = 1.2; tCtx.strokeRect(mm.x - 36, mm.y - 54, 72, 106);
+                    tCtx.fillStyle = '#57534e'; tCtx.fillRect(mm.x - 28, mm.y - 42, 56, 82);
+                    // Sculpted Dark-Obsidian Memorial Stele Monolith + Gold Relief Frame
+                    tCtx.fillStyle = 'rgba(0,0,0,0.45)'; tCtx.fillRect(mm.x - 17, mm.y - 20, 38, 36);
+                    tCtx.fillStyle = '#141210'; tCtx.fillRect(mm.x - 19, mm.y - 22, 38, 34);
+                    tCtx.strokeStyle = '#eab308'; tCtx.lineWidth = 2; tCtx.strokeRect(mm.x - 19, mm.y - 22, 38, 34);
+                    // Glowing Golden Five-Pointed Star Emblem
+                    tCtx.fillStyle = '#fde047'; tCtx.font = 'bold 18px Inter'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+                    tCtx.fillText('★', mm.x, mm.y - 5);
+                    // Bronze Incense Urn (Lư hương đồng) with warm ember glow in front of stele
+                    tCtx.fillStyle = 'rgba(251, 146, 60, 0.28)'; tCtx.beginPath(); tCtx.arc(mm.x, mm.y + 24, 14, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#92400e'; tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 1.5;
+                    tCtx.beginPath(); tCtx.arc(mm.x, mm.y + 24, 7.5, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                    tCtx.fillStyle = '#fb923c'; tCtx.beginPath(); tCtx.arc(mm.x, mm.y + 24, 3, 0, Math.PI * 2); tCtx.fill();
+                    // Twin sculpted red-gold ceremonial floral wreaths flanking the sanctuary
+                    [mm.y - 40, mm.y + 42].forEach(wy => {
+                        tCtx.fillStyle = '#b91c1c'; tCtx.beginPath(); tCtx.arc(mm.x, wy, 9, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 2; tCtx.stroke();
+                        tCtx.fillStyle = '#fde047'; tCtx.beginPath(); tCtx.arc(mm.x, wy, 3.2, 0, Math.PI * 2); tCtx.fill();
+                    });
+                    // 4 Warm Bronze Corner Lantern Bollards
+                    [[-39,-61],[39,-61],[-39,59],[39,59]].forEach(([lx, ly]) => {
+                        tCtx.fillStyle = 'rgba(253, 224, 71, 0.25)'; tCtx.beginPath(); tCtx.arc(mm.x + lx, mm.y + ly, 8, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.fillStyle = '#facc15'; tCtx.beginPath(); tCtx.arc(mm.x + lx, mm.y + ly, 2.8, 0, Math.PI * 2); tCtx.fill();
                     });
                     tCtx.restore();
                 }
@@ -17764,6 +17861,21 @@
                 : (getSelectedUnit() || state.squad.find(s => s.alive && !s.isVehicle && !s.underArrest));
             if (!u || u.underArrest) return false;
 
+            const targetPlace = hitMemorial ? 'Bia Tưởng Niệm Liệt sĩ' : 'Đài Chỉ Huy TB1';
+            state.tb1NoFireWarnings = (state.tb1NoFireWarnings || 0) + 1;
+            if (state.tb1NoFireWarnings === 1) {
+                sfx.click();
+                addFloatingText(wx, wy - 24, '🚫 KHU VỰC CẤM BẮN (CẢNH BÁO 1/2)!', '#facc15');
+                showToast(`⚠️ CẢNH BÁO LẦN 1: Đây là KHU VỰC CẤM BẮN (${targetPlace})! Hệ thống đã khóa cò tránh bấm nhầm — tuyệt đối không bắn vào vùng khung đỏ!`, 'amber');
+                return true;
+            }
+            if (state.tb1NoFireWarnings === 2) {
+                sfx.alarm();
+                addFloatingText(wx, wy - 24, '🚨 CẢNH BÁO CUỐI CÙNG (2/2)!', '#f87171');
+                showToast(`🚨 CẢNH BÁO CUỐI CÙNG (LẦN 2/2): Dừng ngắm vào ${targetPlace} ngay! Nếu cố tình bắn thêm 1 lần nữa, Kiểm soát Quân sự sẽ bắt giam TÙ ÁN BINH!`, 'red');
+                return true;
+            }
+
             // Pull offender out of any vehicle and freeze them in surrender pose awaiting MP arrest!
             if (u.inVehicleId) {
                 const tv = (state.trainingVehicles || []).find(v => v.id === u.inVehicleId);
@@ -17794,7 +17906,6 @@
             });
 
             sfx.alarm();
-            const targetPlace = hitMemorial ? 'Bia Tưởng Niệm Liệt sĩ' : 'Đài Chỉ Huy TB1';
             addFloatingText(u.x, u.y - 34, `🚓 KSQS ĐANG RA BẮT ${u.name}!`, '#f87171');
             showToast(`🚨 KỶ LUẬT QUÂN ĐỘI: ${u.name} cố tình bắn vào ${targetPlace}! Lực lượng Kiểm soát Quân sự đang chạy ra bắt giam TÙ ÁN BINH — hoàn thành 1 nhiệm vụ (thiếu ${u.name}) HOẶC đợi 10 phút để ra tù!`, 'red');
 
@@ -18185,6 +18296,14 @@
             }
 
             const activeVeh = getActivePlayerVehicle();
+            if (activeVeh && state.vehCamLock && (!input || input.mode !== 'pan')) {
+                const leadX = Math.cos(activeVeh.angle) * Math.min(90, Math.abs(activeVeh.speed) * 0.45);
+                const leadY = Math.sin(activeVeh.angle) * Math.min(90, Math.abs(activeVeh.speed) * 0.45);
+                const tCam = Math.min(1, dt * 7.5);
+                camera.x = lerp(camera.x, activeVeh.x + leadX, tCam);
+                camera.y = lerp(camera.y, activeVeh.y + leadY, tCam);
+                clampCamera();
+            }
             for (const v of state.trainingVehicles) {
                 if (v.cannonCd > 0) v.cannonCd = Math.max(0, v.cannonCd - dt);
                 // Prune dead occupants
@@ -18293,6 +18412,30 @@
 
         function drawTrainingVehicles() {
             if (!state || !state.mission || !state.mission.isTrainingRange) return;
+            // Draw visible RED NO-FIRE ZONE around Đài Chỉ Huy & Bia Tưởng Niệm (x:3405..3805, y:2365..2535)
+            ctx.save();
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.85)';
+            ctx.lineWidth = 2.6; ctx.setLineDash([12, 8]);
+            ctx.fillRect(3405, 2365, 400, 170);
+            ctx.strokeRect(3405, 2365, 400, 170);
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#fca5a5'; ctx.font = '900 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText('🚫 KHU VỰC CẤM BẮN (ĐÀI CHỈ HUY & BIA TƯỞNG NIỆM)', 3605, 2354);
+            // Red prohibited cursor reticle whenever aiming inside the No-Fire Zone!
+            const anyAiming = !!(state.targetingSupport === 'artillery' || state.targetingSupport === 'cas' || state.targetingVehFire || state.targetingUgl || state.targetingGrenade || state.targetingLaw || state.targetingTandem || state.targetingFreeFire);
+            if (anyAiming && mouseWorld && mouseWorld.x >= 3405 && mouseWorld.x <= 3805 && mouseWorld.y >= 2365 && mouseWorld.y <= 2535) {
+                const pRed = 0.6 + 0.4 * Math.sin(performance.now() * 0.02);
+                ctx.strokeStyle = `rgba(239, 68, 68, ${pRed.toFixed(2)})`;
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.24)';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(mouseWorld.x, mouseWorld.y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(mouseWorld.x - 18, mouseWorld.y - 18); ctx.lineTo(mouseWorld.x + 18, mouseWorld.y + 18); ctx.stroke();
+                ctx.fillStyle = '#fecaca'; ctx.font = '900 12px "JetBrains Mono", monospace';
+                ctx.fillText('🚫 KHU VỰC CẤM BẮN!', mouseWorld.x, mouseWorld.y - 34);
+            }
+            ctx.restore();
+
             // Draw TB1 Memorial Stele interaction halo & label
             if (state.mission.tb1Memorial) {
                 const mm = state.mission.tb1Memorial;
@@ -21093,7 +21236,7 @@
             ctx.restore();
         }
 
-        let spotlightDismissed = false;
+        let spotlightDismissed = (function(){ try { return localStorage.getItem('sb_spotlight_dismissed') === '1'; } catch(e){ return false; } })();
 
         function getSpotlightStep() {
             if (!state || !state.mission || !state.mission.isSpotlightTutorial || spotlightDismissed || state.gameOver) return null;
@@ -21955,7 +22098,8 @@
             const grid = document.getElementById('dep-squad-grid');
             grid.innerHTML = '';
             if (!profile.loadout.perUnit) profile.loadout.perUnit = {};
-            SQUAD_TEMPLATES.filter(tpl => m.isDefense ? true : !tpl.defenseOnly).forEach(tpl => {
+            const hasAnyJailed = Object.keys((profile && profile.jailedUnits) || {}).some(id => !!getUnitJailInfo(id));
+            SQUAD_TEMPLATES.filter(tpl => tpl.recruitOnly ? hasAnyJailed : (m.isDefense ? true : !tpl.defenseOnly)).forEach(tpl => {
                 const jailInfo = getUnitJailInfo(tpl.id);
                 const isJailed = !!jailInfo;
                 const jailTimeTxt = jailInfo ? formatJailRemaining(jailInfo.releaseAt) : '';
@@ -22676,6 +22820,11 @@
                     });
                     const bvf = document.getElementById('btn-veh-fire');
                     if (bvf) bvf.classList.toggle('active-red', !!state.targetingVehFire);
+                    const bvc = document.getElementById('btn-veh-cam-lock');
+                    if (bvc) {
+                        bvc.textContent = state.vehCamLock ? '🎥 Cam: BẬT' : '🎥 Cam: TẮT';
+                        bvc.classList.toggle('active-cyan', !!state.vehCamLock);
+                    }
                     const tNames = { road: '🛣️ ĐƯỜNG TRƯỜNG', curve: '↩️ ĐƯỜNG CUA SLALOM', water: drivingV.amphibious ? '🌊 ĐANG BƠI VƯỢT SÔNG' : '🌊 LỘI SÔNG CẠN', trench: '⛓️ VƯỢT HẦM HÀO', mountain: '⛰️ LEO NÚI 500m', offroad: '🌿 ĐỊA HÌNH TỰ DO' };
                     const kmh = Math.round(Math.abs(drivingV.speed) * 0.36);
                     const doneCp = (state.tb1Checkpoints || []).filter(c => c.done).length;
@@ -23292,6 +23441,14 @@
         [0, 1, 2].forEach(wi => { const wb = document.getElementById(`btn-veh-w${wi}`); if (wb) wb.addEventListener('click', () => setVehicleWeaponIdx(wi)); });
         const btnVehFire = document.getElementById('btn-veh-fire');
         if (btnVehFire) btnVehFire.addEventListener('click', toggleVehManualFire);
+        const btnVehCam = document.getElementById('btn-veh-cam-lock');
+        if (btnVehCam) btnVehCam.addEventListener('click', () => {
+            if (!state) return;
+            state.vehCamLock = !state.vehCamLock;
+            sfx.click();
+            showToast(state.vehCamLock ? '🎥 Đã BẬT cố định camera bám theo xe thiết giáp!' : '🎥 Đã TẮT khóa camera — bạn có thể kéo xem bản đồ tự do.', 'cyan');
+            updateHUD();
+        });
         const btnTb1Vi = document.getElementById('btn-tb1-veh-info');
         if (btnTb1Vi) btnTb1Vi.addEventListener('click', () => {
             const card = document.getElementById('tb1-veh-info-card');
@@ -23318,7 +23475,7 @@
             updateSpotlightUI(); sfx.click();
         });
         const btnSkipSp = document.getElementById('btn-skip-spotlight');
-        if (btnSkipSp) btnSkipSp.addEventListener('click', () => { spotlightDismissed = true; updateSpotlightUI(); sfx.click(); });
+        if (btnSkipSp) btnSkipSp.addEventListener('click', () => { spotlightDismissed = true; try { localStorage.setItem('sb_spotlight_dismissed', '1'); } catch(e){} updateSpotlightUI(); sfx.click(); showToast('💡 Đã tắt và lưu cài đặt hướng dẫn chiếu đèn.', 'emerald'); });
         const btnCloseVi = document.getElementById('btn-close-veh-info');
         if (btnCloseVi) btnCloseVi.addEventListener('click', () => { sfx.click(); closeTb1VehicleInfoCard(); });
         const btnTb1Mem = document.getElementById('btn-tb1-memorial');
