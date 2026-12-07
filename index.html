@@ -2531,7 +2531,7 @@
                 ],
                 walls: [
                     { id: 'm1_sb1', x1: 880, y1: 590, x2: 965, y2: 560, type: 'sandbag', blocksSight: false, blocksMove: true },
-                    { id: 'm1_sb2', x1: 1030, y1: 745, x2: 1110, y2: 710, type: 'sandbag', blocksSight: false, blocksMove: true },
+                    { id: 'm1_sb2', x1: 1015, y1: 804, x2: 1098, y2: 786, type: 'sandbag', blocksSight: false, blocksMove: true },
                     { id: 'm1_sb3', x1: 1460, y1: 605, x2: 1550, y2: 605, type: 'sandbag', blocksSight: false, blocksMove: true },
                     { id: 'm1_sb4', x1: 1690, y1: 605, x2: 1785, y2: 605, type: 'sandbag', blocksSight: false, blocksMove: true },
                     ...boxWalls('m1_fen', 1365, 55, 530, 475, [{ side: 'left', start: 230, end: 365 }, { side: 'bottom', start: 1570, end: 1740 }, { side: 'right', start: 345, end: 435 }], 'fence'),
@@ -3667,8 +3667,7 @@
                 coverZones: [
                     { x: 480, y: 1180, r: 58, style: 'darkbush' }, { x: 840, y: 1160, r: 58, style: 'darkbush' },
                     { x: 640, y: 720, r: 58, style: 'darkbush' }, { x: 1240, y: 690, r: 56, style: 'darkbush' },
-                    { x: 1620, y: 610, r: 54, style: 'darkbush' }, { x: 2240, y: 920, r: 56, style: 'darkbush' },
-                    { x: 1160, y: 1320, r: 60, style: 'darkbush' }, { x: 1920, y: 120, r: 54, style: 'darkbush' }
+                    { x: 1620, y: 610, r: 54, style: 'darkbush' }, { x: 1160, y: 1320, r: 60, style: 'darkbush' }, { x: 1920, y: 120, r: 54, style: 'darkbush' }
                 ],
                 trees: [
                     { x: 100, y: 120, r: 64 }, { x: 110, y: 740, r: 62 }, { x: 2490, y: 120, r: 64 },
@@ -4931,7 +4930,7 @@
                     { x: 360, y: 1190, r: 40 }, { x: 680, y: 1190, r: 40 }, { x: 960, y: 1190, r: 40 },
                     { x: 460, y: 1480, r: 44 }, { x: 760, y: 1480, r: 44 }, { x: 1060, y: 1480, r: 42 },
                     { x: 1640, y: 1480, r: 44 }, { x: 2120, y: 1480, r: 44 }, { x: 2520, y: 1520, r: 44 },
-                    { x: 1210, y: 1980, r: 42 }, { x: 1210, y: 2220, r: 42 }, { x: 1810, y: 2020, r: 42 }, { x: 1810, y: 2240, r: 42 },
+                    { x: 1810, y: 2020, r: 42 }, { x: 1810, y: 2240, r: 42 },
                     { x: 2550, y: 1840, r: 42 }, { x: 2550, y: 2140, r: 42 }, { x: 3140, y: 1740, r: 44 }, { x: 3140, y: 2040, r: 44 }
                 ],
                 tunnels: [
@@ -5292,7 +5291,7 @@
                 // Explicit 4 Air-Defense SAM Systems: 2x Tor-M1 on island + HQ-19 on island + HQ-19 on Aircraft Carrier!
                 samSites: [
                     { x: 1640, y: 740, label: 'TOR-M1 (ĐƯỜNG BĂNG BẮC)' },
-                    { x: 1980, y: 2240, label: 'TOR-M1 (KHU A1-A2 NAM)' },
+                    { x: 1980, y: 2450, label: 'TOR-M1 (KHU A1-A2 NAM)' },
                     { x: 3260, y: 1560, label: 'HQ-19 (THÁP RADAR ĐÔNG)' },
                     { x: 3920, y: 290, label: 'HQ-19 (TÀU SÂN BAY ĐỊCH)' }
                 ],
@@ -5348,18 +5347,17 @@
                     { id: 'sb29_sw2', x1: 870, y1: 2030, x2: 990, y2: 2110, type: 'sandbag' }
                 ],
                 coverZones: [
-                    { x: 860, y: 1280, r: 58 }, { x: 1180, y: 920, r: 58 }, { x: 1620, y: 660, r: 56 },
-                    { x: 760, y: 1640, r: 56 }, { x: 1260, y: 1980, r: 58 }, { x: 1680, y: 2460, r: 58 },
+                    { x: 860, y: 1280, r: 58 }, { x: 1180, y: 920, r: 58 }, { x: 760, y: 1640, r: 56 }, { x: 1680, y: 2460, r: 58 },
                     { x: 2180, y: 2580, r: 58 }, { x: 2740, y: 2560, r: 62 }, { x: 2960, y: 2120, r: 56 },
                     { x: 3380, y: 2160, r: 58 }, { x: 3520, y: 1940, r: 58 }, { x: 3420, y: 1620, r: 56 },
                     { x: 3340, y: 1160, r: 52 }, { x: 1040, y: 620, r: 54 }, { x: 1460, y: 420, r: 52 }
                 ],
                 trees: [
                     { x: 920, y: 760, r: 40 }, { x: 1080, y: 840, r: 42 }, { x: 1680, y: 480, r: 38 },
-                    { x: 1160, y: 1760, r: 42 }, { x: 1360, y: 2040, r: 40 }, { x: 1720, y: 2540, r: 42 },
+                    { x: 1720, y: 2540, r: 42 },
                     { x: 2580, y: 2420, r: 44 }, { x: 2840, y: 2240, r: 44 }, { x: 3020, y: 2140, r: 42 },
                     { x: 3360, y: 2140, r: 42 }, { x: 3540, y: 2220, r: 44 }, { x: 3560, y: 1840, r: 42 },
-                    { x: 3440, y: 1460, r: 40 }, { x: 3180, y: 1860, r: 40 }, { x: 2880, y: 2620, r: 44 }
+                    { x: 3440, y: 1460, r: 40 }, { x: 2880, y: 2620, r: 44 }
                 ],
                 tunnels: [
                     { id: 'tun29_1', ax: 1410, ay: 2010, bx: 2380, by: 2360, label: 'HẦM NGẦM HANGAR ↔ KHU A3' },
@@ -5515,7 +5513,7 @@
                 ],
                 // 6 Air-Defense SAM Systems: 3x Tor-M1 + 3x HQ-19 (extreme anti-air umbrella!)
                 samSites: [
-                    { x: 2140, y: 820, label: 'TOR-M1 (CẢNG TÂY BẮC)' },
+                    { x: 2140, y: 635, label: 'TOR-M1 (CẢNG TÂY BẮC)' },
                     { x: 1860, y: 1820, label: 'TOR-M1 (ĐẦU ĐƯỜNG BĂNG TÂY)' },
                     { x: 3160, y: 1880, label: 'TOR-M1 (DOANH TRẠI NAM)' },
                     { x: 2880, y: 1020, label: 'HQ-19 (PHÁO ĐÀI RỪNG BẮC)' },
@@ -5834,8 +5832,8 @@
                     { x: 2140, y: 920, label: 'S-125 NEVA/PECHORA (CỬA HẦM NÚI #1)' },
                     { x: 3260, y: 920, label: 'S-125 NEVA/PECHORA (CỬA HẦM NÚI #2)' },
                     { x: 4160, y: 1360, label: 'BUK-M1 (ĐẦU ĐƯỜNG BĂNG ĐÔNG)' },
-                    { x: 2680, y: 2240, label: 'TOR-M1 (KHO NHIÊN LIỆU NAM)' },
-                    { x: 3780, y: 2240, label: 'S-300P (ĐỒI PHÒNG KHÔNG ĐÔNG NAM)' }
+                    { x: 2680, y: 2495, label: 'TOR-M1 (KHO NHIÊN LIỆU NAM)' },
+                    { x: 3780, y: 2495, label: 'S-300P (ĐỒI PHÒNG KHÔNG ĐÔNG NAM)' }
                 ],
                 // Two tactical approaches from the misty Southwest Last Bend & South Valley Road
                 squadSpawns: [
@@ -6036,8 +6034,7 @@
                 // Satellite-matched giant crescent horseshoe atoll polygon (image_29ed5b.jpg!)
                 islandPoly: [
                     // Outer perimeter going clockwise from SW bulge -> West arm -> North apex -> East spit
-                    { x: 540, y: 2980 }, { x: 760, y: 2560 }, { x: 1620, y: 1680 }, { x: 2240, y: 920 },
-                    { x: 2740, y: 660 }, { x: 3480, y: 420 }, { x: 4040, y: 480 }, { x: 4460, y: 920 },
+                    { x: 540, y: 2980 }, { x: 760, y: 2560 }, { x: 1620, y: 1680 }, { x: 2740, y: 660 }, { x: 3480, y: 420 }, { x: 4040, y: 480 }, { x: 4460, y: 920 },
                     { x: 4980, y: 1280 }, { x: 4940, y: 1520 }, { x: 4680, y: 1560 }, { x: 4120, y: 1140 },
                     // Inner lagoon northern rim going counter-clockwise back to SW bulge -> South arm
                     { x: 3560, y: 880 }, { x: 2720, y: 1080 }, { x: 2120, y: 1840 }, { x: 1560, y: 2660 },
@@ -6069,8 +6066,8 @@
                     { x: 2960, y: 3220, label: 'TOR-M1 (CÁNH ĐẢO NAM)' },
                     { x: 2540, y: 920, label: 'TOR-M1 (ĐẦU ĐƯỜNG BĂNG BẮC)' },
                     { x: 4320, y: 1040, label: 'TOR-M1 (CỔ MŨI ĐÔNG)' },
-                    { x: 3420, y: 660, label: 'HQ-19 (PHÁO ĐÀI BẮC #1)' },
-                    { x: 4040, y: 780, label: 'HQ-19 (PHÁO ĐÀI BẮC #2)' },
+                    { x: 3420, y: 485, label: 'HQ-19 (PHÁO ĐÀI BẮC #1)' },
+                    { x: 4325, y: 620, label: 'HQ-19 (PHÁO ĐÀI BẮC #2)' },
                     { x: 4780, y: 1420, label: 'HQ-19 (MŨI RADAR ĐÔNG)' },
                     { x: 4740, y: 260, label: 'HQ-19 (TÀU SÂN BAY ĐỊCH)' }
                 ],
@@ -6118,8 +6115,7 @@
                 coverZones: [
                     { x: 960, y: 3160, r: 54 }, { x: 1960, y: 3260, r: 56 }, { x: 2740, y: 3280, r: 56 },
                     { x: 3180, y: 3220, r: 54 }, { x: 2640, y: 940, r: 54 }, { x: 3160, y: 660, r: 56 },
-                    { x: 4320, y: 940, r: 54 }, { x: 4680, y: 1380, r: 52 }
-                ],
+                    { x: 4320, y: 940, r: 54 }, ],
                 trees: [
                     { x: 860, y: 3180, r: 38 }, { x: 2040, y: 3320, r: 40 }, { x: 2860, y: 3320, r: 40 },
                     { x: 3260, y: 3180, r: 38 }, { x: 3140, y: 600, r: 40 }, { x: 4360, y: 1020, r: 38 }
@@ -6230,7 +6226,7 @@
                     { id: 'e33_e3', role: 'robodog', x: 4540, y: 1160, hp: 225, visionRange: 300, fov: 1.25, patrol: [{ x: 4240, y: 980 }, { x: 4860, y: 1380 }], lookAngle: -0.5 },
                     { id: 'e33_e4', role: 'sniper', x: 4880, y: 1440, hp: 145, visionRange: 500, fov: 1.05, patrol: [{ x: 4880, y: 1440 }], lookAngle: Math.PI * 0.85 },
                     { id: 'tur33_1', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #1 (CHIẾN HÀO TÂY NAM)', x: 960, y: 3200, hp: 295, visionRange: 315, fov: 1.15, patrol: [{ x: 960, y: 3200 }], lookAngle: Math.PI * 0.45 },
-                    { id: 'tur33_2', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #2 (CHIẾN HÀO BỜ TÂY)', x: 1360, y: 2040, hp: 295, visionRange: 315, fov: 1.15, patrol: [{ x: 1360, y: 2040 }], lookAngle: Math.PI * 0.9 },
+                    { id: 'tur33_2', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #2 (CHIẾN HÀO BỜ TÂY)', x: 1360, y: 2040, hp: 295, visionRange: 315, fov: 1.15, patrol: [], lookAngle: Math.PI * 0.9 },
                     { id: 'tur33_3', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #3 (CHIẾN HÀO BỜ NAM)', x: 2560, y: 3290, hp: 300, visionRange: 320, fov: 1.15, patrol: [{ x: 2560, y: 3290 }], lookAngle: Math.PI / 2 },
                     { id: 'tur33_4', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #4 (CHIẾN HÀO BỜ BẮC)', x: 3580, y: 495, hp: 305, visionRange: 320, fov: 1.15, patrol: [{ x: 3580, y: 495 }], lookAngle: -Math.PI / 2 },
                     { id: 'tur33_5', role: 'turret', name: 'Ụ SÚNG TỰ ĐỘNG #5 (CHIẾN HÀO MŨI ĐÔNG)', x: 4620, y: 1270, hp: 305, visionRange: 320, fov: 1.15, patrol: [{ x: 4620, y: 1270 }], lookAngle: -0.4 },
@@ -6285,7 +6281,7 @@
                     { x: 1980, y: 2320, label: 'TOR-M1 (VÀNH ĐAI TÂY)' },
                     { x: 3440, y: 3180, label: 'TOR-M1 (VÒM RADAR XANH NAM)' },
                     { x: 2320, y: 920, label: 'HQ-19 (VÒM RADAR BẮC)' },
-                    { x: 3840, y: 2240, label: 'HQ-19 (VÒM RADAR ĐÔNG)' },
+                    { x: 3840, y: 2495, label: 'HQ-19 (VÒM RADAR ĐÔNG)' },
                     { x: 2460, y: 3140, label: 'HQ-19 (PHÁO ĐÀI TÂY NAM)' },
                     { x: 4860, y: 270, label: 'HQ-19 (TÀU SÂN BAY ĐỊCH)' }
                 ],
@@ -6583,7 +6579,7 @@
                     [{ x: 4040, y: 1000 }, { x: 4020, y: 1560 }, { x: 4060, y: 2160 }, { x: 4100, y: 2640 }],
                     [{ x: 5340, y: 1280 }, { x: 5340, y: 1780 }, { x: 5380, y: 2360 }, { x: 5380, y: 2920 }],
                     // 9-10. West Radome & East Helipad Flank Trenches
-                    [{ x: 1120, y: 1740 }, { x: 1260, y: 1980 }, { x: 1140, y: 2280 }],
+                    [{ x: 1120, y: 1740 }, { x: 1140, y: 2280 }],
                     [{ x: 5980, y: 1780 }, { x: 6040, y: 2180 }, { x: 5960, y: 2620 }],
                     // 11-12. Eastern Bunker Belt Ring Trenches (Hào gấp khúc nối cụm 7 Boong-ke bọc quanh Sân đáp [H]!)
                     [{ x: 5580, y: 1620 }, { x: 5980, y: 1760 }, { x: 6440, y: 1940 }, { x: 6680, y: 2120 }],
@@ -6691,10 +6687,10 @@
                     { id: 'sb35_i3', x1: 3700, y1: 2680, x2: 3900, y2: 2680, type: 'sandbag' }
                 ],
                 coverZones: [
-                    { x: 1480, y: 1840, r: 58, style: 'bush' }, { x: 1860, y: 1960, r: 60, style: 'bush' }, { x: 2280, y: 1620, r: 60, style: 'bush' }, { x: 2620, y: 1540, r: 62, style: 'bush' }, { x: 2980, y: 1480, r: 60, style: 'bush' }, { x: 3080, y: 2060, r: 60, style: 'bush' }, { x: 3440, y: 1540, r: 56, style: 'bush' }, { x: 3940, y: 1660, r: 62, style: 'bush' }, { x: 4040, y: 2180, r: 60, style: 'bush' }, { x: 4580, y: 1760, r: 62, style: 'bush' }, { x: 4760, y: 2320, r: 60, style: 'bush' }, { x: 5280, y: 1640, r: 60, style: 'bush' }, { x: 5360, y: 2320, r: 60, style: 'bush' }, { x: 5860, y: 1760, r: 58, style: 'bush' }, { x: 5920, y: 2380, r: 58, style: 'bush' }, { x: 2420, y: 2080, r: 58, style: 'bush' }, { x: 3620, y: 1080, r: 56, style: 'bush' }, { x: 4460, y: 1180, r: 56, style: 'bush' }
+                    { x: 1480, y: 1840, r: 58, style: 'bush' }, { x: 1860, y: 1960, r: 60, style: 'bush' }, { x: 2280, y: 1620, r: 60, style: 'bush' }, { x: 2620, y: 1540, r: 62, style: 'bush' }, { x: 3080, y: 2060, r: 60, style: 'bush' }, { x: 3440, y: 1540, r: 56, style: 'bush' }, { x: 3940, y: 1660, r: 62, style: 'bush' }, { x: 4040, y: 2180, r: 60, style: 'bush' }, { x: 4760, y: 2320, r: 60, style: 'bush' }, { x: 5280, y: 1640, r: 60, style: 'bush' }, { x: 5360, y: 2320, r: 60, style: 'bush' }, { x: 5860, y: 1760, r: 58, style: 'bush' }, { x: 5920, y: 2380, r: 58, style: 'bush' }, { x: 2420, y: 2080, r: 58, style: 'bush' }, { x: 3620, y: 1080, r: 56, style: 'bush' }, { x: 4460, y: 1180, r: 56, style: 'bush' }
                 ],
                 trees: [
-                    { x: 1180, y: 1980, r: 42 }, { x: 1260, y: 2140, r: 44 }, { x: 1440, y: 1960, r: 44 }, { x: 1480, y: 2180, r: 46 }, { x: 1680, y: 2120, r: 44 }, { x: 1860, y: 2240, r: 42 }, { x: 1760, y: 1400, r: 42 }, { x: 1960, y: 1460, r: 44 }, { x: 2040, y: 1680, r: 46 }, { x: 1920, y: 2060, r: 42 }, { x: 2220, y: 2220, r: 44 }, { x: 2420, y: 1680, r: 44 }, { x: 2560, y: 1440, r: 46 }, { x: 2640, y: 1280, r: 44 }, { x: 2880, y: 1460, r: 46 }, { x: 2940, y: 1240, r: 42 }, { x: 2780, y: 2120, r: 44 }, { x: 2980, y: 2280, r: 46 }, { x: 3120, y: 2140, r: 44 }, { x: 3120, y: 1520, r: 42 }, { x: 2480, y: 1840, r: 44 }, { x: 2320, y: 1640, r: 42 }, { x: 2180, y: 1180, r: 40 }, { x: 2460, y: 1160, r: 42 }, { x: 3060, y: 1780, r: 44 }, { x: 3080, y: 1980, r: 42 }, { x: 3360, y: 2160, r: 46 }, { x: 3440, y: 2420, r: 42 }, { x: 3860, y: 1520, r: 44 }, { x: 3920, y: 1780, r: 46 }, { x: 3960, y: 2060, r: 44 }, { x: 4040, y: 2280, r: 46 }, { x: 4020, y: 1240, r: 44 }, { x: 3760, y: 1340, r: 42 }, { x: 3160, y: 1080, r: 42 }, { x: 3560, y: 1060, r: 42 }, { x: 4260, y: 1720, r: 44 }, { x: 4520, y: 1720, r: 46 }, { x: 4680, y: 1420, r: 44 }, { x: 4720, y: 1840, r: 46 }, { x: 4720, y: 2060, r: 44 }, { x: 4740, y: 2440, r: 44 }, { x: 4240, y: 2320, r: 46 }, { x: 4120, y: 2520, r: 44 }, { x: 4480, y: 1200, r: 44 }, { x: 4720, y: 1260, r: 42 }, { x: 4840, y: 2660, r: 44 }, { x: 5080, y: 2620, r: 46 }, { x: 5320, y: 1480, r: 44 }, { x: 5360, y: 1720, r: 46 }, { x: 5380, y: 2160, r: 44 }, { x: 5360, y: 2480, r: 46 }, { x: 5240, y: 2780, r: 44 }, { x: 5580, y: 1520, r: 44 }, { x: 5820, y: 1620, r: 46 }, { x: 5940, y: 1880, r: 44 }, { x: 5960, y: 2180, r: 46 }, { x: 5980, y: 2520, r: 44 }, { x: 5880, y: 2760, r: 42 }, { x: 6120, y: 1760, r: 42 }, { x: 6140, y: 2680, r: 44 }, { x: 6380, y: 2640, r: 42 }, { x: 6560, y: 2540, r: 40 }, { x: 6520, y: 1860, r: 42 }, { x: 5740, y: 2160, r: 42 }, { x: 5180, y: 1940, r: 44 }, { x: 4580, y: 2260, r: 44 }, { x: 3680, y: 1540, r: 40 }, { x: 1060, y: 2020, r: 42 }, { x: 1180, y: 1780, r: 40 }, { x: 1380, y: 1540, r: 42 }, { x: 1640, y: 1380, r: 42 }, { x: 1940, y: 1240, r: 40 }, { x: 2380, y: 1160, r: 42 }, { x: 2880, y: 1080, r: 40 }, { x: 3360, y: 1080, r: 42 }, { x: 3680, y: 1080, r: 40 }, { x: 4140, y: 1140, r: 42 }, { x: 4620, y: 1240, r: 44 }, { x: 5180, y: 1380, r: 42 }, { x: 5680, y: 1520, r: 44 }, { x: 6080, y: 1680, r: 42 }, { x: 1440, y: 2280, r: 42 }, { x: 1740, y: 2280, r: 40 }, { x: 2140, y: 2280, r: 44 }, { x: 2740, y: 2320, r: 42 }, { x: 3240, y: 2380, r: 44 }, { x: 3640, y: 2520, r: 40 }, { x: 4340, y: 2480, r: 42 }, { x: 4880, y: 2680, r: 44 }, { x: 5420, y: 2820, r: 42 }, { x: 5960, y: 2660, r: 44 }, { x: 6280, y: 2580, r: 40 }, { x: 6580, y: 2120, r: 40 }, { x: 3060, y: 1380, r: 40 }, { x: 3980, y: 1440, r: 42 }, { x: 4720, y: 1660, r: 42 }, { x: 5280, y: 2120, r: 42 }
+                    { x: 1180, y: 1980, r: 42 }, { x: 1260, y: 2140, r: 44 }, { x: 1440, y: 1960, r: 44 }, { x: 1480, y: 2180, r: 46 }, { x: 1680, y: 2120, r: 44 }, { x: 1860, y: 2240, r: 42 }, { x: 1760, y: 1400, r: 42 }, { x: 1960, y: 1460, r: 44 }, { x: 2040, y: 1680, r: 46 }, { x: 1920, y: 2060, r: 42 }, { x: 2220, y: 2220, r: 44 }, { x: 2420, y: 1680, r: 44 }, { x: 2560, y: 1440, r: 46 }, { x: 2640, y: 1280, r: 44 }, { x: 2940, y: 1240, r: 42 }, { x: 2780, y: 2120, r: 44 }, { x: 2980, y: 2280, r: 46 }, { x: 3120, y: 2140, r: 44 }, { x: 3120, y: 1520, r: 42 }, { x: 2480, y: 1840, r: 44 }, { x: 2320, y: 1640, r: 42 }, { x: 2180, y: 1180, r: 40 }, { x: 2460, y: 1160, r: 42 }, { x: 3060, y: 1780, r: 44 }, { x: 3080, y: 1980, r: 42 }, { x: 3360, y: 2160, r: 46 }, { x: 3440, y: 2420, r: 42 }, { x: 3860, y: 1520, r: 44 }, { x: 3920, y: 1780, r: 46 }, { x: 3960, y: 2060, r: 44 }, { x: 4040, y: 2280, r: 46 }, { x: 4020, y: 1240, r: 44 }, { x: 3760, y: 1340, r: 42 }, { x: 3160, y: 1080, r: 42 }, { x: 3560, y: 1060, r: 42 }, { x: 4260, y: 1720, r: 44 }, { x: 4520, y: 1720, r: 46 }, { x: 4680, y: 1420, r: 44 }, { x: 4720, y: 1840, r: 46 }, { x: 4720, y: 2060, r: 44 }, { x: 4740, y: 2440, r: 44 }, { x: 4240, y: 2320, r: 46 }, { x: 4120, y: 2520, r: 44 }, { x: 4480, y: 1200, r: 44 }, { x: 4720, y: 1260, r: 42 }, { x: 4840, y: 2660, r: 44 }, { x: 5080, y: 2620, r: 46 }, { x: 5320, y: 1480, r: 44 }, { x: 5360, y: 1720, r: 46 }, { x: 5380, y: 2160, r: 44 }, { x: 5360, y: 2480, r: 46 }, { x: 5240, y: 2780, r: 44 }, { x: 5820, y: 1620, r: 46 }, { x: 5940, y: 1880, r: 44 }, { x: 5960, y: 2180, r: 46 }, { x: 5880, y: 2760, r: 42 }, { x: 6120, y: 1760, r: 42 }, { x: 6140, y: 2680, r: 44 }, { x: 6560, y: 2540, r: 40 }, { x: 5740, y: 2160, r: 42 }, { x: 5180, y: 1940, r: 44 }, { x: 4580, y: 2260, r: 44 }, { x: 3680, y: 1540, r: 40 }, { x: 1060, y: 2020, r: 42 }, { x: 1180, y: 1780, r: 40 }, { x: 1380, y: 1540, r: 42 }, { x: 1640, y: 1380, r: 42 }, { x: 1940, y: 1240, r: 40 }, { x: 2380, y: 1160, r: 42 }, { x: 2880, y: 1080, r: 40 }, { x: 3360, y: 1080, r: 42 }, { x: 3680, y: 1080, r: 40 }, { x: 4140, y: 1140, r: 42 }, { x: 4620, y: 1240, r: 44 }, { x: 5180, y: 1380, r: 42 }, { x: 1440, y: 2280, r: 42 }, { x: 1740, y: 2280, r: 40 }, { x: 2140, y: 2280, r: 44 }, { x: 2740, y: 2320, r: 42 }, { x: 3240, y: 2380, r: 44 }, { x: 3640, y: 2520, r: 40 }, { x: 4340, y: 2480, r: 42 }, { x: 4880, y: 2680, r: 44 }, { x: 5420, y: 2820, r: 42 }, { x: 5960, y: 2660, r: 44 }, { x: 6280, y: 2580, r: 40 }, { x: 6580, y: 2120, r: 40 }, { x: 3060, y: 1380, r: 40 }, { x: 3980, y: 1440, r: 42 }, { x: 4720, y: 1660, r: 42 }, { x: 5280, y: 2120, r: 42 }
                 ],
                 tunnels: [
                     { id: 'tun_35_n', ax: 3500, ay: 1720, bx: 3500, by: 1120, label: 'HẦM NGẦM HQ ↔ BỜ BẮC' },
@@ -6994,6 +6990,16 @@
                 squadSpawns: [
                     { x: 380, y: 2260 }, { x: 460, y: 2220 }, { x: 540, y: 2260 },
                     { x: 400, y: 2360 }, { x: 490, y: 2400 }, { x: 580, y: 2340 }
+                ],
+                // Real Song Con River & 2 Wooden Bridges Physics (matches painted quadratic curves!)
+                riverPoints: [
+                    { x: 1520, y: -40, w: 120 }, { x: 1472, y: 550, w: 118 }, { x: 1455, y: 1140, w: 118 },
+                    { x: 1478, y: 1730, w: 118 }, { x: 1540, y: 2320, w: 120 }, { x: 1590, y: 2955, w: 120 },
+                    { x: 1598, y: 3590, w: 120 }, { x: 1550, y: 4225, w: 120 }, { x: 1460, y: 4860, w: 120 }
+                ],
+                bridges: [
+                    { cx: 1555, cy: 2276, angle: 0, length: 225, width: 72 },
+                    { cx: 1590, cy: 3261, angle: 0, length: 235, width: 72 }
                 ],
                 // 6 Historical SAM-2 (S-75 Dvina) Sites ringing Son Tay
                 samSites: [
@@ -9947,7 +9953,7 @@
                 })(),
                 sharks: (() => {
                     const list = [];
-                    if (!m.historical1979 && m.riverPoints && m.riverPoints.length >= 2) {
+                    if (!m.historical1979 && m.terrain !== 'sontay_1970' && m.riverPoints && m.riverPoints.length >= 2) {
                         // Keep strictly interior river points inside map bounds so sharks never leave the map or get stuck on borders
                         let pts = m.riverPoints.filter(p => p.x >= 45 && p.x <= WORLD_W - 45 && p.y >= 45 && p.y <= WORLD_H - 45);
                         if (pts.length < 2) {
@@ -15879,50 +15885,79 @@
             }
             tCtx.restore();
 
-            // Detailed architectural cutaway building floors (Door Kickers / Commandos diorama style)
+            // Detailed 2.5D TB1-Language Architectural Cutaway Building Floors across ALL Campaign Maps!
             for (const fl of (m.floors || [])) {
                 tCtx.save();
-                // Exterior cast drop shadow
-                tCtx.fillStyle = 'rgba(0,0,0,0.42)';
-                tCtx.fillRect(fl.x + 10, fl.y + 12, fl.w, fl.h);
-                // Base concrete / timber floor
+                const lbl = (fl.label || '').toUpperCase();
+                // 1) Weathered concrete exterior foundation apron (+8px curb so buildings sit firmly on terrain!)
+                tCtx.fillStyle = 'rgba(0,0,0,0.44)';
+                tCtx.fillRect(fl.x + 11, fl.y + 13, fl.w + 4, fl.h + 4);
+                tCtx.fillStyle = m.terrain === 'snow' ? '#526071' : '#3a403a';
+                tCtx.fillRect(fl.x - 6, fl.y - 6, fl.w + 12, fl.h + 12);
+                tCtx.strokeStyle = 'rgba(15, 23, 42, 0.55)'; tCtx.lineWidth = 1.5;
+                tCtx.strokeRect(fl.x - 6, fl.y - 6, fl.w + 12, fl.h + 12);
+                // 2) NW Sunlit -> SE Shaded 2.5D Concrete Floor Base
                 const fg = tCtx.createLinearGradient(fl.x, fl.y, fl.x + fl.w, fl.y + fl.h);
-                fg.addColorStop(0, fl.color || '#4a453c');
-                fg.addColorStop(1, '#26231e');
+                fg.addColorStop(0, fl.color || '#4a5044');
+                fg.addColorStop(1, '#232722');
                 tCtx.fillStyle = fg;
                 tCtx.fillRect(fl.x, fl.y, fl.w, fl.h);
-                // Architectural concrete tile grid
-                tCtx.strokeStyle = 'rgba(255,255,255,0.045)';
+                // Subtle sunlit NW interior edge bevel
+                tCtx.strokeStyle = 'rgba(255, 250, 235, 0.12)'; tCtx.lineWidth = 2;
+                tCtx.beginPath(); tCtx.moveTo(fl.x + 2, fl.y + fl.h - 2); tCtx.lineTo(fl.x + 2, fl.y + 2); tCtx.lineTo(fl.x + fl.w - 2, fl.y + 2); tCtx.stroke();
+                // Architectural concrete expansion-joint slab grid
+                tCtx.strokeStyle = 'rgba(255,255,255,0.05)';
                 tCtx.lineWidth = 1;
-                for (let gx = fl.x + 28; gx < fl.x + fl.w; gx += 28) {
+                for (let gx = fl.x + 32; gx < fl.x + fl.w; gx += 32) {
                     tCtx.beginPath(); tCtx.moveTo(gx, fl.y); tCtx.lineTo(gx, fl.y + fl.h); tCtx.stroke();
                 }
-                for (let gy = fl.y + 28; gy < fl.y + fl.h; gy += 28) {
+                for (let gy = fl.y + 32; gy < fl.y + fl.h; gy += 32) {
                     tCtx.beginPath(); tCtx.moveTo(fl.x, gy); tCtx.lineTo(fl.x + fl.w, gy); tCtx.stroke();
                 }
                 // Interior ambient occlusion bevel (+ golden Khmer stepped temple trim on Cambodia map!)
-                tCtx.strokeStyle = m.terrain === 'cambodia' ? 'rgba(217, 165, 65, 0.55)' : 'rgba(0,0,0,0.48)';
-                tCtx.lineWidth = m.terrain === 'cambodia' ? 7 : 10;
+                tCtx.strokeStyle = m.terrain === 'cambodia' ? 'rgba(217, 165, 65, 0.55)' : 'rgba(0,0,0,0.46)';
+                tCtx.lineWidth = m.terrain === 'cambodia' ? 7 : 9;
                 tCtx.strokeRect(fl.x + 5, fl.y + 5, fl.w - 10, fl.h - 10);
                 if (m.terrain === 'cambodia') {
                     tCtx.strokeStyle = 'rgba(180, 120, 40, 0.42)'; tCtx.lineWidth = 3;
                     tCtx.strokeRect(fl.x + 15, fl.y + 15, fl.w - 30, fl.h - 30);
                 }
-                // Decorative interior tactical furniture / crates / corrugated roof strip
-                if (fl.w >= 140 && fl.h >= 120) {
-                    tCtx.fillStyle = 'rgba(130,96,60,0.45)';
-                    tCtx.fillRect(fl.x + 18, fl.y + 18, 34, 18);
-                    tCtx.strokeStyle = 'rgba(20,16,12,0.7)'; tCtx.lineWidth = 1.5;
-                    tCtx.strokeRect(fl.x + 18, fl.y + 18, 34, 18);
-                    tCtx.fillStyle = 'rgba(72,82,76,0.45)';
-                    tCtx.fillRect(fl.x + fl.w - 52, fl.y + fl.h - 36, 34, 18);
-                    tCtx.strokeRect(fl.x + fl.w - 52, fl.y + fl.h - 36, 34, 18);
+                // 3) Smart TB1 Tactical Interior Dressing (by building function!)
+                if (fl.w >= 140 && fl.h >= 115) {
+                    if (/KHO|ĐẠN|XĂNG|HẬU CẦN|TÊN LỬA|SAM|VŨ KHÍ|DEPOT|ARMORY|HANGAR|GARA/.test(lbl)) {
+                        // Olive ammo crates + steel drums + subtle hazard floor lane
+                        tCtx.strokeStyle = 'rgba(250, 204, 21, 0.22)'; tCtx.lineWidth = 2; tCtx.setLineDash([8, 6]);
+                        tCtx.strokeRect(fl.x + 14, fl.y + 14, fl.w - 28, fl.h - 28); tCtx.setLineDash([]);
+                        tCtx.fillStyle = '#3f5232'; tCtx.strokeStyle = '#182414'; tCtx.lineWidth = 1.4;
+                        tCtx.fillRect(fl.x + 20, fl.y + 28, 36, 20); tCtx.strokeRect(fl.x + 20, fl.y + 28, 36, 20);
+                        tCtx.fillRect(fl.x + 20, fl.y + 52, 36, 18); tCtx.strokeRect(fl.x + 20, fl.y + 52, 36, 18);
+                        // Steel oil/fuel drums
+                        [[fl.x + fl.w - 28, fl.y + fl.h - 28], [fl.x + fl.w - 46, fl.y + fl.h - 28]].forEach(([dx, dy]) => {
+                            tCtx.fillStyle = '#52606d'; tCtx.beginPath(); tCtx.arc(dx, dy, 7.5, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                        });
+                    } else if (/CHỈ HUY|HQ|RADAR|THÔNG TIN|CONTROL|ĐIỀU KHIỂN|LAB|SERVER|MÁY CHỦ/.test(lbl)) {
+                        // Tactical operations map table & radio rack
+                        tCtx.fillStyle = '#2d3b2d'; tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 1.3;
+                        tCtx.fillRect(fl.x + 22, fl.y + 30, 44, 24); tCtx.strokeRect(fl.x + 22, fl.y + 30, 44, 24);
+                        tCtx.fillStyle = 'rgba(56, 189, 248, 0.28)'; tCtx.fillRect(fl.x + 27, fl.y + 34, 34, 16);
+                        tCtx.fillStyle = '#334155'; tCtx.fillRect(fl.x + fl.w - 58, fl.y + fl.h - 36, 38, 18); tCtx.strokeRect(fl.x + fl.w - 58, fl.y + fl.h - 36, 38, 18);
+                    } else {
+                        // Austere military barracks bunks / footlockers / field tables
+                        tCtx.fillStyle = 'rgba(72, 92, 58, 0.58)'; tCtx.strokeStyle = 'rgba(20, 24, 18, 0.72)'; tCtx.lineWidth = 1.4;
+                        tCtx.fillRect(fl.x + 18, fl.y + 28, 36, 18); tCtx.strokeRect(fl.x + 18, fl.y + 28, 36, 18);
+                        tCtx.fillStyle = 'rgba(96, 82, 60, 0.55)';
+                        tCtx.fillRect(fl.x + fl.w - 54, fl.y + fl.h - 36, 36, 18); tCtx.strokeRect(fl.x + fl.w - 54, fl.y + fl.h - 36, 36, 18);
+                    }
                 }
+                // 4) Crisp TB1-Style Dark Slate Label Plate (subtle, high contrast, zero loud red-gold banners!)
                 if (fl.label) {
-                    tCtx.fillStyle = 'rgba(245, 236, 210, 0.24)';
-                    tCtx.font = '800 12px "JetBrains Mono", monospace';
+                    tCtx.font = '800 10.5px "JetBrains Mono", monospace';
+                    const tw = Math.min(fl.w - 18, tCtx.measureText(fl.label).width + 16);
+                    tCtx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+                    tCtx.fillRect(fl.x + (fl.w - tw) / 2, fl.y + 8, tw, 17);
+                    tCtx.fillStyle = 'rgba(241, 245, 224, 0.86)';
                     tCtx.textAlign = 'center';
-                    tCtx.fillText(fl.label, fl.x + fl.w / 2, fl.y + 22);
+                    tCtx.fillText(fl.label, fl.x + fl.w / 2, fl.y + 20);
                 }
                 tCtx.restore();
             }
@@ -16005,6 +16040,7 @@
                         st = (ti % 3 === 0) ? 'pine' : 'bush';
                     }
                 }
+                tr._resolvedStyle = st;
                 drawCanopy(tCtx, tr.x, tr.y, tr.r, 1.0, st);
             });
         }
@@ -16014,35 +16050,119 @@
             const isDesert = ['desert', 'iran_desert', 'kabul_devi_shakti'].includes(m.terrain);
             const isSnow = ['snow', 'moscow_coup_fortress'].includes(m.terrain);
             const isUrban = ['urban', 'whitehouse', 'hust', 'phuket_apec_2027', 'caracas_blackout', 'port', 'plb_naval_port'].includes(m.terrain);
+            const isSonTay = m.terrain === 'sontay_1970';
 
-            // Helper: Biome-matched camouflage net canopy with earthen blast berm & corner stakes
-            const drawBiomeCamoNet = (nx, ny, nw, nh) => {
-                const bermCol = isSnow ? 'rgba(148, 163, 184, 0.42)' : (isDesert ? 'rgba(161, 130, 88, 0.50)' : 'rgba(110, 74, 42, 0.48)');
-                const netCol = isSnow ? 'rgba(203, 213, 225, 0.56)' : (isDesert ? 'rgba(166, 142, 98, 0.62)' : 'rgba(58, 80, 44, 0.64)');
-                const borderCol = isSnow ? 'rgba(226, 232, 240, 0.7)' : (isDesert ? 'rgba(214, 188, 138, 0.7)' : 'rgba(132, 169, 92, 0.65)');
-                tCtx.save();
-                tCtx.fillStyle = bermCol; tCtx.fillRect(nx - 10, ny - 10, nw + 20, nh + 20);
-                // Corner tension ropes & stakes
-                tCtx.strokeStyle = 'rgba(214, 211, 209, 0.55)'; tCtx.lineWidth = 1.3;
-                [[nx, ny, nx - 14, ny - 14], [nx + nw, ny, nx + nw + 14, ny - 14], [nx, ny + nh, nx - 14, ny + nh + 14], [nx + nw, ny + nh, nx + nw + 14, ny + nh + 14]].forEach(([x1, y1, x2, y2]) => {
-                    tCtx.beginPath(); tCtx.moveTo(x1, y1); tCtx.lineTo(x2, y2); tCtx.stroke();
-                });
-                tCtx.fillStyle = netCol; tCtx.fillRect(nx, ny, nw, nh);
-                // Cross-hatched tactical netting mesh
-                tCtx.strokeStyle = 'rgba(15, 23, 15, 0.32)'; tCtx.lineWidth = 1;
-                for (let gx = nx; gx <= nx + nw; gx += 14) { tCtx.beginPath(); tCtx.moveTo(gx, ny); tCtx.lineTo(gx, ny + nh); tCtx.stroke(); }
-                for (let gy = ny; gy <= ny + nh; gy += 14) { tCtx.beginPath(); tCtx.moveTo(nx, gy); tCtx.lineTo(nx + nw, gy); tCtx.stroke(); }
-                tCtx.strokeStyle = borderCol; tCtx.lineWidth = 1.6; tCtx.strokeRect(nx, ny, nw, nh);
+            if (!isSonTay) m._camoNets = [];
+            else m._camoNets = m._camoNets || [];
+            m._dnaLights = [];
+
+            // --- TB1 2.5D MILITARY HELPERS (Biome-Aware!) ---
+            const drawDnaBag = (bx, by, rot) => {
+                tCtx.save(); tCtx.translate(bx, by); tCtx.rotate(rot);
+                tCtx.fillStyle = isSnow ? '#7d8a96' : (isDesert ? '#a9916d' : '#927858');
+                tCtx.strokeStyle = '#2b2319'; tCtx.lineWidth = 1.05;
+                tCtx.beginPath(); tCtx.ellipse(0, 0, 9.2, 4.7, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = 'rgba(240, 228, 205, 0.28)';
+                tCtx.beginPath(); tCtx.ellipse(-1.4, -1.1, 4.8, 1.8, 0, 0, Math.PI * 2); tCtx.fill();
                 tCtx.restore();
             };
+            const drawDnaBagWall = (x1, y1, x2, y2, layers = 2) => {
+                const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+                if (len < 10) return;
+                const ang = Math.atan2(dy, dx), nx = -dy / len, ny = dx / len;
+                const count = Math.max(2, Math.floor(len / 19));
+                for (let l = 0; l < layers; l++) {
+                    const off = (l - (layers - 1) / 2) * 7.8;
+                    const stagger = (l % 2) * 0.45;
+                    for (let i = 0; i <= count; i++) {
+                        const t = Math.min(1, (i + stagger) / Math.max(1, count));
+                        drawDnaBag(x1 + dx * t + nx * off, y1 + dy * t + ny * off, ang);
+                    }
+                }
+            };
+            const drawDnaBagRing = (cx, cy, radius, count = 16) => {
+                for (let i = 0; i < count; i++) {
+                    const a = (i / count) * Math.PI * 2;
+                    drawDnaBag(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, a + Math.PI / 2);
+                }
+            };
+            const drawDnaFloodMast = (px, py, lightR = 235) => {
+                tCtx.save();
+                tCtx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+                tCtx.beginPath(); tCtx.ellipse(px + 5, py + 5, 7.5, 4.8, 0.3, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#1e293b'; tCtx.lineWidth = 1.3;
+                tCtx.fillRect(px - 5.5, py - 5.5, 11, 11); tCtx.strokeRect(px - 5.5, py - 5.5, 11, 11);
+                tCtx.fillStyle = '#94a3b8'; tCtx.beginPath(); tCtx.arc(px, py, 3.8, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#fef9c3'; tCtx.beginPath(); tCtx.arc(px, py, 2.0, 0, Math.PI * 2); tCtx.fill();
+                tCtx.restore();
+                m._dnaLights.push({ x: px, y: py, r: lightR, kind: 'flood' });
+            };
+            // Helper: Biome-matched camouflage net canopy with earthen blast berm, corner stakes & playable _camoNets stealth!
+            const drawBiomeCamoNet = (nx, ny, nw, nh) => {
+                const bermCol = isSnow ? 'rgba(148, 163, 184, 0.42)' : (isDesert ? 'rgba(161, 130, 88, 0.48)' : 'rgba(110, 74, 42, 0.48)');
+                const netCol = isSnow ? 'rgba(203, 213, 225, 0.52)' : (isDesert ? 'rgba(166, 142, 98, 0.56)' : 'rgba(56, 82, 38, 0.52)');
+                const borderCol = isSnow ? 'rgba(226, 232, 240, 0.72)' : (isDesert ? 'rgba(214, 188, 138, 0.72)' : 'rgba(132, 204, 22, 0.68)');
+                tCtx.save();
+                tCtx.fillStyle = bermCol; tCtx.fillRect(nx - 9, ny - 9, nw + 18, nh + 18);
+                tCtx.strokeStyle = 'rgba(214, 211, 209, 0.62)'; tCtx.lineWidth = 1.35;
+                [[nx, ny, nx - 13, ny - 13], [nx + nw, ny, nx + nw + 13, ny - 13], [nx, ny + nh, nx - 13, ny + nh + 13], [nx + nw, ny + nh, nx + nw + 13, ny + nh + 13]].forEach(([x1, y1, x2, y2]) => {
+                    tCtx.beginPath(); tCtx.moveTo(x1, y1); tCtx.lineTo(x2, y2); tCtx.stroke();
+                    tCtx.fillStyle = '#facc15'; tCtx.beginPath(); tCtx.arc(x2, y2, 2.1, 0, Math.PI * 2); tCtx.fill();
+                });
+                tCtx.fillStyle = netCol; tCtx.fillRect(nx, ny, nw, nh);
+                tCtx.strokeStyle = 'rgba(15, 23, 15, 0.34)'; tCtx.lineWidth = 1;
+                for (let gx = nx + 16; gx < nx + nw; gx += 16) { tCtx.beginPath(); tCtx.moveTo(gx, ny); tCtx.lineTo(gx, ny + nh); tCtx.stroke(); }
+                for (let gy = ny + 16; gy < ny + nh; gy += 16) { tCtx.beginPath(); tCtx.moveTo(nx, gy); tCtx.lineTo(nx + nw, gy); tCtx.stroke(); }
+                tCtx.fillStyle = isSnow ? 'rgba(148, 163, 184, 0.34)' : (isDesert ? 'rgba(120, 96, 62, 0.35)' : 'rgba(38, 60, 24, 0.38)');
+                for (let px = nx + 14; px < nx + nw - 10; px += 32) {
+                    for (let py = ny + 14; py < ny + nh - 10; py += 28) {
+                        tCtx.beginPath(); tCtx.ellipse(px + ((py * 7) % 8) - 4, py, 8, 4.5, 0.35, 0, Math.PI * 2); tCtx.fill();
+                    }
+                }
+                tCtx.strokeStyle = borderCol; tCtx.lineWidth = 1.6; tCtx.strokeRect(nx, ny, nw, nh);
+                tCtx.restore();
+                // Register in m._camoNets so ANY soldier/vehicle hiding under it gets overhead camo mesh & 🌿 ẨN NẤP!
+                m._camoNets.push({ x: nx, y: ny, w: nw, h: nh });
+            };
 
-            // 1) Interconnected weathered dirt/gravel trails between Vantage Points, Objectives & Extraction on land maps
-            if (!isSeaMap && !isUrban && WORLD_W >= 1600) {
+            // 1) Interconnected weathered dirt/gravel trails on DRY LAND ONLY (strictly NEVER crossing rivers, water, walls, or buildings!)
+            if (!isSeaMap && !isUrban && !isSonTay && WORLD_W >= 1600) {
                 const trailNodes = [];
                 (m.vantagePoints || []).slice(0, 3).forEach(v => trailNodes.push({ x: v.x, y: v.y }));
                 (m.c4Targets || []).slice(0, 2).forEach(c => trailNodes.push({ x: c.x, y: c.y }));
                 (m.breakers || []).slice(0, 1).forEach(b => trailNodes.push({ x: b.x, y: b.y }));
                 if (m.extraction) trailNodes.push({ x: m.extraction.x, y: m.extraction.y });
+
+                const ptSegDist = (px, py, x1, y1, x2, y2) => {
+                    const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+                    const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2)) : 0;
+                    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+                };
+                const isBlockedTrailPt = (px, py) => {
+                    if (px < 24 || py < 24 || px > WORLD_W - 24 || py > WORLD_H - 24) return true;
+                    // 1) Never cross riverPoints (+28px riverbank setback)
+                    const rpts = m.riverPoints || [];
+                    for (let k = 0; k < rpts.length - 1; k++) {
+                        const rw = ((rpts[k].w || 76) + (rpts[k + 1].w || 76)) * 0.5;
+                        if (ptSegDist(px, py, rpts[k].x, rpts[k].y, rpts[k + 1].x, rpts[k + 1].y) < rw * 0.5 + 30) return true;
+                    }
+                    // 2) Never cross trenchWater
+                    if (m.trenchWater) {
+                        const tw = m.trenchWater;
+                        if (px >= tw.x - 24 && px <= tw.x + tw.w + 24 && py >= tw.y - 24 && py <= tw.y + tw.h + 24) return true;
+                    }
+                    // 3) Never cross building floors or walls/sandbags
+                    for (const fl of (m.floors || [])) {
+                        if (px >= fl.x - 18 && px <= fl.x + fl.w + 18 && py >= fl.y - 18 && py <= fl.y + fl.h + 18) return true;
+                    }
+                    for (const w of (m.walls || [])) {
+                        if (ptSegDist(px, py, w.x1, w.y1, w.x2, w.y2) < 22) return true;
+                    }
+                    // 4) Pixel-level check on terrainCanvas for any custom-painted blue/teal river or lake
+                    const p = tCtx.getImageData(Math.round(px), Math.round(py), 1, 1).data;
+                    if (p[2] > p[0] + 14 && p[2] >= p[1] - 6 && p[2] > 52) return true;
+                    return false;
+                };
 
                 if (trailNodes.length >= 2) {
                     tCtx.save();
@@ -16051,71 +16171,143 @@
                     const rutCol = isSnow ? 'rgba(71, 85, 105, 0.36)' : (isDesert ? 'rgba(98, 76, 48, 0.38)' : 'rgba(68, 50, 30, 0.40)');
                     for (let i = 0; i < trailNodes.length - 1; i++) {
                         const a = trailNodes[i], b = trailNodes[i + 1];
-                        if (Math.hypot(b.x - a.x, b.y - a.y) > 2600) continue;
+                        const segLen = Math.hypot(b.x - a.x, b.y - a.y);
+                        if (segLen > 2600 || segLen < 90) continue;
                         const mx = (a.x + b.x) / 2 + (rand() - 0.5) * 140;
                         const my = (a.y + b.y) / 2 + (rand() - 0.5) * 140;
-                        tCtx.strokeStyle = trailCol; tCtx.lineWidth = 26;
-                        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.quadraticCurveTo(mx, my, b.x, b.y); tCtx.stroke();
-                        tCtx.strokeStyle = rutCol; tCtx.lineWidth = 5; tCtx.setLineDash([14, 10]);
-                        tCtx.stroke(); tCtx.setLineDash([]);
+                        const steps = Math.max(24, Math.min(90, Math.round(segLen / 22)));
+                        // Split trail into pure dry-land runs, dropping every point over water/river/walls/floors!
+                        let run = [];
+                        const flushRun = () => {
+                            if (run.length >= 4) {
+                                const runDist = Math.hypot(run[run.length - 1].x - run[0].x, run[run.length - 1].y - run[0].y);
+                                if (runDist >= 65) {
+                                    tCtx.beginPath();
+                                    tCtx.moveTo(run[0].x, run[0].y);
+                                    for (let r = 1; r < run.length; r++) tCtx.lineTo(run[r].x, run[r].y);
+                                    tCtx.strokeStyle = trailCol; tCtx.lineWidth = 24; tCtx.stroke();
+                                    tCtx.strokeStyle = rutCol; tCtx.lineWidth = 4.5; tCtx.setLineDash([14, 10]);
+                                    tCtx.stroke(); tCtx.setLineDash([]);
+                                }
+                            }
+                            run = [];
+                        };
+                        for (let s = 0; s <= steps; s++) {
+                            const t = s / steps, it = 1 - t;
+                            const px = it * it * a.x + 2 * it * t * mx + t * t * b.x;
+                            const py = it * it * a.y + 2 * it * t * my + t * t * b.y;
+                            if (isBlockedTrailPt(px, py)) flushRun();
+                            else run.push({ x: px, y: py });
+                        }
+                        flushRun();
                     }
                     tCtx.restore();
                 }
             }
 
-            // 2) Military Concrete Stairs & Topographic Contour Base around rocky Vantage Points
-            for (const vp of (m.vantagePoints || [])) {
-                if (vp.hideRock || /CHÒI|THÁP|MÁI/i.test(vp.label || '')) continue;
-                tCtx.save();
-                tCtx.strokeStyle = isSnow ? 'rgba(203,213,225,0.28)' : (isDesert ? 'rgba(194,164,116,0.32)' : 'rgba(115,155,96,0.32)');
-                tCtx.lineWidth = 2;
-                tCtx.beginPath(); tCtx.arc(vp.x, vp.y, vp.r + 22, 0, Math.PI * 2); tCtx.stroke();
-                // Compact military concrete stairway ascending south side of vantage hill
-                const sx = vp.x - 16, sy = vp.y + vp.r * 0.72;
-                tCtx.fillStyle = '#2d342c'; tCtx.fillRect(sx, sy, 32, 34);
-                tCtx.strokeStyle = '#181e18'; tCtx.lineWidth = 1.4; tCtx.strokeRect(sx, sy, 32, 34);
-                for (let k = 0; k < 4; k++) {
-                    tCtx.fillStyle = k % 2 === 0 ? '#464e44' : '#3a4239';
-                    tCtx.fillRect(sx + 4, sy + 3 + k * 7.5, 24, 6);
+            // 2) 2.5D Watchtowers (CHÒI/THÁP/ĐÀI) & Military Concrete Stairs + Sandbags on Rocky Vantage Points
+            if (!isSonTay) {
+                for (const vp of (m.vantagePoints || [])) {
+                    const isTower = /CHÒI|THÁP|ĐÀI/i.test(vp.label || '') && !/MÁI/i.test(vp.label || '');
+                    if (isTower) {
+                        tCtx.save();
+                        // 2.5D Sunlit NW -> Shaded SE Military Watchtower + Protective Sandbags
+                        tCtx.fillStyle = 'rgba(0,0,0,0.44)'; tCtx.fillRect(vp.x - 20, vp.y - 18, 48, 48);
+                        tCtx.fillStyle = '#475569'; tCtx.fillRect(vp.x - 22, vp.y + 10, 44, 11);
+                        tCtx.fillStyle = isSnow ? '#64748b' : (isDesert ? '#7c6a50' : '#4a5d41');
+                        tCtx.fillRect(vp.x - 24, vp.y - 24, 48, 19);
+                        tCtx.fillStyle = isSnow ? '#334155' : (isDesert ? '#4f4230' : '#293624');
+                        tCtx.fillRect(vp.x - 24, vp.y - 5, 48, 18);
+                        tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 1.5; tCtx.strokeRect(vp.x - 24, vp.y - 24, 48, 37);
+                        drawDnaBagWall(vp.x - 28, vp.y - 30, vp.x + 28, vp.y - 30, 1);
+                        drawDnaBagWall(vp.x - 28, vp.y + 26, vp.x + 28, vp.y + 26, 1);
+                        tCtx.restore();
+                        m._dnaLights.push({ x: vp.x, y: vp.y, r: 215, kind: 'flood' });
+                        continue;
+                    }
+                    if (vp.hideRock || /MÁI/i.test(vp.label || '')) continue;
+                    tCtx.save();
+                    tCtx.strokeStyle = isSnow ? 'rgba(203,213,225,0.28)' : (isDesert ? 'rgba(194,164,116,0.32)' : 'rgba(115,155,96,0.32)');
+                    tCtx.lineWidth = 2;
+                    tCtx.beginPath(); tCtx.arc(vp.x, vp.y, vp.r + 22, 0, Math.PI * 2); tCtx.stroke();
+                    // Protective sandbag arc along northern rim of hill vantage
+                    for (let si = 0; si < 7; si++) {
+                        const a = -Math.PI * 0.85 + (si / 6) * Math.PI * 0.7;
+                        drawDnaBag(vp.x + Math.cos(a) * (vp.r + 6), vp.y + Math.sin(a) * (vp.r + 6), a + Math.PI / 2);
+                    }
+                    // Compact military concrete stairway with steel handrails ascending south side
+                    const sx = vp.x - 16, sy = vp.y + vp.r * 0.72;
+                    tCtx.fillStyle = '#2d342c'; tCtx.fillRect(sx, sy, 32, 34);
+                    tCtx.strokeStyle = '#94a3b8'; tCtx.lineWidth = 1.8;
+                    tCtx.beginPath(); tCtx.moveTo(sx, sy); tCtx.lineTo(sx, sy + 34); tCtx.moveTo(sx + 32, sy); tCtx.lineTo(sx + 32, sy + 34); tCtx.stroke();
+                    for (let k = 0; k < 4; k++) {
+                        tCtx.fillStyle = k % 2 === 0 ? '#4d554b' : '#3a4239';
+                        tCtx.fillRect(sx + 4, sy + 3 + k * 7.5, 24, 6);
+                    }
+                    tCtx.restore();
                 }
-                tCtx.restore();
             }
 
-            // 3) Earthen Blast Berms & Camouflage Netting around SAM Sites & C4 Bunkers
+            // 3) 2-Layer Sandbag Revetments & Playable Overhead Camouflage Netting around ALL SAM Sites!
             for (const s of (m.samSites || [])) {
                 tCtx.save();
-                tCtx.strokeStyle = isSnow ? 'rgba(148,163,184,0.55)' : 'rgba(120, 92, 58, 0.58)';
-                tCtx.lineWidth = 10;
-                tCtx.beginPath(); tCtx.arc(s.x, s.y, 48, 0, Math.PI * 2); tCtx.stroke();
+                tCtx.fillStyle = 'rgba(42, 48, 42, 0.58)';
+                tCtx.beginPath(); tCtx.arc(s.x, s.y, 50, 0, Math.PI * 2); tCtx.fill();
+                drawDnaBagRing(s.x, s.y, 49, 16);
                 drawBiomeCamoNet(s.x - 36, s.y - 36, 72, 72);
                 tCtx.restore();
             }
 
-            // 4) Tactical Painted Helipad Ring on Helicopter Extraction LZs
+            // 4) TB1-Grade Weathered Concrete Helipad on Helicopter Extraction LZs
             if (m.extraction && m.extraction.type === 'heli' && !isSeaMap) {
-                const ex = m.extraction.x, ey = m.extraction.y, er = Math.min(72, m.extraction.r || 68);
+                const ex = m.extraction.x, ey = m.extraction.y, er = Math.min(76, m.extraction.r || 68);
                 tCtx.save();
-                tCtx.fillStyle = 'rgba(30, 41, 59, 0.45)'; tCtx.beginPath(); tCtx.arc(ex, ey, er, 0, Math.PI * 2); tCtx.fill();
-                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.52)'; tCtx.lineWidth = 3; tCtx.setLineDash([10, 8]);
-                tCtx.beginPath(); tCtx.arc(ex, ey, er - 4, 0, Math.PI * 2); tCtx.stroke(); tCtx.setLineDash([]);
-                tCtx.fillStyle = 'rgba(250, 204, 21, 0.36)'; tCtx.font = `900 ${Math.round(er * 0.85)}px "JetBrains Mono", monospace`;
+                tCtx.fillStyle = 'rgba(38, 46, 56, 0.62)';
+                tCtx.fillRect(ex - er, ey - er, er * 2, er * 2);
+                tCtx.strokeStyle = 'rgba(226, 232, 240, 0.42)'; tCtx.lineWidth = 2;
+                tCtx.strokeRect(ex - er + 4, ey - er + 4, er * 2 - 8, er * 2 - 8);
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.56)'; tCtx.lineWidth = 3; tCtx.setLineDash([10, 8]);
+                tCtx.beginPath(); tCtx.arc(ex, ey, er - 10, 0, Math.PI * 2); tCtx.stroke(); tCtx.setLineDash([]);
+                tCtx.fillStyle = 'rgba(250, 204, 21, 0.44)'; tCtx.font = `900 ${Math.round(er * 0.78)}px "JetBrains Mono", monospace`;
                 tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle'; tCtx.fillText('H', ex, ey + 2);
                 tCtx.restore();
+                if (!isSonTay) drawDnaFloodMast(ex - er + 8, ey - er + 8, 210);
             }
 
-            // 5) Purposeful Military Field Vignettes in genuinely empty corners (zero overlap with spawns, walls, enemies, or objectives!)
+            // 5) Strategic Physical 2.5D Floodlight Masts outside Major Building Compounds (Non-Blocking & Spaced!)
+            if (!isSonTay && (m.floors || []).length > 0) {
+                const placedLights = [];
+                for (const fl of m.floors) {
+                    if (placedLights.length >= 9) break;
+                    if (fl.w < 130 || fl.h < 100) continue;
+                    const lx = fl.x - 14, ly = fl.y - 14;
+                    if (lx < 40 || ly < 40 || lx > WORLD_W - 40 || ly > WORLD_H - 40) continue;
+                    if (m.floors.some(f2 => f2 !== fl && lx >= f2.x - 10 && lx <= f2.x + f2.w + 10 && ly >= f2.y - 10 && ly <= f2.y + f2.h + 10)) continue;
+                    if (placedLights.some(p => Math.hypot(p.x - lx, p.y - ly) < 420)) continue;
+                    placedLights.push({ x: lx, y: ly });
+                    drawDnaFloodMast(lx, ly, 235);
+                    m._dnaLights.push({ x: fl.x + fl.w / 2, y: fl.y + fl.h / 2, r: Math.min(200, Math.max(130, fl.w * 0.48)), kind: 'warm' });
+                }
+            }
+
+            // 6) TB1 "Living Base" Field Vignettes in genuinely empty corners (zero overlap with spawns, floors, walls, enemies, or objectives!)
             if (!isSeaMap && !isUrban && WORLD_W >= 2000 && WORLD_H >= 1300) {
-                const pad = 165;
+                const pad = 170;
                 const candidateCorners = [
-                    { x: pad, y: pad, kind: 'camo_supply' },
-                    { x: WORLD_W - pad, y: pad, kind: 'wire_post' },
-                    { x: pad, y: WORLD_H - pad, kind: 'field_tent' },
-                    { x: WORLD_W - pad, y: WORLD_H - pad, kind: 'camo_supply' }
+                    { x: pad, y: pad, kind: isDesert || isSnow ? 'fuel_depot' : 'bep_hoang_cam' },
+                    { x: WORLD_W - pad, y: pad, kind: 'sandbag_bunker' },
+                    { x: pad, y: WORLD_H - pad, kind: 'camo_motor_pool' },
+                    { x: WORLD_W - pad, y: WORLD_H - pad, kind: 'fuel_depot' }
                 ];
                 const isClearCorner = (cx, cy) => {
-                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(cx - sp.x, cy - sp.y) < 260) return false;
-                    if (m.extraction && Math.hypot(cx - m.extraction.x, cy - m.extraction.y) < 260) return false;
-                    for (const e of (m.enemies || [])) if (Math.hypot(cx - e.x, cy - e.y) < 200) return false;
+                    for (const sp of (m.squadSpawns || [])) if (Math.hypot(cx - sp.x, cy - sp.y) < 280) return false;
+                    if (m.extraction && Math.hypot(cx - m.extraction.x, cy - m.extraction.y) < 280) return false;
+                    for (const e of (m.enemies || [])) if (Math.hypot(cx - e.x, cy - e.y) < 210) return false;
+                    for (const vp of (m.vantagePoints || [])) if (Math.hypot(cx - vp.x, cy - vp.y) < 220) return false;
+                    for (const c4 of (m.c4Targets || [])) if (Math.hypot(cx - c4.x, cy - c4.y) < 220) return false;
+                    for (const fl of (m.floors || [])) {
+                        if (cx >= fl.x - 130 && cx <= fl.x + fl.w + 130 && cy >= fl.y - 130 && cy <= fl.y + fl.h + 130) return false;
+                    }
                     for (const w of (m.walls || [])) {
                         const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
                         if (Math.hypot(cx - mx, cy - my) < 220) return false;
@@ -16125,32 +16317,51 @@
                 for (const c of candidateCorners) {
                     if (!isClearCorner(c.x, c.y)) continue;
                     tCtx.save();
-                    if (c.kind === 'camo_supply') {
+                    if (c.kind === 'bep_hoang_cam') {
+                        // TB1 Signature: Smokeless Bếp Hoàng Cầm + 3 earth vents + glowing embers + overhead camo net!
+                        tCtx.fillStyle = 'rgba(110, 68, 38, 0.58)'; tCtx.fillRect(c.x - 56, c.y - 42, 112, 84);
+                        tCtx.fillStyle = '#292524'; tCtx.fillRect(c.x - 36, c.y - 16, 42, 22);
+                        [[c.x - 28, c.y + 24], [c.x, c.y + 24], [c.x + 28, c.y + 24]].forEach(([vx, vy]) => {
+                            tCtx.fillStyle = '#44403c'; tCtx.beginPath(); tCtx.arc(vx, vy, 7, 0, Math.PI * 2); tCtx.fill();
+                        });
+                        tCtx.fillStyle = '#f97316'; tCtx.beginPath(); tCtx.arc(c.x - 15, c.y - 5, 6, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.fillStyle = '#fef08a'; tCtx.beginPath(); tCtx.arc(c.x - 15, c.y - 5, 2.8, 0, Math.PI * 2); tCtx.fill();
+                        drawDnaBagWall(c.x - 62, c.y - 48, c.x + 62, c.y - 48, 2);
+                        drawBiomeCamoNet(c.x - 58, c.y - 44, 116, 86);
+                        m._dnaLights.push({ x: c.x - 15, y: c.y - 5, r: 135, kind: 'fire' });
+                    } else if (c.kind === 'fuel_depot') {
+                        // TB1 Signature: 2x 3D Cylindrical Metallic Fuel Tanks + Sandbag Blast Wall + Camo Net!
+                        tCtx.fillStyle = '#363d44'; tCtx.fillRect(c.x - 60, c.y - 44, 120, 88);
+                        [-24, 24].forEach(ox => {
+                            tCtx.fillStyle = 'rgba(0,0,0,0.4)'; tCtx.beginPath(); tCtx.roundRect(c.x + ox - 14, c.y - 24, 34, 54, 10); tCtx.fill();
+                            const tg = tCtx.createLinearGradient(c.x + ox - 18, 0, c.x + ox + 16, 0);
+                            tg.addColorStop(0, '#475569'); tg.addColorStop(0.45, '#94a3b8'); tg.addColorStop(1, '#1e293b');
+                            tCtx.fillStyle = tg; tCtx.strokeStyle = '#0f172a'; tCtx.lineWidth = 1.4;
+                            tCtx.beginPath(); tCtx.roundRect(c.x + ox - 17, c.y - 27, 34, 54, 10); tCtx.fill(); tCtx.stroke();
+                        });
+                        drawDnaBagWall(c.x - 64, c.y - 48, c.x + 64, c.y - 48, 2);
+                        drawDnaBagWall(c.x - 64, c.y + 48, c.x + 64, c.y + 48, 2);
                         drawBiomeCamoNet(c.x - 58, c.y - 42, 116, 84);
-                        // Supply crates & ammo drums tucked under the camo net
-                        tCtx.fillStyle = '#4d7c0f'; tCtx.fillRect(c.x - 36, c.y - 16, 26, 20);
-                        tCtx.fillStyle = '#78350f'; tCtx.fillRect(c.x + 8, c.y - 14, 24, 18);
-                        // Decorative barbed-wire coil along inner edge
-                        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.55)'; tCtx.lineWidth = 1.6;
-                        for (let bx = c.x - 62; bx <= c.x + 62; bx += 14) {
-                            tCtx.beginPath(); tCtx.arc(bx, c.y + 56, 6, 0, Math.PI * 2); tCtx.stroke();
-                        }
-                    } else if (c.kind === 'field_tent') {
-                        // Field logistics tent + sandbag parapet
-                        tCtx.fillStyle = 'rgba(0,0,0,0.32)'; tCtx.fillRect(c.x - 46, c.y - 26, 98, 60);
-                        tCtx.fillStyle = isSnow ? '#475569' : (isDesert ? '#786349' : '#3f5235');
-                        tCtx.fillRect(c.x - 50, c.y - 30, 96, 56);
-                        tCtx.strokeStyle = '#a3b18a'; tCtx.lineWidth = 1.8; tCtx.strokeRect(c.x - 50, c.y - 30, 96, 56);
-                        tCtx.strokeStyle = 'rgba(255,255,255,0.22)';
-                        tCtx.beginPath(); tCtx.moveTo(c.x - 50, c.y - 2); tCtx.lineTo(c.x + 46, c.y - 2); tCtx.stroke();
+                    } else if (c.kind === 'camo_motor_pool') {
+                        // TB1 Signature: Matte White-Lime Vehicle Parking Bays + Parked Olive Truck + Camo Net!
+                        tCtx.fillStyle = '#323941'; tCtx.fillRect(c.x - 66, c.y - 44, 132, 88);
+                        tCtx.strokeStyle = 'rgba(226, 232, 240, 0.48)'; tCtx.lineWidth = 1.8;
+                        tCtx.strokeRect(c.x - 58, c.y - 34, 54, 68);
+                        tCtx.strokeRect(c.x + 4, c.y - 34, 54, 68);
+                        // Parked olive-drab field truck
+                        tCtx.fillStyle = 'rgba(0,0,0,0.4)'; tCtx.fillRect(c.x - 44, c.y - 20, 32, 46);
+                        tCtx.fillStyle = '#485a3a'; tCtx.strokeStyle = '#182414'; tCtx.lineWidth = 1.4;
+                        tCtx.fillRect(c.x - 46, c.y - 24, 28, 32); tCtx.strokeRect(c.x - 46, c.y - 24, 28, 32);
+                        tCtx.fillStyle = '#36452c'; tCtx.fillRect(c.x - 43, c.y + 8, 22, 14); tCtx.strokeRect(c.x - 43, c.y + 8, 22, 14);
+                        drawBiomeCamoNet(c.x - 62, c.y - 40, 124, 80);
                     } else {
-                        // Sandbagged perimeter guard post + barbed wire flank
-                        tCtx.fillStyle = '#5c5342'; tCtx.strokeStyle = '#29251c'; tCtx.lineWidth = 1.8;
-                        tCtx.beginPath(); tCtx.arc(c.x, c.y, 28, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
-                        tCtx.fillStyle = '#2e352d'; tCtx.beginPath(); tCtx.arc(c.x, c.y, 17, 0, Math.PI * 2); tCtx.fill();
-                        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.55)'; tCtx.lineWidth = 1.6;
+                        // TB1 Signature: 2-Layer Sandbagged Guard Dugout + Barbed Wire + Camo Net!
+                        tCtx.fillStyle = '#353c34'; tCtx.beginPath(); tCtx.arc(c.x, c.y, 34, 0, Math.PI * 2); tCtx.fill();
+                        drawDnaBagRing(c.x, c.y, 34, 14);
+                        drawBiomeCamoNet(c.x - 44, c.y - 38, 88, 76);
+                        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.62)'; tCtx.lineWidth = 1.5;
                         for (let bx = c.x - 52; bx <= c.x + 52; bx += 13) {
-                            tCtx.beginPath(); tCtx.arc(bx, c.y + 42, 6, 0, Math.PI * 2); tCtx.stroke();
+                            tCtx.beginPath(); tCtx.arc(bx, c.y + 52, 5.5, 0, Math.PI * 2); tCtx.stroke();
                         }
                     }
                     tCtx.restore();
@@ -23014,21 +23225,26 @@
                     ctx.strokeStyle = 'rgba(255,250,235,0.28)'; ctx.lineWidth = 2.2;
                     ctx.beginPath(); ctx.moveTo(w.x1 - 1.5, w.y1 - 1.5); ctx.lineTo(w.x2 - 1.5, w.y2 - 1.5); ctx.stroke();
                 } else if (w.type === 'sandbag') {
-                    // Individual stacked burlap sandbags with dark seams & cast shadow
-                    const bagCount = Math.max(2, Math.round(wLen / 16));
-                    for (let bi = 0; bi < bagCount; bi++) {
-                        const t = (bi + 0.5) / bagCount;
-                        const bx = w.x1 + (w.x2 - w.x1) * t;
-                        const by = w.y1 + (w.y2 - w.y1) * t;
-                        ctx.save(); ctx.translate(bx, by); ctx.rotate(wAng);
-                        ctx.fillStyle = 'rgba(0,0,0,0.4)';
-                        ctx.beginPath(); ctx.ellipse(3, 4.5, 9, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = bi % 2 === 0 ? '#b29f78' : '#9d8a64';
-                        ctx.strokeStyle = '#2e2517'; ctx.lineWidth = 1.6;
-                        ctx.beginPath(); ctx.ellipse(0, 0, 8.6, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                        ctx.fillStyle = 'rgba(255,245,215,0.28)';
-                        ctx.beginPath(); ctx.ellipse(-1.5, -1.5, 5.2, 2.2, 0, 0, Math.PI * 2); ctx.fill();
-                        ctx.restore();
+                    // TB1-Standard 2-Layer Staggered Military Sandbag Parapet with cast shadow & NW highlight
+                    const bagCount = Math.max(2, Math.round(wLen / 17));
+                    const nx = -(w.y2 - w.y1) / Math.max(1, wLen), ny = (w.x2 - w.x1) / Math.max(1, wLen);
+                    for (let layer = 0; layer < 2; layer++) {
+                        const off = (layer === 0 ? -3.6 : 3.6);
+                        const stagger = layer * 0.42;
+                        for (let bi = 0; bi < bagCount; bi++) {
+                            const t = Math.min(0.98, (bi + 0.5 + stagger) / bagCount);
+                            const bx = w.x1 + (w.x2 - w.x1) * t + nx * off;
+                            const by = w.y1 + (w.y2 - w.y1) * t + ny * off;
+                            ctx.save(); ctx.translate(bx, by); ctx.rotate(wAng);
+                            ctx.fillStyle = 'rgba(0,0,0,0.38)';
+                            ctx.beginPath(); ctx.ellipse(2.6, 3.8, 8.8, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+                            ctx.fillStyle = (bi + layer) % 2 === 0 ? '#9c8460' : '#89724f';
+                            ctx.strokeStyle = '#2b2216'; ctx.lineWidth = 1.4;
+                            ctx.beginPath(); ctx.ellipse(0, 0, 8.6, 4.7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                            ctx.fillStyle = 'rgba(248, 236, 206, 0.28)';
+                            ctx.beginPath(); ctx.ellipse(-1.5, -1.3, 4.8, 1.9, 0, 0, Math.PI * 2); ctx.fill();
+                            ctx.restore();
+                        }
                     }
                 } else if (w.type === 'weak_wall') {
                     ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 12;
@@ -24242,10 +24458,31 @@
         }
 
         function drawInteractiveCover() {
-            for (const c of state.mission.coverZones) {
+            for (const c of (state.mission.coverZones || [])) {
                 let inside = false;
                 for (const u of state.squad) { if (u.alive && dist(u.x, u.y, c.x, c.y) < c.r + 4) { inside = true; break; } }
                 drawCanopy(ctx, c.x, c.y, c.r, inside ? 0.42 : 0.94, c.style);
+            }
+            // Overhead tree canopy pass across ALL maps whenever any unit/enemy/vehicle stands underneath a tree!
+            for (const tr of (state.mission.trees || [])) {
+                const trR = tr.r || 42;
+                let playerUnder = false, anyUnder = false;
+                for (const u of state.squad) {
+                    if (u.alive && !u.inVehicleId && dist(u.x, u.y, tr.x, tr.y) < trR + 4) { playerUnder = true; anyUnder = true; break; }
+                }
+                if (!anyUnder) {
+                    for (const e of (state.enemies || [])) {
+                        if (e.alive && dist(e.x, e.y, tr.x, tr.y) < trR + 2) { anyUnder = true; break; }
+                    }
+                }
+                if (!anyUnder) {
+                    for (const v of (state.trainingVehicles || [])) {
+                        if (dist(v.x, v.y, tr.x, tr.y) < trR + 8) { anyUnder = true; break; }
+                    }
+                }
+                if (anyUnder) {
+                    drawCanopy(ctx, tr.x, tr.y, trR, playerUnder ? 0.46 : 0.92, tr._resolvedStyle || tr.style || 'bush');
+                }
             }
         }
 
@@ -24449,6 +24686,29 @@
                             const fl = 1 + Math.sin(now * 0.015 + fi * 1.9) * 0.11 + Math.cos(now * 0.025 + fi) * 0.05;
                             drawStGlow(fx, fy, fr * fl, 'rgba(255, 170, 68, 0.56)', 'rgba(234, 88, 12, 0.24)');
                         });
+                    } else if (state.mission && state.mission._dnaLights && state.mission._dnaLights.length) {
+                        // UNIVERSAL TB1-STYLE TIERED NIGHT LIGHTING ACROSS ALL CAMPAIGN MAPS (Respecting Fog of War!)
+                        for (let li = 0; li < state.mission._dnaLights.length; li++) {
+                            const l = state.mission._dnaLights[li];
+                            if (state.fogEnabled && !isPointRevealed(l.x, l.y)) continue;
+                            if (l.kind === 'fire') {
+                                const fl = 1 + Math.sin(now * 0.015 + li * 1.7) * 0.10 + Math.cos(now * 0.024 + li) * 0.05;
+                                const rr = l.r * fl;
+                                const g = ctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, rr);
+                                g.addColorStop(0, 'rgba(255, 170, 68, 0.54)'); g.addColorStop(0.45, 'rgba(234, 88, 12, 0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+                                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, rr, 0, Math.PI * 2); ctx.fill();
+                            } else if (l.kind === 'flood') {
+                                const g = ctx.createRadialGradient(l.x, l.y, 5, l.x, l.y, l.r);
+                                g.addColorStop(0, 'rgba(255, 248, 216, 0.42)'); g.addColorStop(0.5, 'rgba(253, 224, 71, 0.15)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+                                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
+                                ctx.fillStyle = 'rgba(254, 252, 232, 0.90)';
+                                ctx.beginPath(); ctx.arc(l.x, l.y, 3.8, 0, Math.PI * 2); ctx.fill();
+                            } else {
+                                const g = ctx.createRadialGradient(l.x, l.y, 5, l.x, l.y, l.r);
+                                g.addColorStop(0, 'rgba(255, 215, 128, 0.34)'); g.addColorStop(0.5, 'rgba(245, 158, 11, 0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+                                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
+                            }
+                        }
                     }
                     for (const l of (state.nightLights || [])) {
                         if (state.fogEnabled && !isPointRevealed(l.x, l.y)) continue;
