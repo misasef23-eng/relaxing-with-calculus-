@@ -407,7 +407,30 @@
         .tb1-cta-primary {
             animation: tb1CtaGlow 2.4s ease-in-out infinite;
         }
-</style>
+        /* Mobile / iPhone & Eco Mode: disable costly WebKit backdrop-blur over live Canvas */
+        @media (pointer: coarse), (max-width: 1024px) {
+            .backdrop-blur-md, .backdrop-blur-sm, .backdrop-blur, .hud-panel {
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+            .hud-panel {
+                background-color: rgba(8, 16, 12, 0.92) !important;
+            }
+        }
+        body.eco-mode .backdrop-blur-md,
+        body.eco-mode .backdrop-blur-sm,
+        body.eco-mode .backdrop-blur,
+        body.eco-mode .hud-panel {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        body.eco-mode .hud-panel {
+            background-color: rgba(8, 16, 12, 0.93) !important;
+        }
+        body.eco-mode .tb1-cta-primary {
+            animation: none !important;
+        }
+        </style>
 </head>
 <body>
     <div id="game-wrapper">
@@ -478,6 +501,7 @@
                         <span id="hud-credits" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 px-0.5 sm:px-1" title="Ngân sách tác chiến">$600</span>
                         <button id="btn-speed" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-200" title="Tốc độ">1x</button>
                         <button id="btn-sound" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-emerald-300" title="Âm thanh">🔊</button>
+                        <button id="btn-eco-mode" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-300" title="Chế độ Tiết Kiệm Pin (36fps + giảm tải GPU cho iPhone/Mobile, giữ nguyên 100% hoạt động thao trường)">🔋</button>
                         <button id="btn-restart" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-gray-200" title="Chơi lại màn này">↻</button>
                         <button id="btn-campaign-menu" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-amber-300" title="Danh sách Chiến dịch">☰</button>
                         <button id="btn-toggle-map" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-emerald-300 flex items-center gap-1" title="Ẩn/Hiện Radar">
@@ -1748,71 +1772,403 @@
 
         const camera = { x: WORLD_W / 2, y: WORLD_H / 2, zoom: 1, minZoom: 0.32, maxZoom: 2.5 };
 
-        // --- PROCEDURAL WEB AUDIO ENGINE ---
+        // --- NEXT-GEN MULTI-LAYER TACTICAL COMBAT ACOUSTICS ENGINE (Web Audio API) ---
+        // Features: Master Dynamics Compressor, Outdoor Valley Tail Reverb (Convolver), Soft-Clip Saturation,
+        // Cached Zero-GC Noise Buffers (White/Pink/Crackle), & Per-Shot Randomized Ballistic Signatures!
         class SoundEngine {
-            constructor() { this.enabled = true; this.ctx = null; }
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+                this.master = null;
+                this.reverbSend = null;
+                this.satCurve = null;
+                this.whiteBuf = null;
+                this.pinkBuf = null;
+                this.crackleBuf = null;
+            }
             init() {
                 if (!this.ctx) {
                     const AC = window.AudioContext || window.webkitAudioContext;
-                    if (AC) this.ctx = new AC();
+                    if (!AC) return;
+                    this.ctx = new AC();
+                    const sr = this.ctx.sampleRate;
+
+                    // 1) Master Dynamics Compressor -> prevents clipping during Grad salvos & keeps shots punchy
+                    const comp = this.ctx.createDynamicsCompressor();
+                    comp.threshold.value = -13;
+                    comp.knee.value = 18;
+                    comp.ratio.value = 6.5;
+                    comp.attack.value = 0.003;
+                    comp.release.value = 0.18;
+
+                    this.master = this.ctx.createGain();
+                    this.master.gain.value = 0.92;
+                    this.master.connect(comp);
+                    comp.connect(this.ctx.destination);
+
+                    // 2) Outdoor Firing-Range / Valley Tail Reverb (1.35s procedural stereo IR)
+                    try {
+                        const irLen = Math.floor(sr * 1.35);
+                        const irBuf = this.ctx.createBuffer(2, irLen, sr);
+                        for (let ch = 0; ch < 2; ch++) {
+                            const d = irBuf.getChannelData(ch);
+                            let lp = 0;
+                            for (let i = 0; i < irLen; i++) {
+                                const t = i / irLen;
+                                const early = (i === Math.floor(sr * 0.032) || i === Math.floor(sr * 0.071) || i === Math.floor(sr * 0.125)) ? 0.45 : 0;
+                                const raw = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.75);
+                                lp = lp * 0.72 + raw * 0.28;
+                                d[i] = lp * 0.48 + early * (ch === 0 ? 1 : 0.85);
+                            }
+                        }
+                        const conv = this.ctx.createConvolver();
+                        conv.buffer = irBuf;
+                        const revFilter = this.ctx.createBiquadFilter();
+                        revFilter.type = 'lowpass';
+                        revFilter.frequency.value = 1650;
+                        this.reverbSend = this.ctx.createGain();
+                        this.reverbSend.gain.value = 0.44;
+                        this.reverbSend.connect(conv);
+                        conv.connect(revFilter);
+                        revFilter.connect(this.master);
+                    } catch (e) {
+                        this.reverbSend = null;
+                    }
+
+                    // 3) Soft-clip ballistic saturation curve for authentic gunpowder bark
+                    const nCurve = 512;
+                    this.satCurve = new Float32Array(nCurve);
+                    for (let i = 0; i < nCurve; i++) {
+                        const x = (i * 2) / nCurve - 1;
+                        this.satCurve[i] = Math.tanh(x * 2.6);
+                    }
+
+                    // 4) Pre-generate reusable 2.0s noise buffers (zero GC allocation per shot!)
+                    const bufLen = Math.floor(sr * 2.0);
+                    this.whiteBuf = this.ctx.createBuffer(1, bufLen, sr);
+                    this.pinkBuf = this.ctx.createBuffer(1, bufLen, sr);
+                    this.crackleBuf = this.ctx.createBuffer(1, bufLen, sr);
+                    const wd = this.whiteBuf.getChannelData(0);
+                    const pd = this.pinkBuf.getChannelData(0);
+                    const cd = this.crackleBuf.getChannelData(0);
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < bufLen; i++) {
+                        const w = Math.random() * 2 - 1;
+                        wd[i] = w;
+                        b0 = 0.99886 * b0 + w * 0.0555179;
+                        b1 = 0.99332 * b1 + w * 0.0750759;
+                        b2 = 0.96900 * b2 + w * 0.1538520;
+                        b3 = 0.86650 * b3 + w * 0.3104856;
+                        b4 = 0.55000 * b4 + w * 0.5329522;
+                        b5 = -0.7616 * b5 - w * 0.0168980;
+                        pd[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.14));
+                        b6 = w * 0.115926;
+                        // Sparse gritty shrapnel/debris crackle pops
+                        cd[i] = (Math.random() < 0.045) ? (Math.random() * 2 - 1) : (w * 0.16);
+                    }
                 }
                 if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            }
+            _jitter(spread = 0.08) { return 1 + (Math.random() * 2 - 1) * spread; }
+            _makeShaper() {
+                const ws = this.ctx.createWaveShaper();
+                ws.curve = this.satCurve;
+                return ws;
+            }
+            _playBuf(buf, startTime, dur, { filterType = 'lowpass', freq1 = 1200, freq2 = null, q = 1.0, vol = 0.2, attack = 0.002, sat = false, rev = 0 } = {}) {
+                if (!this.ctx || !buf) return;
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+                const maxOff = Math.max(0, buf.duration - dur - 0.05);
+                const off = Math.random() * maxOff;
+
+                const flt = this.ctx.createBiquadFilter();
+                flt.type = filterType;
+                flt.Q.value = q;
+                flt.frequency.setValueAtTime(Math.max(25, freq1), startTime);
+                if (freq2 != null) {
+                    flt.frequency.exponentialRampToValueAtTime(Math.max(25, freq2), startTime + dur);
+                }
+
+                const g = this.ctx.createGain();
+                g.gain.setValueAtTime(0.0001, startTime);
+                g.gain.linearRampToValueAtTime(vol, startTime + attack);
+                g.gain.exponentialRampToValueAtTime(0.0008, startTime + dur);
+
+                let tail = flt;
+                src.connect(flt);
+                if (sat && this.satCurve) {
+                    const ws = this._makeShaper();
+                    tail.connect(ws);
+                    tail = ws;
+                }
+                tail.connect(g);
+                g.connect(this.master || this.ctx.destination);
+                if (rev > 0 && this.reverbSend) {
+                    const rg = this.ctx.createGain();
+                    rg.gain.value = rev;
+                    g.connect(rg);
+                    rg.connect(this.reverbSend);
+                }
+                src.start(startTime, off, dur + 0.02);
+            }
+            _playPitchBody(startTime, f1, f2, dur, type = 'sine', vol = 0.18, { sat = false, rev = 0, attack = 0.002 } = {}) {
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(Math.max(18, f1), startTime);
+                osc.frequency.exponentialRampToValueAtTime(Math.max(16, f2), startTime + dur);
+                g.gain.setValueAtTime(0.0001, startTime);
+                g.gain.linearRampToValueAtTime(vol, startTime + attack);
+                g.gain.exponentialRampToValueAtTime(0.0008, startTime + dur);
+                if (sat && this.satCurve) {
+                    const ws = this._makeShaper();
+                    osc.connect(ws); ws.connect(g);
+                } else {
+                    osc.connect(g);
+                }
+                g.connect(this.master || this.ctx.destination);
+                if (rev > 0 && this.reverbSend) {
+                    const rg = this.ctx.createGain();
+                    rg.gain.value = rev;
+                    g.connect(rg);
+                    rg.connect(this.reverbSend);
+                }
+                osc.start(startTime);
+                osc.stop(startTime + dur + 0.02);
             }
             playTone(f1, f2, dur, type = 'sine', vol = 0.1) {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const t = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const g = this.ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(f1, t);
-                osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
-                g.gain.setValueAtTime(vol, t);
-                g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-                osc.connect(g); g.connect(this.ctx.destination);
-                osc.start(t); osc.stop(t + dur);
+                this._playPitchBody(this.ctx.currentTime, f1, f2, dur, type, vol);
             }
             playNoise(dur, freq = 1000, vol = 0.14) {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const len = Math.floor(this.ctx.sampleRate * dur);
-                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-                const data = buf.getChannelData(0);
-                for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
-                const src = this.ctx.createBufferSource(); src.buffer = buf;
-                const flt = this.ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = freq;
-                const g = this.ctx.createGain();
-                g.gain.setValueAtTime(vol, this.ctx.currentTime);
-                g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-                src.connect(flt); flt.connect(g); g.connect(this.ctx.destination);
-                src.start();
+                this._playBuf(this.whiteBuf, this.ctx.currentTime, dur, { filterType: 'lowpass', freq1: freq, vol });
             }
-            click() { this.playTone(860, 600, 0.04, 'triangle', 0.06); }
-            buy() { this.playTone(620, 980, 0.09, 'triangle', 0.1); setTimeout(() => this.playTone(980, 1320, 0.12, 'triangle', 0.09), 75); }
-            waypoint() { this.playTone(660, 920, 0.045, 'sine', 0.05); }
-            silencedShot() { this.playTone(300, 85, 0.075, 'triangle', 0.1); this.playNoise(0.055, 1700, 0.09); }
-            sniperShot() { this.playTone(460, 70, 0.13, 'sawtooth', 0.13); this.playNoise(0.1, 2200, 0.14); }
-            enemyShot() { this.playTone(210, 55, 0.11, 'square', 0.1); this.playNoise(0.11, 1400, 0.16); }
-            armorClink() { this.playTone(1150, 720, 0.06, 'triangle', 0.09); }
-            stealthKill() { this.playNoise(0.08, 880, 0.13); this.playTone(170, 65, 0.09, 'sine', 0.09); }
-            tunnel() { this.playTone(220, 460, 0.18, 'sine', 0.09); this.playNoise(0.12, 700, 0.08); }
-            decoy() { this.playTone(520, 260, 0.08, 'sine', 0.09); setTimeout(() => this.playTone(420, 220, 0.06, 'sine', 0.06), 65); }
-            c4Beep() { this.playTone(1380, 1380, 0.07, 'square', 0.07); }
-            powerDown() { this.playTone(540, 65, 0.45, 'sawtooth', 0.12); }
-            hackDone() { this.playTone(680, 1020, 0.12, 'triangle', 0.09); setTimeout(() => this.playTone(900, 1320, 0.16, 'triangle', 0.09), 90); }
-            explosion() { this.playTone(105, 22, 0.72, 'sawtooth', 0.26); this.playNoise(0.8, 620, 0.32); }
-            shellWhistle() { this.playTone(1150, 320, 0.52, 'sine', 0.08); }
-            jetPass() { this.playNoise(1.25, 950, 0.24); this.playTone(160, 70, 1.1, 'sawtooth', 0.1); }
-            brrrt() { this.playTone(115, 92, 0.45, 'sawtooth', 0.18); this.playNoise(0.42, 1600, 0.22); }
-            uavPing() { this.playTone(1180, 1520, 0.14, 'sine', 0.08); setTimeout(() => this.playTone(1520, 1180, 0.14, 'sine', 0.06), 140); }
-            heal() { this.playTone(520, 780, 0.16, 'sine', 0.09); setTimeout(() => this.playTone(780, 1040, 0.2, 'sine', 0.09), 110); }
-            alarm() { this.playTone(760, 560, 0.15, 'sawtooth', 0.09); }
-            radioCall() { this.playTone(920, 1280, 0.14, 'square', 0.08); setTimeout(() => this.playTone(1280, 920, 0.14, 'square', 0.08), 160); }
-            victory() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, f * 1.02, 0.24, 'triangle', 0.11), i * 115)); }
+
+            // === TACTICAL UI & FOLEY ===
+            click() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 1180, 680, 0.028, 'triangle', 0.055);
+                this._playBuf(this.whiteBuf, t, 0.016, { filterType: 'bandpass', freq1: 3200, q: 2.2, vol: 0.04 });
+            }
+            buy() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 660, 990, 0.08, 'triangle', 0.09);
+                this._playPitchBody(t + 0.075, 990, 1340, 0.11, 'triangle', 0.085);
+            }
+            waypoint() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 760, 1080, 0.042, 'sine', 0.045);
+            }
+
+            // === REALISTIC BALLISTIC WEAPONS ===
+            // 1) Suppressed rifle / SMG / tactical pistol: tight pneumatic baffle thump + metallic bolt click
+            silencedShot() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.08);
+                this._playBuf(this.pinkBuf, t, 0.055, { filterType: 'bandpass', freq1: 1650 * j, freq2: 520, q: 1.4, vol: 0.16, attack: 0.001, rev: 0.12 });
+                this._playPitchBody(t, 195 * j, 58, 0.052, 'triangle', 0.13);
+                this._playBuf(this.whiteBuf, t + 0.012, 0.022, { filterType: 'highpass', freq1: 3600 * j, vol: 0.065 });
+            }
+            // 2) Unsuppressed Assault Rifle / RPK (AK-47, AK-74, M4A1, SCAR-H): supersonic crack + gas thump + bolt clack + range echo
+            rifleShot() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.09);
+                // Sharp supersonic muzzle crack
+                this._playBuf(this.whiteBuf, t, 0.036, { filterType: 'highpass', freq1: 1700 * j, vol: 0.24, attack: 0.001, sat: true, rev: 0.28 });
+                // Mid-range powder bark
+                this._playBuf(this.pinkBuf, t, 0.13, { filterType: 'bandpass', freq1: 1250 * j, freq2: 340, q: 0.85, vol: 0.26, attack: 0.002, sat: true, rev: 0.34 });
+                // Chest-punch chamber thump
+                this._playPitchBody(t, 185 * j, 46, 0.085, 'triangle', 0.22, { sat: true });
+                // Metallic bolt carrier clack
+                this._playBuf(this.whiteBuf, t + 0.018, 0.025, { filterType: 'bandpass', freq1: 3100 * j, q: 3.0, vol: 0.07 });
+            }
+            // 3) Hostile Enemy Rifle / PKM: harsher deeper bark so player distinguishes enemy gunfire immediately
+            enemyShot() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.1);
+                this._playBuf(this.whiteBuf, t, 0.042, { filterType: 'bandpass', freq1: 1380 * j, freq2: 460, q: 1.0, vol: 0.22, attack: 0.001, sat: true, rev: 0.28 });
+                this._playBuf(this.pinkBuf, t, 0.14, { filterType: 'lowpass', freq1: 1100 * j, freq2: 260, vol: 0.23, sat: true, rev: 0.3 });
+                this._playPitchBody(t, 150 * j, 40, 0.095, 'sawtooth', 0.13, { sat: true });
+            }
+            // 4) Heavy Machine Gun (12.7mm NSV / Kord / DShK / 30mm autocannon): booming bass hammer + heavy receiver slam
+            heavyMgShot() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.07);
+                this._playPitchBody(t, 132 * j, 34, 0.13, 'triangle', 0.32, { sat: true, rev: 0.38 });
+                this._playBuf(this.whiteBuf, t, 0.055, { filterType: 'highpass', freq1: 1200 * j, vol: 0.26, sat: true, rev: 0.36 });
+                this._playBuf(this.pinkBuf, t, 0.18, { filterType: 'lowpass', freq1: 980 * j, freq2: 220, vol: 0.3, sat: true, rev: 0.42 });
+            }
+            // 5) High-Caliber Sniper Rifle (SVD / M24 / Barrett): razor supersonic whip-crack + heavy boom + canyon echo
+            sniperShot() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.06);
+                this._playBuf(this.whiteBuf, t, 0.052, { filterType: 'highpass', freq1: 2100 * j, vol: 0.32, attack: 0.001, sat: true, rev: 0.52 });
+                this._playBuf(this.pinkBuf, t, 0.24, { filterType: 'bandpass', freq1: 1150 * j, freq2: 220, q: 0.7, vol: 0.30, sat: true, rev: 0.62 });
+                this._playPitchBody(t, 165 * j, 34, 0.16, 'triangle', 0.28, { sat: true, rev: 0.48 });
+            }
+            // 6) Anti-Tank Rocket / B41 / RPG-7 / LAW / Tandem ATGM: ignition pop + signature backblast WHOOSH + rocket motor hiss!
+            antiTankFire() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.07);
+                // Booster ignition thump
+                this._playPitchBody(t, 210 * j, 48, 0.11, 'triangle', 0.30, { sat: true, rev: 0.35 });
+                this._playBuf(this.whiteBuf, t, 0.05, { filterType: 'highpass', freq1: 1500 * j, vol: 0.22, sat: true });
+                // Signature tube backblast WHOOSH (sweeping pressurized flame)
+                this._playBuf(this.pinkBuf, t + 0.01, 0.44, { filterType: 'bandpass', freq1: 420 * j, freq2: 1850 * j, q: 1.1, vol: 0.36, attack: 0.035, sat: true, rev: 0.42 });
+                // Streaking rocket motor tail hiss
+                this._playBuf(this.whiteBuf, t + 0.08, 0.56, { filterType: 'bandpass', freq1: 2400 * j, freq2: 720, q: 1.4, vol: 0.18, attack: 0.06, rev: 0.30 });
+            }
+            // 7) 155mm Howitzer & 125mm T-90S Tank Cannon Firing: massive chest-rattling breech boom + valley thunder
+            artilleryFire() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.06);
+                // Massive sub-bass pressure wave
+                this._playPitchBody(t, 102 * j, 22, 0.38, 'sine', 0.48, { sat: true, rev: 0.65 });
+                this._playPitchBody(t, 165 * j, 36, 0.22, 'triangle', 0.34, { sat: true });
+                // Sharp muzzle-brake blast crack
+                this._playBuf(this.whiteBuf, t, 0.085, { filterType: 'highpass', freq1: 1150 * j, vol: 0.32, attack: 0.001, sat: true, rev: 0.68 });
+                // Deep roaring gunpowder tail across the shooting range
+                this._playBuf(this.pinkBuf, t + 0.015, 0.72, { filterType: 'lowpass', freq1: 1100 * j, freq2: 140, vol: 0.38, attack: 0.008, sat: true, rev: 0.75 });
+            }
+            // 8) MLRS / BM-21 Grad / TOS-1A / HIMARS Rocket Rail Launch: roaring jet-flame ignition + tearing crackle
+            mlrsLaunch() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.08);
+                this._playPitchBody(t, 145 * j, 42, 0.18, 'triangle', 0.24, { sat: true });
+                this._playBuf(this.pinkBuf, t, 0.58, { filterType: 'bandpass', freq1: 320 * j, freq2: 1650 * j, q: 0.9, vol: 0.38, attack: 0.04, sat: true, rev: 0.48 });
+                this._playBuf(this.crackleBuf, t + 0.03, 0.48, { filterType: 'bandpass', freq1: 2200 * j, freq2: 680, q: 1.2, vol: 0.24, attack: 0.04, sat: true, rev: 0.36 });
+            }
+            // 9) Layered Realistic Combat Explosions (3 organic variations + sub-bass + fireball + falling shrapnel/dirt crackle)
+            explosion(scale = 1.0) {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const s = Math.max(0.45, Math.min(1.45, scale || 1.0));
+                const j = this._jitter(0.11);
+                // Layer 1: Sub-bass shockwave thump
+                this._playPitchBody(t, 82 * j, 18, 0.52 * s, 'sine', 0.44 * s, { sat: true, rev: 0.55 });
+                this._playPitchBody(t, 140 * j, 28, 0.28 * s, 'triangle', 0.30 * s, { sat: true });
+                // Layer 2: Instantaneous high-energy detonation crack
+                this._playBuf(this.whiteBuf, t, 0.055 * s, { filterType: 'highpass', freq1: 1450 * j, vol: 0.30 * s, attack: 0.001, sat: true, rev: 0.5 });
+                // Layer 3: Expanding fireball roar (sweeping lowpass pink noise)
+                this._playBuf(this.pinkBuf, t + 0.01, 0.95 * s, { filterType: 'lowpass', freq1: 1480 * j, freq2: 135, vol: 0.42 * s, attack: 0.012, sat: true, rev: 0.70 });
+                // Layer 4: Flying shrapnel, gravel & earth debris raining down
+                this._playBuf(this.crackleBuf, t + 0.09, 0.82 * s, { filterType: 'bandpass', freq1: 1900 * j, freq2: 420, q: 0.8, vol: 0.22 * s, attack: 0.06, rev: 0.45 });
+            }
+            // 10) Incoming Artillery / Mortar Shell Whistle (Doppler wind whistle)
+            shellWhistle() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.08);
+                this._playPitchBody(t, 1280 * j, 310 * j, 0.58, 'sine', 0.075, { attack: 0.06, rev: 0.35 });
+                this._playBuf(this.pinkBuf, t, 0.55, { filterType: 'bandpass', freq1: 1450 * j, freq2: 380 * j, q: 3.5, vol: 0.09, attack: 0.08, rev: 0.3 });
+            }
+            // 11) Jet CAS Flyby (Doppler turbine roar + afterburner wash)
+            jetPass() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playBuf(this.pinkBuf, t, 1.55, { filterType: 'bandpass', freq1: 1350, freq2: 240, q: 0.75, vol: 0.34, attack: 0.22, sat: true, rev: 0.55 });
+                this._playBuf(this.whiteBuf, t + 0.08, 1.35, { filterType: 'highpass', freq1: 1800, freq2: 450, vol: 0.14, attack: 0.28, rev: 0.4 });
+                this._playPitchBody(t, 240, 72, 1.35, 'sawtooth', 0.085, { attack: 0.18, rev: 0.35 });
+            }
+            // 12) 30mm Rotary Cannon BRRRT (A-10 / Su-30 strafe)
+            brrrt() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 76, 56, 0.52, 'sawtooth', 0.26, { sat: true, rev: 0.58 });
+                this._playPitchBody(t, 152, 112, 0.50, 'square', 0.12, { sat: true });
+                this._playBuf(this.pinkBuf, t, 0.54, { filterType: 'bandpass', freq1: 1450, freq2: 520, q: 0.9, vol: 0.28, sat: true, rev: 0.55 });
+            }
+            // 13) Metallic Armor Ricochet PING
+            armorClink() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                const j = this._jitter(0.12);
+                this._playPitchBody(t, 2650 * j, 1420 * j, 0.12, 'triangle', 0.11, { rev: 0.25 });
+                this._playPitchBody(t, 4120 * j, 2980 * j, 0.09, 'sine', 0.075);
+            }
+            stealthKill() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playBuf(this.pinkBuf, t, 0.09, { filterType: 'lowpass', freq1: 680, vol: 0.18 });
+                this._playPitchBody(t, 145, 48, 0.09, 'sine', 0.14);
+            }
+            tunnel() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 190, 420, 0.18, 'sine', 0.09, { rev: 0.3 });
+                this._playBuf(this.pinkBuf, t, 0.14, { filterType: 'lowpass', freq1: 620, vol: 0.1 });
+            }
+            decoy() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playBuf(this.whiteBuf, t, 0.035, { filterType: 'bandpass', freq1: 1800, q: 2.0, vol: 0.1 });
+                this._playPitchBody(t, 480, 210, 0.06, 'triangle', 0.075);
+                this._playPitchBody(t + 0.07, 360, 180, 0.05, 'triangle', 0.05);
+            }
+            c4Beep() { this.playTone(1580, 1560, 0.065, 'square', 0.065); }
+            powerDown() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 520, 52, 0.48, 'sawtooth', 0.12, { rev: 0.25 });
+                this._playBuf(this.pinkBuf, t, 0.35, { filterType: 'lowpass', freq1: 900, freq2: 180, vol: 0.11 });
+            }
+            hackDone() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 720, 1060, 0.11, 'triangle', 0.085);
+                this._playPitchBody(t + 0.09, 1060, 1420, 0.15, 'triangle', 0.085);
+            }
+            uavPing() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 1220, 1560, 0.13, 'sine', 0.075, { rev: 0.3 });
+                this._playPitchBody(t + 0.14, 1560, 1220, 0.13, 'sine', 0.055, { rev: 0.3 });
+            }
+            heal() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 520, 780, 0.15, 'sine', 0.085);
+                this._playPitchBody(t + 0.11, 780, 1060, 0.19, 'sine', 0.085);
+            }
+            alarm() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playPitchBody(t, 780, 540, 0.16, 'sawtooth', 0.095, { rev: 0.25 });
+            }
+            // Authentic military radio squelch + Roger beep
+            radioCall() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                this._playBuf(this.whiteBuf, t, 0.055, { filterType: 'bandpass', freq1: 2400, q: 1.8, vol: 0.085 });
+                this._playPitchBody(t + 0.045, 1180, 1180, 0.075, 'sine', 0.07);
+                this._playPitchBody(t + 0.13, 880, 880, 0.085, 'sine', 0.065);
+                this._playBuf(this.whiteBuf, t + 0.22, 0.045, { filterType: 'bandpass', freq1: 2200, q: 1.8, vol: 0.065 });
+            }
+            victory() {
+                if (!this.enabled) return; this.init(); if (!this.ctx) return;
+                const t = this.ctx.currentTime;
+                [523, 659, 784, 1046].forEach((f, i) => this._playPitchBody(t + i * 0.115, f, f * 1.01, 0.26, 'triangle', 0.10, { rev: 0.35 }));
+            }
             tinnitus(intensity = 0.7, duration = 3.2) {
-                if (this.muted) return;
+                if (!this.enabled || this.muted) return;
                 this.init();
                 if (!this.ctx) return;
                 try {
@@ -1828,7 +2184,7 @@
                         gain.gain.setValueAtTime(0.0001, now);
                         gain.gain.linearRampToValueAtTime(idx === 0 ? vol : vol * 0.42, now + 0.06);
                         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-                        osc.connect(gain); gain.connect(this.ctx.destination);
+                        osc.connect(gain); gain.connect(this.master || this.ctx.destination);
                         osc.start(now); osc.stop(now + dur + 0.05);
                     });
                 } catch (e) {}
@@ -9562,8 +9918,58 @@
             return { w, h };
         }
 
+        const IS_TOUCH_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '')
+            || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        let ecoMode = (typeof profile !== 'undefined' && typeof profile.ecoMode === 'boolean') ? profile.ecoMode : IS_TOUCH_MOBILE;
+
+        function applyEcoModeUI() {
+            document.body.classList.toggle('eco-mode', !!ecoMode);
+            const btn = document.getElementById('btn-eco-mode');
+            if (btn) {
+                btn.classList.toggle('active-emerald', !!ecoMode);
+                btn.innerHTML = ecoMode ? '🔋<span class="hidden sm:inline ml-0.5">ECO</span>' : '⚡';
+                btn.title = ecoMode
+                    ? 'Tiết Kiệm Pin ĐANG BẬT (36fps • DPR 1.25 • Mát máy iPhone, bấm để tắt)'
+                    : 'Chế độ Hiệu Năng Cao 60fps (Bấm để bật Tiết Kiệm Pin cho iPhone/Mobile)';
+            }
+        }
+
+        function toggleEcoMode() {
+            ecoMode = !ecoMode;
+            if (typeof profile !== 'undefined') {
+                profile.ecoMode = ecoMode;
+                if (typeof saveProfile === 'function') saveProfile();
+            }
+            applyEcoModeUI();
+            resizeCanvas();
+            if (typeof showToast === 'function') {
+                showToast(
+                    ecoMode
+                        ? '🔋 Đã BẬT Tiết Kiệm Pin (36fps • giảm tải GPU cho iPhone — mọi hoạt động thao trường vẫn chạy 100%!)'
+                        : '⚡ Đã chuyển sang chế độ Hiệu Năng Cao (60fps • DPR tối đa).',
+                    ecoMode ? 'emerald' : 'amber'
+                );
+            }
+        }
+
+        const _viewBounds = { minX: -1e6, maxX: 1e6, minY: -1e6, maxY: 1e6 };
+        function updateViewBounds(vw, vh) {
+            const z = Math.max(0.15, camera.zoom || 1);
+            const hw = (vw / 2) / z;
+            const hh = (vh / 2) / z;
+            _viewBounds.minX = camera.x - hw;
+            _viewBounds.maxX = camera.x + hw;
+            _viewBounds.minY = camera.y - hh;
+            _viewBounds.maxY = camera.y + hh;
+        }
+        function isInView(x, y, pad = 120) {
+            return (x + pad >= _viewBounds.minX) && (x - pad <= _viewBounds.maxX)
+                && (y + pad >= _viewBounds.minY) && (y - pad <= _viewBounds.maxY);
+        }
+
         function resizeCanvas() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const maxDpr = ecoMode ? 1.25 : 2;
+            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
             const { w, h } = getViewSize();
             canvas.width = Math.floor(w * dpr);
             canvas.height = Math.floor(h * dpr);
@@ -9885,6 +10291,7 @@
                 tb1ArtyPendingSalvo: [],
                 tb1AutoArtyShells: [],
                 tb1DustClouds: [],
+                firePatches: [],
                 tb1Checkpoints: m.tb1Checkpoints ? m.tb1Checkpoints.map(c => ({ ...c, done: false })) : [],
                 memorialReadOnce: false,
                 tb1MpSquad: [],
@@ -17489,6 +17896,8 @@
                         triggerHeavyBlast(sx, sy, art.blastR || 118, art.dmg || 240, art.isThermo ? 680 : 520, true, true);
                         if (art.isThermo) {
                             state.effects.push({ type: 'noise', x: sx, y: sy, r: 14, maxR: 145, life: 0.52, maxLife: 0.52, color: 'rgba(249,115,22,0.78)' });
+                            state.effects.push({ type: 'explosion', x: sx, y: sy, r: 18, maxR: 155, life: 0.78, maxLife: 0.78, isThermo: true });
+                            spawnIncendiaryFire(sx, sy, 86, 11.5, true);
                         }
                         if (art.isGuided || art.isThermo) {
                             for (const en of state.enemies) {
@@ -18132,6 +18541,7 @@
                 r.isTandem ? 7.6 : 6.6,
                 'atgm'
             );
+            spawnIncendiaryFire(r.x, r.y, r.isTandem ? 54 : 38, r.isTandem ? 7.0 : 5.0, !!r.isTandem);
             for (const e of state.enemies) {
                 if (!e.alive || e.moleDisguised) continue;
                 if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat') && dist(r.x, r.y, e.x, e.y) <= 145) {
@@ -18199,8 +18609,35 @@
             }
         }
 
+        function spawnIncendiaryFire(x, y, radius = 58, duration = 9.0, isThermo = false) {
+            if (!state) return;
+            state.firePatches = state.firePatches || [];
+            if (state.firePatches.length >= 28) state.firePatches.shift();
+            const flames = [];
+            const cnt = isThermo ? 9 : 6;
+            for (let i = 0; i < cnt; i++) {
+                const a = (i / cnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+                const d = (i === 0) ? 0 : radius * (0.22 + Math.random() * 0.58);
+                flames.push({
+                    ox: Math.cos(a) * d,
+                    oy: Math.sin(a) * d,
+                    r: (isThermo ? 14 : 9) + Math.random() * (isThermo ? 14 : 9),
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+            state.firePatches.push({
+                x, y, r: radius, life: duration, maxLife: duration,
+                isThermo: !!isThermo, phase: Math.random() * Math.PI * 2, flames
+            });
+        }
+
         function updateDustClouds(dt) {
             if (!state) return;
+            state.firePatches = state.firePatches || [];
+            for (let i = state.firePatches.length - 1; i >= 0; i--) {
+                state.firePatches[i].life -= dt;
+                if (state.firePatches[i].life <= 0) state.firePatches.splice(i, 1);
+            }
             state.tb1DustClouds = state.tb1DustClouds || [];
             for (let i = state.tb1DustClouds.length - 1; i >= 0; i--) {
                 const dc = state.tb1DustClouds[i];
@@ -19734,7 +20171,7 @@
                         const fireDist = e.role === 'sniper' ? e.visionRange + 60 : e.visionRange + 45;
                         if (e.fireCd <= 0 && closestD < fireDist) {
                             e.fireCd = e.role === 'turret' ? 0.24 : (e.role === 'robodog' ? 0.40 : ((e.role === 'patrol_boat' || e.role === 'speed_boat') ? 0.38 : (e.role === 'landing_ship' ? 0.55 : (e.role === 't90' ? 1.65 : ((e.role === 'apc' || e.role === 'amphib_zbd') ? 0.44 : (e.role === 'at' ? 2.4 : (e.role === 'boss' ? 0.58 : (e.role === 'sniper' ? 1.65 : (e.role === 'heavy' ? 0.72 : 0.85)))))))));
-                            if (e.role === 'at') sfx.shellWhistle(); else if (e.role === 'sniper') sfx.sniperShot(); else sfx.enemyShot();
+                            if (e.role === 'at') sfx.antiTankFire(); else if (e.role === 'sniper') sfx.sniperShot(); else sfx.enemyShot();
                             const shotAng = e.angle + (Math.random() - 0.5) * (e.role === 'sniper' ? 0.035 : (e.role === 'at' ? 0.05 : 0.13));
                             const bSpd = e.role === 'sniper' ? 960 : (e.role === 'at' ? 480 : 740);
                             state.bullets.push({
@@ -19754,7 +20191,7 @@
                             const retAng = Math.atan2(e.investigatePos.y - e.y, e.investigatePos.x - e.x);
                             e.angle = retAng;
                             e.fireCd = e.role === 'turret' ? 0.30 : (e.role === 'sniper' ? 1.55 : (e.role === 'at' ? 2.5 : 0.95));
-                            if (e.role === 'at') sfx.shellWhistle(); else if (e.role === 'sniper') sfx.sniperShot(); else sfx.enemyShot();
+                            if (e.role === 'at') sfx.antiTankFire(); else if (e.role === 'sniper') sfx.sniperShot(); else sfx.enemyShot();
                             const shotAng = retAng + (Math.random() - 0.5) * (e.role === 'sniper' ? 0.045 : 0.14);
                             const bSpd = e.role === 'sniper' ? 980 : (e.role === 'at' ? 520 : 780);
                             state.bullets.push({
@@ -20875,7 +21312,7 @@
             state.targetingTandem = false;
             const ang = Math.atan2(wy - u.y, wx - u.x);
             u.angle = ang;
-            sfx.shellWhistle();
+            sfx.antiTankFire();
             state.lawRockets.push({
                 x: u.x + Math.cos(ang) * 18, y: u.y + Math.sin(ang) * 18,
                 tx: wx, ty: wy, angle: ang, speed: 680, shooter: u, isTandem: true
@@ -21929,7 +22366,7 @@
                     x: mx, y: my, tx: ftx, ty: fty, ang,
                     speed: pit.speed * (0.94 + Math.random() * 0.12),
                     kind: pit.kind, dmg: pit.dmg, blastR: pit.blastR,
-                    isTandem: !!pit.isTandem, label: pit.shortLbl,
+                    isTandem: !!pit.isTandem, isThermo: pit.type === 'tos', label: pit.shortLbl,
                     trail: [{ x: mx, y: my }]
                 });
             }
@@ -21937,7 +22374,7 @@
             state.effects.push({ type: 'ring', x: pit.x + Math.cos(baseAng) * 32, y: pit.y + Math.sin(baseAng) * 32, r: 8, maxR: 52, life: 0.28, maxLife: 0.28, color: '#fb923c' });
             state.effects.push({ type: 'ring', x: pit.x, y: pit.y, r: 16, maxR: 84, life: 0.42, maxLife: 0.42, color: 'rgba(203,213,225,0.55)' });
             spawnTb1ArtilleryDust(pit.x, pit.y, baseAng, pit.type === 'howitzer' ? 1.15 : 1.05, 152, 8.2);
-            if (pit.type === 'howitzer') { sfx.explosion(); } else { sfx.shellWhistle(); }
+            if (pit.type === 'howitzer') { sfx.artilleryFire(); } else { sfx.mlrsLaunch(); }
             addFloatingText(pit.x, pit.y - 44, `💥 KHAI HỎA ${pit.shortLbl.toUpperCase()}!`, '#fb923c');
             showToast(`💥 ${pit.lbl} đã khai hỏa ${count > 1 ? count + ' quả đạn' : '1 phát đạn thật'} tới tọa độ mục tiêu!`, 'emerald');
             return true;
@@ -22253,8 +22690,6 @@
                     if (!state.tb1AtCeasefire && allAt.length > 0 && aliveAt.length === 0) {
                         state.tb1AtCeasefire = true;
                         downedAt.forEach(d => { d._claimedBy = null; });
-                        addFloatingText(4410, 2265, '🚩 HẾT BIA TĂNG! NGỪNG BẮN B41 — KỸ THUẬT RA THAY BIA!', '#fde047');
-                        showToast('🚩 Khu F1 ngừng bắn B41 — 2 Kỹ thuật viên đang chạy ra thay Bia Xe Tăng mới!', 'amber');
                     }
                     let tgt = null;
                     if (state.tb1AtCeasefire && downedAt.length > 0) {
@@ -22282,7 +22717,6 @@
                             if (npc._fixT >= 1.0) {
                                 tgt.alive = true; tgt.hp = tgt.maxHp || 240; tgt._claimedBy = null; npc._fixT = 0;
                                 if (typeof sfx !== 'undefined' && sfx.click) sfx.click();
-                                addFloatingText(tgt.x, tgt.y - 26, '🎯 ĐÃ THAY BIA XE TĂNG MỚI!', '#4ade80');
                             }
                         }
                     } else if (!atHome) {
@@ -22298,7 +22732,6 @@
                         if (allSafe) {
                             state.tb1AtCeasefire = false;
                             addFloatingText(4410, 2265, '🚩 AN TOÀN! B41 TIẾP TỤC KHAI HỎA!', '#4ade80');
-                            showToast('🚩 Kỹ thuật thay bia Khu F1 đã vào hầm — Xạ thủ B41 tiếp tục bắn đón bia xe tăng!', 'emerald');
                         }
                     }
                     continue;
@@ -22340,8 +22773,6 @@
                     if (!state.tb1RangeCeasefire && allBia.length > 0 && aliveBia.length === 0) {
                         state.tb1RangeCeasefire = true;
                         downed.forEach(d => { d._claimedBy = null; });
-                        addFloatingText(720, 2345, '🚩 HẾT BIA! NGỪNG BẮN — 2 LÍNH RA DỰNG LẠI 1 LƯỢT!', '#fde047');
-                        showToast('🚩 Đã hạ sạch Bia Số 4 — Trường bắn ngừng bắn để 2 Lính Dựng Bia chạy ra thay 1 lượt!', 'amber');
                     }
                     // Pick either already-claimed target or nearest unclaimed downed Bia Số 4!
                     let tgt = null;
@@ -22381,7 +22812,6 @@
                                 tgt._claimedBy = null;
                                 npc._fixT = 0;
                                 if (typeof sfx !== 'undefined' && sfx.click) sfx.click();
-                                addFloatingText(tgt.x, tgt.y - 24, '🎯 ĐÃ DỰNG BIA MỚI!', '#4ade80');
                             }
                         }
                     } else if (!atHome) {
@@ -22404,7 +22834,6 @@
                         if (allSettersSafe) {
                             state.tb1RangeCeasefire = false;
                             addFloatingText(720, 2345, '🚩 AN TOÀN! TIẾP TỤC BẮN!', '#4ade80');
-                            showToast('🚩 Cả 2 Lính Dựng Bia đã rút về chốt an toàn — Trường Bắn Bộ Binh tiếp tục khai hỏa!', 'emerald');
                         }
                     }
                     continue;
@@ -22678,7 +23107,7 @@
                         const camNear = dist(camera.x, camera.y, pit.x, pit.y) < 1350;
                         const sqNear = state.squad.some(u => u.alive && dist(u.x, u.y, pit.x, pit.y) < 1200);
                         if (camNear || sqNear) {
-                            if (pit.type === 'howitzer') { sfx.explosion(); } else { sfx.shellWhistle(); }
+                            if (pit.type === 'howitzer') { sfx.artilleryFire(); } else { sfx.mlrsLaunch(); }
                         }
                     } else {
                         // Subtle extra dust puff per staggered rocket
@@ -22752,11 +23181,18 @@
                     sh.trail.push({ x: nx, y: ny });
                     if (sh.trail.length > 14) sh.trail.shift();
                     if (p >= 1) {
-                        // Impact VFX in Khu F1 / F2 range (ambient drill blast + crater dust)
-                        const blastCol = sh.pitType === 'tos' ? '#f97316' : (sh.pitType === 'himars' ? '#fde047' : '#fb923c');
+                        // Impact VFX in Khu F1 / F2 range (ambient drill blast + crater dust + glowing fire for TOS-1A/shells)
+                        const isTos = sh.pitType === 'tos';
+                        const blastCol = isTos ? '#f97316' : (sh.pitType === 'himars' ? '#fde047' : '#fb923c');
+                        state.effects.push({ type: 'explosion', x: sh.tx, y: sh.ty, r: 12, maxR: isTos ? 136 : (sh.blastR * 0.75), life: isTos ? 0.74 : 0.48, maxLife: isTos ? 0.74 : 0.48, isThermo: isTos });
                         state.effects.push({ type: 'ring', x: sh.tx, y: sh.ty, r: 10, maxR: sh.blastR * 0.82, life: 0.48, maxLife: 0.48, color: blastCol });
                         state.effects.push({ type: 'ring', x: sh.tx, y: sh.ty, r: 6, maxR: sh.blastR * 0.45, life: 0.26, maxLife: 0.26, color: '#fef08a' });
-                        spawnTb1ArtilleryDust(sh.tx, sh.ty, sh.ang, 0.72, 95, 5.2);
+                        spawnTb1ArtilleryDust(sh.tx, sh.ty, sh.ang, isTos ? 0.92 : 0.72, isTos ? 115 : 95, isTos ? 6.5 : 5.2, isTos ? 'atgm' : 'arty');
+                        if (isTos) {
+                            spawnIncendiaryFire(sh.tx, sh.ty, 76, 10.5, true);
+                        } else if (sh.pitType === 'mlrs' || sh.pitType === 'himars') {
+                            spawnIncendiaryFire(sh.tx, sh.ty, 42, 5.2, false);
+                        }
                         if (dist(camera.x, camera.y, sh.tx, sh.ty) < 950) {
                             sfx.explosion();
                         }
@@ -22791,6 +23227,12 @@
                         damageSamSitesInRadius(pr.x, pr.y, pr.blastR + 18, pr.dmg);
                         if (pr.kind === 'atgm') {
                             spawnTb1ArtilleryDust(pr.x, pr.y, pr.ang || 0, pr.isTandem ? 1.15 : 0.96, pr.isTandem ? 136 : 114, 7.2, 'atgm');
+                            if (pr.isThermo) {
+                                state.effects.push({ type: 'explosion', x: pr.x, y: pr.y, r: 16, maxR: 148, life: 0.75, maxLife: 0.75, isThermo: true });
+                                spawnIncendiaryFire(pr.x, pr.y, 82, 11.0, true);
+                            } else {
+                                spawnIncendiaryFire(pr.x, pr.y, 44, 5.5, false);
+                            }
                         }
                     } else {
                         // 12.7mm / 7.62mm direct heavy impact
@@ -23499,6 +23941,7 @@
             }
             // Draw friendly TB1 Garrison NPCs (guards, commander, spotters, Bếp Hoàng Cầm cooks, medics, artillery crew)
             for (const npc of (state.tb1GarrisonNpcs || [])) {
+                if (!isInView(npc.x, npc.y, 140)) continue;
                 ctx.save();
                 ctx.translate(npc.x, npc.y);
                 if (npc.role === 'swimmer') {
@@ -23806,6 +24249,7 @@
             }
             ctx.scale(camera.zoom, camera.zoom);
             ctx.translate(-camera.x, -camera.y);
+            updateViewBounds(vw, vh);
 
             ctx.drawImage(terrainCanvas, 0, 0);
             drawWaterAndProps();
@@ -23860,6 +24304,34 @@
                 }
                 ctx.restore();
             }
+            // Render burning incendiary / thermobaric ground fire patches (TOS-1A, ATGM, barrels)
+            if (state.firePatches && state.firePatches.length) {
+                const nowMs = performance.now();
+                ctx.save();
+                for (const fp of state.firePatches) {
+                    if (!isInView(fp.x, fp.y, fp.r + 70)) continue;
+                    const lifeFrac = clamp(fp.life / Math.min(2.5, fp.maxLife), 0, 1);
+                    // Scorched ground char ring
+                    ctx.fillStyle = `rgba(24, 18, 14, ${(0.42 * lifeFrac).toFixed(3)})`;
+                    ctx.beginPath(); ctx.arc(fp.x, fp.y, fp.r * 0.72, 0, Math.PI * 2); ctx.fill();
+                    // Flickering flame tongues & glowing coals
+                    for (const fl of fp.flames) {
+                        const flick = 0.78 + 0.32 * Math.sin(nowMs * 0.018 + fl.phase);
+                        const fr = fl.r * flick * (0.45 + 0.55 * lifeFrac);
+                        const fx = fp.x + fl.ox + Math.sin(nowMs * 0.012 + fl.phase) * 2.5;
+                        const fy = fp.y + fl.oy - Math.abs(Math.cos(nowMs * 0.015 + fl.phase)) * 3.5;
+                        const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, fr * 1.45);
+                        fg.addColorStop(0, `rgba(255, 251, 214, ${(0.92 * lifeFrac).toFixed(3)})`);
+                        fg.addColorStop(0.38, fp.isThermo ? `rgba(249, 115, 22, ${(0.82 * lifeFrac).toFixed(3)})` : `rgba(251, 146, 60, ${(0.76 * lifeFrac).toFixed(3)})`);
+                        fg.addColorStop(0.75, `rgba(220, 38, 38, ${(0.42 * lifeFrac).toFixed(3)})`);
+                        fg.addColorStop(1, 'rgba(185, 28, 28, 0)');
+                        ctx.fillStyle = fg;
+                        ctx.beginPath(); ctx.arc(fx, fy, fr * 1.45, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.restore();
+            }
+
             // Render flying sequential Khu G artillery shells & rockets (arcing into Khu F1/F2)
             if (state.tb1AutoArtyShells && state.tb1AutoArtyShells.length) {
                 ctx.save();
@@ -23896,6 +24368,7 @@
                 const nowMs = performance.now();
                 ctx.save();
                 for (const dc of state.tb1DustClouds) {
+                    if (!isInView(dc.x, dc.y, dc.radius + 90)) continue;
                     const age = dc.maxLife - dc.life;
                     const expandFrac = clamp(age / 1.15, 0.15, 1.0);
                     const fadeOut = clamp(dc.life / Math.min(2.6, dc.maxLife), 0, 1);
@@ -24856,6 +25329,7 @@
         function drawNightLightProps() {
             const now = performance.now();
             for (const l of (state.nightLights || [])) {
+                if (!isInView(l.x, l.y, (l.r || 120) + 90)) continue;
                 if (state.fogEnabled && !isPointRevealed(l.x, l.y)) continue;
                 ctx.save(); ctx.translate(l.x, l.y);
                 if (l.type === 'campfire') {
@@ -25298,7 +25772,7 @@
                 drawCone(c.x, c.y, c.angle, c.fov, c.range, alerting ? 'rgba(239,68,68,0.42)' : 'rgba(56,189,248,0.28)', alerting ? 'rgba(239,68,68,0.03)' : 'rgba(56,189,248,0.02)');
             }
             for (const e of state.enemies) {
-                if (!e.alive || e.moleDisguised || (e.empTimer > 0) || !isPointRevealed(e.x, e.y, e.intelTimer)) continue;
+                if (!e.alive || e.moleDisguised || (e.empTimer > 0) || !isInView(e.x, e.y, (e.visionRange || 260) + 40) || !isPointRevealed(e.x, e.y, e.intelTimer)) continue;
                 let c1 = 'rgba(234, 179, 8, 0.24)', c2 = 'rgba(234, 179, 8, 0.02)';
                 if (e.role === 'sniper' && e.alertState === 'patrol') { c1 = 'rgba(244, 63, 94, 0.26)'; c2 = 'rgba(244, 63, 94, 0.03)'; }
                 if (e.alertState === 'combat') { c1 = 'rgba(239,68,68,0.44)'; c2 = 'rgba(239,68,68,0.04)'; }
@@ -25694,6 +26168,7 @@
 
         function drawEnemies() {
             for (const e of state.enemies) {
+                if (!isInView(e.x, e.y, 130)) continue;
                 if (!isPointRevealed(e.x, e.y, e.intelTimer)) continue;
                 if (e.isAtTankTarget) {
                     // 2.5D Moving Rail-Mounted Armor Silhouette Targets: VT-4, MBT-2000 & ZBD-04!
@@ -26590,6 +27065,7 @@
 
         function drawInteractiveCover() {
             for (const c of (state.mission.coverZones || [])) {
+                if (!isInView(c.x, c.y, (c.r || 42) + 40)) continue;
                 let inside = false;
                 for (const u of state.squad) { if (u.alive && dist(u.x, u.y, c.x, c.y) < c.r + 4) { inside = true; break; } }
                 drawCanopy(ctx, c.x, c.y, c.r, inside ? 0.42 : 0.94, c.style);
@@ -26597,6 +27073,7 @@
             // Overhead tree canopy pass across ALL maps whenever any unit/enemy/vehicle stands underneath a tree!
             for (const tr of (state.mission.trees || [])) {
                 const trR = tr.r || 42;
+                if (!isInView(tr.x, tr.y, trR + 40)) continue;
                 let playerUnder = false, anyUnder = false;
                 for (const u of state.squad) {
                     if (u.alive && !u.inVehicleId && dist(u.x, u.y, tr.x, tr.y) < trR + 4) { playerUnder = true; anyUnder = true; break; }
@@ -26921,6 +27398,80 @@
                             g.addColorStop(1, 'rgba(0, 0, 0, 0)');
                             ctx.fillStyle = g;
                             ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+
+                    // === DYNAMIC NIGHT ILLUMINATION FOR INCENDIARY / THERMOBARIC FIRES, EXPLOSIONS & ROCKETS (ALL 44 MAPS) ===
+                    const drawFireGlow = (gx, gy, gr, c0, c1, c2) => {
+                        if (!isInView(gx, gy, gr + 40)) return;
+                        const rg = ctx.createRadialGradient(gx, gy, Math.max(4, gr * 0.06), gx, gy, gr);
+                        rg.addColorStop(0, c0);
+                        rg.addColorStop(0.42, c1);
+                        if (c2) rg.addColorStop(0.76, c2);
+                        rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                        ctx.fillStyle = rg;
+                        ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
+                    };
+
+                    // 1) Blazing ground fire patches (TOS-1A thermobaric infernos & incendiary craters)
+                    for (const fp of (state.firePatches || [])) {
+                        const lifeFrac = clamp(fp.life / Math.min(2.6, fp.maxLife), 0, 1);
+                        const flick = 0.90 + 0.14 * Math.sin(now * 0.017 + fp.phase) + 0.07 * Math.cos(now * 0.029 + fp.phase);
+                        const glowR = fp.r * (fp.isThermo ? 3.5 : 2.9) * flick * (0.55 + 0.45 * lifeFrac);
+                        drawFireGlow(
+                            fp.x, fp.y, glowR,
+                            `rgba(255, 245, 195, ${(0.68 * lifeFrac).toFixed(3)})`,
+                            `rgba(249, 115, 22, ${(0.44 * lifeFrac).toFixed(3)})`,
+                            `rgba(220, 38, 38, ${(0.18 * lifeFrac).toFixed(3)})`
+                        );
+                    }
+
+                    // 2) Active explosive fireballs (TOS-1A thermobaric, artillery, ATGM, LAW, C4, grenades)
+                    for (const ef of (state.effects || [])) {
+                        if (ef.type !== 'explosion') continue;
+                        const prog = clamp(ef.life / Math.max(0.05, ef.maxLife), 0, 1);
+                        const baseR = (ef.maxR || 75) * (ef.isThermo ? 3.8 : 3.1) * (0.45 + 0.65 * Math.sin((1 - prog) * Math.PI * 0.85));
+                        drawFireGlow(
+                            ef.x, ef.y, Math.max(95, baseR),
+                            `rgba(255, 252, 225, ${(0.88 * prog).toFixed(3)})`,
+                            ef.isThermo ? `rgba(249, 115, 22, ${(0.62 * prog).toFixed(3)})` : `rgba(251, 146, 60, ${(0.52 * prog).toFixed(3)})`,
+                            `rgba(220, 38, 38, ${(0.24 * prog).toFixed(3)})`
+                        );
+                    }
+
+                    // 3) Khu G Artillery / MLRS / TOS-1A muzzle flash illumination in darkness
+                    for (const pit of (state.tb1ArtilleryPits || [])) {
+                        if (pit.muzzleFlash > 0) {
+                            const mf = clamp(pit.muzzleFlash / 0.28, 0, 1.2);
+                            const flashR = (pit.type === 'howitzer' || pit.type === 'tos') ? 285 * mf : 225 * mf;
+                            drawFireGlow(
+                                pit.x, pit.y, Math.max(80, flashR),
+                                `rgba(255, 250, 215, ${(0.82 * mf).toFixed(3)})`,
+                                `rgba(249, 115, 22, ${(0.48 * mf).toFixed(3)})`,
+                                `rgba(234, 88, 12, ${(0.18 * mf).toFixed(3)})`
+                            );
+                        }
+                    }
+
+                    // 4) Flying fiery rockets & shells streaking across the night sky (TOS-1A, Grad, HIMARS, 155mm, B41, LAW/Tandem, ATGM)
+                    for (const sh of (state.tb1AutoArtyShells || [])) {
+                        const isTos = sh.pitType === 'tos';
+                        drawFireGlow(
+                            sh.x, sh.y, isTos ? 145 : (sh.pitType === 'howitzer' ? 88 : 115),
+                            isTos ? 'rgba(255, 245, 200, 0.80)' : 'rgba(254, 240, 138, 0.68)',
+                            isTos ? 'rgba(249, 115, 22, 0.46)' : 'rgba(251, 146, 60, 0.34)',
+                            isTos ? 'rgba(220, 38, 38, 0.18)' : null
+                        );
+                    }
+                    for (const rk of (state.tb1AtRockets || [])) {
+                        drawFireGlow(rk.x, rk.y, 105, 'rgba(255, 248, 210, 0.74)', 'rgba(249, 115, 22, 0.38)', 'rgba(220, 38, 38, 0.14)');
+                    }
+                    for (const lr of (state.lawRockets || [])) {
+                        drawFireGlow(lr.x, lr.y, lr.isTandem ? 128 : 105, 'rgba(255, 248, 210, 0.78)', 'rgba(249, 115, 22, 0.42)', 'rgba(220, 38, 38, 0.16)');
+                    }
+                    for (const pr of (state.vehProjectiles || [])) {
+                        if (pr.kind === 'atgm' || pr.kind === 'cannon') {
+                            drawFireGlow(pr.x, pr.y, pr.isThermo ? 148 : 112, 'rgba(255, 248, 210, 0.76)', 'rgba(249, 115, 22, 0.42)', 'rgba(220, 38, 38, 0.16)');
                         }
                     }
 
@@ -30005,18 +30556,36 @@
             if (tip && !tip.contains(e.target) && !e.target.closest('[data-info]')) hideUnitTooltip();
         });
 
-        // --- MAIN ANIMATION LOOP ---
+        // --- MAIN ANIMATION LOOP (Smart FPS Cap + Menu/Pause Battery Saver; full real-time simulation!) ---
         let hudTimer = 0;
+        let lastRenderTs = 0;
+        function isMenuOverlayOpen() {
+            const dos = document.getElementById('modal-dossier');
+            const dep = document.getElementById('modal-deploy');
+            const arm = document.getElementById('modal-armory');
+            return (dos && !dos.classList.contains('hidden'))
+                || (dep && !dep.classList.contains('hidden'))
+                || (arm && !arm.classList.contains('hidden'));
+        }
         function gameLoop(ts) {
             requestAnimationFrame(gameLoop);
+            if (document.hidden) { lastFrameTime = ts; return; }
+            const menuOpen = isMenuOverlayOpen();
+            // Target frame interval: Menu open (~10fps), Paused on Eco (~20fps), Active Eco (~36fps), Active Normal (~60fps cap for 120Hz ProMotion)
+            const minFrameMs = menuOpen ? 105 : ((state && state.paused && ecoMode) ? 48 : (ecoMode ? 27.5 : 15.8));
+            if (lastRenderTs && (ts - lastRenderTs) < minFrameMs) return;
+            lastRenderTs = ts;
+
             if (!lastFrameTime) lastFrameTime = ts;
-            const dt = Math.min(0.05, (ts - lastFrameTime) / 1000);
+            const dt = Math.min(0.06, (ts - lastFrameTime) / 1000);
             lastFrameTime = ts;
             try {
-                update(dt);
-                render();
-                hudTimer += dt;
-                if (hudTimer >= 0.14) { hudTimer = 0; updateHUD(); }
+                if (!menuOpen) {
+                    update(dt);
+                    render();
+                    hudTimer += dt;
+                    if (hudTimer >= (ecoMode ? 0.22 : 0.14)) { hudTimer = 0; updateHUD(); }
+                }
             } catch (err) {
                 console.error('Lỗi khung hình gameLoop:', err);
             }
@@ -30024,6 +30593,9 @@
 
         function initApp() {
             try {
+                const ecoBtn = document.getElementById('btn-eco-mode');
+                if (ecoBtn) ecoBtn.addEventListener('click', () => { sfx.click(); toggleEcoMode(); });
+                applyEcoModeUI();
                 resizeCanvas();
                 buildCampaignDossier();
                 setDifficulty('hard');
