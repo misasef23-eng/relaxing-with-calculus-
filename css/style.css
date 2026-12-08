@@ -282,34 +282,41 @@ kbd {
     }
 }
 
-/* BƯỚC 3: ĐIỆN THOẠI NGANG — BỐ CỤC KHÔNG CHỒNG LẤP (@media (pointer: coarse) and (max-height: 500px)) */
-@media (pointer: coarse) and (max-height: 500px) {
-    /* Thu gọn nút Play/Pause ở góc phải dưới để không che bất kỳ nút nào */
+/* Ẩn nút WASD/RTS (chỉ dành cho PC có bàn phím) trên thiết bị cảm ứng điện thoại/iPad */
+@media (pointer: coarse) {
+    #btn-ctrl-mode { display: none !important; }
+}
+
+/* BƯỚC 3: ĐIỆN THOẠI NGANG — BỐ CỤC CHIA VÙNG TOÁN HỌC, TUYỆT ĐỐI KHÔNG CHỒNG LẤP */
+@media (pointer: coarse) and (max-height: 540px) {
+    /* Thu gọn nút Play/Pause góc phải dưới */
     #btn-fab-play {
-        width: 64px !important;
-        height: 44px !important;
-        border-radius: 12px !important;
+        width: 58px !important;
+        height: 42px !important;
+        border-radius: 11px !important;
         padding: 2px 4px !important;
+        z-index: 38 !important;
     }
-    #btn-fab-play #fab-icon { font-size: 14px !important; }
-    #btn-fab-play #fab-text { font-size: 8.5px !important; margin-top: 1px !important; }
+    #btn-fab-play #fab-icon { font-size: 13px !important; }
+    #btn-fab-play #fab-text { font-size: 8px !important; margin-top: 1px !important; }
     #btn-fab-play span:last-child { display: none !important; }
 
-    /* Thanh nút điều khiển xếp ngang gọn ngay bên TRÁI nút Thực thi (bottom-right), KHÔNG che thanh trên cùng! */
+    /* Thanh nút hành động bên TRÁI nút Play/Pause, khóa cứng tối đa 50vw (<=415px) để KHÔNG BAO GIỜ đè lên thẻ lính! */
     #hud-cmd-dock {
         position: fixed !important;
-        right: calc(max(8px, env(safe-area-inset-right)) + 70px);
-        bottom: max(6px, env(safe-area-inset-bottom));
+        right: calc(max(6px, env(safe-area-inset-right)) + 64px);
+        bottom: max(5px, env(safe-area-inset-bottom));
         left: auto !important;
-        max-width: calc(100vw - 260px);
+        max-width: min(50vw, 415px) !important;
         z-index: 35;
     }
     #context-skill-bar {
         flex-direction: row !important;
         align-items: center !important;
-        padding: 4px 5px !important;
-        gap: 5px !important;
+        padding: 3px 4px !important;
+        gap: 4px !important;
         overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
     }
     #context-skill-bar #btn-toggle-bottom-hud,
     #context-skill-bar #ctx-unit-badge {
@@ -317,47 +324,71 @@ kbd {
     }
     #context-skill-bar .hud-btn {
         justify-content: center;
-        min-width: 38px !important;
-        min-height: 36px !important;
-        padding: 4px 7px !important;
-        font-size: 10.5px !important;
-        gap: 4px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        padding: 3px 6px !important;
+        font-size: 10px !important;
+        gap: 3px !important;
         white-space: nowrap;
     }
-    /* Khay con bung gọn NGAY PHÍA TRÊN thanh điều khiển dưới */
+    /* Thanh thẻ chiến sĩ góc trái dưới: rộng đúng phần còn lại bên trái #hud-cmd-dock (0px chồng lấp!) */
+    #squad-cards {
+        position: fixed !important;
+        left: max(6px, env(safe-area-inset-left));
+        bottom: max(5px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - min(50vw, 415px) - 78px) !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+        z-index: 33;
+    }
+    #squad-cards .squad-card {
+        min-width: 74px !important;
+        padding: 3px 5px !important;
+    }
+    /* Thanh tiện ích TB1 (Tán gẫu, Thông số xe, Khí tài, Ban đêm, Nạp lại Bia) thu gọn 1 hàng mỏng nằm ngay trên thanh đáy */
+    #tb1-controls-bar {
+        position: fixed !important;
+        left: max(6px, env(safe-area-inset-left));
+        right: max(6px, env(safe-area-inset-right));
+        bottom: calc(max(5px, env(safe-area-inset-bottom)) + 47px);
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+        z-index: 34;
+        gap: 4px !important;
+    }
+    #tb1-controls-bar .hud-btn {
+        min-height: 28px !important;
+        padding: 3px 7px !important;
+        font-size: 10px !important;
+        white-space: nowrap;
+    }
+    /* Khay con (Hành động / Vũ khí / Hỗ trợ) bung gọn phía trên cùng không đè thanh TB1 */
     #hud-trays-wrap {
         position: fixed !important;
-        right: max(8px, env(safe-area-inset-right));
-        bottom: calc(max(6px, env(safe-area-inset-bottom)) + 52px);
-        max-width: calc(100vw - 16px);
-        z-index: 36;
+        right: max(6px, env(safe-area-inset-right));
+        bottom: calc(max(5px, env(safe-area-inset-bottom)) + 80px);
+        max-width: calc(100vw - 12px);
+        z-index: 39;
     }
     #tray-actions, #tray-weapons, #tray-support {
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 5px !important;
-        padding: 5px 6px !important;
+        gap: 4px !important;
+        padding: 4px 5px !important;
     }
     #tray-actions .hud-btn, #tray-weapons .hud-btn, #tray-support .hud-btn {
-        min-width: 38px !important;
-        min-height: 36px !important;
-        padding: 4px 8px !important;
-        font-size: 10.5px !important;
+        min-width: 34px !important;
+        min-height: 32px !important;
+        padding: 3px 7px !important;
+        font-size: 10px !important;
     }
     #cas-loadout-select, #art-loadout-select {
-        max-width: 175px !important;
+        max-width: 165px !important;
         font-size: 10px !important;
-        padding: 4px !important;
+        padding: 3px 4px !important;
     }
-    /* Thẻ lính cố định góc trái dưới, chừa đủ chỗ cho cụm nút bên phải */
-    #squad-cards {
-        position: fixed !important;
-        left: max(6px, env(safe-area-inset-left));
-        bottom: max(6px, env(safe-area-inset-bottom));
-        max-width: calc(100vw - 385px) !important;
-        z-index: 32;
-    }
-    /* Ẩn nhãn chữ dài "LÊN KẾ HOẠCH" trên điện thoại ngang để thanh trên cùng siêu thoáng */
     #mode-label { display: none !important; }
 }
 
