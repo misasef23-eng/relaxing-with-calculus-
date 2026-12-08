@@ -391,7 +391,23 @@
                 display: none !important;
             }
         }
-    </style>
+    
+        .tb1-hero-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 36%, transparent 65%),
+                radial-gradient(circle at 14% 88%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+                linear-gradient(135deg, rgba(8, 36, 26, 0.96) 0%, rgba(10, 26, 22, 0.95) 55%, rgba(7, 16, 14, 0.97) 100%);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(110, 231, 183, 0.28), 0 0 28px rgba(16, 185, 129, 0.16);
+        }
+        @keyframes tb1CtaGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45), 0 10px 24px rgba(16, 185, 129, 0.35); }
+            50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0), 0 12px 30px rgba(52, 211, 153, 0.55); }
+        }
+        .tb1-cta-primary {
+            animation: tb1CtaGlow 2.4s ease-in-out infinite;
+        }
+</style>
 </head>
 <body>
     <div id="game-wrapper">
@@ -942,12 +958,6 @@
                             <span>🛒 KHO VŨ KHÍ</span>
                             <span id="dossier-credits" class="font-mono-tech px-1.5 py-0.5 rounded bg-black/50 text-amber-300">$600</span>
                         </button>
-                        <!-- Difficulty Selector -->
-                        <div class="flex items-center bg-black/60 border border-emerald-800/60 rounded-xl p-1 gap-1" title="Bấm để chọn & xem chi tiết thông số độ khó">
-                            <button id="diff-normal" data-diff="normal" title="Thường: Thưởng ×1.0 • Địch yếu (-22% sát thương, -14% tầm nhìn) • Tắt phát hiện xác" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-300">Thường</button>
-                            <button id="diff-hard" data-diff="hard" title="Khó: Thưởng ×1.35 • Địch tinh nhuệ (+5% sát thương) • Bật phát hiện xác & tiếp viện 3 lính" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">Khó</button>
-                            <button id="diff-nightmare" data-diff="nightmare" title="Siêu Khó: Thưởng ×1.75 • Địch siêu gắt (+30% sát thương, +20% tầm nhìn, gọi tiếp viện 4 lính cực nhanh)" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-300">Siêu Khó</button>
-                        </div>
                         <button id="btn-show-controls" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300">
                             📖 Địa hình &amp; Điều khiển
                         </button>
@@ -955,15 +965,6 @@
                             ✕ Quay lại màn
                         </button>
                     </div>
-                </div>
-
-                <!-- Live Difficulty Stat Breakdown Banner (updates immediately on Thường / Khó / Siêu Khó click!) -->
-                <div id="dossier-diff-card" class="px-4 py-2 border-b border-amber-500/35 bg-amber-950/25 flex flex-wrap items-center justify-between gap-2 text-[10.5px] transition-colors">
-                    <div class="flex items-center gap-2">
-                        <span id="diff-card-badge" class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border bg-amber-500/20 text-amber-300 border-amber-500/40">KHÓ</span>
-                        <span id="diff-card-title" class="font-bold text-amber-200">Chế độ Đặc Nhiệm (Khó) — Cân bằng thực tế</span>
-                    </div>
-                    <div id="diff-card-pills" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px]"></div>
                 </div>
 
                 <!-- Controls & Tactical Guide (collapsible) -->
@@ -1001,94 +1002,6 @@
 
                 <!-- Campaign Cards Grid -->
                 <div class="p-3 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0">
-                    <!-- Featured Bootcamp Banner (OP-00) -->
-                    <div class="mb-4 rounded-2xl p-4 bg-gradient-to-r from-emerald-950/85 via-teal-950/70 to-black/70 border border-emerald-400/50 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[10px] font-mono-tech font-black px-2 py-0.5 rounded bg-emerald-400 text-black uppercase tracking-wider">TRƯỜNG BẮN TỔNG HỢP • ĐẠN DƯỢC VÔ HẠN ∞</span>
-                                <span class="text-[10px] font-mono-tech text-emerald-300">OP-00 // 6400×4000 • LỤC NGẠN</span>
-                            </div>
-                            <h2 class="text-lg sm:text-xl font-black text-white">TRƯỜNG BẮN QUỐC GIA KHU VỰC 1 - TB1</h2>
-                            <p class="text-xs text-gray-200 max-w-2xl leading-relaxed">
-                                Đầy đủ địa hình: <b>Núi đá 500m, Sông Lục Nam, Hầm hào công sự, Làng đô thị CQB &amp; C-295M</b> • Bắn thử miễn phí <b>SPL-40, BM-21, TOS-1A, HIMARS, B-52, Tu-160</b> &amp; tập lái 5 xe thiết giáp (<b>BMP-1, XCB-01, Stryker, ZBD-05, T-90S</b>).
-                            </p>
-                                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#991b1b]/35 border border-[#eab308]/55 text-[10.5px] sm:text-xs font-mono-tech font-extrabold tracking-wider text-[#fde047] uppercase shadow-sm">
-                                    <span>★</span>
-                                    <span>THAO TRƯỜNG ĐỔ MỒ HÔI. CHIẾN TRƯỜNG BỚT ĐỔ MÁU</span>
-                                </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 md:flex md:flex-col lg:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto shrink-0">
-                            <button id="btn-start-bootcamp" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-300 to-amber-300 hover:from-yellow-200 hover:to-amber-200 text-black font-black text-[11.5px] tracking-wide shadow-lg transition whitespace-nowrap text-center" title="Map cơ bản 1400×900 có chế độ chiếu đèn từng nút cho người mới">
-                                🎓 HUẤN LUYỆN NHANH
-                            </button>
-                            <button id="btn-start-tb1" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-black font-black text-[11.5px] tracking-wide shadow-lg transition whitespace-nowrap text-center" title="Trường bắn tổng hợp TB1 6400×4000 — Đạn vô hạn & 5 xe thiết giáp tập lái">
-                                🎯 VÀO TRƯỜNG BẮN TB1
-                            </button>
-                            <button id="btn-skip-to-op01" class="hud-btn px-3.5 py-2.5 rounded-xl text-[11.5px] font-bold text-amber-300 whitespace-nowrap text-center">
-                                Vào OP-01 ➔
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Quick-Start Basic Controls Guide (clean 1-line summary bar; click to expand full controls & skills) -->
-                    <div id="quickstart-guide" class="mb-3.5 rounded-xl bg-black/40 border border-white/10 px-3 py-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-300">
-                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-white/10 text-emerald-300">🎮 HƯỚNG DẪN NHANH</span>
-                                <span class="text-gray-300"><b class="text-white">1–9</b> Chọn lính • <b class="text-white">E</b> Bắn↔Ẩn • <b class="text-white">F</b> Kỹ năng • <b class="text-white">B</b> Trèo tường (2 người) • <b class="text-white">T</b> Đổi súng • <b class="text-white">R</b> Nhặt súng</span>
-                            </div>
-                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-emerald-300 shrink-0">Xem chi tiết &amp; Kỹ năng ▼</button>
-                        </div>
-                        <div id="quickstart-body" class="hidden mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
-                            <div class="bg-emerald-950/35 rounded-xl p-2.5 border border-emerald-800/40 space-y-1">
-                                <div class="font-bold text-emerald-300">🚶 Đội Hình &amp; Di Chuyển</div>
-                                <div>• Phím <b class="text-white">1–9</b> (Xe Bọc Thép <b class="text-white">0</b>) chọn đặc nhiệm.</div>
-                                <div>• <b class="text-white">Click bản đồ</b> đi thẳng tới điểm mới (<b class="text-white">Shift+Click</b> nối lộ trình).</div>
-                                <div>• Lính tự vòng tránh vật cản &amp; né tầm nhìn địch.</div>
-                            </div>
-                            <div class="bg-amber-950/30 rounded-xl p-2.5 border border-amber-700/40 space-y-1">
-                                <div class="font-bold text-amber-300">🎯 Bắn, Ẩn &amp; Kỹ Năng</div>
-                                <div>• Phím <b class="text-amber-200">E</b> bật/tắt <b class="text-white">Bắn ↔ Ẩn</b> (<b class="text-white">Q</b> về Ẩn nhanh).</div>
-                                <div>• <b class="text-white">Click vào địch / Camera</b> để chọn thứ tự bắn <b class="text-amber-300">#1→#2→#3</b>.</div>
-                                <div>• <b class="text-white">F</b> dùng kỹ năng (<b class="text-white">Esc</b> hủy) • <b class="text-white">G</b> ném lựu đạn.</div>
-                            </div>
-                            <div class="bg-cyan-950/30 rounded-xl p-2.5 border border-cyan-800/40 space-y-1">
-                                <div class="font-bold text-cyan-300">🗺️ Bản Đồ &amp; Lập Kế Hoạch</div>
-                                <div>• <b class="text-white">Space</b>: Tạm dừng lập kế hoạch / Thực thi.</div>
-                                <div>• <b class="text-white">Chuột phải</b> hoặc <b class="text-white">Vuốt 2 ngón Trackpad</b>: Lia bản đồ.</div>
-                                <div>• <b class="text-white">Lăn chuột</b> hoặc <b class="text-white">Chụm/Mở 2 ngón</b>: Phóng to / thu nhỏ.</div>
-                            </div>
-                            <div class="bg-rose-950/30 rounded-xl p-2.5 border border-rose-800/40 space-y-1">
-                                <div class="font-bold text-rose-300">✈️ Chi Viện &amp; Sinh Tồn</div>
-                                <div>• <b class="text-white">Z</b> UAV • <b class="text-white">X</b> Pháo binh • <b class="text-white">V</b> Không kích A-10.</div>
-                                <div>• Nấp bụi cây/bao cát để khó bị địch định vị tiếng súng.</div>
-                                <div>• Có thể bắn hỏng <b class="text-white">Camera</b> &amp; cõng đồng đội về LZ!</div>
-                            </div>
-                            <div class="sm:col-span-2 lg:col-span-4 bg-slate-950/60 rounded-xl p-2.5 border border-emerald-700/40 space-y-1.5">
-                                <div class="font-bold text-amber-300">⚡ Kỹ Năng Từng Thành Viên (Nhấn phím <span class="text-white">F</span> khi đang chọn)</div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5 text-[10.5px]">
-                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-amber-300">[1] Chỉ huy:</b> Ném <b>Mồi nhử</b> dụ địch rời vị trí; hạ gục lén cả Giáp nặng từ sau.</div>
-                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-sky-300">[2] Bắn tỉa:</b> Phát bắn <b>Xuyên giáp</b> diệt địch/Camera/Thùng nổ từ xa (+30% tầm trên Điểm cao).</div>
-                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-orange-300">[3] Công binh:</b> <b>Đặt C4</b> phá Tường yếu &amp; Kho mục tiêu; cắt Cầu dao điện nhanh.</div>
-                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-cyan-300">[4] Liên lạc:</b> <b>Xung nhiễu EMP</b> tắt Camera/Laser/Sĩ quan điện đài 12s; tăng tốc Pháo/CAS.</div>
-                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-pink-300">[5] Quân Y:</b> <b>Hồi +65 HP</b> diện rộng 140m; chạy nhanh nhất đội &amp; cứu Con tin nhanh ×2.5.</div>
-                                </div>
-                                <div class="text-[10px] text-gray-400 pt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
-                                    <span><b class="text-emerald-300">[6] Đột kích (Phòng thủ):</b> Xung kích hồi +30 HP &amp; bắn loạt 3 địch.</span>
-                                    <span><b class="text-blue-300">[7] Xạ thủ 2:</b> Bắn tỉa xuyên giáp.</span>
-                                    <span><b class="text-rose-300">[8] Đại liên:</b> Bão đạn áp chế 5 địch.</span>
-                                    <span><b class="text-amber-400">[9] Công binh 2:</b> Đặt bẫy C4.</span>
-                                    <span><b class="text-lime-300">[0]/[6] Xe Bọc Thép:</b> Tên lửa Chống tăng AT.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="text-xs text-gray-400 mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <span id="dossier-summary-text">43 Chiến dịch tác chiến (<strong class="text-orange-300">OP-42 Devi Shakti Kabul</strong> • <strong class="text-sky-300">OP-41 Bão Tuyết</strong> • <strong class="text-amber-300">OP-40 Caracas</strong>)</span>
-                        <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
-                    </div>
-
                     <!-- INTERACTIVE HD VECTOR DARK-RADAR COMMAND MAP (TRUE COASTLINES + RED DANGER ZONES + ZOOM IN/OUT & PAN!) -->
                     <div id="theater-radar-strip" class="relative mb-3 w-full max-w-[680px] mx-auto rounded-2xl border border-emerald-500/45 bg-gradient-to-b from-[#041013] via-[#05161b] to-[#020a0d] overflow-hidden shadow-[0_0_32px_rgba(16,185,129,0.18)]">
                         <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-emerald-900/60 bg-black/55">
@@ -1264,6 +1177,142 @@
                         </div>
                     </div>
 
+                    <!-- Featured TB1 National Shooting Range Hero Showcase (OP-00) -->
+                    <div class="tb1-hero-card mb-4 rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/75 overflow-hidden">
+                        <!-- Subtle tactical corner reticles -->
+                        <div class="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-emerald-400/80 rounded-tl-sm"></div>
+                        <div class="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-emerald-400/80 rounded-tr-sm"></div>
+                        <div class="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-amber-400/70 rounded-bl-sm"></div>
+                        <div class="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-emerald-400/80 rounded-br-sm"></div>
+
+                        <div class="relative z-10 flex flex-col lg:flex-row items-stretch justify-between gap-4">
+                            <!-- Left Main Info Column -->
+                            <div class="flex-1 min-w-0 space-y-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-mono-tech font-black px-2.5 py-0.5 rounded-md bg-gradient-to-r from-emerald-400 to-lime-300 text-slate-950 uppercase tracking-wider shadow-sm whitespace-nowrap">
+                                        <span>★</span><span>NỔI BẬT • TRƯỜNG BẮN TỔNG HỢP</span>
+                                    </span>
+                                    <span class="text-[10.5px] font-mono-tech font-bold px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-500/45 text-emerald-300 whitespace-nowrap">
+                                        OP-00 // 6400×4000 • LỤC NGẠN
+                                    </span>
+                                    <span class="text-[10.5px] font-mono-tech font-bold px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/45 text-amber-300 whitespace-nowrap">
+                                        ∞ ĐẠN &amp; CHI VIỆN MIỄN PHÍ
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-emerald-100 to-emerald-300 bg-clip-text text-transparent leading-tight">
+                                        TRƯỜNG BẮN QUỐC GIA KHU VỰC 1 — TB1
+                                    </h2>
+                                    <p class="text-[12px] sm:text-[12.5px] text-slate-200/95 leading-relaxed mt-1">
+                                        Sa bàn tác chiến cỡ lớn đầy đủ địa hình: <b class="text-white">Núi đá 500m, Sông Lục Nam, Làng CQB, Khu Phòng hóa CBRN &amp; C-295M</b> — thực hành bắn bia <b class="text-emerald-200">RPK, B41 (bia VT-4/MBT-2000/ZBD-04)</b>, pháo binh bắn loạt &amp; tập lái thiết giáp tự do.
+                                    </p>
+                                </div>
+
+                                <!-- 4 Compact Tactical Capability Chips -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-emerald-400 font-bold uppercase">💥 Trận Địa Pháo</div>
+                                        <div class="text-[11px] font-bold text-white truncate">155mm • Grad • TOS • HIMARS</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-cyan-300 font-bold uppercase">🛡️ 5 Xe Thiết Giáp</div>
+                                        <div class="text-[11px] font-bold text-white truncate">T-90S • ZBD-05 • XCB-01</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-amber-300 font-bold uppercase">✈️ Không Kích CAS</div>
+                                        <div class="text-[11px] font-bold text-white truncate">Su-30 • B-2 • B-52 • Tu-160</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-lime-300 font-bold uppercase">🎯 Thao Trường Sống</div>
+                                        <div class="text-[11px] font-bold text-white truncate">Bia Số 4 • B41 • CBRN</div>
+                                    </div>
+                                </div>
+
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-950/50 border border-amber-400/45 text-[10.5px] font-mono-tech font-extrabold tracking-wider text-amber-200 uppercase">
+                                    <span class="text-amber-400">★</span>
+                                    <span>THAO TRƯỜNG ĐỔ MỒ HÔI • CHIẾN TRƯỜNG BỚT ĐỔ MÁU</span>
+                                </div>
+                            </div>
+
+                            <!-- Right Primary Action Column (TB1 Hero CTA prominent on top!) -->
+                            <div class="lg:w-[252px] shrink-0 flex flex-col justify-center gap-2.5 lg:border-l lg:border-emerald-500/25 lg:pl-4">
+                                <button id="btn-start-tb1" class="tb1-cta-primary w-full px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-lime-300 hover:from-emerald-300 hover:via-teal-200 hover:to-lime-200 text-slate-950 font-black tracking-wide transition transform hover:scale-[1.02] active:scale-[0.99] text-center flex flex-col items-center justify-center gap-0.5" title="Trường bắn tổng hợp TB1 6400×4000 — Đạn vô hạn & 5 xe thiết giáp tập lái">
+                                    <span class="text-[14px] sm:text-[15px] leading-tight">🎯 VÀO TRƯỜNG BẮN TB1</span>
+                                    <span class="text-[10px] font-mono-tech font-extrabold text-emerald-950/85 uppercase tracking-wider">Bản đồ lớn • Bắn thử &amp; Tập lái ngay</span>
+                                </button>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="btn-start-bootcamp" class="px-2.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/55 text-amber-200 font-bold text-[11px] tracking-wide transition whitespace-nowrap text-center" title="Map cơ bản 1400×900 có chế độ chiếu đèn từng nút cho người mới">
+                                        🎓 Huấn luyện
+                                    </button>
+                                    <button id="btn-skip-to-op01" class="hud-btn px-2.5 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:text-amber-300 whitespace-nowrap text-center">
+                                        Vào OP-01 ➔
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick-Start Basic Controls Guide (clean 1-line summary bar; click to expand full controls & skills) -->
+                    <div id="quickstart-guide" class="mb-3.5 rounded-xl bg-black/40 border border-white/10 px-3 py-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-300">
+                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-white/10 text-emerald-300">🎮 HƯỚNG DẪN NHANH</span>
+                                <span class="text-gray-300"><b class="text-white">1–9</b> Chọn lính • <b class="text-white">E</b> Bắn↔Ẩn • <b class="text-white">F</b> Kỹ năng • <b class="text-white">B</b> Trèo tường (2 người) • <b class="text-white">T</b> Đổi súng • <b class="text-white">R</b> Nhặt súng</span>
+                            </div>
+                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-emerald-300 shrink-0">Xem chi tiết &amp; Kỹ năng ▼</button>
+                        </div>
+                        <div id="quickstart-body" class="hidden mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
+                            <div class="bg-emerald-950/35 rounded-xl p-2.5 border border-emerald-800/40 space-y-1">
+                                <div class="font-bold text-emerald-300">🚶 Đội Hình &amp; Di Chuyển</div>
+                                <div>• Phím <b class="text-white">1–9</b> (Xe Bọc Thép <b class="text-white">0</b>) chọn đặc nhiệm.</div>
+                                <div>• <b class="text-white">Click bản đồ</b> đi thẳng tới điểm mới (<b class="text-white">Shift+Click</b> nối lộ trình).</div>
+                                <div>• Lính tự vòng tránh vật cản &amp; né tầm nhìn địch.</div>
+                            </div>
+                            <div class="bg-amber-950/30 rounded-xl p-2.5 border border-amber-700/40 space-y-1">
+                                <div class="font-bold text-amber-300">🎯 Bắn, Ẩn &amp; Kỹ Năng</div>
+                                <div>• Phím <b class="text-amber-200">E</b> bật/tắt <b class="text-white">Bắn ↔ Ẩn</b> (<b class="text-white">Q</b> về Ẩn nhanh).</div>
+                                <div>• <b class="text-white">Click vào địch / Camera</b> để chọn thứ tự bắn <b class="text-amber-300">#1→#2→#3</b>.</div>
+                                <div>• <b class="text-white">F</b> dùng kỹ năng (<b class="text-white">Esc</b> hủy) • <b class="text-white">G</b> ném lựu đạn.</div>
+                            </div>
+                            <div class="bg-cyan-950/30 rounded-xl p-2.5 border border-cyan-800/40 space-y-1">
+                                <div class="font-bold text-cyan-300">🗺️ Bản Đồ &amp; Lập Kế Hoạch</div>
+                                <div>• <b class="text-white">Space</b>: Tạm dừng lập kế hoạch / Thực thi.</div>
+                                <div>• <b class="text-white">Chuột phải</b> hoặc <b class="text-white">Vuốt 2 ngón Trackpad</b>: Lia bản đồ.</div>
+                                <div>• <b class="text-white">Lăn chuột</b> hoặc <b class="text-white">Chụm/Mở 2 ngón</b>: Phóng to / thu nhỏ.</div>
+                            </div>
+                            <div class="bg-rose-950/30 rounded-xl p-2.5 border border-rose-800/40 space-y-1">
+                                <div class="font-bold text-rose-300">✈️ Chi Viện &amp; Sinh Tồn</div>
+                                <div>• <b class="text-white">Z</b> UAV • <b class="text-white">X</b> Pháo binh • <b class="text-white">V</b> Không kích A-10.</div>
+                                <div>• Nấp bụi cây/bao cát để khó bị địch định vị tiếng súng.</div>
+                                <div>• Có thể bắn hỏng <b class="text-white">Camera</b> &amp; cõng đồng đội về LZ!</div>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 bg-slate-950/60 rounded-xl p-2.5 border border-emerald-700/40 space-y-1.5">
+                                <div class="font-bold text-amber-300">⚡ Kỹ Năng Từng Thành Viên (Nhấn phím <span class="text-white">F</span> khi đang chọn)</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5 text-[10.5px]">
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-amber-300">[1] Chỉ huy:</b> Ném <b>Mồi nhử</b> dụ địch rời vị trí; hạ gục lén cả Giáp nặng từ sau.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-sky-300">[2] Bắn tỉa:</b> Phát bắn <b>Xuyên giáp</b> diệt địch/Camera/Thùng nổ từ xa (+30% tầm trên Điểm cao).</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-orange-300">[3] Công binh:</b> <b>Đặt C4</b> phá Tường yếu &amp; Kho mục tiêu; cắt Cầu dao điện nhanh.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-cyan-300">[4] Liên lạc:</b> <b>Xung nhiễu EMP</b> tắt Camera/Laser/Sĩ quan điện đài 12s; tăng tốc Pháo/CAS.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-pink-300">[5] Quân Y:</b> <b>Hồi +65 HP</b> diện rộng 140m; chạy nhanh nhất đội &amp; cứu Con tin nhanh ×2.5.</div>
+                                </div>
+                                <div class="text-[10px] text-gray-400 pt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
+                                    <span><b class="text-emerald-300">[6] Đột kích (Phòng thủ):</b> Xung kích hồi +30 HP &amp; bắn loạt 3 địch.</span>
+                                    <span><b class="text-blue-300">[7] Xạ thủ 2:</b> Bắn tỉa xuyên giáp.</span>
+                                    <span><b class="text-rose-300">[8] Đại liên:</b> Bão đạn áp chế 5 địch.</span>
+                                    <span><b class="text-amber-400">[9] Công binh 2:</b> Đặt bẫy C4.</span>
+                                    <span><b class="text-lime-300">[0]/[6] Xe Bọc Thép:</b> Tên lửa Chống tăng AT.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-gray-400 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <span id="dossier-summary-text">43 Chiến dịch tác chiến (<strong class="text-orange-300">OP-42 Devi Shakti Kabul</strong> • <strong class="text-sky-300">OP-41 Bão Tuyết</strong> • <strong class="text-amber-300">OP-40 Caracas</strong>)</span>
+                        <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
+                    </div>
+
                     <!-- 5 REGIONAL THEATER TABS + ALL TAB -->
                     <div id="theater-tabs" class="justify-center flex flex-wrap gap-2 mb-3 [&>button]:whitespace-nowrap"></div>
 
@@ -1343,6 +1392,23 @@
                 </div>
 
                 <div class="p-3.5 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0 space-y-3.5">
+                    <!-- Pre-Mission Difficulty Selector & Live Stat Breakdown (chosen right when entering a map!) -->
+                    <div id="dossier-diff-card" class="rounded-xl px-3.5 py-2.5 border border-amber-500/40 bg-amber-950/30 space-y-2 text-[10.5px] transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[10px] font-mono-tech text-slate-300 uppercase font-bold">🎚️ Độ khó:</span>
+                                <span id="diff-card-badge" class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border bg-amber-500/20 text-amber-300 border-amber-500/40">KHÓ</span>
+                                <span id="diff-card-title" class="font-bold text-amber-200">Chế độ Đặc Nhiệm (Khó) — Cân bằng thực tế</span>
+                            </div>
+                            <div class="flex items-center bg-black/60 border border-emerald-800/60 rounded-xl p-1 gap-1 shrink-0" title="Bấm để chọn & xem chi tiết thông số độ khó">
+                                <button type="button" id="diff-normal" data-diff="normal" title="Thường: Thưởng ×1.0 • Địch yếu (-22% sát thương, -14% tầm nhìn) • Tắt phát hiện xác" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-300">Thường</button>
+                                <button type="button" id="diff-hard" data-diff="hard" title="Khó: Thưởng ×1.35 • Địch tinh nhuệ (+5% sát thương) • Bật phát hiện xác & tiếp viện 3 lính" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">Khó</button>
+                                <button type="button" id="diff-nightmare" data-diff="nightmare" title="Siêu Khó: Thưởng ×1.75 • Địch siêu gắt (+30% sát thương, +20% tầm nhìn, gọi tiếp viện 4 lính cực nhanh)" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-300">Siêu Khó</button>
+                            </div>
+                        </div>
+                        <div id="diff-card-pills" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px]"></div>
+                    </div>
+
                     <!-- Historical Event / Fictional Scenario Dossier -->
                     <div id="dep-history-box" class="rounded-xl p-3 text-[11px] leading-relaxed border"></div>
 
@@ -2343,11 +2409,129 @@
                     // Hàng cây quanh Sở Chỉ Huy, Bãi đáp trực thăng & Trường bắn Bộ binh (West & SW)
                     { x: 120, y: 1520, r: 48, style: 'bush' }, { x: 120, y: 1820, r: 50, style: 'bush' }, { x: 120, y: 2140, r: 48, style: 'pine' }, { x: 120, y: 2480, r: 52, style: 'bush' },
                     { x: 100, y: 2860, r: 48, style: 'bush' }, { x: 95, y: 3220, r: 50, style: 'peach' }, { x: 105, y: 3620, r: 52, style: 'pine' }, { x: 220, y: 3910, r: 48, style: 'bush' },
-                    { x: 640, y: 3910, r: 50, style: 'peach' }, { x: 980, y: 3910, r: 48, style: 'pine' }, { x: 1260, y: 3880, r: 50, style: 'bush' }, { x: 1930, y: 2960, r: 48, style: 'peach' },
-                    { x: 1940, y: 2740, r: 50, style: 'pine' }, { x: 1480, y: 3180, r: 46, style: 'bush' },
-                    // Rừng phòng hộ dọc Đường trường & Đường cua Slalom (South & SE)
-                    { x: 1520, y: 3680, r: 50, style: 'peach' }, { x: 4580, y: 3520, r: 52, style: 'peach' }, { x: 4720, y: 3240, r: 50, style: 'pine' }, { x: 4680, y: 2920, r: 48, style: 'bush' }, { x: 4960, y: 3460, r: 54, style: 'bush' },
-                    { x: 5240, y: 3620, r: 52, style: 'pine' }, { x: 5540, y: 3560, r: 50, style: 'peach' }, { x: 5820, y: 3340, r: 54, style: 'bush' }, { x: 5980, y: 3020, r: 52, style: 'pine' },
+                    { x: 640, y: 3910, r: 50, style: 'peach' }, { x: 980, y: 3910, r: 48, style: 'pine' }, { x: 1260, y: 3880, r: 50, style: 'bush' }, // Rừng phòng hộ dọc Đường trường & Đường cua Slalom (South & SE)
+                    { x: 1520, y: 3680, r: 50, style: 'peach' },
+                    // Hàng cây xanh rậm rạp bao quanh phía Bắc & phía Đông Khu Hậu Cần — Trạm Quân Y (chừa lối đường đất!)
+                    { x: 1388, y: 2608, r: 44, style: 'pine' }, { x: 1458, y: 2595, r: 46, style: 'bush' },
+                    { x: 1532, y: 2604, r: 42, style: 'pine' }, { x: 1422, y: 2538, r: 44, style: 'bush' },
+                    { x: 1510, y: 2536, r: 42, style: 'peach' },
+                    { x: 1705, y: 2604, r: 44, style: 'pine' }, { x: 1778, y: 2596, r: 46, style: 'bush' },
+                    { x: 1852, y: 2602, r: 44, style: 'pine' }, { x: 1924, y: 2598, r: 42, style: 'bush' },
+                    { x: 1742, y: 2534, r: 44, style: 'bush' }, { x: 1832, y: 2532, r: 46, style: 'pine' },
+                    { x: 1916, y: 2536, r: 42, style: 'peach' },
+                    // Dải cây phía Đông khu Hậu Cần & Khu Huấn Luyện Quân Y (giữa rào x=1860 và rìa Làng CQB x=1995, chừa đường y=2910!)
+                    { x: 1918, y: 2678, r: 40, style: 'pine' }, { x: 1926, y: 2748, r: 42, style: 'bush' },
+                    { x: 1916, y: 2826, r: 40, style: 'pine' },
+                    { x: 1922, y: 2986, r: 42, style: 'bush' }, { x: 1916, y: 3058, r: 40, style: 'pine' },
+                    { x: 1924, y: 3132, r: 42, style: 'peach' }, { x: 1916, y: 3206, r: 42, style: 'bush' },
+                    { x: 1922, y: 3282, r: 40, style: 'pine' },
+                    // Cây bóng mát trồng xen trong sân Bếp Hoàng Cầm & khoảng trống dưới GẠO / L.KHÔ
+                    { x: 1666, y: 3078, r: 30, style: 'bush' }, { x: 1732, y: 3084, r: 32, style: 'pine' },
+                    { x: 1798, y: 3076, r: 30, style: 'bush' }, { x: 1838, y: 3018, r: 26, style: 'peach' },
+                    { x: 1406, y: 3088, r: 28, style: 'bush' }, { x: 1482, y: 3098, r: 25, style: 'pine' },
+                    { x: 1558, y: 3096, r: 25, style: 'bush' },
+                    // Rừng cây đa chủng loại (thông, tán rộng, đào rừng) bao quanh các khoảng trống Khu G (sạch bãi K91 & đường đất!)
+                    // Rìa Tây Khu G (từ Tây Pháo 155mm xuống góc Tây Nam)
+                    { x: 4802, y: 2845, r: 38, style: 'pine' }, { x: 4796, y: 2995, r: 42, style: 'bush' },
+                    { x: 4815, y: 3115, r: 40, style: 'peach' }, { x: 4818, y: 3328, r: 44, style: 'pine' },
+                    { x: 4806, y: 3445, r: 42, style: 'bush' }, { x: 4812, y: 3565, r: 44, style: 'pine' },
+                    { x: 4820, y: 3695, r: 42, style: 'peach' }, { x: 4925, y: 3755, r: 38, style: 'bush' },
+                    { x: 5065, y: 3762, r: 38, style: 'pine' }, { x: 5210, y: 3758, r: 40, style: 'bush' },
+                    { x: 5330, y: 3755, r: 38, style: 'peach' },
+                    // Góc Đông Bắc Khu G (Đông HIMARS -> Bắc Trạm Radar)
+                    { x: 5795, y: 2825, r: 40, style: 'pine' }, { x: 6065, y: 2835, r: 42, style: 'bush' },
+                    { x: 5820, y: 2945, r: 44, style: 'bush' }, { x: 5915, y: 2955, r: 42, style: 'peach' },
+                    { x: 6045, y: 2950, r: 44, style: 'pine' }, { x: 5835, y: 3068, r: 40, style: 'pine' },
+                    { x: 5945, y: 3072, r: 44, style: 'bush' }, { x: 6058, y: 3085, r: 42, style: 'peach' },
+                    { x: 6062, y: 3195, r: 38, style: 'pine' }, { x: 5475, y: 3065, r: 32, style: 'bush' },
+                    // Hàng cây xanh 2 bên con đường mòn dẫn vào Kho Đạn Pháo & Rocket (chừa mặt đường & ngã ba!)
+                    // Bờ Bắc đường mòn (trên đường y≈3225, chừa nhánh rẽ lên Pháo ở x≈5080)
+                    { x: 4895, y: 3132, r: 36, style: 'pine' }, { x: 4985, y: 3148, r: 38, style: 'bush' },
+                    { x: 5175, y: 3156, r: 36, style: 'pine' }, { x: 5268, y: 3152, r: 38, style: 'bush' },
+                    { x: 5362, y: 3150, r: 36, style: 'peach' }, { x: 5445, y: 3148, r: 34, style: 'pine' },
+                    // Bờ Nam đường mòn (giữa đường y≈3225 và Bãi K91 y≈3420)
+                    { x: 4920, y: 3296, r: 36, style: 'bush' }, { x: 5020, y: 3314, r: 38, style: 'pine' },
+                    { x: 5120, y: 3312, r: 36, style: 'peach' }, { x: 5220, y: 3308, r: 38, style: 'bush' },
+                    { x: 5320, y: 3304, r: 36, style: 'pine' }, { x: 5418, y: 3298, r: 36, style: 'bush' },
+                    // Hàng cây xanh đa chủng loại (thông, tán rộng, đào rừng) bao quanh 4 phía Khu Huấn Luyện Phòng Hóa CBRN (sạch rào thép gai & đường đất!)
+                    // Rìa Tây (ngoài rào x=3560)
+                    { x: 3496, y: 3615, r: 42, style: 'pine' }, { x: 3488, y: 3705, r: 44, style: 'bush' },
+                    { x: 3498, y: 3795, r: 42, style: 'peach' }, { x: 3492, y: 3885, r: 44, style: 'pine' },
+                    { x: 3418, y: 3665, r: 44, style: 'bush' }, { x: 3412, y: 3775, r: 46, style: 'pine' },
+                    { x: 3422, y: 3895, r: 42, style: 'bush' },
+                    // Rìa Đông (ngoài rào x=4480)
+                    { x: 4542, y: 3585, r: 42, style: 'pine' }, { x: 4548, y: 3675, r: 44, style: 'bush' },
+                    { x: 4540, y: 3765, r: 42, style: 'peach' }, { x: 4546, y: 3855, r: 44, style: 'pine' },
+                    { x: 4542, y: 3938, r: 40, style: 'bush' }, { x: 4620, y: 3635, r: 44, style: 'pine' },
+                    { x: 4624, y: 3745, r: 46, style: 'bush' }, { x: 4618, y: 3865, r: 42, style: 'peach' },
+                    // Dải cây phía Nam sát rào y=3920
+                    { x: 3615, y: 3964, r: 34, style: 'bush' }, { x: 3735, y: 3966, r: 34, style: 'pine' },
+                    { x: 3855, y: 3964, r: 32, style: 'peach' }, { x: 3985, y: 3966, r: 34, style: 'bush' },
+                    { x: 4115, y: 3964, r: 34, style: 'pine' }, { x: 4245, y: 3966, r: 32, style: 'bush' },
+                    { x: 4375, y: 3964, r: 34, style: 'pine' },
+                    // Góc Đông Bắc phía trên đường mòn (giữa đường đất & cua Slalom)
+                    { x: 4345, y: 3440, r: 38, style: 'pine' }, { x: 4445, y: 3442, r: 40, style: 'bush' },
+                    // Rừng cây xanh đa chủng loại phủ kín các rìa khu & vành đai toàn Trường Bắn TB1
+                    { x: 187, y: 2260, r: 47, style: 'pine' }, { x: 167, y: 2395, r: 48, style: 'bush' }, { x: 187, y: 1602, r: 45, style: 'pine' }, { x: 87, y: 2646, r: 43, style: 'bush' },
+                    { x: 178, y: 1885, r: 43, style: 'peach' }, { x: 172, y: 2602, r: 47, style: 'pine' }, { x: 91, y: 2568, r: 40, style: 'bush' }, { x: 115, y: 2222, r: 40, style: 'pine' },
+                    { x: 65, y: 1583, r: 38, style: 'bush' }, { x: 145, y: 2058, r: 43, style: 'peach' }, { x: 64, y: 2390, r: 48, style: 'pine' }, { x: 157, y: 1311, r: 43, style: 'bush' },
+                    { x: 66, y: 2049, r: 42, style: 'pine' }, { x: 92, y: 1900, r: 48, style: 'bush' }, { x: 184, y: 1409, r: 48, style: 'peach' }, { x: 188, y: 1773, r: 50, style: 'pine' },
+                    { x: 186, y: 2524, r: 44, style: 'bush' }, { x: 408, y: 2569, r: 45, style: 'pine' }, { x: 975, y: 2571, r: 38, style: 'bush' }, { x: 1097, y: 2562, r: 45, style: 'peach' },
+                    { x: 309, y: 2655, r: 42, style: 'pine' }, { x: 804, y: 2618, r: 47, style: 'bush' }, { x: 1316, y: 2638, r: 41, style: 'pine' }, { x: 497, y: 2563, r: 42, style: 'bush' },
+                    { x: 909, y: 2647, r: 49, style: 'peach' }, { x: 645, y: 2567, r: 50, style: 'pine' }, { x: 430, y: 2644, r: 40, style: 'bush' }, { x: 326, y: 2514, r: 50, style: 'pine' },
+                    { x: 735, y: 2540, r: 44, style: 'bush' }, { x: 1336, y: 2509, r: 50, style: 'peach' }, { x: 882, y: 2542, r: 43, style: 'pine' }, { x: 1119, y: 2638, r: 39, style: 'bush' },
+                    { x: 1232, y: 2644, r: 41, style: 'pine' }, { x: 701, y: 2627, r: 46, style: 'bush' }, { x: 1018, y: 2649, r: 42, style: 'peach' }, { x: 2122, y: 3164, r: 40, style: 'pine' },
+                    { x: 2182, y: 3087, r: 43, style: 'bush' }, { x: 2084, y: 3310, r: 48, style: 'pine' }, { x: 2264, y: 3012, r: 48, style: 'bush' }, { x: 2027, y: 2890, r: 49, style: 'peach' },
+                    { x: 2219, y: 2499, r: 48, style: 'pine' }, { x: 2182, y: 2852, r: 42, style: 'bush' }, { x: 2003, y: 3254, r: 49, style: 'pine' }, { x: 2096, y: 3083, r: 49, style: 'bush' },
+                    { x: 2204, y: 2936, r: 42, style: 'peach' }, { x: 2007, y: 2718, r: 41, style: 'pine' }, { x: 2159, y: 3008, r: 50, style: 'bush' }, { x: 2287, y: 3328, r: 41, style: 'pine' },
+                    { x: 2244, y: 2693, r: 48, style: 'bush' }, { x: 2278, y: 2814, r: 41, style: 'peach' }, { x: 2088, y: 2712, r: 44, style: 'pine' }, { x: 2112, y: 2491, r: 48, style: 'bush' },
+                    { x: 2060, y: 2550, r: 48, style: 'pine' }, { x: 2088, y: 2840, r: 39, style: 'bush' }, { x: 2212, y: 3193, r: 44, style: 'peach' }, { x: 2094, y: 2938, r: 47, style: 'pine' },
+                    { x: 2280, y: 3118, r: 46, style: 'bush' }, { x: 2478, y: 1220, r: 42, style: 'pine' }, { x: 2174, y: 1078, r: 47, style: 'bush' }, { x: 2386, y: 1230, r: 47, style: 'peach' },
+                    { x: 2285, y: 1367, r: 38, style: 'pine' }, { x: 2757, y: 1108, r: 42, style: 'bush' }, { x: 2333, y: 1030, r: 45, style: 'pine' }, { x: 2803, y: 1289, r: 40, style: 'bush' },
+                    { x: 2844, y: 1418, r: 48, style: 'peach' }, { x: 1938, y: 1402, r: 38, style: 'pine' }, { x: 2854, y: 1066, r: 48, style: 'bush' }, { x: 1751, y: 1249, r: 41, style: 'pine' },
+                    { x: 1950, y: 1090, r: 47, style: 'bush' }, { x: 2573, y: 1437, r: 45, style: 'peach' }, { x: 2276, y: 1210, r: 44, style: 'pine' }, { x: 2019, y: 973, r: 44, style: 'bush' },
+                    { x: 1838, y: 1229, r: 47, style: 'pine' }, { x: 2532, y: 1157, r: 43, style: 'bush' }, { x: 2876, y: 1238, r: 43, style: 'peach' }, { x: 2177, y: 1407, r: 38, style: 'pine' },
+                    { x: 2324, y: 1287, r: 47, style: 'bush' }, { x: 1850, y: 1043, r: 39, style: 'pine' }, { x: 2585, y: 1280, r: 43, style: 'bush' }, { x: 1971, y: 1320, r: 48, style: 'peach' },
+                    { x: 1818, y: 1128, r: 49, style: 'pine' }, { x: 2471, y: 1312, r: 49, style: 'bush' }, { x: 2735, y: 1227, r: 38, style: 'pine' }, { x: 2622, y: 1033, r: 40, style: 'bush' },
+                    { x: 2022, y: 1051, r: 46, style: 'peach' }, { x: 2835, y: 1826, r: 41, style: 'pine' }, { x: 2967, y: 1947, r: 46, style: 'bush' }, { x: 2993, y: 2589, r: 42, style: 'pine' },
+                    { x: 2965, y: 2213, r: 42, style: 'bush' }, { x: 2866, y: 1550, r: 38, style: 'peach' }, { x: 2830, y: 2346, r: 45, style: 'pine' }, { x: 2940, y: 1818, r: 43, style: 'bush' },
+                    { x: 2836, y: 2503, r: 40, style: 'pine' }, { x: 2849, y: 2236, r: 45, style: 'bush' }, { x: 2930, y: 2514, r: 45, style: 'peach' }, { x: 2991, y: 2382, r: 49, style: 'pine' },
+                    { x: 2937, y: 1590, r: 46, style: 'bush' }, { x: 2839, y: 1978, r: 41, style: 'pine' }, { x: 2983, y: 2293, r: 39, style: 'bush' }, { x: 2922, y: 2429, r: 45, style: 'peach' },
+                    { x: 2977, y: 2083, r: 43, style: 'pine' }, { x: 3375, y: 131, r: 46, style: 'bush' }, { x: 3888, y: 774, r: 50, style: 'pine' }, { x: 3542, y: 685, r: 39, style: 'bush' },
+                    { x: 3536, y: 1223, r: 48, style: 'peach' }, { x: 3883, y: 204, r: 45, style: 'pine' }, { x: 3832, y: 560, r: 40, style: 'bush' }, { x: 3931, y: 120, r: 46, style: 'pine' },
+                    { x: 3440, y: 432, r: 45, style: 'bush' }, { x: 3892, y: 478, r: 47, style: 'peach' }, { x: 3671, y: 424, r: 45, style: 'pine' }, { x: 3975, y: 559, r: 41, style: 'bush' },
+                    { x: 3711, y: 1093, r: 40, style: 'pine' }, { x: 3842, y: 681, r: 46, style: 'bush' }, { x: 3442, y: 1021, r: 48, style: 'peach' }, { x: 3361, y: 683, r: 43, style: 'pine' },
+                    { x: 3368, y: 283, r: 43, style: 'bush' }, { x: 3765, y: 789, r: 44, style: 'pine' }, { x: 3895, y: 617, r: 48, style: 'bush' }, { x: 3595, y: 132, r: 38, style: 'peach' },
+                    { x: 3904, y: 1018, r: 41, style: 'pine' }, { x: 4018, y: 110, r: 49, style: 'bush' }, { x: 3378, y: 509, r: 40, style: 'pine' }, { x: 3658, y: 327, r: 42, style: 'bush' },
+                    { x: 3895, y: 372, r: 47, style: 'peach' }, { x: 4020, y: 235, r: 38, style: 'pine' }, { x: 3405, y: 1205, r: 39, style: 'bush' }, { x: 4045, y: 876, r: 44, style: 'pine' },
+                    { x: 3967, y: 876, r: 45, style: 'bush' }, { x: 4019, y: 1056, r: 43, style: 'peach' }, { x: 3636, y: 246, r: 39, style: 'pine' }, { x: 3466, y: 1125, r: 39, style: 'bush' },
+                    { x: 3759, y: 645, r: 48, style: 'pine' }, { x: 3791, y: 116, r: 39, style: 'bush' }, { x: 3716, y: 511, r: 43, style: 'peach' }, { x: 3362, y: 1137, r: 49, style: 'pine' },
+                    { x: 3800, y: 1107, r: 47, style: 'bush' }, { x: 3408, y: 1398, r: 45, style: 'pine' }, { x: 3679, y: 1507, r: 40, style: 'bush' }, { x: 3564, y: 1463, r: 44, style: 'peach' },
+                    { x: 3606, y: 1344, r: 38, style: 'pine' }, { x: 3665, y: 2111, r: 41, style: 'bush' }, { x: 3481, y: 1363, r: 43, style: 'pine' }, { x: 3441, y: 2008, r: 48, style: 'bush' },
+                    { x: 3371, y: 1302, r: 50, style: 'peach' }, { x: 3357, y: 2005, r: 40, style: 'pine' }, { x: 3357, y: 2170, r: 47, style: 'bush' }, { x: 3359, y: 1542, r: 49, style: 'pine' },
+                    { x: 3445, y: 2106, r: 46, style: 'bush' }, { x: 3435, y: 2213, r: 42, style: 'peach' }, { x: 3693, y: 1378, r: 41, style: 'pine' }, { x: 3454, y: 1918, r: 46, style: 'bush' },
+                    { x: 3380, y: 1848, r: 45, style: 'pine' }, { x: 5177, y: 1264, r: 40, style: 'bush' }, { x: 5376, y: 1209, r: 49, style: 'peach' }, { x: 5897, y: 1306, r: 39, style: 'pine' },
+                    { x: 6168, y: 1241, r: 44, style: 'bush' }, { x: 5855, y: 1213, r: 41, style: 'pine' }, { x: 5719, y: 1243, r: 46, style: 'bush' }, { x: 6311, y: 1179, r: 44, style: 'peach' },
+                    { x: 5274, y: 1230, r: 38, style: 'pine' }, { x: 6057, y: 1188, r: 48, style: 'bush' }, { x: 5414, y: 1292, r: 46, style: 'pine' }, { x: 5586, y: 1285, r: 43, style: 'bush' },
+                    { x: 6250, y: 1280, r: 48, style: 'peach' }, { x: 6230, y: 3801, r: 43, style: 'pine' }, { x: 6302, y: 3191, r: 40, style: 'bush' }, { x: 6293, y: 1758, r: 42, style: 'pine' },
+                    { x: 6223, y: 1071, r: 40, style: 'bush' }, { x: 6329, y: 2085, r: 44, style: 'peach' }, { x: 6121, y: 742, r: 49, style: 'pine' }, { x: 6329, y: 2273, r: 41, style: 'bush' },
+                    { x: 6311, y: 2360, r: 40, style: 'pine' }, { x: 6303, y: 907, r: 43, style: 'bush' }, { x: 6329, y: 208, r: 38, style: 'peach' }, { x: 6318, y: 3615, r: 42, style: 'pine' },
+                    { x: 6241, y: 292, r: 49, style: 'bush' }, { x: 6253, y: 1973, r: 50, style: 'pine' }, { x: 6297, y: 1865, r: 44, style: 'bush' }, { x: 6336, y: 3336, r: 38, style: 'peach' },
+                    { x: 6323, y: 1540, r: 42, style: 'pine' }, { x: 6266, y: 2955, r: 48, style: 'bush' }, { x: 6180, y: 1642, r: 47, style: 'pine' }, { x: 6213, y: 3254, r: 38, style: 'bush' },
+                    { x: 6289, y: 489, r: 47, style: 'peach' }, { x: 6263, y: 791, r: 42, style: 'pine' }, { x: 6233, y: 3709, r: 48, style: 'bush' }, { x: 6313, y: 3757, r: 39, style: 'pine' },
+                    { x: 6191, y: 2998, r: 38, style: 'bush' }, { x: 6290, y: 1415, r: 48, style: 'peach' }, { x: 6306, y: 3531, r: 40, style: 'pine' }, { x: 6341, y: 997, r: 40, style: 'bush' },
+                    { x: 6233, y: 700, r: 50, style: 'pine' }, { x: 6314, y: 2644, r: 43, style: 'bush' }, { x: 6156, y: 2731, r: 39, style: 'peach' }, { x: 6127, y: 1906, r: 41, style: 'pine' },
+                    { x: 6301, y: 3888, r: 38, style: 'bush' }, { x: 6272, y: 587, r: 50, style: 'pine' }, { x: 6213, y: 1717, r: 44, style: 'bush' }, { x: 3336, y: 3601, r: 41, style: 'peach' },
+                    { x: 2923, y: 3525, r: 40, style: 'pine' }, { x: 3331, y: 3917, r: 40, style: 'bush' }, { x: 2976, y: 3934, r: 40, style: 'pine' }, { x: 1633, y: 3947, r: 49, style: 'bush' },
+                    { x: 1420, y: 3918, r: 50, style: 'peach' }, { x: 1711, y: 3924, r: 47, style: 'pine' }, { x: 1504, y: 3937, r: 44, style: 'bush' }, { x: 1139, y: 3939, r: 47, style: 'pine' },
+                    { x: 452, y: 3923, r: 47, style: 'bush' }, { x: 913, y: 3951, r: 47, style: 'peach' }, { x: 5455, y: 3901, r: 42, style: 'pine' }, { x: 5145, y: 3927, r: 48, style: 'bush' },
+                    { x: 6036, y: 3890, r: 41, style: 'pine' }, { x: 5541, y: 3877, r: 46, style: 'bush' }, { x: 5811, y: 3905, r: 42, style: 'peach' }, { x: 4987, y: 3894, r: 44, style: 'pine' },
+                    { x: 5700, y: 3935, r: 48, style: 'bush' }, { x: 4672, y: 3946, r: 43, style: 'pine' }, { x: 4759, y: 3928, r: 39, style: 'bush' }, { x: 5226, y: 3885, r: 40, style: 'peach' },
+                    { x: 5743, y: 3836, r: 44, style: 'pine' }, { x: 4927, y: 3837, r: 43, style: 'bush' }, { x: 5957, y: 3837, r: 40, style: 'pine' }, { x: 6218, y: 3926, r: 42, style: 'bush' },
+                    { x: 5902, y: 3935, r: 50, style: 'peach' }, { x: 4838, y: 3949, r: 40, style: 'pine' }, { x: 4707, y: 2630, r: 49, style: 'bush' }, { x: 4503, y: 2583, r: 44, style: 'pine' },
+                    { x: 5118, y: 2578, r: 50, style: 'bush' }, { x: 5087, y: 2672, r: 38, style: 'peach' }, { x: 4465, y: 2478, r: 46, style: 'pine' }, { x: 4604, y: 2499, r: 38, style: 'bush' },
+                    { x: 4570, y: 2631, r: 48, style: 'pine' }, { x: 4809, y: 2531, r: 49, style: 'bush' }, { x: 5078, y: 2490, r: 38, style: 'peach' }, { x: 4820, y: 2662, r: 46, style: 'pine' },
+                    { x: 4998, y: 2585, r: 41, style: 'bush' }, { x: 4423, y: 2575, r: 44, style: 'pine' }, { x: 4651, y: 2567, r: 44, style: 'bush' }, { x: 5184, y: 2640, r: 40, style: 'peach' }, { x: 4580, y: 3520, r: 52, style: 'peach' }, { x: 4720, y: 3240, r: 50, style: 'pine' }, { x: 4680, y: 2920, r: 48, style: 'bush' }, { x: 5820, y: 3340, r: 54, style: 'bush' }, { x: 5980, y: 3020, r: 52, style: 'pine' },
                     // Rừng đệm bao quanh rìa Đông & Đông Bắc Bãi tác xạ MLRS / Ném bom
                     { x: 5260, y: 2480, r: 52, style: 'bush' }, { x: 5560, y: 2540, r: 50, style: 'bush' }, { x: 5860, y: 2440, r: 54, style: 'pine' }, { x: 6120, y: 2180, r: 52, style: 'bush' },
                     { x: 6140, y: 1780, r: 50, style: 'bush' }, { x: 6160, y: 1380, r: 52, style: 'pine' }, { x: 6180, y: 980, r: 50, style: 'bush' }, { x: 6160, y: 540, r: 54, style: 'peach' },
@@ -2517,6 +2701,10 @@
                     { id: 'tb1_mlrs_6', role: 't90', isDummyTarget: true, x: 4720, y: 1840, hp: 950, eraCharges: 1, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4720, y: 1840 }], lookAngle: Math.PI },
                     { id: 'tb1_mlrs_7', role: 'apc', isDummyTarget: true, x: 4320, y: 2140, hp: 520, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4320, y: 2140 }], lookAngle: Math.PI },
                     { id: 'tb1_mlrs_8', role: 'turret', isDummyTarget: true, x: 4620, y: 2140, hp: 280, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4620, y: 2140 }], lookAngle: Math.PI },
+                    // 3b) 3 Bia Xe Tăng / Thiết Giáp Di Động Chạy Ray Khu F1: VT-4, MBT-2000 & ZBD-04!
+                    { id: 'tb1_at_mov_1', role: 'at_tank_target', atModel: 'vt4', isDummyTarget: true, isMovingTarget: true, isAtTankTarget: true, railMinX: 3948, railMaxX: 4240, railSpeed: 74, railDir: 1, railLabel: '🎯 BIA VT-4', x: 4060, y: 1455, hp: 250, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4060, y: 1455 }], lookAngle: Math.PI / 2 },
+                    { id: 'tb1_at_mov_2', role: 'at_tank_target', atModel: 'mbt2000', isDummyTarget: true, isMovingTarget: true, isAtTankTarget: true, railMinX: 4270, railMaxX: 4575, railSpeed: 88, railDir: -1, railLabel: '🎯 BIA MBT-2000', x: 4450, y: 1455, hp: 240, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4450, y: 1455 }], lookAngle: Math.PI / 2 },
+                    { id: 'tb1_at_mov_3', role: 'at_tank_target', atModel: 'zbd04', isDummyTarget: true, isMovingTarget: true, isAtTankTarget: true, railMinX: 4605, railMaxX: 4902, railSpeed: 106, railDir: 1, railLabel: '🎯 BIA ZBD-04', x: 4740, y: 1455, hp: 210, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4740, y: 1455 }], lookAngle: Math.PI / 2 },
                     // 4) Airforce Bombing & Missile Corridor Dummies (NE: x 4200..5900, y 350..1000)
                     { id: 'tb1_air_1', role: 'apc', isDummyTarget: true, x: 4420, y: 640, hp: 520, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4420, y: 640 }], lookAngle: Math.PI },
                     { id: 'tb1_air_2', role: 't90', isDummyTarget: true, x: 4680, y: 640, hp: 950, eraCharges: 1, damage: 0, visionRange: 10, fov: 0.2, patrol: [{ x: 4680, y: 640 }], lookAngle: Math.PI },
@@ -7672,7 +7860,7 @@
                     { id: 'sb39_4', x1: 6320, y1: 3560, x2: 6540, y2: 3560, type: 'sandbag' }
                 ],
                 coverZones: [
-                    { x: 1580, y: 3180, r: 62, style: 'bush' }, { x: 3940, y: 3120, r: 64, style: 'bush' }, { x: 5260, y: 3120, r: 64, style: 'bush' },
+                    { x: 3940, y: 3120, r: 64, style: 'bush' }, { x: 5260, y: 3120, r: 64, style: 'bush' },
                     { x: 6240, y: 3140, r: 62, style: 'bush' }, { x: 2340, y: 2260, r: 64, style: 'bush' },
                     { x: 3620, y: 2240, r: 64, style: 'bush' }, { x: 4680, y: 2240, r: 64, style: 'bush' },
                     { x: 6680, y: 2240, r: 64, style: 'bush' }, { x: 3460, y: 1480, r: 62, style: 'bush' }
@@ -8372,7 +8560,7 @@
                     { x: 660, y: 4780, r: 70, style: 'bush' }, { x: 1120, y: 4580, r: 66, style: 'bush' },
                     { x: 2320, y: 4380, r: 66, style: 'bush' }, { x: 3720, y: 4260, r: 66, style: 'bush' },
                     { x: 5360, y: 4260, r: 66, style: 'bush' }, { x: 6720, y: 4380, r: 66, style: 'bush' },
-                    { x: 1680, y: 3120, r: 64, style: 'bush' }, { x: 3480, y: 3100, r: 64, style: 'bush' },
+                    { x: 3480, y: 3100, r: 64, style: 'bush' },
                     { x: 5720, y: 3100, r: 64, style: 'bush' }, { x: 7520, y: 3120, r: 64, style: 'bush' },
                     { x: 3560, y: 1760, r: 64, style: 'bush' }, { x: 5640, y: 1760, r: 64, style: 'bush' },
                     { x: 2120, y: 860, r: 66, style: 'bush' }, { x: 3420, y: 860, r: 66, style: 'bush' }
@@ -8759,7 +8947,7 @@
                     { x: 680, y: 4960, r: 72, style: 'bush' }, { x: 1160, y: 4760, r: 66, style: 'bush' },
                     { x: 2420, y: 4540, r: 66, style: 'bush' }, { x: 3860, y: 4420, r: 66, style: 'bush' },
                     { x: 5560, y: 4420, r: 66, style: 'bush' }, { x: 6960, y: 4540, r: 66, style: 'bush' },
-                    { x: 1740, y: 3220, r: 64, style: 'bush' }, { x: 3620, y: 3200, r: 64, style: 'bush' },
+                    { x: 3620, y: 3200, r: 64, style: 'bush' },
                     { x: 5960, y: 3200, r: 64, style: 'bush' }, { x: 7840, y: 3220, r: 64, style: 'bush' },
                     { x: 3480, y: 1780, r: 64, style: 'bush' }, { x: 5520, y: 1780, r: 64, style: 'bush' }
                 ],
@@ -9692,6 +9880,11 @@
                     { id: 'pit_tos', x: 5400, y: 2880, lbl: 'TOS-1A NHIỆT ÁP (4 QUẢ)', shortLbl: 'TOS-1A', type: 'tos', angle: -2.35, recoil: 0, cd: 0, maxCd: 2.8, salvoCount: 4, spread: 135, dmg: 175, blastR: 128, speed: 650, kind: 'atgm', isTandem: true },
                     { id: 'pit_himars', x: 5640, y: 2920, lbl: 'M142 HIMARS (GPS)', shortLbl: 'HIMARS', type: 'himars', angle: -2.35, recoil: 0, cd: 0, maxCd: 2.4, salvoCount: 2, spread: 34, dmg: 270, blastR: 132, speed: 840, kind: 'atgm', isTandem: true }
                 ] : [],
+                tb1ArtyAutoSeqIdx: 0,
+                tb1ArtyAutoTimer: 1.6,
+                tb1ArtyPendingSalvo: [],
+                tb1AutoArtyShells: [],
+                tb1DustClouds: [],
                 tb1Checkpoints: m.tb1Checkpoints ? m.tb1Checkpoints.map(c => ({ ...c, done: false })) : [],
                 memorialReadOnce: false,
                 tb1MpSquad: [],
@@ -9730,6 +9923,29 @@
                     { name: '🍲 ANH NUÔI', role: 'cook', x: 1465, y: 2942, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'cook', chat: 'Bếp Hoàng Cầm không khói, sắp xong cơm!' },
                     { name: '🍲 ANH NUÔI', role: 'cook', x: 1545, y: 2942, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'cook', chat: 'Tập xong qua ăn cơm nóng nhé đồng chí!' },
                     { name: '➕ QUÂN Y TRỰC', role: 'medic', x: 1642, y: 2812, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'guard', chat: 'Trạm Quân Y dã chiến trực 24/7!' },
+                    // Huấn luyện Quân Y dã chiến (Phía Nam Bếp Hoàng Cầm): Bác sĩ hướng dẫn, 2 chiến sĩ tập băng bó/CPR & Tổ tải thương chạy cáng!
+                    { name: '🎓 BÁC SĨ QUÂN Y', role: 'commander', x: 1642, y: 3252, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'scan', chat: 'Chú ý 10 phút vàng! Ga-rô cầm máu, cố định nẹp rồi chuyển ngay thương binh lên xe UAZ!' },
+                    { name: '🩹 TẬP BĂNG BÓ #1', role: 'medic_drill', x: 1586, y: 3202, angle: 0, baseAngle: 0, anim: 'cook', chat: 'Đang thực hành băng ép cầm máu động mạch & ghi giờ đặt ga-rô!' },
+                    { name: '💓 TẬP SƠ CỨU CPR #2', role: 'medic_drill', x: 1696, y: 3202, angle: Math.PI, baseAngle: Math.PI, anim: 'cook', chat: 'Thực hành ép tim ngoài lồng ngực 30:2 và kiểm tra đường thở cho thương binh!' },
+                    { name: '🚑 TỔ TẢI THƯƠNG', role: 'stretcher_lead', x: 1442, y: 3294, angle: 0, baseAngle: 0, anim: 'patrol', speed: 42, wpIdx: 1, wpDir: 1, pauseT: 1.6, waypoints: [[1442, 3294], [1642, 3296], [1786, 3292], [1786, 3240]], chat: 'Tải thương khẩn cấp! Giữ cáng thật cân bằng đưa thương binh vào xe cứu thương UAZ!' },
+                    // Chiến sĩ Pháo binh Khu G tự chăm sóc Vườn Tăng Gia & Giàn Bầu Mướp leo!
+                    { name: '🌱 TƯỚI RAU KHU G', role: 'cook', x: 5475, y: 3692, angle: 0, baseAngle: 0, anim: 'patrol', speed: 24, wpIdx: 1, wpDir: 1, pauseT: 1.8, waypoints: [[5446, 3688], [5540, 3688], [5540, 3732], [5446, 3732]], chat: 'Rau cải, rau muống với rau dền anh em Khu G tự trồng xanh mướt mắt luôn!' },
+                    { name: '🥒 HÁI BẦU MƯỚP', role: 'logistics', x: 5512, y: 3632, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'cook', chat: 'Giàn bầu mướp leo bằng tre sai trĩu quả, chiều nay có canh bầu nấu cá sông!' },
+                    // Tuyến huấn luyện bắn súng chống tăng B41/RPG Khu F1: 2 xạ thủ B41, 2 sĩ quan hướng dẫn & 2 kỹ thuật thay bia tăng!
+                    { name: '🚀 XẠ THỦ B41 #1', role: 'at_trainee', x: 4120, y: 2326, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'guard', chat: 'Đang lấy lượng đón bằng thước ngắm quang học PGO-7 vào bia xe tăng di động!' },
+                    { name: '🚩 SĨ QUAN HƯỚNG DẪN AT #1', role: 'range_instructor', x: 4162, y: 2334, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'scan', chat: 'Kiểm tra an toàn vùng phụt lửa phía sau! Đón trước 1 thân xe rồi bóp cò B41!' },
+                    { name: '🚀 XẠ THỦ B41 #2', role: 'at_trainee', x: 4700, y: 2326, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'guard', chat: 'Bia xe tăng chạy ray tốc độ cao khó phết, nhưng bắn đón chuẩn là nổ tung ngay!' },
+                    { name: '🚩 SĨ QUAN HƯỚNG DẪN AT #2', role: 'range_instructor', x: 4742, y: 2334, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'scan', chat: 'Giữ chắc ống phóng trên vai, hễ hạ hết 2 bia xe tăng là ngừng bắn để tổ kỹ thuật ra thay!' },
+                    { name: '🔧 THAY BIA TĂNG #1', role: 'at_target_setter', setterId: 'at_set_1', x: 3870, y: 1455, homeX: 3870, homeY: 1455, angle: 0, baseAngle: 0, anim: 'guard', chat: 'Chờ bắn hỏng hết 2 bia xe tăng là tôi chạy dọc đường ray ra dựng tấm bia thép mới ngay!' },
+                    { name: '🔧 THAY BIA TĂNG #2', role: 'at_target_setter', setterId: 'at_set_2', x: 4960, y: 1455, homeX: 4960, homeY: 1455, angle: Math.PI, baseAngle: Math.PI, anim: 'guard', chat: 'Tôi phụ trách đầu ray phía Đông — hai anh em thay bia xe tăng nhanh gọn lắm!' },
+                    // Tổ Tải Đạn B41 đi đúng hàng dọc theo đường mòn ra khỏi Khu G (KHÔNG cắt ngang trận địa pháo!) rồi mới tiến vào cổng Nam Khu F1!
+                    { name: '📦 TẢI ĐẠN B41 #1', role: 'ammo_hauler', x: 5240, y: 3226, angle: Math.PI, baseAngle: Math.PI, anim: 'patrol', speed: 48, wpIdx: 1, wpDir: 1, pauseT: 1.5, waypoints: [[5525, 3230], [5060, 3225], [4685, 3190], [4685, 2625], [4400, 2460], [4400, 2376], [4120, 2372]], chat: 'Hành quân tải đạn B41 theo hàng dọc bám đúng đường mòn ra khỏi Khu G — tuyệt đối không cắt ngang trận địa pháo!' },
+                    { name: '📦 TẢI ĐẠN B41 #2', role: 'ammo_hauler', x: 5340, y: 3228, angle: Math.PI, baseAngle: Math.PI, anim: 'patrol', speed: 48, wpIdx: 1, wpDir: 1, pauseT: 1.5, waypoints: [[5525, 3230], [5060, 3225], [4685, 3190], [4685, 2625], [4400, 2460], [4400, 2372]], chat: 'Đi đều bước theo đội hình hàng dọc — mang hòm đạn B41 tới tuyến chống tăng Khu F1!' },
+                    { name: '📦 TẢI ĐẠN B41 #3', role: 'ammo_hauler', x: 5440, y: 3229, angle: Math.PI, baseAngle: Math.PI, anim: 'patrol', speed: 48, wpIdx: 1, wpDir: 1, pauseT: 1.5, waypoints: [[5525, 3230], [5060, 3225], [4685, 3190], [4685, 2625], [4400, 2460], [4400, 2376], [4700, 2372]], chat: 'Giữ đúng cự ly hàng dọc, giao đủ đạn cho cả 3 bệ bắn VT-4, MBT-2000 và ZBD-04!' },
+                    // Tổ Tải Đạn RPK đi theo hàng dọc từ Trạm Cấp Phát Vũ Khí (Khu A) bám đường mòn qua cổng Nam vào sau tuyến bắn Bộ Binh!
+                    { name: '📦 TẢI ĐẠN RPK #1', role: 'ammo_hauler', x: 780, y: 2740, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'patrol', speed: 46, wpIdx: 2, wpDir: 1, pauseT: 1.5, waypoints: [[640, 2955], [780, 2955], [780, 2620], [780, 2436], [420, 2432]], chat: 'Tải đạn 7.62mm RPK theo hàng dọc từ Trạm Vũ Khí bám đường mòn lên tiếp tế sau Bệ bắn #1!' },
+                    { name: '📦 TẢI ĐẠN RPK #2', role: 'ammo_hauler', x: 780, y: 2825, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'patrol', speed: 46, wpIdx: 2, wpDir: 1, pauseT: 1.5, waypoints: [[640, 2955], [780, 2955], [780, 2620], [780, 2436], [600, 2432]], chat: 'Đi đúng hành lang phía sau bệ bắn RPK — giữ nghiêm kỷ luật an toàn thao trường!' },
+                    { name: '📦 TẢI ĐẠN RPK #3', role: 'ammo_hauler', x: 780, y: 2910, angle: -Math.PI / 2, baseAngle: -Math.PI / 2, anim: 'patrol', speed: 46, wpIdx: 2, wpDir: 1, pauseT: 1.5, waypoints: [[640, 2955], [780, 2955], [780, 2620], [780, 2436], [1080, 2432]], chat: 'Tiếp hòm đạn RPK đan xen đạn vạch đường lên Bệ bắn #4 cho chiến sĩ bắn đêm!' },
                     { name: '➕ QUÂN Y TRỰC', role: 'medic', x: 1722, y: 2812, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'still', chat: 'Đủ cơ số thuốc & cáng cứu thương!' },
                     // Sở Chỉ Huy, Bãi Xe, Bãi Trực Thăng & Doanh trại (SW)
                     { name: '🔧 KỸ THUẬT XE', role: 'tech', x: 920, y: 3040, angle: Math.PI / 2, baseAngle: Math.PI / 2, anim: 'pace', homeX: 920, homeY: 3040, paceR: 55, chat: '5 xe thiết giáp đã đổ đầy dầu, sẵn sàng!' },
@@ -10284,7 +10500,7 @@
                 id: e.id || `en_${idx}_${Math.floor(Math.random() * 9999)}`,
                 role, t90Model: e.t90Model || (role === 't90' ? 'T-90M' : ''), eraActive: (role === 't90') ? (e.eraActive !== false) : false, nvg: !!e.nvg, isBoss: !!e.isBoss || role === 'boss', name: e.name || '',
                 moleDisguised: !!e.moleDisguised,
-                        isDummyTarget: !!e.isDummyTarget, isMovingTarget: !!e.isMovingTarget, railMinX: e.railMinX, railMaxX: e.railMaxX, railSpeed: e.railSpeed || 0, railDir: e.railDir || 1, railLabel: e.railLabel || '', isMovingTarget: !!e.isMovingTarget, railMinX: e.railMinX, railMaxX: e.railMaxX, railSpeed: e.railSpeed || 0, railDir: e.railDir || 1, railLabel: e.railLabel || '', isTraitorSci: !!e.isTraitorSci, isCarrierCrew: !!e.isCarrierCrew, cargoZbd: e.cargoZbd || 0, cargoTroops: e.cargoTroops || 0, beachTarget: e.beachTarget ? { ...e.beachTarget } : null, deployedCargo: false, betrayAt: e.betrayAt || 0, isBomber: role === 'bomber',
+                        isDummyTarget: !!e.isDummyTarget, isMovingTarget: !!e.isMovingTarget, isAtTankTarget: !!e.isAtTankTarget, atModel: e.atModel || 'vt4', railMinX: e.railMinX, railMaxX: e.railMaxX, railSpeed: e.railSpeed || 0, railDir: e.railDir || 1, railLabel: e.railLabel || '', isMovingTarget: !!e.isMovingTarget, isAtTankTarget: !!e.isAtTankTarget, atModel: e.atModel || 'vt4', railMinX: e.railMinX, railMaxX: e.railMaxX, railSpeed: e.railSpeed || 0, railDir: e.railDir || 1, railLabel: e.railLabel || '', isTraitorSci: !!e.isTraitorSci, isCarrierCrew: !!e.isCarrierCrew, cargoZbd: e.cargoZbd || 0, cargoTroops: e.cargoTroops || 0, beachTarget: e.beachTarget ? { ...e.beachTarget } : null, deployedCargo: false, betrayAt: e.betrayAt || 0, isBomber: role === 'bomber',
                 x: e.x, y: e.y, angle: e.lookAngle || 0, targetAngle: e.lookAngle || 0,
                 hp: e.hp, maxHp: e.hp, alive: true, corpseFound: false,
                 intelTimer: 0,
@@ -10321,7 +10537,9 @@
             } else {
                 base = Math.round(((u.onVantage || u.onRoof) ? 390 : 285) * tMult) + opticsBonus;
             }
-            return (state && state.nightMode && state.nvgOn) ? Math.round(base * 1.32) : base;
+            const dustMult = (u && u.inDustCloud) ? 0.55 : 1.0;
+            const finalR = (state && state.nightMode && state.nvgOn) ? Math.round(base * 1.32) : base;
+            return Math.round(finalR * dustMult);
         }
 
         function getScoutBinocRange(u) {
@@ -10329,7 +10547,9 @@
             const tMult = getTerrainVisionMult();
             let base = Math.round(1150 * tMult) + opticsBonus;
             if (u && (u.onVantage || u.onRoof)) base = Math.round(base * 1.4);
-            return (state && state.nightMode && state.nvgOn) ? Math.round(base * 1.2) : base;
+            const dustMult = (u && u.inDustCloud) ? 0.55 : 1.0;
+            const finalR = (state && state.nightMode && state.nvgOn) ? Math.round(base * 1.2) : base;
+            return Math.round(finalR * dustMult);
         }
 
         function isPointRevealed(x, y, intelTimer = 0) {
@@ -11744,6 +11964,85 @@
 
                 tCtx.restore();
 
+                // 9b) BÃI HUẤN LUYỆN QUÂN Y DÃ CHIẾN, LÁN QUÂN Y & XE CỨU THƯƠNG UAZ (Phía Nam Bếp Hoàng Cầm: x:1380..1860, y:3132..3332)
+                tCtx.save();
+                // Compacted earth compound seamlessly aligned with Bếp Hoàng Cầm & Trạm Quân Y (zero overlap East or Highway!)
+                tCtx.fillStyle = 'rgba(78, 70, 54, 0.74)'; tCtx.fillRect(1380, 3132, 480, 200);
+                tCtx.strokeStyle = 'rgba(248, 113, 113, 0.45)'; tCtx.lineWidth = 1.8; tCtx.setLineDash([10, 8]);
+                tCtx.strokeRect(1380, 3132, 480, 200); tCtx.setLineDash([]);
+                // Paved stone walkway linking North compound (y=3120) directly into South Medical Training Yard
+                tCtx.fillStyle = '#5c5448'; tCtx.fillRect(1596, 3114, 24, 34);
+
+                // 1) 2.5D Lán Quân Y Dã Chiến (West side: x:1398..1554, y:3152..3246 — olive pitched roof, Red Cross, sandbags & camo net!)
+                tCtx.fillStyle = 'rgba(0,0,0,0.44)'; tCtx.fillRect(1406, 3160, 156, 94);
+                tCtx.fillStyle = '#2d3b2d'; tCtx.fillRect(1398, 3234, 156, 12); // Extruded skirt wall
+                tCtx.fillStyle = '#426149'; tCtx.fillRect(1398, 3152, 156, 42); // Sunlit NW roof
+                tCtx.fillStyle = '#253b2a'; tCtx.fillRect(1398, 3194, 156, 40); // Shaded SE roof
+                tCtx.strokeStyle = '#a3b18a'; tCtx.lineWidth = 1.6; tCtx.strokeRect(1398, 3152, 156, 82);
+                // White circle + Red Cross emblem on Lán Quân Y roof
+                tCtx.fillStyle = '#f8fafc'; tCtx.beginPath(); tCtx.arc(1526, 3176, 13, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#dc2626'; tCtx.fillRect(1522, 3167, 8, 18); tCtx.fillRect(1517, 3172, 18, 8);
+                // Sandbags hugging West & North edges of Lán Quân Y
+                for (let sx = 1404; sx <= 1548; sx += 19) {
+                    tCtx.fillStyle = '#8b7355'; tCtx.strokeStyle = '#2e2418'; tCtx.lineWidth = 1;
+                    tCtx.beginPath(); tCtx.ellipse(sx, 3145, 9.2, 4.6, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                }
+                for (let sy = 3154; sy <= 3242; sy += 19) {
+                    tCtx.fillStyle = '#8b7355'; tCtx.strokeStyle = '#2e2418'; tCtx.lineWidth = 1;
+                    tCtx.beginPath(); tCtx.ellipse(1391, sy, 4.6, 9.2, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                }
+                // Overhead anti-UAV camo net over Lán Quân Y (playable 🌿 ẨN NẤP!)
+                tCtx.fillStyle = 'rgba(56, 82, 38, 0.36)'; tCtx.strokeStyle = 'rgba(132, 204, 22, 0.65)'; tCtx.lineWidth = 1.5;
+                tCtx.fillRect(1394, 3148, 164, 100); tCtx.strokeRect(1394, 3148, 164, 100);
+                m._camoNets = m._camoNets || []; m._camoNets.push({ x: 1394, y: 3148, w: 164, h: 100 });
+                tCtx.fillStyle = 'rgba(15, 23, 42, 0.86)'; tCtx.fillRect(1408, 3210, 134, 16);
+                tCtx.fillStyle = '#fecaca'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('➕ LÁN QUÂN Y DÃ CHIẾN', 1475, 3221);
+
+                // 2) First-Aid & CPR Training Mat + 2 Field Stretchers (Center: x:1572..1716, y:3150..3266)
+                tCtx.fillStyle = '#364538'; tCtx.strokeStyle = 'rgba(134, 239, 172, 0.48)'; tCtx.lineWidth = 1.5;
+                tCtx.fillRect(1572, 3150, 144, 110); tCtx.strokeRect(1572, 3150, 144, 110);
+                [[1608, 3202], [1676, 3202]].forEach(([sx, sy]) => {
+                    tCtx.strokeStyle = '#78502e'; tCtx.lineWidth = 2.6;
+                    tCtx.beginPath(); tCtx.moveTo(sx - 11, sy - 26); tCtx.lineTo(sx - 11, sy + 26); tCtx.moveTo(sx + 11, sy - 26); tCtx.lineTo(sx + 11, sy + 26); tCtx.stroke();
+                    tCtx.fillStyle = '#4d613e'; tCtx.strokeStyle = '#1f2912'; tCtx.lineWidth = 1;
+                    tCtx.fillRect(sx - 10, sy - 20, 20, 40); tCtx.strokeRect(sx - 10, sy - 20, 20, 40);
+                    tCtx.fillStyle = '#3f5a36'; tCtx.fillRect(sx - 6, sy - 8, 12, 22);
+                    tCtx.fillStyle = '#f8fafc'; tCtx.fillRect(sx - 6, sy - 3, 12, 5);
+                    tCtx.fillStyle = '#d6b48a'; tCtx.beginPath(); tCtx.arc(sx, sy - 13, 4.5, 0, Math.PI * 2); tCtx.fill();
+                    tCtx.fillStyle = '#f8fafc'; tCtx.fillRect(sx - 4, sy - 16, 8, 3);
+                });
+                // Wooden Medical Supply Table (Hộp thuốc cấp cứu & Bình Oxy)
+                tCtx.fillStyle = '#6b4c30'; tCtx.strokeStyle = '#2e1f12'; tCtx.lineWidth = 1.4;
+                tCtx.fillRect(1576, 3266, 68, 22); tCtx.strokeRect(1576, 3266, 68, 22);
+                tCtx.fillStyle = '#f8fafc'; tCtx.fillRect(1583, 3270, 16, 14);
+                tCtx.fillStyle = '#dc2626'; tCtx.fillRect(1589, 3272, 4, 10); tCtx.fillRect(1586, 3275, 10, 4);
+                tCtx.fillStyle = '#0ea5e9'; tCtx.beginPath(); tCtx.roundRect(1608, 3271, 26, 11, 5); tCtx.fill();
+
+                // 3) 2.5D Military Ambulance UAZ-452 Parking Bay (East side: x:1730..1846, y:3150..3260)
+                tCtx.fillStyle = '#323941'; tCtx.fillRect(1730, 3150, 118, 110);
+                tCtx.strokeStyle = 'rgba(226, 232, 240, 0.52)'; tCtx.lineWidth = 1.8; tCtx.strokeRect(1735, 3155, 108, 100);
+                tCtx.fillStyle = 'rgba(0,0,0,0.44)'; tCtx.beginPath(); tCtx.roundRect(1748, 3180, 92, 48, 8); tCtx.fill();
+                tCtx.fillStyle = '#435937'; tCtx.strokeStyle = '#142014'; tCtx.lineWidth = 1.8;
+                tCtx.beginPath(); tCtx.roundRect(1742, 3174, 92, 46, 8); tCtx.fill(); tCtx.stroke();
+                tCtx.fillStyle = '#1e293b'; tCtx.fillRect(1816, 3179, 12, 36); // Front cab windshield
+                tCtx.fillStyle = '#f8fafc'; tCtx.beginPath(); tCtx.arc(1782, 3197, 13.5, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#dc2626'; tCtx.fillRect(1778, 3188, 8, 18); tCtx.fillRect(1773, 3193, 18, 8);
+                tCtx.fillStyle = '#ef4444'; tCtx.fillRect(1809, 3185, 4, 10);
+                tCtx.fillStyle = '#38bdf8'; tCtx.fillRect(1809, 3199, 4, 10);
+                tCtx.fillStyle = 'rgba(226, 232, 240, 0.72)'; tCtx.font = 'bold 8.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('XE CỨU THƯƠNG UAZ', 1788, 3246);
+
+                // Sandbagged Casualty Pickup Station (South-West corner: 1440, 3294) & Compound Banner
+                for (let bx = 1404; bx <= 1480; bx += 19) {
+                    tCtx.fillStyle = '#8b7355'; tCtx.strokeStyle = '#2e2418'; tCtx.lineWidth = 1;
+                    tCtx.beginPath(); tCtx.ellipse(bx, 3316, 9.2, 4.6, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                }
+                tCtx.fillStyle = 'rgba(15, 23, 42, 0.86)'; tCtx.fillRect(1505, 3314, 240, 16);
+                tCtx.fillStyle = '#fecaca'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('➕ KHU HUẤN LUYỆN QUÂN Y & TẢI THƯƠNG', 1625, 3325);
+                tCtx.restore();
+
                 // 10) LƯỚI NGỤY TRANG TRÊN HẦM HÀO & KHU ĐÀO HẦM HÀO (Camouflage Netting Canopies over Bunkers & Dugouts!)
                 tCtx.save();
                 m._camoNets = m._camoNets || [];
@@ -12186,6 +12485,78 @@
                 tCtx.fillStyle = 'rgba(15, 23, 42, 0.86)'; tCtx.fillRect(5705, 3762, 270, 17);
                 tCtx.fillStyle = '#fef08a'; tCtx.font = 'bold 9.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
                 tCtx.fillText('🛡️ TRẠM GÁC TIÊU CHUẨN ĐÔNG NAM KHU G', 5840, 3774);
+                tCtx.restore();
+                // 13d) VƯỜN TĂNG GIA & GIÀN CÂY LEO (BẦU, MƯỚP, RAU XANH) DO CHIẾN SĨ KHU G TỰ TRỒNG!
+                tCtx.save();
+                const drawBambooTrellis = (tx, ty, tw, th, labelTxt) => {
+                    // Ground shadow + 6 bamboo corner/mid posts
+                    tCtx.fillStyle = 'rgba(0,0,0,0.36)'; tCtx.fillRect(tx + 7, ty + 8, tw, th);
+                    tCtx.fillStyle = 'rgba(48, 62, 34, 0.52)'; tCtx.fillRect(tx, ty, tw, th);
+                    // Woven bamboo lattice poles
+                    tCtx.strokeStyle = '#9c7a4c'; tCtx.lineWidth = 2.2;
+                    tCtx.strokeRect(tx, ty, tw, th);
+                    tCtx.lineWidth = 1.3;
+                    for (let gx = tx + 22; gx < tx + tw; gx += 22) { tCtx.beginPath(); tCtx.moveTo(gx, ty); tCtx.lineTo(gx, ty + th); tCtx.stroke(); }
+                    for (let gy = ty + 18; gy < ty + th; gy += 18) { tCtx.beginPath(); tCtx.moveTo(tx, gy); tCtx.lineTo(tx + tw, gy); tCtx.stroke(); }
+                    // Lush tangled climbing vine canopy (lá bầu, lá mướp xanh đậm-nhạt)
+                    for (let vx = tx + 14; vx < tx + tw - 8; vx += 24) {
+                        for (let vy = ty + 12; vy < ty + th - 6; vy += 20) {
+                            tCtx.fillStyle = ((vx + vy) % 4 === 0) ? '#2d6a2d' : (((vx + vy) % 3 === 0) ? '#4d8c34' : '#3f7d2c');
+                            tCtx.beginPath(); tCtx.ellipse(vx + ((vy * 3) % 7) - 3, vy, 11, 7, 0.35, 0, Math.PI * 2); tCtx.fill();
+                        }
+                    }
+                    // Hanging pale-green gourds (quả bầu), luffa (quả mướp) & bright yellow luffa blossoms (hoa mướp vàng)!
+                    for (let fx = tx + 20; fx < tx + tw - 14; fx += 34) {
+                        tCtx.fillStyle = '#bef264'; // quả bầu xanh non
+                        tCtx.beginPath(); tCtx.ellipse(fx, ty + th * 0.35, 4.5, 2.6, 0.4, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.fillStyle = '#84cc16'; // quả mướp dài
+                        tCtx.beginPath(); tCtx.ellipse(fx + 14, ty + th * 0.68, 5.2, 2.2, -0.3, 0, Math.PI * 2); tCtx.fill();
+                        tCtx.fillStyle = '#facc15'; // hoa mướp vàng
+                        tCtx.beginPath(); tCtx.arc(fx + 7, ty + th * 0.52, 2.3, 0, Math.PI * 2); tCtx.fill();
+                    }
+                    // Register trellis in m._camoNets so soldiers can walk UNDER the shady vine pergola!
+                    m._camoNets = m._camoNets || [];
+                    m._camoNets.push({ x: tx, y: ty, w: tw, h: th });
+                    if (labelTxt) {
+                        tCtx.fillStyle = 'rgba(15, 23, 42, 0.82)'; tCtx.fillRect(tx + tw / 2 - 74, ty + th + 3, 148, 15);
+                        tCtx.fillStyle = '#bef264'; tCtx.font = 'bold 8.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                        tCtx.fillText(labelTxt, tx + tw / 2, ty + th + 13);
+                    }
+                };
+
+                // 1) Vườn Tăng Gia Pháo Binh nằm gọn giữa Bãi K91 (x=5402) & Trạm Gác Đông Nam (x=5620) — x:5422..5602, y:3552..3776!
+                tCtx.fillStyle = 'rgba(66, 52, 34, 0.72)'; tCtx.fillRect(5422, 3552, 180, 224);
+                tCtx.strokeStyle = 'rgba(132, 204, 22, 0.45)'; tCtx.lineWidth = 1.6; tCtx.setLineDash([8, 6]);
+                tCtx.strokeRect(5422, 3552, 180, 224); tCtx.setLineDash([]);
+                // Bamboo gourd & luffa vine trellis at North end of garden
+                drawBambooTrellis(5432, 3562, 160, 66, '🥒 GIÀN BẦU – MƯỚP LEO');
+                // 4 Raised Vegetable Beds (Rau cải, rau muống, bắp cải & rau dền đỏ)
+                for (let ri = 0; ri < 4; ri++) {
+                    const ry = 3654 + ri * 24;
+                    tCtx.fillStyle = '#3b2c1d'; tCtx.fillRect(5432, ry, 122, 17);
+                    tCtx.fillStyle = ri === 2 ? '#4d7c0f' : '#2f6f2f';
+                    tCtx.fillRect(5436, ry + 3, 114, 11);
+                    for (let cx = 5444; cx <= 5542; cx += 15) {
+                        tCtx.fillStyle = ri === 1 ? '#86efac' : (ri === 3 ? '#a3e635' : '#4ade80');
+                        tCtx.beginPath(); tCtx.arc(cx, ry + 8.5, 4.2, 0, Math.PI * 2); tCtx.fill();
+                        if (ri === 2) {
+                            tCtx.fillStyle = '#be123c'; // rau dền đỏ
+                            tCtx.beginPath(); tCtx.arc(cx + 3, ry + 8, 1.8, 0, Math.PI * 2); tCtx.fill();
+                        }
+                    }
+                }
+                // 2 Blue Watering Barrels & Bamboo Fence edge
+                [3674, 3716].forEach(by => {
+                    tCtx.fillStyle = '#0284c7'; tCtx.strokeStyle = '#e0f2fe'; tCtx.lineWidth = 1.4;
+                    tCtx.beginPath(); tCtx.arc(5578, by, 10, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                    tCtx.fillStyle = '#38bdf8'; tCtx.beginPath(); tCtx.arc(5576, by - 2, 4, 0, Math.PI * 2); tCtx.fill();
+                });
+                tCtx.fillStyle = 'rgba(15, 23, 42, 0.86)'; tCtx.fillRect(5432, 3756, 160, 16);
+                tCtx.fillStyle = '#86efac'; tCtx.font = 'bold 9px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('🥬 VƯỜN TĂNG GIA KHU G', 5512, 3767);
+
+                // 2) Second Bamboo Climbing Vine Pergola in NE Khu G (x:5848..6024, y:2806..2876)
+                drawBambooTrellis(5848, 2806, 176, 70, '🌿 GIÀN MƯỚP – CHANH LEO');
                 tCtx.restore();
                 // 13c) TRẠM GÁC TIÊU CHUẨN GÓC TÂY BẮC CHÂN NÚI (x:95..505, y:905..1145 — Hầm hào, Bao cát 2 lớp, Lưới ngụy trang & Tổ gác 3 người!)
                 tCtx.save();
@@ -13526,7 +13897,51 @@
                 tCtx.fillText('KHU C // SÔNG LỤC NAM & BẾN BƠI THIẾT GIÁP', 2840, 1990);
                 tCtx.fillText('KHU D // CÔNG SỰ & HẦM HÀO CHỐNG TĂNG KHỔNG LỒ', 1680, 1430);
                 tCtx.fillText('KHU E // DÃY NÚI ĐÁ TB1 — ĐƯỜNG LEO ĐỈNH 500m', 420, 145);
-                tCtx.fillText('KHU F1 // TÁC XẠ PHÁO PHẢN LỰC (BM-21 • TOS-1A • HIMARS)', 3760, 1255);
+                // 28) NÂNG CẤP KHU F1: ĐƯỜNG RAY BIA XE TĂNG DI ĐỘNG (BẮC) & TUYẾN BẮN SÚNG CHỐNG TĂNG B41/LAW (NAM)!
+                tCtx.save();
+                // 1) Heavy Steel Tank-Target Railway across North Khu F1 (y:1455, x:3910..4930)
+                tCtx.fillStyle = 'rgba(42, 34, 24, 0.72)'; tCtx.fillRect(3910, 1438, 1020, 38);
+                tCtx.fillStyle = '#4a3728';
+                for (let tx = 3918; tx <= 4920; tx += 22) { tCtx.fillRect(tx, 1442, 7, 30); }
+                tCtx.strokeStyle = '#cbd5e1'; tCtx.lineWidth = 3;
+                tCtx.beginPath(); tCtx.moveTo(3910, 1446); tCtx.lineTo(4930, 1446); tCtx.moveTo(3910, 1468); tCtx.lineTo(4930, 1468); tCtx.stroke();
+                // Armored Winch Motor Bunkers at West (3865,1455) & East (4955,1455) rail ends (shelter for Target Replacement Techs!)
+                [[3840, 1425], [4932, 1425]].forEach(([wx, wy]) => {
+                    tCtx.fillStyle = 'rgba(0,0,0,0.42)'; tCtx.fillRect(wx + 5, wy + 6, 62, 60);
+                    tCtx.fillStyle = '#475569'; tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 1.6;
+                    tCtx.fillRect(wx, wy, 60, 56); tCtx.strokeRect(wx, wy, 60, 56);
+                    tCtx.fillStyle = 'rgba(56, 82, 38, 0.45)'; tCtx.fillRect(wx - 4, wy - 4, 68, 64);
+                    m._camoNets = m._camoNets || []; m._camoNets.push({ x: wx - 4, y: wy - 4, w: 68, h: 64 });
+                });
+                tCtx.fillStyle = 'rgba(15, 23, 42, 0.84)'; tCtx.fillRect(4245, 1398, 330, 17);
+                tCtx.fillStyle = '#fbbf24'; tCtx.font = 'bold 9.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                tCtx.fillText('🎯 TUYẾN RAY BIA XE TĂNG DI ĐỘNG (CHỐNG TĂNG B41 / LAW)', 4410, 1410);
+
+                // 2) South Anti-Tank Firing Line (x:3940..4860, y:2285..2385): 3 Sandbagged B41/RPG Firing Bays + Backblast Caution Zones!
+                tCtx.fillStyle = 'rgba(54, 58, 48, 0.72)'; tCtx.fillRect(3940, 2285, 920, 102);
+                tCtx.strokeStyle = 'rgba(250, 204, 21, 0.38)'; tCtx.lineWidth = 1.6; tCtx.setLineDash([10, 8]);
+                tCtx.strokeRect(3940, 2285, 920, 102); tCtx.setLineDash([]);
+                // 3 Firing Bays at x=4120, 4410 (open for player!), 4700
+                [4120, 4410, 4700].forEach((bx, bi) => {
+                    tCtx.fillStyle = '#334155'; tCtx.fillRect(bx - 56, 2298, 112, 74);
+                    // Backblast danger stripes behind shooter (South half of bay)
+                    tCtx.fillStyle = 'rgba(234, 179, 8, 0.16)'; tCtx.fillRect(bx - 48, 2348, 96, 18);
+                    tCtx.strokeStyle = 'rgba(250, 204, 21, 0.52)'; tCtx.lineWidth = 1.2; tCtx.strokeRect(bx - 48, 2348, 96, 18);
+                    // 2-Layer protective sandbag parapet on North edge facing the range
+                    for (let sx = bx - 48; sx <= bx + 48; sx += 19) {
+                        tCtx.fillStyle = '#927858'; tCtx.strokeStyle = '#2e2418'; tCtx.lineWidth = 1;
+                        tCtx.beginPath(); tCtx.ellipse(sx, 2296, 9.2, 4.6, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                        tCtx.beginPath(); tCtx.ellipse(sx + 4, 2303, 9.2, 4.6, 0, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+                    }
+                    // Green RPG-7 / B41 spare rocket wooden crate beside each bay
+                    tCtx.fillStyle = '#3f5232'; tCtx.strokeStyle = '#142014'; tCtx.lineWidth = 1.2;
+                    tCtx.fillRect(bx - 46, 2314, 20, 14); tCtx.strokeRect(bx - 46, 2314, 20, 14);
+                    tCtx.fillStyle = '#fef08a'; tCtx.font = 'bold 8.5px "JetBrains Mono", monospace'; tCtx.textAlign = 'center';
+                    tCtx.fillText(bi === 1 ? '🚀 BỆ B41 #2 (TRỐNG)' : `🚀 BỆ CHỐNG TĂNG #${bi + 1}`, bx, 2360);
+                });
+                tCtx.restore();
+
+                tCtx.fillText('KHU F1 // TÁC XẠ PHÁO PHẢN LỰC (BM-21 • TOS-1A • HIMARS) & HUẤN LUYỆN CHỐNG TĂNG', 3745, 1255);
                 tCtx.fillText('KHU F2 // BÃI NÉM BOM RẢI THẢM B-52 / TU-160 & TÊN LỬA KHÔNG ĐỐI ĐẤT', 4120, 195);
                 tCtx.fillText('TRƯỜNG BẮN BỘ BINH • STV • SPL-40 • LAW • TANDEM AT', 260, 1655);
                 tCtx.restore();
@@ -16881,6 +17296,7 @@
             updateGrenades(simDt);
             updateLawRockets(simDt);
             updateDecoys(simDt);
+            updateDustClouds(simDt);
             updateTrainingVehicles(simDt);
             updateSquad(simDt);
             updateLasers(simDt);
@@ -17708,6 +18124,14 @@
             }
             // 2) Standard blast against infantry, walls, C4 targets & non-T90 vehicles
             triggerHeavyBlast(r.x, r.y, 118, hitT90 ? 110 : 250, 440, true, true);
+            // Billowing post-blast anti-tank dust & charred smoke cloud (reduces visibility inside!)
+            spawnTb1ArtilleryDust(
+                r.x, r.y, r.angle || 0,
+                r.isTandem ? 1.18 : 0.96,
+                r.isTandem ? 138 : 116,
+                r.isTandem ? 7.6 : 6.6,
+                'atgm'
+            );
             for (const e of state.enemies) {
                 if (!e.alive || e.moleDisguised) continue;
                 if ((e.role === 'apc' || e.role === 'amphib_zbd' || e.role === 'patrol_boat' || e.role === 'landing_ship' || e.role === 'speed_boat') && dist(r.x, r.y, e.x, e.y) <= 145) {
@@ -17772,6 +18196,41 @@
             for (let i = state.decoys.length - 1; i >= 0; i--) {
                 state.decoys[i].life -= dt;
                 if (state.decoys[i].life <= 0) state.decoys.splice(i, 1);
+            }
+        }
+
+        function updateDustClouds(dt) {
+            if (!state) return;
+            state.tb1DustClouds = state.tb1DustClouds || [];
+            for (let i = state.tb1DustClouds.length - 1; i >= 0; i--) {
+                const dc = state.tb1DustClouds[i];
+                dc.life -= dt;
+                if (dc.life <= 0) state.tb1DustClouds.splice(i, 1);
+            }
+            for (const u of (state.squad || [])) {
+                let maxD = 0;
+                if (u.alive && state.tb1DustClouds.length) {
+                    for (const dc of state.tb1DustClouds) {
+                        const d = dist(u.x, u.y, dc.x, dc.y);
+                        if (d <= dc.radius) {
+                            const lifeFrac = clamp(dc.life / Math.min(2.2, dc.maxLife), 0, 1);
+                            const edgeFrac = clamp(1 - (d / dc.radius) * 0.55, 0.25, 1);
+                            const dens = lifeFrac * edgeFrac;
+                            if (dens > maxD) maxD = dens;
+                        }
+                    }
+                }
+                u.dustDensity = maxD;
+                u.inDustCloud = maxD > 0.16;
+            }
+            for (const n of (state.tb1GarrisonNpcs || [])) {
+                let inD = false;
+                if (state.tb1DustClouds.length) {
+                    for (const dc of state.tb1DustClouds) {
+                        if (dc.life > 0.6 && dist(n.x, n.y, dc.x, dc.y) <= dc.radius) { inD = true; break; }
+                    }
+                }
+                n.inDustCloud = inD;
             }
         }
 
@@ -18107,7 +18566,8 @@
                 // Auto-fire in Fire stance (strictly respects targetQueue order #1 -> #2 -> #3, including Cameras!)
                 const mannedNest = u.mannedNestId ? (state.mgNests || []).find(n => n.id === u.mannedNestId && n.ammo > 0) : null;
                 if (!u.isSwimming && !u.isClimbing && (u.stance === 'fire' || !!u.freeFireTarget) && u.fireCd <= 0 && (mannedNest || u.isVehicle || (u.ammo == null || u.ammo > 0))) {
-                    const effRange = mannedNest ? 640 : (u.onVantage ? u.range * 1.3 : (u.onRoof ? u.range * 1.25 : u.range));
+                    const baseEffRng = mannedNest ? 640 : (u.onVantage ? u.range * 1.3 : (u.onRoof ? u.range * 1.25 : u.range));
+                    const effRange = u.inDustCloud ? Math.round(baseEffRng * 0.55) : baseEffRng;
                     let best = null;
                     if (u.stance === 'fire' && u.targetQueue && u.targetQueue.length > 0) {
                         // Strict priority order: ALWAYS fire at #1 first; never randomly shoot unqueued enemies!
@@ -19126,7 +19586,7 @@
                     if (e.intelTimer > 0) e.intelTimer = Math.max(0, e.intelTimer - dt);
                     e.suspicion = 0; e.alertState = 'idle'; e.investigateTimer = 0;
                     // Glide moving rail Bia Số 4 targets smoothly (pausing safely while target-setter soldier is on the range!)
-                    if (e.alive && e.isMovingTarget && !state.tb1RangeCeasefire && e.railSpeed > 0 && e.railMinX !== undefined && e.railMaxX !== undefined) {
+                    if (e.alive && e.isMovingTarget && !(e.isAtTankTarget ? state.tb1AtCeasefire : state.tb1RangeCeasefire) && e.railSpeed > 0 && e.railMinX !== undefined && e.railMaxX !== undefined) {
                         e.x += e.railSpeed * (e.railDir || 1) * dt;
                         if (e.x >= e.railMaxX) { e.x = e.railMaxX; e.railDir = -1; }
                         else if (e.x <= e.railMinX) { e.x = e.railMinX; e.railDir = 1; }
@@ -21395,6 +21855,52 @@
             updateHUD();
         }
 
+        function spawnTb1ArtilleryDust(x, y, baseAng, intensity = 1.0, radius = 148, duration = 8.0, style = 'arty') {
+            if (!state) return;
+            state.tb1DustClouds = state.tb1DustClouds || [];
+            // Cap max concurrent dust clouds for smooth FPS
+            if (state.tb1DustClouds.length >= 20) state.tb1DustClouds.shift();
+            const puffs = [];
+            const puffCount = Math.round(11 + 4 * intensity);
+            const palette = style === 'atgm' ? [
+                'rgba(92, 84, 74, 0.60)',
+                'rgba(156, 134, 104, 0.55)',
+                'rgba(72, 66, 60, 0.52)',
+                'rgba(184, 160, 124, 0.48)',
+                'rgba(122, 108, 90, 0.54)'
+            ] : [
+                'rgba(186, 160, 122, 0.58)',
+                'rgba(162, 138, 102, 0.54)',
+                'rgba(204, 180, 142, 0.48)',
+                'rgba(138, 118, 88, 0.52)',
+                'rgba(175, 152, 118, 0.46)'
+            ];
+            for (let i = 0; i < puffCount; i++) {
+                const a = (i / puffCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+                // Bias slightly along muzzle blast & backblast axis
+                const alongAxis = (i % 3 === 0) ? (baseAng + (Math.random() - 0.5) * 0.5)
+                    : ((i % 3 === 1) ? (baseAng + Math.PI + (Math.random() - 0.5) * 0.55) : a);
+                const maxDist = radius * (0.22 + Math.random() * 0.62);
+                puffs.push({
+                    ang: alongAxis,
+                    maxDist,
+                    baseR: (28 + Math.random() * 34) * (0.85 + intensity * 0.25),
+                    color: palette[i % palette.length],
+                    driftX: (Math.random() - 0.5) * 14 + Math.cos(baseAng) * 6,
+                    driftY: (Math.random() - 0.5) * 14 + Math.sin(baseAng) * 6,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+            state.tb1DustClouds.push({
+                x, y,
+                radius: radius * (0.92 + intensity * 0.12),
+                life: duration,
+                maxLife: duration,
+                intensity,
+                puffs
+            });
+        }
+
         function fireTb1ArtilleryPitAt(pit, tx, ty) {
             if (!pit || !state || !state.mission || !state.mission.isTrainingRange) return false;
             const shooter = getSelectedUnit() || state.squad.find(u => u.alive && !u.isVehicle && !u.underArrest);
@@ -21430,6 +21936,7 @@
             // Muzzle blast ring & smoke cloud at the Khu G gun pit
             state.effects.push({ type: 'ring', x: pit.x + Math.cos(baseAng) * 32, y: pit.y + Math.sin(baseAng) * 32, r: 8, maxR: 52, life: 0.28, maxLife: 0.28, color: '#fb923c' });
             state.effects.push({ type: 'ring', x: pit.x, y: pit.y, r: 16, maxR: 84, life: 0.42, maxLife: 0.42, color: 'rgba(203,213,225,0.55)' });
+            spawnTb1ArtilleryDust(pit.x, pit.y, baseAng, pit.type === 'howitzer' ? 1.15 : 1.05, 152, 8.2);
             if (pit.type === 'howitzer') { sfx.explosion(); } else { sfx.shellWhistle(); }
             addFloatingText(pit.x, pit.y - 44, `💥 KHAI HỎA ${pit.shortLbl.toUpperCase()}!`, '#fb923c');
             showToast(`💥 ${pit.lbl} đã khai hỏa ${count > 1 ? count + ' quả đạn' : '1 phát đạn thật'} tới tọa độ mục tiêu!`, 'emerald');
@@ -21664,6 +22171,42 @@
                         }
                     }
                 }
+                if (!state.tb1AtRockets) state.tb1AtRockets = [];
+                for (let ri = state.tb1AtRockets.length - 1; ri >= 0; ri--) {
+                    const rk = state.tb1AtRockets[ri];
+                    const px = rk.x, py = rk.y;
+                    rk.x += rk.vx * dt; rk.y += rk.vy * dt; rk.life -= dt;
+                    // Smoke trail behind B41 practice rocket
+                    rk.smokeT = (rk.smokeT || 0) - dt;
+                    if (rk.smokeT <= 0) {
+                        rk.smokeT = 0.04;
+                        state.effects.push({ type: 'noise', x: rk.x, y: rk.y, r: 3, maxR: 12, color: 'rgba(203, 213, 225, 0.38)', life: 0.35, maxLife: 0.35 });
+                    }
+                    let hitAt = null;
+                    for (const e of (state.enemies || [])) {
+                        if (!e.alive || !e.isAtTankTarget) continue;
+                        const dx = rk.x - px, dy = rk.y - py, l2 = dx * dx + dy * dy;
+                        const t = l2 > 0 ? Math.max(0, Math.min(1, ((e.x - px) * dx + (e.y - py) * dy) / l2)) : 0;
+                        if (Math.hypot(e.x - (px + t * dx), e.y - (py + t * dy)) <= 32) { hitAt = e; break; }
+                    }
+                    if (hitAt || rk.life <= 0 || rk.y <= 1415) {
+                        const bx = hitAt ? hitAt.x : rk.x, by = hitAt ? hitAt.y : rk.y;
+                        state.effects.push({ type: 'explosion', x: bx, y: by, r: 10, maxR: 48, life: 0.42, maxLife: 0.42 });
+                        spawnTb1ArtilleryDust(bx, by, rk.angle || -Math.PI / 2, hitAt ? 0.95 : 0.78, hitAt ? 112 : 94, 6.2, 'atgm');
+                        if (hitAt) {
+                            hitAt.hp = Math.max(0, (hitAt.hp || 240) - 95);
+                            if (hitAt.hp <= 0) {
+                                hitAt.alive = false;
+                                addFloatingText(hitAt.x, hitAt.y - 28, '💥 HỎNG BIA XE TĂNG!', '#fbbf24');
+                            }
+                        }
+                        // Spatial rocket impact thump when camera/squad nearby
+                        let dBoom = Math.hypot(camera.x - bx, camera.y - by);
+                        for (const su of (state.squad || [])) if (su.alive) dBoom = Math.min(dBoom, Math.hypot(su.x - bx, su.y - by));
+                        if (dBoom <= 920 && typeof sfx !== 'undefined' && sfx.explosion) { try { sfx.explosion(); } catch (err) {} }
+                        state.tb1AtRockets.splice(ri, 1);
+                    }
+                }
                 if (!state.tb1RangeBullets) state.tb1RangeBullets = [];
                 for (let bi = state.tb1RangeBullets.length - 1; bi >= 0; bi--) {
                     const rb = state.tb1RangeBullets[bi];
@@ -21699,6 +22242,93 @@
                 }
             }
             for (const npc of (state.tb1GarrisonNpcs || [])) {
+                // Khu F1 Anti-Tank Target Replacement Techs (THAY BIA TĂNG #1 & #2) + Ceasefire!
+                if (npc.role === 'at_target_setter' && state.mission && state.mission.isTrainingRange) {
+                    const allAt = (state.enemies || []).filter(e => e.isAtTankTarget);
+                    const aliveAt = allAt.filter(e => e.alive);
+                    const downedAt = allAt.filter(e => !e.alive);
+                    const hx = npc.homeX || 3870, hy = npc.homeY || 1455;
+                    const atHome = Math.hypot(npc.x - hx, npc.y - hy) < 16;
+                    const sid = npc.setterId || npc.name;
+                    if (!state.tb1AtCeasefire && allAt.length > 0 && aliveAt.length === 0) {
+                        state.tb1AtCeasefire = true;
+                        downedAt.forEach(d => { d._claimedBy = null; });
+                        addFloatingText(4410, 2265, '🚩 HẾT BIA TĂNG! NGỪNG BẮN B41 — KỸ THUẬT RA THAY BIA!', '#fde047');
+                        showToast('🚩 Khu F1 ngừng bắn B41 — 2 Kỹ thuật viên đang chạy ra thay Bia Xe Tăng mới!', 'amber');
+                    }
+                    let tgt = null;
+                    if (state.tb1AtCeasefire && downedAt.length > 0) {
+                        tgt = downedAt.find(d => d._claimedBy === sid) || null;
+                        if (!tgt) {
+                            let bestD = Infinity;
+                            for (const d of downedAt) {
+                                if (d._claimedBy && d._claimedBy !== sid) continue;
+                                const dd = Math.hypot(d.x - npc.x, d.y - npc.y);
+                                if (dd < bestD) { bestD = dd; tgt = d; }
+                            }
+                            if (tgt) tgt._claimedBy = sid;
+                        }
+                    }
+                    if (tgt) {
+                        const dT = Math.hypot(tgt.x - npc.x, tgt.y - npc.y);
+                        npc._carryingBoard = true;
+                        if (dT > 22) {
+                            const ang = Math.atan2(tgt.y - npc.y, tgt.x - npc.x);
+                            npc.angle = ang; npc.x += Math.cos(ang) * 140 * dt; npc.y += Math.sin(ang) * 140 * dt;
+                            npc.isWalking = true; npc.banterMsg = '🏃 Ra thay Bia Xe Tăng mới...'; npc.banterTimer = 0.25; npc._fixT = 0;
+                        } else {
+                            npc.isWalking = false; npc._fixT = (npc._fixT || 0) + dt;
+                            npc.banterMsg = '🔧 Đang bắt vít dựng Bia Tăng mới...'; npc.banterTimer = 0.25;
+                            if (npc._fixT >= 1.0) {
+                                tgt.alive = true; tgt.hp = tgt.maxHp || 240; tgt._claimedBy = null; npc._fixT = 0;
+                                if (typeof sfx !== 'undefined' && sfx.click) sfx.click();
+                                addFloatingText(tgt.x, tgt.y - 26, '🎯 ĐÃ THAY BIA XE TĂNG MỚI!', '#4ade80');
+                            }
+                        }
+                    } else if (!atHome) {
+                        npc._carryingBoard = false;
+                        const ang = Math.atan2(hy - npc.y, hx - npc.x);
+                        npc.angle = ang; npc.x += Math.cos(ang) * 150 * dt; npc.y += Math.sin(ang) * 150 * dt;
+                        npc.isWalking = true; npc.banterMsg = '🏃 Rút về hầm tời an toàn...'; npc.banterTimer = 0.25;
+                    } else {
+                        npc._carryingBoard = false; npc.isWalking = false; npc.angle = hx < 4400 ? 0 : Math.PI;
+                    }
+                    if (state.tb1AtCeasefire && downedAt.length === 0) {
+                        const allSafe = (state.tb1GarrisonNpcs || []).filter(n => n.role === 'at_target_setter').every(n => n.x <= 3905 || n.x >= 4915);
+                        if (allSafe) {
+                            state.tb1AtCeasefire = false;
+                            addFloatingText(4410, 2265, '🚩 AN TOÀN! B41 TIẾP TỤC KHAI HỎA!', '#4ade80');
+                            showToast('🚩 Kỹ thuật thay bia Khu F1 đã vào hầm — Xạ thủ B41 tiếp tục bắn đón bia xe tăng!', 'emerald');
+                        }
+                    }
+                    continue;
+                }
+                // Khu F1 Live B41 / RPG-7 Anti-Tank Trainees tracking & lead-firing at Moving Tank Targets!
+                if (npc.role === 'at_trainee' && state.mission && state.mission.isTrainingRange) {
+                    if (state.tb1AtCeasefire) { npc._muzzleT = 0; continue; }
+                    if (npc._muzzleT > 0) npc._muzzleT = Math.max(0, npc._muzzleT - dt);
+                    const liveAt = (state.enemies || []).filter(e => e.alive && e.isAtTankTarget);
+                    if (liveAt.length === 0) continue;
+                    const tgt = liveAt[npc.x < 4410 ? 0 : (liveAt.length - 1)];
+                    const rSpd = 640;
+                    const lp = computeLeadPoint(npc.x, npc.y, tgt, rSpd);
+                    const wantA = Math.atan2(lp.y - npc.y, lp.x - npc.x);
+                    npc.angle = lerp(npc.angle, wantA, Math.min(1, dt * 6));
+                    if (npc._atCd === undefined) npc._atCd = npc.x < 4410 ? 1.8 : 4.2;
+                    npc._atCd -= dt;
+                    if (npc._atCd <= 0) {
+                        npc._atCd = 4.6 + Math.random() * 2.2;
+                        npc._muzzleT = 0.16;
+                        const shotA = wantA + (Math.random() - 0.5) * 0.032;
+                        const mx = npc.x + Math.cos(shotA) * 20, my = npc.y + Math.sin(shotA) * 20;
+                        // Backblast smoke puff behind the B41 tube!
+                        const bx = npc.x - Math.cos(shotA) * 18, by = npc.y - Math.sin(shotA) * 18;
+                        state.effects.push({ type: 'noise', x: bx, y: by, r: 5, maxR: 26, color: 'rgba(251, 146, 60, 0.55)', life: 0.35, maxLife: 0.35 });
+                        state.tb1AtRockets.push({ x: mx, y: my, vx: Math.cos(shotA) * rSpd, vy: Math.sin(shotA) * rSpd, angle: shotA, life: 1.75 });
+                        addFloatingText(npc.x, npc.y - 22, '🚀 B41 PHÓNG!', '#fb923c');
+                    }
+                    continue;
+                }
                 // 2 Cooperating Target-Setter Soldiers (LÍNH DỰNG BIA #1 Tây & #2 Đông) + Batch Ceasefire!
                 if (npc.role === 'target_setter' && state.mission && state.mission.isTrainingRange) {
                     const allBia = (state.enemies || []).filter(e => e.isDummyTarget && e.role === 'rifle' && e.x < 1480 && e.y > 1680 && e.y < 2360);
@@ -22009,6 +22639,132 @@
                 if (pit.cd > 0) pit.cd = Math.max(0, pit.cd - dt);
                 if (pit.recoil > 0) pit.recoil = Math.max(0, pit.recoil - dt * 26);
                 if (pit.muzzleFlash > 0) pit.muzzleFlash = Math.max(0, pit.muzzleFlash - dt);
+                if (pit.autoFireLabelT > 0) pit.autoFireLabelT = Math.max(0, pit.autoFireLabelT - dt);
+            }
+
+            // Sequential Automated Firing Cycle for Khu G Artillery Battery (155mm -> BM-21 Grad -> TOS-1A -> HIMARS)
+            if (state.tb1ArtilleryPits && state.tb1ArtilleryPits.length) {
+                state.tb1ArtyPendingSalvo = state.tb1ArtyPendingSalvo || [];
+                state.tb1AutoArtyShells = state.tb1AutoArtyShells || [];
+                state.tb1DustClouds = state.tb1DustClouds || [];
+
+                const launchAutoArtilleryRound = (pit, tx, ty, isFirstInSalvo) => {
+                    const ang = Math.atan2(ty - pit.y, tx - pit.x);
+                    pit.angle = ang;
+                    pit.recoil = pit.type === 'howitzer' ? 13 : 9;
+                    pit.muzzleFlash = pit.type === 'howitzer' ? 0.30 : 0.24;
+                    pit.autoFireLabelT = 1.85;
+                    const mx = pit.x + Math.cos(ang) * 36;
+                    const my = pit.y + Math.sin(ang) * 36;
+                    const travelDist = dist(mx, my, tx, ty);
+                    const spd = pit.speed * (0.95 + Math.random() * 0.1);
+                    const totalT = Math.max(0.9, travelDist / spd);
+                    state.tb1AutoArtyShells.push({
+                        sx: mx, sy: my, tx, ty, x: mx, y: my, ang,
+                        t: 0, totalT,
+                        arcH: Math.min(260, travelDist * 0.14),
+                        pitType: pit.type,
+                        blastR: pit.blastR,
+                        trail: [{ x: mx, y: my }]
+                    });
+                    // Muzzle blast ring
+                    state.effects.push({ type: 'ring', x: mx, y: my, r: 8, maxR: pit.type === 'howitzer' ? 58 : 44, life: 0.26, maxLife: 0.26, color: pit.type === 'tos' ? '#f97316' : '#fbbf24' });
+                    if (isFirstInSalvo) {
+                        state.effects.push({ type: 'ring', x: pit.x, y: pit.y, r: 18, maxR: 92, life: 0.45, maxLife: 0.45, color: 'rgba(214, 195, 165, 0.58)' });
+                        // Spawn billowing blast dust cloud around the firing pit (reduces visibility inside!)
+                        const dInt = pit.type === 'howitzer' ? 1.18 : (pit.type === 'tos' ? 1.15 : 1.05);
+                        spawnTb1ArtilleryDust(pit.x, pit.y, ang, dInt, pit.type === 'howitzer' ? 156 : 148, 8.2);
+                        // Spatial boom audio when camera or any squad unit is reasonably close to Khu G
+                        const camNear = dist(camera.x, camera.y, pit.x, pit.y) < 1350;
+                        const sqNear = state.squad.some(u => u.alive && dist(u.x, u.y, pit.x, pit.y) < 1200);
+                        if (camNear || sqNear) {
+                            if (pit.type === 'howitzer') { sfx.explosion(); } else { sfx.shellWhistle(); }
+                        }
+                    } else {
+                        // Subtle extra dust puff per staggered rocket
+                        if (Math.random() < 0.55) {
+                            state.effects.push({ type: 'ring', x: pit.x - Math.cos(ang) * 18, y: pit.y - Math.sin(ang) * 18, r: 10, maxR: 54, life: 0.34, maxLife: 0.34, color: 'rgba(196, 174, 138, 0.42)' });
+                        }
+                    }
+                };
+
+                // Process staggered salvo queue (Grad / TOS-1A / HIMARS ripples)
+                for (let i = state.tb1ArtyPendingSalvo.length - 1; i >= 0; i--) {
+                    const item = state.tb1ArtyPendingSalvo[i];
+                    item.delay -= dt;
+                    if (item.delay <= 0) {
+                        state.tb1ArtyPendingSalvo.splice(i, 1);
+                        if (item.pit && !(state.targetingTb1Battery && state.targetingTb1Battery.id === item.pit.id)) {
+                            launchAutoArtilleryRound(item.pit, item.tx, item.ty, item.isFirst);
+                        }
+                    }
+                }
+
+                // Advance sequential firing timer across the 4 pits
+                state.tb1ArtyAutoTimer = (state.tb1ArtyAutoTimer == null) ? 1.6 : (state.tb1ArtyAutoTimer - dt);
+                if (state.tb1ArtyAutoTimer <= 0) {
+                    const pits = state.tb1ArtilleryPits;
+                    const idx = (state.tb1ArtyAutoSeqIdx || 0) % pits.length;
+                    const pit = pits[idx];
+                    state.tb1ArtyAutoSeqIdx = (idx + 1) % pits.length;
+                    state.tb1ArtyAutoTimer = 4.4; // Next battery fires 4.4s later in clean sequence
+
+                    const isPlayerUsing = (state.targetingTb1Battery && state.targetingTb1Battery.id === pit.id) || pit.cd > 0;
+                    if (pit && !isPlayerUsing) {
+                        // Safe impact zones inside Khu F1 / Khu F2 artillery impact ranges (well clear of Command Pavilion & B41 line)
+                        const impactZones = [
+                            { cx: 3680, cy: 1780, rx: 220, ry: 130 }, // Khu F1 center impact range
+                            { cx: 4020, cy: 1740, rx: 160, ry: 120 }, // Khu F1 east impact range
+                            { cx: 5120, cy: 1680, rx: 240, ry: 150 }, // Khu F2 tactical impact range
+                            { cx: 5450, cy: 1740, rx: 180, ry: 130 }  // Khu F2 east impact range
+                        ];
+                        const z = impactZones[idx % impactZones.length];
+                        const baseTx = z.cx + (Math.random() - 0.5) * z.rx;
+                        const baseTy = z.cy + (Math.random() - 0.5) * z.ry;
+                        const autoCount = pit.type === 'howitzer' ? 1 : (pit.type === 'mlrs' ? 5 : (pit.type === 'tos' ? 3 : 2));
+                        const stepDelay = pit.type === 'mlrs' ? 0.17 : (pit.type === 'tos' ? 0.27 : 0.38);
+                        for (let k = 0; k < autoCount; k++) {
+                            const ja = Math.random() * Math.PI * 2;
+                            const jr = autoCount === 1 ? (Math.random() * 24) : (Math.random() * (pit.spread * 0.78));
+                            const rtx = clamp(baseTx + Math.cos(ja) * jr, 3260, 5880);
+                            const rty = clamp(baseTy + Math.sin(ja) * jr, 1340, 2060);
+                            if (k === 0) {
+                                launchAutoArtilleryRound(pit, rtx, rty, true);
+                            } else {
+                                state.tb1ArtyPendingSalvo.push({ pit, tx: rtx, ty: rty, delay: k * stepDelay, isFirst: false });
+                            }
+                        }
+                    }
+                }
+
+                // Update flying ambient arcing artillery shells/rockets
+                for (let i = state.tb1AutoArtyShells.length - 1; i >= 0; i--) {
+                    const sh = state.tb1AutoArtyShells[i];
+                    sh.t += dt;
+                    const p = clamp(sh.t / sh.totalT, 0, 1);
+                    const gx = sh.sx + (sh.tx - sh.sx) * p;
+                    const gy = sh.sy + (sh.ty - sh.sy) * p;
+                    const lift = Math.sin(p * Math.PI) * sh.arcH;
+                    const nx = gx;
+                    const ny = gy - lift;
+                    sh.ang = Math.atan2(ny - sh.y, nx - sh.x);
+                    sh.x = nx; sh.y = ny;
+                    sh.trail.push({ x: nx, y: ny });
+                    if (sh.trail.length > 14) sh.trail.shift();
+                    if (p >= 1) {
+                        // Impact VFX in Khu F1 / F2 range (ambient drill blast + crater dust)
+                        const blastCol = sh.pitType === 'tos' ? '#f97316' : (sh.pitType === 'himars' ? '#fde047' : '#fb923c');
+                        state.effects.push({ type: 'ring', x: sh.tx, y: sh.ty, r: 10, maxR: sh.blastR * 0.82, life: 0.48, maxLife: 0.48, color: blastCol });
+                        state.effects.push({ type: 'ring', x: sh.tx, y: sh.ty, r: 6, maxR: sh.blastR * 0.45, life: 0.26, maxLife: 0.26, color: '#fef08a' });
+                        spawnTb1ArtilleryDust(sh.tx, sh.ty, sh.ang, 0.72, 95, 5.2);
+                        if (dist(camera.x, camera.y, sh.tx, sh.ty) < 950) {
+                            sfx.explosion();
+                        }
+                        state.tb1AutoArtyShells.splice(i, 1);
+                    }
+                }
+
+                // Blast dust clouds & visibility reduction now updated globally in updateDustClouds(dt)
             }
 
             // Update flying vehicle projectiles (ATGMs, 125mm/73mm/30mm/40mm shells, 12.7mm heavy rounds)
@@ -22033,6 +22789,9 @@
                         }
                         triggerHeavyBlast(pr.x, pr.y, pr.blastR, pr.dmg, 650, true, true);
                         damageSamSitesInRadius(pr.x, pr.y, pr.blastR + 18, pr.dmg);
+                        if (pr.kind === 'atgm') {
+                            spawnTb1ArtilleryDust(pr.x, pr.y, pr.ang || 0, pr.isTandem ? 1.15 : 0.96, pr.isTandem ? 136 : 114, 7.2, 'atgm');
+                        }
                     } else {
                         // 12.7mm / 7.62mm direct heavy impact
                         for (const e of state.enemies) {
@@ -22260,8 +23019,23 @@
                         }
                     }
                     if (pit.muzzleFlash > 0) {
-                        ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
-                        ctx.beginPath(); ctx.arc(42, 0, 12 * (pit.muzzleFlash / 0.24), 0, Math.PI * 2); ctx.fill();
+                        const mf = clamp(pit.muzzleFlash / 0.28, 0, 1.2);
+                        const mxOff = pit.type === 'howitzer' ? 44 : 26;
+                        const fg = ctx.createRadialGradient(mxOff, 0, 2, mxOff, 0, 28 * mf);
+                        fg.addColorStop(0, 'rgba(255, 253, 225, 0.98)');
+                        fg.addColorStop(0.45, pit.type === 'tos' ? 'rgba(249, 115, 22, 0.85)' : 'rgba(251, 191, 36, 0.85)');
+                        fg.addColorStop(1, 'rgba(234, 88, 12, 0)');
+                        ctx.fillStyle = fg;
+                        ctx.beginPath(); ctx.arc(mxOff, 0, 28 * mf, 0, Math.PI * 2); ctx.fill();
+                        // Backblast flame for MLRS / TOS / HIMARS
+                        if (pit.type !== 'howitzer') {
+                            const bg = ctx.createRadialGradient(-24, 0, 2, -28, 0, 22 * mf);
+                            bg.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+                            bg.addColorStop(0.55, 'rgba(249, 115, 22, 0.52)');
+                            bg.addColorStop(1, 'rgba(180, 83, 9, 0)');
+                            ctx.fillStyle = bg;
+                            ctx.beginPath(); ctx.arc(-26, 0, 22 * mf, 0, Math.PI * 2); ctx.fill();
+                        }
                     }
                     ctx.restore();
 
@@ -22285,7 +23059,12 @@
                     ctx.fillStyle = 'rgba(120, 92, 54, 0.28)';
                     ctx.beginPath(); ctx.ellipse(22, -26, 14, 9, 0.2, 0, Math.PI * 2); ctx.fill();
 
-                    if (isNear && !isAimingThis) {
+                    if (pit.autoFireLabelT > 0 && !isAimingThis) {
+                        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+                        drawRoundRect(ctx, -48, -76, 96, 17, 4); ctx.fill();
+                        ctx.fillStyle = '#fdba74'; ctx.font = '900 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                        ctx.fillText('🔥 KHAI HỎA!', 0, -64);
+                    } else if (isNear && !isAimingThis) {
                         ctx.fillStyle = '#86efac'; ctx.font = 'bold 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
                         ctx.fillText('💥 BẤM NÚT PHÁO ĐỂ TẬP BẮN THẬT', 0, -64);
                     }
@@ -22782,6 +23561,46 @@
                     ctx.moveTo(12, 10); ctx.lineTo(19, 13);
                     ctx.quadraticCurveTo(18 + wave, 22, 11 + wave * 0.6, 23);
                     ctx.lineTo(8, 17); ctx.closePath(); ctx.fill(); ctx.stroke();
+                } else if (npc.role === 'at_trainee') {
+                    // Shoulder-fired B41 / RPG-7 tube with flared rear exhaust & bulbous warhead!
+                    ctx.strokeStyle = '#334155'; ctx.lineWidth = 3.2;
+                    ctx.beginPath(); ctx.moveTo(-10, 4); ctx.lineTo(18, 4); ctx.stroke();
+                    ctx.fillStyle = '#4d6b22'; ctx.beginPath(); ctx.ellipse(21, 4, 5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+                    if (npc._muzzleT > 0) {
+                        ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(-14, 4, 6.5, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(24, 4, 5, 0, Math.PI * 2); ctx.fill();
+                    }
+                } else if (npc.role === 'at_target_setter') {
+                    if (npc._carryingBoard) {
+                        ctx.fillStyle = '#2d3b28'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+                        ctx.fillRect(6, -10, 14, 20); ctx.strokeRect(6, -10, 14, 20);
+                        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(13, 0, 2.5, 0, Math.PI * 2); ctx.fill();
+                    }
+                } else if (npc.role === 'medic_drill') {
+                    // White medic armband + animated bandaging / CPR red-green medical pulse!
+                    ctx.fillStyle = '#f8fafc'; ctx.fillRect(-2, -10, 5, 3.5);
+                    ctx.fillStyle = '#dc2626'; ctx.fillRect(-0.5, -9.5, 2, 2.5);
+                    const mp = (performance.now() * 0.0024 + npc.x * 0.02) % 1;
+                    ctx.strokeStyle = `rgba(74, 222, 128, ${0.65 - mp * 0.6})`; ctx.lineWidth = 1.4;
+                    ctx.beginPath(); ctx.arc(14, 0, 4 + mp * 12, 0, Math.PI * 2); ctx.stroke();
+                } else if (npc.role === 'stretcher_lead') {
+                    // 2-Man Stretcher-Bearer Team carrying an olive canvas stretcher with a bandaged casualty between them!
+                    if (npc.wpDir >= 0) {
+                        // Canvas stretcher carried behind lead bearer
+                        ctx.strokeStyle = '#78502e'; ctx.lineWidth = 2.2;
+                        ctx.beginPath(); ctx.moveTo(-4, -7); ctx.lineTo(-36, -7); ctx.moveTo(-4, 7); ctx.lineTo(-36, 7); ctx.stroke();
+                        ctx.fillStyle = '#4d613e'; ctx.fillRect(-32, -6, 24, 12);
+                        // Bandaged casualty on stretcher
+                        ctx.fillStyle = '#3f5a36'; ctx.fillRect(-27, -4, 14, 8);
+                        ctx.fillStyle = '#f8fafc'; ctx.fillRect(-22, -4, 5, 8);
+                        ctx.fillStyle = '#d6b48a'; ctx.beginPath(); ctx.arc(-11, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+                        // Trailing 2nd stretcher-bearer soldier right behind the stretcher!
+                        ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#142014'; ctx.lineWidth = 1.2;
+                        ctx.beginPath(); ctx.ellipse(-38, 0, 6.5, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                        ctx.fillStyle = '#2f4b2a'; ctx.beginPath(); ctx.arc(-38, 0, 5.2, 0, Math.PI * 2); ctx.fill();
+                    }
+                    // Red cross medic badge on lead bearer
+                    ctx.fillStyle = '#dc2626'; ctx.fillRect(-1.5, -4, 3, 8); ctx.fillRect(-4, -1.5, 8, 3);
                 } else if (npc.role === 'cadet') {
                     // Holding an open white field study notebook & pen while taking notes!
                     ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
@@ -23027,6 +23846,88 @@
                 }
                 ctx.restore();
             }
+            if (state.tb1AtRockets && state.tb1AtRockets.length) {
+                ctx.save();
+                for (const rk of state.tb1AtRockets) {
+                    ctx.save(); ctx.translate(rk.x, rk.y); ctx.rotate(rk.angle);
+                    // Fiery orange-yellow rocket exhaust plume
+                    ctx.fillStyle = 'rgba(251, 146, 60, 0.88)';
+                    ctx.beginPath(); ctx.moveTo(-4, -3); ctx.lineTo(-26, 0); ctx.lineTo(-4, 3); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath(); ctx.moveTo(-4, -1.6); ctx.lineTo(-15, 0); ctx.lineTo(-4, 1.6); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#4d6b22'; ctx.fillRect(-4, -2.2, 12, 4.4);
+                    ctx.restore();
+                }
+                ctx.restore();
+            }
+            // Render flying sequential Khu G artillery shells & rockets (arcing into Khu F1/F2)
+            if (state.tb1AutoArtyShells && state.tb1AutoArtyShells.length) {
+                ctx.save();
+                for (const sh of state.tb1AutoArtyShells) {
+                    if (sh.trail && sh.trail.length >= 2) {
+                        ctx.strokeStyle = sh.pitType === 'howitzer'
+                            ? 'rgba(226, 232, 240, 0.45)'
+                            : (sh.pitType === 'tos' ? 'rgba(251, 146, 60, 0.65)' : 'rgba(253, 224, 71, 0.58)');
+                        ctx.lineWidth = sh.pitType === 'howitzer' ? 2.2 : 3.2;
+                        ctx.beginPath();
+                        ctx.moveTo(sh.trail[0].x, sh.trail[0].y);
+                        for (let k = 1; k < sh.trail.length; k++) ctx.lineTo(sh.trail[k].x, sh.trail[k].y);
+                        ctx.stroke();
+                    }
+                    ctx.save();
+                    ctx.translate(sh.x, sh.y);
+                    ctx.rotate(sh.ang);
+                    if (sh.pitType !== 'howitzer') {
+                        // Rocket exhaust flame
+                        ctx.fillStyle = sh.pitType === 'tos' ? 'rgba(249, 115, 22, 0.92)' : 'rgba(251, 191, 36, 0.92)';
+                        ctx.beginPath(); ctx.moveTo(-4, -3.5); ctx.lineTo(-24, 0); ctx.lineTo(-4, 3.5); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = '#fef9c3';
+                        ctx.beginPath(); ctx.moveTo(-4, -1.8); ctx.lineTo(-14, 0); ctx.lineTo(-4, 1.8); ctx.closePath(); ctx.fill();
+                    }
+                    ctx.fillStyle = sh.pitType === 'howitzer' ? '#fde047' : '#e2e8f0';
+                    ctx.fillRect(-5, -2.2, 12, 4.4);
+                    ctx.restore();
+                }
+                ctx.restore();
+            }
+
+            // Render billowing post-fire artillery blast dust clouds OVER units/vehicles (reduces visibility inside!)
+            if (state.tb1DustClouds && state.tb1DustClouds.length) {
+                const nowMs = performance.now();
+                ctx.save();
+                for (const dc of state.tb1DustClouds) {
+                    const age = dc.maxLife - dc.life;
+                    const expandFrac = clamp(age / 1.15, 0.15, 1.0);
+                    const fadeOut = clamp(dc.life / Math.min(2.6, dc.maxLife), 0, 1);
+                    const fadeIn = clamp(age / 0.22, 0, 1);
+                    const alpha = fadeIn * fadeOut;
+                    if (alpha <= 0.01) continue;
+
+                    // Soft sandy core haze covering the blast zone
+                    const coreR = dc.radius * (0.45 + 0.55 * expandFrac);
+                    const cg = ctx.createRadialGradient(dc.x, dc.y, coreR * 0.12, dc.x, dc.y, coreR);
+                    cg.addColorStop(0, `rgba(176, 150, 112, ${(0.44 * alpha).toFixed(3)})`);
+                    cg.addColorStop(0.62, `rgba(154, 130, 96, ${(0.30 * alpha).toFixed(3)})`);
+                    cg.addColorStop(1, 'rgba(138, 116, 84, 0)');
+                    ctx.fillStyle = cg;
+                    ctx.beginPath(); ctx.arc(dc.x, dc.y, coreR, 0, Math.PI * 2); ctx.fill();
+
+                    // Billowing layered dust puffs drifting outward
+                    for (const pf of dc.puffs) {
+                        const distOut = pf.maxDist * expandFrac;
+                        const sway = Math.sin(nowMs * 0.0014 + pf.phase) * 6;
+                        const px = dc.x + Math.cos(pf.ang) * distOut + pf.driftX * (age * 0.28) + sway;
+                        const py = dc.y + Math.sin(pf.ang) * distOut + pf.driftY * (age * 0.28);
+                        const pr = pf.baseR * (0.68 + 0.52 * expandFrac);
+                        ctx.globalAlpha = alpha * 0.85;
+                        ctx.fillStyle = pf.color;
+                        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+                ctx.restore();
+            }
+
             drawWeatherAndLighting();
             if (state.fogEnabled) drawFogOfWar();
             drawActiveSupports();
@@ -23054,6 +23955,33 @@
             ctx.lineWidth = 5 / camera.zoom;
             ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
             ctx.restore();
+
+            // Artillery Blast Dust Haze screen vignette when selected soldier is standing inside a dust cloud
+            const selDustU = getSelectedUnit();
+            if (selDustU && selDustU.alive && selDustU.inDustCloud) {
+                const dInt = clamp(selDustU.dustDensity || 0.5, 0.18, 1);
+                ctx.save();
+                const dg = ctx.createRadialGradient(vw / 2, vh / 2, Math.min(vw, vh) * 0.16, vw / 2, vh / 2, Math.max(vw, vh) * 0.68);
+                dg.addColorStop(0, `rgba(172, 146, 108, ${(0.09 * dInt).toFixed(3)})`);
+                dg.addColorStop(0.58, `rgba(154, 128, 92, ${(0.24 * dInt).toFixed(3)})`);
+                dg.addColorStop(1, `rgba(112, 92, 64, ${(0.48 * dInt).toFixed(3)})`);
+                ctx.fillStyle = dg;
+                ctx.fillRect(0, 0, vw, vh);
+                // Compact dust visibility warning pill at top-center
+                const dustTxt = '💨 KHÓI BỤI MÙ MỊT • TẦM NHÌN GIẢM 45%';
+                ctx.font = '800 11px "JetBrains Mono", monospace';
+                const dw = ctx.measureText(dustTxt).width + 24;
+                const dx = (vw - dw) / 2;
+                const dy = 74;
+                ctx.fillStyle = 'rgba(41, 32, 20, 0.86)';
+                ctx.strokeStyle = 'rgba(217, 179, 120, 0.82)';
+                ctx.lineWidth = 1.4;
+                drawRoundRect(ctx, dx, dy, dw, 24, 6); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#fde68a';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(dustTxt, vw / 2, dy + 12);
+                ctx.restore();
+            }
 
             // Blast Tinnitus / Concussion screen edge pulse when selected soldier is ringing
             const selTinU = getSelectedUnit();
@@ -24767,6 +25695,77 @@
         function drawEnemies() {
             for (const e of state.enemies) {
                 if (!isPointRevealed(e.x, e.y, e.intelTimer)) continue;
+                if (e.isAtTankTarget) {
+                    // 2.5D Moving Rail-Mounted Armor Silhouette Targets: VT-4, MBT-2000 & ZBD-04!
+                    ctx.save(); ctx.translate(e.x, e.y);
+                    // Heavy 4-wheel steel rail bogie
+                    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.4;
+                    ctx.fillRect(-32, 8, 64, 10); ctx.strokeRect(-32, 8, 64, 10);
+                    ctx.fillStyle = '#94a3b8';
+                    [-23, 23].forEach(wx => { ctx.beginPath(); ctx.arc(wx, 17, 3.5, 0, Math.PI * 2); ctx.fill(); });
+                    if (!e.alive) {
+                        ctx.globalAlpha = 0.58; ctx.scale(1, 0.42); ctx.translate(0, -16);
+                    }
+                    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(-34, -16, 72, 30);
+                    const mdl = e.atModel || 'vt4';
+                    if (mdl === 'vt4') {
+                        // VT-4 MBT: Angular arrowhead ERA wedge turret, bustle rack, 125mm gun with bore evacuator, olive-sand camo board
+                        ctx.fillStyle = '#5c5a3e'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.7;
+                        ctx.beginPath();
+                        ctx.moveTo(-32, 10); ctx.lineTo(-32, -3); ctx.lineTo(-20, -3);
+                        ctx.lineTo(-22, -12); ctx.lineTo(-15, -16); ctx.lineTo(10, -16); ctx.lineTo(20, -8); // wedge turret + rear bustle
+                        ctx.lineTo(24, -4); ctx.lineTo(32, 1); ctx.lineTo(30, 10);
+                        ctx.closePath(); ctx.fill(); ctx.stroke();
+                        // ERA side skirt blocks
+                        ctx.fillStyle = '#3d3c28'; ctx.fillRect(-26, 2, 52, 5);
+                        // 125mm smoothbore barrel + bore evacuator
+                        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3.2;
+                        ctx.beginPath(); ctx.moveTo(16, -11); ctx.lineTo(42, -11); ctx.stroke();
+                        ctx.fillStyle = '#475569'; ctx.fillRect(26, -13.5, 7, 5);
+                    } else if (mdl === 'mbt2000') {
+                        // MBT-2000 (Al-Khalid): Low-profile chamfered turret, stepped front ERA cheek, rear fuel drum, dark olive-slate board
+                        ctx.fillStyle = '#364535'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.7;
+                        ctx.beginPath();
+                        ctx.moveTo(-31, 10); ctx.lineTo(-34, 2); ctx.lineTo(-31, -4); ctx.lineTo(-16, -4);
+                        ctx.lineTo(-13, -14); ctx.lineTo(11, -14); ctx.lineTo(16, -5);
+                        ctx.lineTo(29, -3); ctx.lineTo(31, 10);
+                        ctx.closePath(); ctx.fill(); ctx.stroke();
+                        // Roadwheel track skirt strip + stepped ERA blocks
+                        ctx.fillStyle = '#1f2920'; ctx.fillRect(-26, 3, 52, 5);
+                        ctx.fillStyle = '#4b5d47'; ctx.fillRect(10, -12, 5, 7);
+                        // 125mm gun barrel
+                        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+                        ctx.beginPath(); ctx.moveTo(14, -9.5); ctx.lineTo(39, -9.5); ctx.stroke();
+                    } else {
+                        // ZBD-04 Amphibious IFV: Sharp sloped boat-bow glacis, high rear troop hull, compact BMP-3 turret + dual 100mm/30mm barrels!
+                        ctx.fillStyle = '#2f4b4a'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.7;
+                        ctx.beginPath();
+                        ctx.moveTo(-30, 10); ctx.lineTo(-30, -8); ctx.lineTo(-12, -8);
+                        ctx.lineTo(-8, -16); ctx.lineTo(8, -16); ctx.lineTo(13, -7);
+                        ctx.lineTo(24, -5); ctx.lineTo(33, 3); ctx.lineTo(28, 10); // sharp amphibious bow!
+                        ctx.closePath(); ctx.fill(); ctx.stroke();
+                        // Lower track guard + twin 100mm & 30mm coaxial barrels!
+                        ctx.fillStyle = '#1e3333'; ctx.fillRect(-26, 3, 50, 5);
+                        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.8;
+                        ctx.beginPath(); ctx.moveTo(10, -11); ctx.lineTo(31, -11); ctx.stroke();
+                        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+                        ctx.beginPath(); ctx.moveTo(10, -13.5); ctx.lineTo(35, -13.5); ctx.stroke();
+                    }
+                    // Bright white-red bullseye aiming diamond on hull center!
+                    ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(7.5, -0.5); ctx.lineTo(0, 7); ctx.lineTo(-7.5, -0.5); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, -0.5, 3.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                    if (e.alive) {
+                        const hpPct = clamp(e.hp / Math.max(1, e.maxHp || 240), 0, 1);
+                        ctx.save();
+                        ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(e.x - 24, e.y - 26, 48, 4.5);
+                        ctx.fillStyle = hpPct > 0.5 ? '#22c55e' : '#f59e0b'; ctx.fillRect(e.x - 24, e.y - 26, 48 * hpPct, 4.5);
+                        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 8.8px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+                        ctx.fillText(e.railLabel || '🎯 BIA TĂNG DI ĐỘNG', e.x, e.y + 30);
+                        ctx.restore();
+                    }
+                    continue;
+                }
                 const isTb1BiaSo4 = !!(state.mission && state.mission.isTrainingRange && e.isDummyTarget && e.role === 'rifle' && e.x < 1480 && e.y > 1680 && e.y < 2360);
                 if (isTb1BiaSo4) {
                     if (e.isMovingTarget) {
@@ -25689,12 +26688,14 @@
                             [1180, 420, 185],                                     // Trạm Quan Sát & Mốc Đỉnh 500m Khu E
                             [3829, 3162, 130], [3690, 3640, 145], [4017, 3665, 165], [4337, 3645, 140], // Tháp Lái Xe & Khu Phòng Hóa CBRN
                             [1508, 2905, 175], [1690, 2790, 150],                 // Bếp Hoàng Cầm & Hậu Cần
+                            [1475, 3198, 165], [1642, 3212, 175], [1788, 3200, 165], // Lán Quân Y, Bãi Sơ Cứu & Xe Cứu Thương UAZ (Nam Bếp Hoàng Cầm)
                             [304, 2380, 145], [820, 2390, 165],                   // Trường Bắn Bộ Binh
                             [655, 1375, 155], [925, 1375, 155],                   // Vườn Rau & Ao Cá Tăng Gia
                             [2045, 1615, 170], [2465, 1615, 170],                 // Khu Công Sự D
                             [2540, 2860, 165], [2805, 2960, 165],                 // Làng Đô Thị CQB
                             [5040, 2900, 185], [5520, 2900, 185], [5660, 3260, 175], [5920, 3300, 175], // Khu G Pháo, Kho Đạn & Radar
                             [5740, 3556, 210], [5842, 3622, 180], [5990, 3625, 165], [5840, 3730, 155], // Trạm Gác Tiêu Chuẩn Đông Nam Khu G
+                            [5496, 3675, 155], [5936, 2842, 145], // Vườn Tăng Gia & Giàn Bầu Mướp Leo Khu G
                             [190, 970, 210], [280, 1026, 180], [412, 1028, 165], [140, 1020, 155], // Trạm Gác Tiêu Chuẩn Tây Bắc Chân Núi
                             [5620, 1810, 240],                                    // Khu H C-295M trung tâm
                             // Hành lang đường mòn Đông Bắc & trục nối Khu G - Khu H
@@ -25932,23 +26933,26 @@
             const u = getSelectedUnit();
             if (!u || !u.alive) return;
             const now = performance.now();
-            const effRange = u.onVantage ? u.range * 1.3 : u.range;
+            const rawEffRange = u.onVantage ? u.range * 1.3 : u.range;
+            const effRange = u.inDustCloud ? Math.round(rawEffRange * 0.55) : rawEffRange;
             const isPinging = !!(state.unitPing && state.unitPing.id === u.id && (now - state.unitPing.startedAt) < state.unitPing.duration);
 
             // Firing range circle for selected operator (visible both live & paused, highlighted on 1-9/0 select)
             if (!state.targetingSkill && !state.targetingSupport && !state.targetingGrenade && !state.targetingLaw) {
                 ctx.save(); ctx.translate(u.x, u.y);
-                ctx.fillStyle = u.onVantage ? 'rgba(56, 189, 248, 0.045)' : (isPinging ? 'rgba(251, 191, 36, 0.055)' : 'rgba(255, 255, 255, 0.025)');
+                ctx.fillStyle = u.inDustCloud ? 'rgba(180, 145, 95, 0.075)' : (u.onVantage ? 'rgba(56, 189, 248, 0.045)' : (isPinging ? 'rgba(251, 191, 36, 0.055)' : 'rgba(255, 255, 255, 0.025)'));
                 ctx.beginPath(); ctx.arc(0, 0, effRange, 0, Math.PI * 2); ctx.fill();
-                ctx.strokeStyle = u.onVantage ? 'rgba(56, 189, 248, 0.55)' : (isPinging ? u.color : 'rgba(255, 255, 255, 0.28)');
-                ctx.globalAlpha = isPinging ? 0.72 : 0.45;
-                ctx.lineWidth = isPinging ? 2.0 : 1.35;
+                ctx.strokeStyle = u.inDustCloud ? 'rgba(217, 179, 120, 0.72)' : (u.onVantage ? 'rgba(56, 189, 248, 0.55)' : (isPinging ? u.color : 'rgba(255, 255, 255, 0.28)'));
+                ctx.globalAlpha = (isPinging || u.inDustCloud) ? 0.78 : 0.45;
+                ctx.lineWidth = (isPinging || u.inDustCloud) ? 2.0 : 1.35;
                 ctx.setLineDash([7, 5]);
                 ctx.beginPath(); ctx.arc(0, 0, effRange, 0, Math.PI * 2); ctx.stroke();
                 ctx.setLineDash([]);
                 // Crisp range badge at top of range ring
-                ctx.globalAlpha = isPinging ? 0.95 : 0.65;
-                const rLbl = u.onVantage ? `TẦM BẮN ${Math.round(effRange)}m ▲CAO` : `TẦM BẮN ${Math.round(effRange)}m`;
+                ctx.globalAlpha = (isPinging || u.inDustCloud) ? 0.95 : 0.65;
+                const rLbl = u.inDustCloud
+                    ? `TẦM BẮN ${Math.round(effRange)}m 💨 MÙ BỤI (-45%)`
+                    : (u.onVantage ? `TẦM BẮN ${Math.round(effRange)}m ▲CAO` : `TẦM BẮN ${Math.round(effRange)}m`);
                 ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
                 const rw = ctx.measureText(rLbl).width + 12;
                 ctx.fillStyle = 'rgba(9, 13, 11, 0.78)';
@@ -27279,7 +28283,7 @@
                     : (diffKey === 'hard'
                         ? { bg: 'bg-amber-950/30 border-amber-500/40', txt: 'text-amber-200', desc: 'Đặc Nhiệm — Chuẩn chiến thuật thực tế, địch cảnh giác cao' }
                         : { bg: 'bg-rose-950/40 border-rose-500/50', txt: 'text-rose-200', desc: 'Ác Mộng — Hỏa lực địch cực rát, lộ là báo động & tiếp viện ngay!' });
-                card.className = `px-4 py-2 border-b ${theme.bg} flex flex-wrap items-center justify-between gap-2 text-[10.5px] transition-colors`;
+                card.className = `rounded-xl px-3.5 py-2.5 border ${theme.bg} space-y-2 text-[10.5px] transition-colors`;
                 badge.className = `px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border ${d.badgeClass}`;
                 badge.textContent = d.badge;
                 title.className = `font-bold ${theme.txt}`;
@@ -28526,6 +29530,24 @@
                 ['HIMARS bắn đạn dẫn đường GPS chính xác từng mét một đấy!', 'Gọi cả B-2 Spirit, B-52 lẫn Tu-160 trên TB1 cũng miễn phí 0 đồng, sướng thật!'],
                 ['Bao cát quanh 4 ụ pháo Khu G mới đắp thêm lớp thứ 2, siêu chắc chắn!', 'Thêm lưới ngụy trang chống UAV phía trên nữa nhìn y như trận địa thật!'],
                 ['Nhớ cân nhắc số Túi Cứu Thương khi ra chiến dịch nhé — mang 2 túi nặng chạy chậm với ít đạn hơn đấy!', 'Chuẩn luôn, phải có Quân Y đi kèm thì anh em mới nhẹ người nhặt súng địch được!']
+            ],
+            at_trainee: [
+                ['Kính ngắm PGO-7 căn chuẩn tốc độ bia chạy ray rồi — quả B41 này chắc chắn trúng giữa thân!', 'Đỉnh cao xạ thủ chống tăng! Chú ý vùng phụt lửa phía sau bệ bắn nhé!'],
+                ['Bắn đón bia xe tăng di động sướng hơn bia cố định nhiều, nổ nghe rung cả mặt đất!', 'Cứ đà này ra chiến trường gặp thiết giáp địch là 1 phát gọn luôn!']
+            ],
+            at_target_setter: [
+                ['Hai anh em kỹ thuật túc trực ở hai hầm tời, bắn hỏng hết 2 bia xe tăng là chạy ra thay ngay!', 'Quá chuyên nghiệp, vừa đảm bảo an toàn vừa cho xạ thủ B41 tập liên tục!'],
+                ['Mấy tấm bia thép xe tăng bị B41 thổi bay khét lẹt — thay tấm mới vào ray ngay đây!', 'Cố lên tổ kỹ thuật, xong nhớ rút hẳn vào hầm tời trước khi mở lại cờ bắn nhé!']
+            ],
+            medic_drill: [
+                ['Ga-rô cầm máu động mạch nhớ ghi rõ giờ đặt lên trán thương binh kẻo hoại tử chi!', 'Rõ đồng chí! Em đang băng ép cố định rất chắc tay rồi!'],
+                ['Ép tim ngoài lồng ngực nhịp 30:2 đều tay — giữ vững 10 phút vàng cứu sống đồng đội!', 'Thấy thao tác quân y dã chiến bài bản thế này anh em ra trận yên tâm hẳn!'],
+                ['Cố định nẹp gỗ trước khi đặt thương binh lên cáng kẻo xóc dọc đường tải thương!', 'Chuẩn quy trình quân y, nhìn chuyên nghiệp không khác gì bệnh viện dã chiến!']
+            ],
+            stretcher_lead: [
+                ['Hai anh em chạy đều bước, giữ cáng thăng bằng để đưa thương binh vào xe cứu thương UAZ!', 'Khỏe thật sự, vác cáng chạy cả vòng bãi mà bước chân vẫn cực kỳ chắc!'],
+                ['Tổ tải thương báo cáo: đã chuyển an toàn thương binh giả định tới cửa xe UAZ-452!', 'Tuyệt vời! Tốc độ cấp cứu chiến thương nhanh thế này thì tỷ lệ sống sót cực cao!'],
+                ['Tập tải thương ban đêm khó hơn ban ngày nhiều, phải phối hợp nhịp bước thật ăn ý!', 'Cố lên tổ tải thương! Đèn Trạm Quân Y và xe UAZ đã bật sáng trưng hỗ trợ rồi!']
             ],
             medic: [
                 ['Trạm Quân Y dã chiến trực 24/7, anh em tập chú ý đừng để ù tai nặng nhé!', 'Cảm ơn quân y, có đồng chí trực là cả đội yên tâm tập luyện!'],
