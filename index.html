@@ -502,6 +502,7 @@
                         <button id="btn-speed" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-200" title="Tốc độ">1x</button>
                         <button id="btn-sound" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-emerald-300" title="Âm thanh">🔊</button>
                         <button id="btn-eco-mode" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-300" title="Chế độ Tiết Kiệm Pin (36fps + giảm tải GPU cho iPhone/Mobile, giữ nguyên 100% hoạt động thao trường)">🔋</button>
+                        <button id="btn-ctrl-mode" class="hidden md:inline-flex items-center gap-1 hud-btn px-2 py-1 rounded-lg text-[10.5px] font-mono-tech font-bold text-emerald-300 whitespace-nowrap" title="Chuyển chế độ điều khiển PC: Cơ bản (WASD trực tiếp) ↔ Nâng cao (Chiến thuật RTS vẽ đường)">🎮 WASD</button>
                         <button id="btn-restart" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-gray-200" title="Chơi lại màn này">↻</button>
                         <button id="btn-campaign-menu" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-amber-300" title="Danh sách Chiến dịch">☰</button>
                         <button id="btn-toggle-map" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-emerald-300 flex items-center gap-1" title="Ẩn/Hiện Radar">
@@ -553,11 +554,11 @@
             <!-- DESKTOP WIDE-SCREEN RIGHT KEYBIND PANEL (Weapons, Gear & Fire Support) -->
             <div id="desktop-guide-right" class="hidden xl:flex flex-col w-[212px] mt-1 pointer-events-auto">
                 <div class="hud-panel rounded-xl border border-amber-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
-                    <div class="flex items-center justify-between px-2.5 py-1.5 bg-slate-900/80 border-b border-slate-700/60">
-                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-amber-300 uppercase">🎯 Vũ Khí & Chi Viện</span>
-                        <button id="btn-toggle-guide-right" type="button" class="text-[10px] text-slate-400 hover:text-amber-300 px-1 font-mono-tech" title="Thu gọn / Mở bảng phím tắt phải">–</button>
-                    </div>
-                    <div id="desktop-guide-right-body" class="p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                    <button id="btn-toggle-guide-right" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 bg-slate-900/85 hover:bg-slate-800/95 border-b border-slate-700/60 cursor-pointer transition text-left" title="Bấm để mở / thu gọn bảng Vũ Khí & Chi Viện">
+                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-amber-300 uppercase">🎯 Vũ Khí &amp; Chi Viện</span>
+                        <span id="guide-right-icon" class="text-[11px] text-amber-300/90 px-1 font-mono-tech font-bold">+</span>
+                    </button>
+                    <div id="desktop-guide-right-body" class="hidden p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-amber-500/50 font-mono-tech text-[9.5px] text-amber-300 shrink-0">F</kbd><span class="text-right text-slate-300">Kỹ năng riêng của lính</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">G</kbd><span class="text-right text-slate-300">Ném Lựu đạn (235m)</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[9.5px] text-red-300 shrink-0">L</kbd><span class="text-right text-slate-300">Súng LAW 1 phát (Chỉ huy/CB)</span></div>
@@ -760,6 +761,21 @@
                 </div>
 
                 <!-- CLEAN MAIN COMMAND BAR: 1-Tap Stance Toggle + 3 Group Buttons (Ordered bottom->top in landscape phone: Thế đứng, Hành động, Vũ khí, Hỗ trợ!) -->
+                <!-- 1-Click Custom WASD Squad Picker Popover (pick exact teammates to move with WASD!) -->
+                <div id="wasd-group-popover" class="hidden pointer-events-auto hud-panel rounded-xl border border-emerald-400/55 bg-slate-950/95 px-2.5 py-2 shadow-2xl max-w-[94vw] sm:max-w-[460px] mb-1">
+                    <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-emerald-800/60">
+                        <span class="text-[10px] font-mono-tech font-bold text-emerald-300 uppercase tracking-wider">👥 CHỌN ĐỒNG ĐỘI ĐI CÙNG (⌘/Ctrl/Shift + 1-9 hoặc Kéo chuột)</span>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button id="btn-wasd-pick-all" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-[10px] font-bold text-emerald-200">Cả đội</button>
+                            <button id="btn-wasd-pick-solo" type="button" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-[10px] font-bold text-amber-200">1 mình</button>
+                        </div>
+                    </div>
+                    <div id="wasd-group-members" class="flex flex-wrap gap-1.5"></div>
+                    <div class="pt-1.5 mt-1.5 border-t border-emerald-800/50">
+                        <div class="text-[9.5px] font-mono-tech font-bold text-cyan-300 uppercase tracking-wider mb-1">🎖️ ĐỘI HÌNH HÀNH QUÂN (Phím M đổi nhanh)</div>
+                        <div id="wasd-formation-btns" class="flex flex-wrap gap-1"></div>
+                    </div>
+                </div>
                 <div id="hud-cmd-dock" class="flex items-center gap-1 pointer-events-auto max-w-full">
                     <div id="context-skill-bar" class="hud-panel rounded-xl px-1.5 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
                         <button id="btn-toggle-bottom-hud" data-tip="Thu gọn hoặc mở rộng thanh điều khiển dưới." data-key="H" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-gray-300 shrink-0">▼</button>
@@ -769,6 +785,12 @@
                         </button>
                         <button id="btn-stance-toggle" data-tip="Chuyển nhanh một chạm giữa thế 👁 Ẩn Nấp và 🎯 Bắn (phím E)." data-key="E" class="hud-btn active-blue rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
                             <span id="btn-stance-icon">👁</span><span id="btn-stance-text">Ẩn Nấp</span>
+                        </button>
+                        <button id="btn-wasd-group" data-tip="Chọn số lượng chiến sĩ đi cùng khi dùng WASD: Cả đội / Đi đôi (2) / Đi đơn (1). Có thể bấm Tab đổi nhanh hoặc Shift+Click chọn đích danh đồng đội." data-key="Tab" class="hidden hud-btn active-emerald rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+                            <span id="wasd-group-icon">👥</span><span id="wasd-group-text">Cả đội</span>
+                        </button>
+                        <button id="btn-wasd-formation" data-tip="Đổi đội hình hành quân WASD: Dẫm bước chân (Hàng dọc) / Hàng đôi (2 cột) / Tam giác 3 người / Dàn hàng ngang / Vòng bảo vệ." data-key="M" class="hidden hud-btn active-blue rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+                            <span id="wasd-form-icon">👣</span><span id="wasd-form-text">Dẫm bước</span>
                         </button>
                         <button id="btn-grp-actions" data-tip="Mở khay Hành động: Bắn áp chế, Kỹ năng riêng, Đổi súng, Trèo tường và NVG." data-key="F/K/B" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1.5 shrink-0">
                             <span>⚔️</span><span>Hành động</span><span id="grp-actions-badge" class="font-mono-tech text-[9.5px] px-1 rounded bg-emerald-500/20 text-emerald-300">👁</span>
@@ -789,11 +811,19 @@
             <!-- DESKTOP WIDE-SCREEN LEFT KEYBIND PANEL (Controls & Tactical Movement) -->
             <div id="desktop-guide-left" class="hidden xl:flex fixed left-2.5 top-1/2 -translate-y-1/2 z-[22] flex-col w-[206px] pointer-events-auto">
                 <div class="hud-panel rounded-xl border border-emerald-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
-                    <div class="flex items-center justify-between px-2.5 py-1.5 bg-slate-900/80 border-b border-slate-700/60">
+                    <button id="btn-toggle-guide-left" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 bg-slate-900/85 hover:bg-slate-800/95 border-b border-slate-700/60 cursor-pointer transition text-left" title="Bấm để mở / thu gọn bảng Điều Khiển">
                         <span class="text-[10px] font-mono-tech font-bold tracking-wider text-emerald-300 uppercase">⌨️ Điều Khiển</span>
-                        <button id="btn-toggle-guide-left" type="button" class="text-[10px] text-slate-400 hover:text-emerald-300 px-1 font-mono-tech" title="Thu gọn / Mở bảng phím tắt trái">–</button>
-                    </div>
-                    <div id="desktop-guide-left-body" class="p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <span id="guide-left-icon" class="text-[11px] text-emerald-300/90 px-1 font-mono-tech font-bold">+</span>
+                    </button>
+                    <div id="desktop-guide-left-body" class="hidden p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <div class="space-y-1 pb-1.5 mb-1 border-b border-slate-700/60">
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-400/60 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">W A S D</kbd><span class="text-right text-emerald-200 font-semibold">Di chuyển / Lái xe (Cơ bản)</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-400/60 font-mono-tech text-[9.5px] text-amber-300 shrink-0">Chuột Trái</kbd><span class="text-right text-amber-200 font-semibold">Ngắm &amp; Bắn liên thanh</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/40 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Giữ Shift</kbd><span class="text-right text-slate-300">Chạy nhanh (+28% tốc)</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/40 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">⌘/Ctrl+1-9</kbd><span class="text-right text-slate-300">Ghép/tách đồng đội đi cùng</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/40 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">⌘/Ctrl+Kéo</kbd><span class="text-right text-slate-300">Quét chuột gom nhóm đi cùng</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-sky-500/40 font-mono-tech text-[9.5px] text-sky-300 shrink-0">Phím M</kbd><span class="text-right text-slate-300">Đổi đội hình (Dẫm bước/2/3...)</span></div>
+                        </div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">1-9 / 0</kbd><span class="text-right text-slate-300">Chọn lính / Xe APC (x2 soi)</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Nhiều lính</span></div>
                         <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
@@ -9952,6 +9982,299 @@
             }
         }
 
+        // PC Control Mode: 'basic' (direct WASD movement + mouse) vs 'advanced' (tactical RTS waypoint/marquee)
+        let controlMode = (typeof profile !== 'undefined' && (profile.controlMode === 'basic' || profile.controlMode === 'advanced'))
+            ? profile.controlMode
+            : (IS_TOUCH_MOBILE ? 'advanced' : 'basic');
+        const wasdKeys = { w: false, a: false, s: false, d: false, shift: false };
+        let wasdMouseFire = false;
+        let wasdCrosshairBloom = 0;
+        let wasdFollowMode = (typeof profile !== 'undefined' && ['all', 'duo', 'solo'].includes(profile.wasdFollowMode))
+            ? profile.wasdFollowMode : 'all';
+        const WASD_FORMATIONS = [
+            { id: 'file', icon: '👣', short: 'Dẫm bước', name: 'Hàng dọc — Dẫm bước chân người đi trước (qua cầu/khe hẹp không vướng)' },
+            { id: 'col2', icon: '✌️', short: 'Hàng đôi (2)', name: 'Đội hình 2 cột song song (hành quân đường nhựa & tác chiến đô thị)' },
+            { id: 'tri3', icon: '🔱', short: 'Tam giác (3)', name: 'Đội hình Mũi nhọn 3 người (tối đa hỏa lực phía trước & bọc sườn)' },
+            { id: 'line', icon: '⚔️', short: 'Hàng ngang', name: 'Dàn hàng ngang đồng loạt khai hỏa (xung phong trận địa)' },
+            { id: 'ring', icon: '🛡️', short: 'Vòng bảo vệ', name: 'Vòng tròn 360° cảnh giới xung quanh chỉ huy' }
+        ];
+        let wasdFormation = (typeof profile !== 'undefined' && WASD_FORMATIONS.some(f => f.id === profile.wasdFormation))
+            ? profile.wasdFormation : 'file';
+        let wasdPilotTrail = [];
+        let wasdPilotTrailUid = null;
+        let wasdPilotMoveAng = 0;
+
+        function applyWasdFormationUI() {
+            const fb = document.getElementById('btn-wasd-formation');
+            const fi = document.getElementById('wasd-form-icon');
+            const ft = document.getElementById('wasd-form-text');
+            const meta = WASD_FORMATIONS.find(f => f.id === wasdFormation) || WASD_FORMATIONS[0];
+            if (fb && fi && ft) {
+                fb.classList.toggle('hidden', controlMode !== 'basic');
+                fi.textContent = meta.icon;
+                ft.textContent = meta.short;
+                fb.title = `Đội hình hiện tại: ${meta.name} (Bấm hoặc nhấn M để đổi)`;
+            }
+            const strip = document.getElementById('wasd-formation-btns');
+            if (strip) {
+                strip.innerHTML = WASD_FORMATIONS.map(f => {
+                    const act = f.id === wasdFormation;
+                    const cls = act
+                        ? 'bg-cyan-500/30 border-cyan-300 text-cyan-100'
+                        : 'bg-slate-900/80 border-slate-700 text-slate-400 hover:border-cyan-500/60 hover:text-slate-200';
+                    return `<button type="button" data-wasd-form="${f.id}" class="px-2 py-0.5 rounded-md border text-[10px] font-bold flex items-center gap-1 transition ${cls}" title="${f.name}"><span>${f.icon}</span><span>${f.short}</span></button>`;
+                }).join('');
+                strip.querySelectorAll('[data-wasd-form]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        setWasdFormation(b.getAttribute('data-wasd-form'));
+                    });
+                });
+            }
+        }
+
+        function setWasdFormation(formId) {
+            const meta = WASD_FORMATIONS.find(f => f.id === formId);
+            if (!meta) return;
+            wasdFormation = meta.id;
+            if (typeof profile !== 'undefined') {
+                profile.wasdFormation = wasdFormation;
+                if (typeof saveProfile === 'function') saveProfile();
+            }
+            applyWasdFormationUI();
+            sfx.click();
+            if (typeof showToast === 'function') {
+                showToast(`${meta.icon} Đội hình: ${meta.name}`, 'cyan');
+            }
+        }
+
+        function cycleWasdFormation() {
+            const idx = WASD_FORMATIONS.findIndex(f => f.id === wasdFormation);
+            const next = WASD_FORMATIONS[(idx + 1) % WASD_FORMATIONS.length];
+            setWasdFormation(next.id);
+        }
+
+        function sampleTrailAtDist(trail, targetDist) {
+            if (!trail || trail.length === 0) return null;
+            let acc = 0;
+            for (let i = trail.length - 1; i > 0; i--) {
+                const a = trail[i], b = trail[i - 1];
+                const seg = Math.hypot(a.x - b.x, a.y - b.y);
+                if (acc + seg >= targetDist && seg > 0.001) {
+                    const t = (targetDist - acc) / seg;
+                    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+                }
+                acc += seg;
+            }
+            return trail[0];
+        }
+
+        function applyWasdGroupUI() {
+            const gb = document.getElementById('btn-wasd-group');
+            const gi = document.getElementById('wasd-group-icon');
+            const gt = document.getElementById('wasd-group-text');
+            if (!gb || !gi || !gt) return;
+            const isBasic = controlMode === 'basic';
+            gb.classList.toggle('hidden', !isBasic);
+            const customCnt = (state && state.selectedIds && state.selectedIds.length > 1) ? state.selectedIds.length : 0;
+            if (customCnt > 1) {
+                gi.textContent = '🎯';
+                gt.textContent = `Nhóm (${customCnt})`;
+                gb.classList.remove('active-amber');
+                gb.classList.add('active-emerald');
+            } else if (wasdFollowMode === 'solo') {
+                gi.textContent = '👤';
+                gt.textContent = 'Đi đơn (1)';
+                gb.classList.remove('active-emerald');
+                gb.classList.add('active-amber');
+            } else if (wasdFollowMode === 'duo') {
+                gi.textContent = '👥';
+                gt.textContent = 'Đi đôi (2)';
+                gb.classList.remove('active-amber');
+                gb.classList.add('active-emerald');
+            } else {
+                gi.textContent = '👥';
+                gt.textContent = 'Cả đội';
+                gb.classList.remove('active-amber');
+                gb.classList.add('active-emerald');
+            }
+            applyWasdFormationUI();
+        }
+
+        function cycleWasdFollowMode() {
+            // Clear custom multi-selection so preset mode applies cleanly
+            if (state && state.selectedId) state.selectedIds = [state.selectedId];
+            wasdFollowMode = wasdFollowMode === 'all' ? 'duo' : (wasdFollowMode === 'duo' ? 'solo' : 'all');
+            if (typeof profile !== 'undefined') {
+                profile.wasdFollowMode = wasdFollowMode;
+                if (typeof saveProfile === 'function') saveProfile();
+            }
+            applyWasdGroupUI();
+            if (typeof showToast === 'function') {
+                const msg = wasdFollowMode === 'solo'
+                    ? '👤 WASD Đi đơn (1 người): Chỉ chiến sĩ đang chọn di chuyển — đồng đội ở lại giữ chốt!'
+                    : (wasdFollowMode === 'duo'
+                        ? '👥 WASD Đi đôi (2 người): Chiến sĩ đang chọn + 1 đồng đội gần nhất tiến cùng nhau!'
+                        : '👥 WASD Cả đội: Toàn bộ tiểu đội bám đội hình theo sau bạn!');
+                showToast(msg, wasdFollowMode === 'solo' ? 'amber' : 'emerald');
+            }
+        }
+
+        function renderWasdGroupPopover() {
+            const box = document.getElementById('wasd-group-members');
+            if (!box || !state || !state.squad) return;
+            const pilot = getSelectedUnit() || state.squad.find(s => s.alive);
+            const hasCustom = !!(state.selectedIds && state.selectedIds.length > 1);
+            const alive = state.squad.filter(s => s.alive && !s.isVehicle);
+            box.innerHTML = alive.map(u => {
+                const isPilot = pilot && u.id === pilot.id;
+                const isActive = isPilot
+                    || (hasCustom && state.selectedIds.includes(u.id))
+                    || (!hasCustom && wasdFollowMode === 'all');
+                const cls = isPilot
+                    ? 'bg-amber-500/30 border-amber-300 text-amber-100'
+                    : (isActive ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100' : 'bg-slate-900/80 border-slate-700 text-slate-400 hover:border-emerald-500/60 hover:text-slate-200');
+                const mark = isPilot ? '★' : (isActive ? '✓' : '+');
+                return `<button type="button" data-wasd-uid="${u.id}" class="px-2 py-1 rounded-lg border text-[10.5px] font-bold flex items-center gap-1 transition ${cls}">
+                    <span class="font-mono-tech text-[9.5px] opacity-80">[${u.key || '?'}]</span>
+                    <span>${u.name}</span>
+                    <span class="font-mono-tech text-[10px]">${mark}</span>
+                </button>`;
+            }).join('');
+            box.querySelectorAll('[data-wasd-uid]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const uid = btn.getAttribute('data-wasd-uid');
+                    toggleWasdTeammateById(uid);
+                });
+            });
+        }
+
+        function toggleWasdTeammateById(uid) {
+            if (!state || !state.squad) return;
+            const target = state.squad.find(s => s.id === uid && s.alive);
+            const pilot = getSelectedUnit() || state.squad.find(s => s.alive);
+            if (!target || !pilot) return;
+            if (target.id === pilot.id) {
+                // Clicking current pilot switches to solo (only pilot moves)
+                state.selectedIds = [pilot.id];
+                wasdFollowMode = 'solo';
+                applyWasdGroupUI();
+                renderWasdGroupPopover();
+                sfx.click();
+                showToast(`👤 Chỉ mình ${pilot.name} di chuyển — đồng đội giữ chốt!`, 'amber');
+                return;
+            }
+            // Start from current pilot if we were in default 'all' / 'duo' / 'solo' preset
+            if (!state.selectedIds || state.selectedIds.length <= 1) {
+                state.selectedIds = [pilot.id, target.id];
+                wasdFollowMode = 'solo'; // Custom subgroup overrides preset
+                sfx.click();
+                showToast(`🤝 Đã ghép nhóm: ${pilot.name} + ${target.name} (2 người đi cùng)!`, 'emerald');
+            } else {
+                const idx = state.selectedIds.indexOf(target.id);
+                if (idx >= 0) {
+                    state.selectedIds.splice(idx, 1);
+                    if (state.selectedIds.length === 1) wasdFollowMode = 'solo';
+                    sfx.click();
+                    showToast(`🛑 ${target.name} tách nhóm ở lại giữ chốt (còn ${state.selectedIds.length} người).`, 'amber');
+                } else {
+                    state.selectedIds.push(target.id);
+                    sfx.click();
+                    showToast(`🤝 ${target.name} đã nhập nhóm đi cùng (${state.selectedIds.length} người)!`, 'emerald');
+                }
+            }
+            state.selectedId = pilot.id;
+            applyWasdGroupUI();
+            renderWasdGroupPopover();
+            updateHUD();
+        }
+
+        function getActiveWasdGroup() {
+            if (!state || !state.squad) return [];
+            const pilot = getSelectedUnit() || state.squad.find(s => s.alive && !s.underArrest);
+            if (!pilot || !pilot.alive) return [];
+            const hasCustom = !!(state.selectedIds && state.selectedIds.length > 1);
+            if (hasCustom) {
+                return state.squad.filter(s => s.alive && !s.underArrest && !s.inVehicleId && (s.id === pilot.id || state.selectedIds.includes(s.id)));
+            }
+            if (wasdFollowMode === 'all') {
+                return state.squad.filter(s => s.alive && !s.underArrest && !s.inVehicleId && !s.isVehicle);
+            }
+            if (wasdFollowMode === 'duo') {
+                const cands = state.squad.filter(s => s.alive && !s.underArrest && !s.inVehicleId && !s.isVehicle && s.id !== pilot.id);
+                cands.sort((a, b) => dist(a.x, a.y, pilot.x, pilot.y) - dist(b.x, b.y, pilot.x, pilot.y));
+                return cands.length > 0 ? [pilot, cands[0]] : [pilot];
+            }
+            return [pilot];
+        }
+
+        function fireWasdActiveGroupAt(tx, ty) {
+            const grp = getActiveWasdGroup();
+            let firedAny = false;
+            for (const m of grp) {
+                if (!m || !m.alive || m.underArrest || m.isSwimming || m.isClimbing || m.fireCd > 0) continue;
+                const mannedNestB = m.mannedNestId ? (state.mgNests || []).find(n => n.id === m.mannedNestId && n.ammo > 0) : null;
+                const hasAmmoB = mannedNestB || m.isVehicle || (m.ammo == null || m.ammo > 0);
+                if (hasAmmoB && !checkTb1CommandPavilionFire(tx, ty, m)) {
+                    m.angle = Math.atan2(ty - m.y, tx - m.x);
+                    fireUnitWeapon(m, { x: tx, y: ty, isFreeFirePoint: true }, false);
+                    firedAny = true;
+                }
+            }
+            if (firedAny) wasdCrosshairBloom = Math.min(1.0, wasdCrosshairBloom + 0.45);
+            return firedAny;
+        }
+
+        function toggleWasdGroupPopover() {
+            const pop = document.getElementById('wasd-group-popover');
+            if (!pop) return;
+            const willShow = pop.classList.contains('hidden');
+            pop.classList.toggle('hidden', !willShow);
+            if (willShow) renderWasdGroupPopover();
+        }
+
+        function applyControlModeUI() {
+            const btn = document.getElementById('btn-ctrl-mode');
+            const isBasic = controlMode === 'basic';
+            if (btn) {
+                btn.classList.toggle('active-emerald', isBasic);
+                btn.classList.toggle('active-amber', !isBasic);
+                btn.innerHTML = isBasic ? '🎮 CƠ BẢN (WASD)' : '🧭 NÂNG CAO (RTS)';
+                btn.title = isBasic
+                    ? 'Chế độ CƠ BẢN (Bắn súng trực tiếp): W/A/S/D đi & lái xe • Giữ Chuột Trái ngắm bắn • Tab đổi Cả đội/Đi đôi/Đi đơn!'
+                    : 'Chế độ NÂNG CAO (Chiến thuật RTS): Click/kéo vẽ lộ trình từng người • Quét hộp chọn nhóm • Phím A chọn cả đội.';
+            }
+            // Hide Stance (Ẩn/Bắn) & Free-Fire (Bắn áp chế) buttons in WASD mode since Left-Click fires directly!
+            const btnFF = document.getElementById('btn-free-fire');
+            const btnSt = document.getElementById('btn-stance-toggle');
+            if (btnFF) btnFF.classList.toggle('hidden', isBasic);
+            if (btnSt) btnSt.classList.toggle('hidden', isBasic);
+            const pop = document.getElementById('wasd-group-popover');
+            if (pop && !isBasic) pop.classList.add('hidden');
+            applyWasdGroupUI();
+            if (typeof canvas !== 'undefined' && canvas) {
+                canvas.style.cursor = isBasic ? 'crosshair' : 'default';
+            }
+        }
+
+        function toggleControlMode() {
+            controlMode = (controlMode === 'basic') ? 'advanced' : 'basic';
+            wasdKeys.w = wasdKeys.a = wasdKeys.s = wasdKeys.d = wasdKeys.shift = false;
+            wasdMouseFire = false;
+            if (typeof profile !== 'undefined') {
+                profile.controlMode = controlMode;
+                if (typeof saveProfile === 'function') saveProfile();
+            }
+            applyControlModeUI();
+            if (typeof showToast === 'function') {
+                showToast(
+                    controlMode === 'basic'
+                        ? '🎮 Chế độ CƠ BẢN (WASD + Chuột Trái Bắn): WASD di chuyển/lái xe • Di chuột ngắm • Giữ Chuột Trái khai hỏa • Đồng đội tự theo sau!'
+                        : '🧭 Chế độ NÂNG CAO (Chiến Thuật RTS): Click/kéo vẽ đường từng chiến sĩ & quét hộp chọn nhóm!',
+                    controlMode === 'basic' ? 'emerald' : 'amber'
+                );
+            }
+        }
+
         const _viewBounds = { minX: -1e6, maxX: 1e6, minY: -1e6, maxY: 1e6 };
         function updateViewBounds(vw, vh) {
             const z = Math.max(0.15, camera.zoom || 1);
@@ -18707,6 +19030,13 @@
                 if (u.inVehicleId) {
                     const tv = (state.trainingVehicles || []).find(v => v.id === u.inVehicleId);
                     if (tv) {
+                        if (controlMode === 'basic' && u.id === state.selectedId && mouseWorld && typeof mouseWorld.x === 'number') {
+                            tv.turretAngle = Math.atan2(mouseWorld.y - tv.y, mouseWorld.x - tv.x);
+                            if (wasdMouseFire && tv.cannonCd <= 0) {
+                                fireVehicleWeaponAt(tv, mouseWorld.x, mouseWorld.y);
+                                wasdCrosshairBloom = 1.0;
+                            }
+                        }
                         u.x = tv.x; u.y = tv.y; u.angle = tv.turretAngle; u.waypoints = [];
                         continue;
                     } else {
@@ -18737,7 +19067,10 @@
                     u.uglAmmo = 99;
                     u.lawAmmo = 99;
                     u.mines = 99;
-                    if (u.ammo !== undefined && u.magSize) u.ammo = u.magSize;
+                    if (typeof u.ammo === 'number') {
+                        u.ammo = u.maxAmmo || u.magSize || 90;
+                        if (u.weapons && u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
+                    }
                     if (u.reserveAmmo !== undefined) u.reserveAmmo = 999;
                     if (u.skillCd > 1.5) u.skillCd = 1.5;
                 }
@@ -18797,7 +19130,184 @@
                 }
 
                 if (u.turboTimer > 0) u.turboTimer = Math.max(0, u.turboTimer - dt);
-                if (u.waypoints.length > 0) {
+
+                if (wasdCrosshairBloom > 0) wasdCrosshairBloom = Math.max(0, wasdCrosshairBloom - dt * 4.5);
+
+                // === FULL TOP-DOWN TACTICAL SHOOTER MODE (CƠ BẢN: WASD + MOUSE AIM + LEFT-CLICK FIRE + SMART AI FOLLOW) ===
+                const pilotUnit = (controlMode === 'basic') ? (getSelectedUnit() || state.squad.find(s => s.alive && !s.underArrest)) : null;
+                const isPilot = !!(pilotUnit && u.id === pilotUnit.id);
+                const wasdDx = (wasdKeys.d ? 1 : 0) - (wasdKeys.a ? 1 : 0);
+                const wasdDy = (wasdKeys.s ? 1 : 0) - (wasdKeys.w ? 1 : 0);
+
+                if (controlMode === 'basic' && isPilot && !u.inVehicleId) {
+                    // 1) Continuous 360° Mouse Aiming
+                    if (mouseWorld && typeof mouseWorld.x === 'number') {
+                        u.angle = Math.atan2(mouseWorld.y - u.y, mouseWorld.x - u.x);
+                    }
+                    // 2) Direct WASD Movement + Shift Sprint
+                    if (wasdDx !== 0 || wasdDy !== 0) {
+                        const invLen = (wasdDx !== 0 && wasdDy !== 0) ? 0.70710678 : 1;
+                        const vx = wasdDx * invLen;
+                        const vy = wasdDy * invLen;
+                        const inFordW = isPointInShallowFord(state.mission, u.x, u.y);
+                        const waterMultW = u.isSwimming ? 0.52 : (inFordW ? 0.68 : 1);
+                        const climbMultW = u.isCliffClimbing ? 0.34 : (u.isClimbing ? 0.46 : 1);
+                        const carryMultW = u.carryingId ? 0.72 : 1;
+                        const sprintMultW = (wasdKeys.shift && !u.isSwimming && !u.isClimbing && !u.carryingId) ? 1.28 : 1.0;
+                        const turboMultW = (u.isAlliedBoat && u.turboTimer > 0) ? 1.65 : 1;
+                        const tinMultW = (u.tinnitusTimer > 0) ? Math.max(0.78, 1 - (u.tinnitusIntensity || 0) * 0.22) : 1;
+                        const baseMoveSpd = (u.stance === 'stealth' && !wasdKeys.shift) ? u.stealthSpeed : u.speed;
+                        const spdW = baseMoveSpd * waterMultW * climbMultW * carryMultW * sprintMultW * turboMultW * tinMultW;
+
+                        u.waypoints = [];
+                        const nx = clamp(u.x + vx * spdW * dt, 20, WORLD_W - 20);
+                        const ny = clamp(u.y + vy * spdW * dt, 20, WORLD_H - 20);
+                        if (u.isAlliedBoat) {
+                            const okBoat = (bx, by) => bx > 45 && bx < WORLD_W - 45 && by > 45 && by < WORLD_H - 45 && isTerrainDeepWater(bx, by);
+                            const prevX = u.x, prevY = u.y;
+                            if (okBoat(nx, ny)) { u.x = nx; u.y = ny; }
+                            else if (okBoat(nx, u.y)) u.x = nx;
+                            else if (okBoat(u.x, ny)) u.y = ny;
+                            const mdx = u.x - prevX, mdy = u.y - prevY;
+                            if (Math.abs(mdx) > 1e-4 || Math.abs(mdy) > 1e-4) {
+                                for (const ally of state.squad) {
+                                    if (!ally.alive || ally.isVehicle) continue;
+                                    if (dist(ally.x, ally.y, prevX, prevY) <= 58) { ally.x += mdx; ally.y += mdy; }
+                                }
+                            }
+                        } else {
+                            const rad = u.isVehicle ? 18 : 11;
+                            if (canMoveTo(nx, ny, rad, true)) { u.x = nx; u.y = ny; }
+                            else if (canMoveTo(nx, u.y, rad, true)) { u.x = nx; }
+                            else if (canMoveTo(u.x, ny, rad, true)) { u.y = ny; }
+                        }
+                        wasdPilotMoveAng = Math.atan2(vy, vx);
+                        if (wasdPilotTrailUid !== u.id) {
+                            wasdPilotTrailUid = u.id;
+                            wasdPilotTrail = [{ x: u.x, y: u.y }];
+                        } else {
+                            const lastPt = wasdPilotTrail[wasdPilotTrail.length - 1];
+                            if (!lastPt || Math.hypot(u.x - lastPt.x, u.y - lastPt.y) >= 10) {
+                                wasdPilotTrail.push({ x: u.x, y: u.y });
+                                if (wasdPilotTrail.length > 72) wasdPilotTrail.shift();
+                            }
+                        }
+                    }
+                    // 3) Hold Left-Click to Fire ALL active WASD group members together toward cursor!
+                    if (wasdMouseFire && mouseWorld) {
+                        fireWasdActiveGroupAt(mouseWorld.x, mouseWorld.y);
+                    }
+                    // 4) Smooth Camera Follow with Subtle Mouse Look-Ahead (when not right-click panning)
+                    if (input.mode !== 'pan') {
+                        let lookOffX = 0, lookOffY = 0;
+                        if (mouseWorld && typeof mouseWorld.x === 'number') {
+                            lookOffX = clamp((mouseWorld.x - u.x) * 0.13, -110, 110);
+                            lookOffY = clamp((mouseWorld.y - u.y) * 0.13, -85, 85);
+                        }
+                        const camTx = u.x + lookOffX;
+                        const camTy = u.y + lookOffY;
+                        camera.x += (camTx - camera.x) * Math.min(1, dt * 6.0);
+                        camera.y += (camTy - camera.y) * Math.min(1, dt * 6.0);
+                        clampCamera();
+                    }
+                } else if (controlMode === 'basic' && pilotUnit && !isPilot && !u.inVehicleId && !u.isVehicle && u.waypoints.length === 0) {
+                    // Smart AI Teammate Auto-Follow respecting selected group size: Cả đội / Đi đôi (2) / Đi đơn (1) / Custom Shift+Click!
+                    const hasCustomSubgroup = !!(state.selectedIds && state.selectedIds.length > 1);
+                    let followers = [];
+                    if (hasCustomSubgroup) {
+                        followers = state.squad.filter(s => s.alive && !s.inVehicleId && !s.isVehicle && s.id !== pilotUnit.id && state.selectedIds.includes(s.id));
+                    } else if (wasdFollowMode === 'all') {
+                        followers = state.squad.filter(s => s.alive && !s.inVehicleId && !s.isVehicle && s.id !== pilotUnit.id);
+                    } else if (wasdFollowMode === 'duo') {
+                        // Pick the 1 closest living teammate to form a tight 2-man fireteam with the WASD pilot!
+                        const cands = state.squad.filter(s => s.alive && !s.inVehicleId && !s.isVehicle && s.id !== pilotUnit.id);
+                        if (cands.length > 0) {
+                            cands.sort((a, b) => dist(a.x, a.y, pilotUnit.x, pilotUnit.y) - dist(b.x, b.y, pilotUnit.x, pilotUnit.y));
+                            followers = [cands[0]];
+                        }
+                    } // 'solo' => followers stays [] so teammates hold position!
+                    const fIdx = followers.indexOf(u);
+                    if (fIdx >= 0) {
+                        const fwdAng = wasdPilotMoveAng || pilotUnit.angle || 0;
+                        const backAng = fwdAng + Math.PI;
+                        const rightAng = fwdAng + Math.PI / 2;
+                        let fx = pilotUnit.x, fy = pilotUnit.y;
+
+                        if (wasdFormation === 'file') {
+                            // 1) HÀNG DỌC — DẪM BƯỚC CHÂN NGƯỜI ĐI TRƯỚC (Follow exact breadcrumb footsteps!)
+                            const stepDist = (fIdx + 1) * 34;
+                            const pt = (wasdPilotTrailUid === pilotUnit.id && wasdPilotTrail.length >= 2)
+                                ? sampleTrailAtDist(wasdPilotTrail, stepDist)
+                                : null;
+                            if (pt) {
+                                fx = pt.x; fy = pt.y;
+                            } else {
+                                fx = pilotUnit.x + Math.cos(backAng) * stepDist;
+                                fy = pilotUnit.y + Math.sin(backAng) * stepDist;
+                            }
+                        } else if (wasdFormation === 'col2') {
+                            // 2) HÀNG ĐÔI — ĐỘI HÌNH 2 CỘT SONG SONG
+                            // Pilot leads Left column; fIdx=0 is Right column beside/slightly back; fIdx=1 Left row 2, fIdx=2 Right row 2...
+                            const isRight = (fIdx % 2 === 0);
+                            const row = Math.floor((fIdx + 1) / 2);
+                            const backOff = (fIdx === 0) ? 16 : (row * 38 + (isRight ? 10 : 0));
+                            const sideOff = isRight ? 28 : -4;
+                            fx = pilotUnit.x + Math.cos(backAng) * backOff + Math.cos(rightAng) * sideOff;
+                            fy = pilotUnit.y + Math.sin(backAng) * backOff + Math.sin(rightAng) * sideOff;
+                        } else if (wasdFormation === 'tri3') {
+                            // 3) TAM GIÁC 3 NGƯỜI / MŨI NHỌN (Compact 3-man tactical fireteam triangles!)
+                            const squadGrp = Math.floor(fIdx / 2); // 0 = first triangle wingmen (fIdx 0,1), 1 = second triangle (fIdx 2,3)...
+                            const sideSign = (fIdx % 2 === 0) ? -1 : 1;
+                            const backOff = 36 + squadGrp * 46;
+                            const sideOff = sideSign * (30 + (squadGrp > 0 ? 12 : 0));
+                            fx = pilotUnit.x + Math.cos(backAng) * backOff + Math.cos(rightAng) * sideOff;
+                            fy = pilotUnit.y + Math.sin(backAng) * backOff + Math.sin(rightAng) * sideOff;
+                        } else if (wasdFormation === 'line') {
+                            // 4) HÀNG NGANG — DÀN HÀNG BẮN ĐỒNG LOẠT
+                            const sideSign = (fIdx % 2 === 0) ? 1 : -1;
+                            const tier = Math.floor(fIdx / 2) + 1;
+                            const sideOff = sideSign * tier * 34;
+                            const backOff = tier * 6;
+                            fx = pilotUnit.x + Math.cos(backAng) * backOff + Math.cos(rightAng) * sideOff;
+                            fy = pilotUnit.y + Math.sin(backAng) * backOff + Math.sin(rightAng) * sideOff;
+                        } else if (wasdFormation === 'ring') {
+                            // 5) VÒNG TRÒN BẢO VỆ 360° QUANH CHỈ HUY
+                            const totalF = Math.max(1, followers.length);
+                            const ringAng = fwdAng + Math.PI + ((fIdx - (totalF - 1) / 2) * (Math.PI * 2 / Math.max(totalF + 1, 3)));
+                            fx = pilotUnit.x + Math.cos(ringAng) * 48;
+                            fy = pilotUnit.y + Math.sin(ringAng) * 48;
+                        }
+
+                        fx = clamp(fx, 24, WORLD_W - 24);
+                        fy = clamp(fy, 24, WORLD_H - 24);
+
+                        // Smart Anti-Snag Fallback: if a flank slot is inside a wall/barbed wire (e.g. narrow bridge!),
+                        // smoothly tuck onto the leader's safe breadcrumb footstep until past the obstacle!
+                        if (wasdFormation !== 'file' && !canMoveTo(fx, fy, 12, true)) {
+                            const safePt = (wasdPilotTrailUid === pilotUnit.id && wasdPilotTrail.length >= 2)
+                                ? sampleTrailAtDist(wasdPilotTrail, (fIdx + 1) * 32)
+                                : { x: pilotUnit.x, y: pilotUnit.y };
+                            if (safePt) { fx = safePt.x; fy = safePt.y; }
+                        }
+
+                        const df = dist(u.x, u.y, fx, fy);
+                        const stopThreshold = (wasdFormation === 'file') ? 12 : 16;
+                        if (df > stopThreshold) {
+                            const fa = Math.atan2(fy - u.y, fx - u.x);
+                            const catchUpBoost = df > 110 ? 1.25 : 1.06;
+                            const fSpd = Math.min(u.speed * (wasdKeys.shift ? 1.28 : catchUpBoost), df * 4.2);
+                            const nx = u.x + Math.cos(fa) * fSpd * dt;
+                            const ny = u.y + Math.sin(fa) * fSpd * dt;
+                            if (canMoveTo(nx, ny, 11, true)) { u.x = nx; u.y = ny; }
+                            else if (canMoveTo(nx, u.y, 11, true)) { u.x = nx; }
+                            else if (canMoveTo(u.x, ny, 11, true)) { u.y = ny; }
+                            if (!wasdMouseFire) u.angle = fa;
+                        }
+                        if (wasdMouseFire && mouseWorld && typeof mouseWorld.x === 'number') {
+                            u.angle = Math.atan2(mouseWorld.y - u.y, mouseWorld.x - u.x);
+                        }
+                    }
+                } else if (u.waypoints.length > 0) {
                     const wp = u.waypoints[0];
                     const d = dist(u.x, u.y, wp.x, wp.y);
                     const inFord = isPointInShallowFord(state.mission, u.x, u.y);
@@ -19119,7 +19629,7 @@
                 // FIXED 12.7mm HEAVY MACHINE GUN (NSV / DShK): High-velocity AP rounds, 640m range, rapid fire!
                 mannedNest.angle = u.angle;
                 mannedNest.muzzleFlash = 0.09;
-                mannedNest.ammo = Math.max(0, mannedNest.ammo - 1);
+                if (!(state.mission && state.mission.isTrainingRange)) mannedNest.ammo = Math.max(0, mannedNest.ammo - 1);
                 u.fireCd = 0.16;
                 const dmg127 = Math.round(46 * (1 + (state.mission.isTutorial ? 0 : profile.upgrades.firepower * 0.1)));
                 sfx.sniperShot();
@@ -19143,7 +19653,7 @@
             const dmg = Math.round((isSnipeSkill ? 195 * (1 + profile.upgrades.firepower * 0.1) : u.damage) * vantageMult);
             if (u.id === 'sniper' || isSnipeSkill) sfx.sniperShot(); else sfx.silencedShot();
 
-            if (!u.isVehicle && !isSnipeSkill && typeof u.ammo === 'number') {
+            if (!u.isVehicle && !isSnipeSkill && typeof u.ammo === 'number' && !(state.mission && state.mission.isTrainingRange)) {
                 u.ammo = Math.max(0, u.ammo - 1);
                 if (u.weapons && u.weapons[u.activeWeaponIdx]) u.weapons[u.activeWeaponIdx].ammo = u.ammo;
                 if (u.ammo === 0) {
@@ -19164,7 +19674,7 @@
             });
             state.effects.push({ type: 'muzzle', x: u.x + Math.cos(u.angle) * 16, y: u.y + Math.sin(u.angle) * 16, life: 0.08, maxLife: 0.08 });
 
-            if (!state.mission.isTutorial) {
+            if (!state.mission.isTutorial && !state.mission.isTrainingRange) {
                 const supMult = Math.max(0.28, 1 - profile.upgrades.suppressor * 0.24);
                 const closeNoiseR = ((u.id === 'sniper' || isSnipeSkill || u.isVehicle) ? 155 : 105) * supMult;
                 emitNoise(u.x, u.y, closeNoiseR, 45, false);
@@ -20219,7 +20729,7 @@
                     }
                     if (!e.coverCalled && e.jammedTimer <= 0) {
                         e.coverRadioTimer = Math.max(0, (e.coverRadioTimer || 0) - dt);
-                        if (e.coverRadioTimer <= 0) {
+                        if (e.coverRadioTimer <= 0 && !(state.mission && state.mission.isTrainingRange)) {
                             e.coverCalled = true;
                             sfx.alarm();
                             addFloatingText(e.x, e.y - 30, '📡 ĐÃ GỌI CHI VIỆN!', '#ef4444');
@@ -21863,12 +22373,12 @@
             // Muzzle flash ring
             state.effects.push({ type: 'ring', x: muzzleX, y: muzzleY, r: 4, maxR: w.kind === 'mg' ? 14 : 28, life: 0.16, maxLife: 0.16, color: w.kind === 'atgm' ? '#fb923c' : '#fde047' });
             if (w.kind === 'mg') {
-                sfx.click(false);
+                sfx.heavyMgShot();
             } else if (w.kind === 'atgm') {
-                sfx.shellWhistle();
+                sfx.antiTankFire();
                 addFloatingText(v.x, v.y - 36, `🚀 ${w.label}!`, '#fb923c');
             } else {
-                sfx.explosion();
+                sfx.artilleryFire();
             }
             state.vehProjectiles = state.vehProjectiles || [];
             state.vehProjectiles.push({
@@ -24419,6 +24929,49 @@
                 ctx.strokeRect(mx, my, mw, mh);
                 ctx.setLineDash([]);
                 ctx.restore();
+            }
+            // Draw crisp Tactical Twin-Stick Crosshair & faint aim sightline in Basic (WASD) Mode
+            if (controlMode === 'basic' && mouseWorld && !state.targetingSupport && !state.targetingGrenade && !state.targetingEmpGrenade && !state.targetingUgl && !state.targetingLaw && !state.targetingTandem && !state.targetingMine && !state.targetingSkill && !state.targetingFreeFire && !state.targetingTb1Battery && !state.targetingVehFire) {
+                const av = (typeof getActivePlayerVehicle === 'function') ? getActivePlayerVehicle() : null;
+                const pu = getSelectedUnit();
+                const srcX = av ? av.x : (pu && pu.alive ? pu.x : null);
+                const srcY = av ? av.y : (pu && pu.alive ? pu.y : null);
+                if (srcX != null && srcY != null) {
+                    const mx = mouseWorld.x, my = mouseWorld.y;
+                    const ang = Math.atan2(my - srcY, mx - srcX);
+                    const gap = 8 + wasdCrosshairBloom * 10;
+                    const arm = 9;
+                    ctx.save();
+                    // Faint tactical laser/aim sightline
+                    ctx.strokeStyle = wasdMouseFire ? 'rgba(251, 191, 36, 0.34)' : 'rgba(52, 211, 153, 0.22)';
+                    ctx.lineWidth = 1.2 / camera.zoom;
+                    ctx.setLineDash([7 / camera.zoom, 6 / camera.zoom]);
+                    ctx.beginPath();
+                    ctx.moveTo(srcX + Math.cos(ang) * 18, srcY + Math.sin(ang) * 18);
+                    ctx.lineTo(mx, my);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    // Crisp 4-arm crosshair reticle
+                    const invZ = 1 / Math.max(0.45, camera.zoom);
+                    const g = gap * invZ, a = arm * invZ;
+                    ctx.strokeStyle = wasdMouseFire ? '#fbbf24' : '#34d399';
+                    ctx.lineWidth = 2 * invZ;
+                    ctx.beginPath();
+                    ctx.moveTo(mx - g - a, my); ctx.lineTo(mx - g, my);
+                    ctx.moveTo(mx + g, my); ctx.lineTo(mx + g + a, my);
+                    ctx.moveTo(mx, my - g - a); ctx.lineTo(mx, my - g);
+                    ctx.moveTo(mx, my + g); ctx.lineTo(mx, my + g + a);
+                    ctx.stroke();
+                    ctx.fillStyle = wasdMouseFire ? '#fef08a' : '#a7f3d0';
+                    ctx.beginPath(); ctx.arc(mx, my, 2 * invZ, 0, Math.PI * 2); ctx.fill();
+                    // Compact ammo / sprint readout beside crosshair
+                    const ammoTxt = av ? (av.weapons[av.weaponIdx || 0]?.label || 'XE') : (state.mission && state.mission.isTrainingRange ? '∞' : (pu && typeof pu.ammo === 'number' ? `${pu.ammo}` : '∞'));
+                    ctx.font = `800 ${Math.round(10 * invZ)}px "JetBrains Mono", monospace`;
+                    ctx.fillStyle = wasdMouseFire ? '#fde68a' : '#d1fae5';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(wasdKeys.shift ? `${ammoTxt} ⚡` : ammoTxt, mx + (g + a + 4), my + 3 * invZ);
+                    ctx.restore();
+                }
             }
             drawTutorialBeacon();
             updateSpotlightUI();
@@ -28004,7 +28557,34 @@
             if (state.targetingGrenade) { executeGrenadeThrow(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 if (state.targetingSkill) { executeTargetedSkill(getSelectedUnit(), w.x, w.y); input.mode = 'none'; return; }
                 const hitUnit = findUnitAt(w.x, w.y, 26);
-                if (hitUnit) {
+                if (controlMode === 'basic') {
+                    // Cmd/Ctrl + Drag on map = Mouse Box-Select (Shift is dedicated to Sprint so Shift+Click ALWAYS shoots cleanly!)
+                    if ((e.ctrlKey || e.metaKey) && !hitUnit) {
+                        input.mode = 'marquee';
+                        input.marqueeStart = { x: w.x, y: w.y };
+                        input.marqueeEnd = { x: w.x, y: w.y };
+                    } else if (hitUnit && (e.ctrlKey || e.metaKey) && hitUnit.id !== state.selectedId) {
+                        toggleWasdTeammateById(hitUnit.id);
+                        input.mode = 'none';
+                    } else if (hitUnit && !e.shiftKey && hitUnit.id !== state.selectedId) {
+                        selectUnit(hitUnit.id);
+                        applyWasdGroupUI();
+                        sfx.click();
+                        input.mode = 'none';
+                    } else {
+                        wasdMouseFire = true;
+                        input.mode = 'none';
+                        if (state.paused) { state.paused = false; updateHUD(); }
+                        // Instant responsive volley from ALL active WASD group members (or occupied vehicle)!
+                        const av = (typeof getActivePlayerVehicle === 'function') ? getActivePlayerVehicle() : null;
+                        if (av) {
+                            av.turretAngle = Math.atan2(w.y - av.y, w.x - av.x);
+                            if (av.cannonCd <= 0) { fireVehicleWeaponAt(av, w.x, w.y); wasdCrosshairBloom = 1.0; }
+                        } else {
+                            fireWasdActiveGroupAt(w.x, w.y);
+                        }
+                    }
+                } else if (hitUnit) {
                     if (e.shiftKey) { toggleUnitInSelection(hitUnit.id); input.mode = 'none'; }
                     else { selectUnit(hitUnit.id); input.mode = 'draw'; input.drawUnit = hitUnit; hitUnit.waypoints = []; }
                 } else {
@@ -28045,13 +28625,14 @@
         });
 
         window.addEventListener('mouseup', (e) => {
+            if (e.button === 0) wasdMouseFire = false;
             if (!state || input.mode === 'none') return;
             const w = screenToWorld(e.clientX, e.clientY);
             if (!input.moved) {
                 if (e.button === 2) {
                     if (state.targetingSkill || state.targetingSupport || state.targetingGrenade || state.targetingLaw) { state.targetingSkill = false; state.targetingSupport = null; state.targetingGrenade = false; state.targetingLaw = false; sfx.click(); updateHUD(); }
                     else { const u = getSelectedUnit(); if (u && u.waypoints.length > 0) { u.waypoints.pop(); sfx.click(); } }
-                } else if (e.button === 0 && (input.mode === 'pan' || input.mode === 'marquee')) handleQuickTap(w.x, w.y, e.shiftKey);
+                } else if (e.button === 0 && controlMode !== 'basic' && (input.mode === 'pan' || input.mode === 'marquee')) handleQuickTap(w.x, w.y, e.shiftKey);
             } else if (input.mode === 'marquee' && input.marqueeStart && input.marqueeEnd) {
                 const minX = Math.min(input.marqueeStart.x, input.marqueeEnd.x);
                 const maxX = Math.max(input.marqueeStart.x, input.marqueeEnd.x);
@@ -28233,17 +28814,28 @@
 
         window.addEventListener('keydown', (e) => {
             if (!state || !document.getElementById('modal-dossier').classList.contains('hidden') || !document.getElementById('modal-deploy').classList.contains('hidden') || !document.getElementById('modal-armory').classList.contains('hidden')) return;
+            if (e.key === 'Shift') { wasdKeys.shift = true; return; }
+            if (e.key === 'Tab' && controlMode === 'basic') { e.preventDefault(); sfx.click(); cycleWasdFollowMode(); return; }
+            if (e.key.toLowerCase() === 'm' && controlMode === 'basic') { cycleWasdFormation(); return; }
             if (e.code === 'Space') { e.preventDefault(); togglePause(); }
-            else if (e.key === '1') selectUnitByKey('1');
-            else if (e.key === '2') selectUnitByKey('2');
-            else if (e.key === '3') selectUnitByKey('3');
-            else if (e.key === '4') selectUnitByKey('4');
-            else if (e.key === '5') selectUnitByKey('5');
-            else if (e.key === '6') selectUnitByKey('6');
-            else if (e.key === '7') selectUnitByKey('7');
-            else if (e.key === '8') selectUnitByKey('8');
-            else if (e.key === '9') selectUnitByKey('9');
-            else if (e.key === '0') selectUnitByKey('0');
+            else if (/^Digit[0-9]$/.test(e.code)) {
+                const digitKey = e.code.slice(5);
+                if (e.metaKey || e.ctrlKey || e.shiftKey) {
+                    e.preventDefault();
+                    const tu = state.squad.find(s => s.key === digitKey && s.alive);
+                    if (tu) {
+                        if (controlMode === 'basic') toggleWasdTeammateById(tu.id);
+                        else toggleUnitInSelection(tu.id);
+                    }
+                } else {
+                    selectUnitByKey(digitKey);
+                    if (controlMode === 'basic') {
+                        applyWasdGroupUI();
+                        const pop = document.getElementById('wasd-group-popover');
+                        if (pop && !pop.classList.contains('hidden')) renderWasdGroupPopover();
+                    }
+                }
+            }
             else if (e.key.toLowerCase() === 'q') toggleFreeFireTargeting();
             else if (e.key.toLowerCase() === 'e') {
                 const u = getSelectedUnit();
@@ -28257,7 +28849,22 @@
             else if (e.key.toLowerCase() === 'y') toggleEmpGrenadeTargeting();
             else if (e.key.toLowerCase() === 'u') toggleUglTargeting();
             else if (e.key.toLowerCase() === 'k') toggleFreeFireTargeting();
-            else if (e.key.toLowerCase() === 'a') selectAllUnits();
+            else if (controlMode === 'basic' && ['w', 'a', 's', 'd'].includes(e.key.toLowerCase()) && !e.ctrlKey && !e.metaKey) {
+                const k = e.key.toLowerCase();
+                wasdKeys[k] = true;
+                // Also steer occupied TB1 armored vehicle seamlessly with WASD!
+                if (typeof getActivePlayerVehicle === 'function' && getActivePlayerVehicle()) {
+                    if (k === 'w') driveKeys.up = true;
+                    if (k === 's') driveKeys.down = true;
+                    if (k === 'a') driveKeys.left = true;
+                    if (k === 'd') driveKeys.right = true;
+                }
+                if (state.paused) { state.paused = false; updateHUD(); }
+            }
+            else if (e.key.toLowerCase() === 'a' && (controlMode !== 'basic' || e.ctrlKey || e.metaKey)) {
+                if (e.ctrlKey || e.metaKey) e.preventDefault();
+                selectAllUnits();
+            }
             else if (e.key.toLowerCase() === 'n') toggleNvg();
             else if (e.key.toLowerCase() === 'b') {
                 const u = getSelectedUnit();
@@ -29420,6 +30027,7 @@
                 document.getElementById('ctx-unit-badge').textContent = grpCnt > 1 ? `NHÓM ${grpCnt} NGƯỜI` : sel.name;
                 const btnSt = document.getElementById('btn-stance-toggle');
                 if (btnSt) {
+                    btnSt.classList.toggle('hidden', controlMode === 'basic');
                     const isFire = sel.stance === 'fire';
                     btnSt.classList.toggle('active-blue', !isFire);
                     btnSt.classList.toggle('active-red', isFire);
@@ -29616,9 +30224,11 @@
                 }
                 else { wallReason.classList.add('hidden'); btnWall.dataset.lockReason = ''; }
             }
+            applyWasdGroupUI();
             const btnFF = document.getElementById('btn-free-fire');
             const ffReason = document.getElementById('btn-ff-reason');
             if (btnFF) {
+                btnFF.classList.toggle('hidden', controlMode === 'basic');
                 btnFF.disabled = !sel.alive || sel.isSwimming;
                 btnFF.classList.toggle('active-amber', !!state.targetingFreeFire || !!(sel && sel.freeFireTarget));
                 if (ffReason) {
@@ -30003,10 +30613,21 @@
             ctxBubbleEl.classList.remove('hidden');
         }
         window.addEventListener('keyup', (e) => {
+            if (e.key === 'Shift') wasdKeys.shift = false;
+            const k = (e.key || '').toLowerCase();
+            if (k === 'w') { wasdKeys.w = false; driveKeys.up = false; }
+            else if (k === 's') { wasdKeys.s = false; driveKeys.down = false; }
+            else if (k === 'a') { wasdKeys.a = false; driveKeys.left = false; }
+            else if (k === 'd') { wasdKeys.d = false; driveKeys.right = false; }
             if (e.key === 'ArrowUp') driveKeys.up = false;
             else if (e.key === 'ArrowDown') driveKeys.down = false;
             else if (e.key === 'ArrowLeft') driveKeys.left = false;
             else if (e.key === 'ArrowRight') driveKeys.right = false;
+        });
+        window.addEventListener('blur', () => {
+            wasdKeys.w = wasdKeys.a = wasdKeys.s = wasdKeys.d = wasdKeys.shift = false;
+            wasdMouseFire = false;
+            driveKeys.up = driveKeys.down = driveKeys.left = driveKeys.right = false;
         });
         const btnVehTog = document.getElementById('btn-vehicle-toggle');
         if (btnVehTog) btnVehTog.addEventListener('click', toggleBoardNearestVehicle);
@@ -30481,11 +31102,11 @@
         if (casSelEl) casSelEl.addEventListener('change', (e) => {
             if (state) { state.casLoadout = e.target.value; updateHUD(); }
         });
-        [['btn-toggle-guide-left', 'desktop-guide-left-body'], ['btn-toggle-guide-right', 'desktop-guide-right-body']].forEach(([btnId, bodyId]) => {
-            const b = document.getElementById(btnId), bd = document.getElementById(bodyId);
+        [['btn-toggle-guide-left', 'desktop-guide-left-body', 'guide-left-icon'], ['btn-toggle-guide-right', 'desktop-guide-right-body', 'guide-right-icon']].forEach(([btnId, bodyId, iconId]) => {
+            const b = document.getElementById(btnId), bd = document.getElementById(bodyId), ic = document.getElementById(iconId);
             if (b && bd) b.addEventListener('click', () => {
                 const isHidden = bd.classList.toggle('hidden');
-                b.textContent = isHidden ? '+' : '–';
+                if (ic) ic.textContent = isHidden ? '+' : '–';
                 sfx.click();
             });
         });
@@ -30596,6 +31217,29 @@
                 const ecoBtn = document.getElementById('btn-eco-mode');
                 if (ecoBtn) ecoBtn.addEventListener('click', () => { sfx.click(); toggleEcoMode(); });
                 applyEcoModeUI();
+                const ctrlBtn = document.getElementById('btn-ctrl-mode');
+                if (ctrlBtn) ctrlBtn.addEventListener('click', () => { sfx.click(); toggleControlMode(); });
+                const grpBtn = document.getElementById('btn-wasd-group');
+                if (grpBtn) grpBtn.addEventListener('click', () => { sfx.click(); toggleWasdGroupPopover(); });
+                const formBtn = document.getElementById('btn-wasd-formation');
+                if (formBtn) formBtn.addEventListener('click', () => { cycleWasdFormation(); });
+                const pickAllBtn = document.getElementById('btn-wasd-pick-all');
+                if (pickAllBtn) pickAllBtn.addEventListener('click', () => {
+                    if (state && state.selectedId) state.selectedIds = [state.selectedId];
+                    wasdFollowMode = 'all';
+                    if (typeof profile !== 'undefined') { profile.wasdFollowMode = 'all'; if (typeof saveProfile === 'function') saveProfile(); }
+                    applyWasdGroupUI(); renderWasdGroupPopover(); sfx.click();
+                    showToast('👥 Cả đội sẽ cùng hành quân theo bạn!', 'emerald');
+                });
+                const pickSoloBtn = document.getElementById('btn-wasd-pick-solo');
+                if (pickSoloBtn) pickSoloBtn.addEventListener('click', () => {
+                    if (state && state.selectedId) state.selectedIds = [state.selectedId];
+                    wasdFollowMode = 'solo';
+                    if (typeof profile !== 'undefined') { profile.wasdFollowMode = 'solo'; if (typeof saveProfile === 'function') saveProfile(); }
+                    applyWasdGroupUI(); renderWasdGroupPopover(); sfx.click();
+                    showToast('👤 Đi đơn 1 mình — các đồng đội còn lại giữ chốt!', 'amber');
+                });
+                applyControlModeUI();
                 resizeCanvas();
                 buildCampaignDossier();
                 setDifficulty('hard');
