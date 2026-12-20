@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Chiến Dịch Bóng Ma — Hỗ Trợ Hỏa Lực, UAV &amp; Kho Vũ Khí</title>
+    <meta name="theme-color" content="#090d0b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Chiến Dịch Bóng Ma">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- ==================== IN-GAME HUD ==================== -->
+        <div id="game-hud" class="hidden pointer-events-none fixed inset-0 z-20">
+
+            <!-- UNIFIED RESPONSIVE TOP HUD (ZERO OVERLAP ON IPHONE & DESKTOP) -->
+            <div class="fixed safe-top safe-left safe-right z-[28] flex flex-col gap-1.5 pointer-events-none">
+                <!-- Primary Top Row -->
+                <div class="flex items-start justify-between gap-1.5 w-full">
+                    <!-- Left: Objectives Toggle (Collapsed by Default + Redesigned Scannable Tactical Card!) -->
+                    <div class="flex flex-col items-start gap-1.5 pointer-events-auto min-w-0 max-w-[54vw] sm:max-w-[345px]">
+                        <button id="btn-toggle-obj" class="hud-panel rounded-xl px-2.5 py-1.5 flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-amber-200 hover:border-amber-400/70 bg-slate-950/90 shadow-lg max-w-full transition">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                            <span id="obj-summary-text" class="uppercase tracking-wide truncate">Mục Tiêu (0/3)</span>
+                            <span id="hud-timer" class="hidden sm:inline font-mono-tech text-[11px] text-emerald-300 pl-2 border-l border-white/15 shrink-0">00:00</span>
+                            <span id="obj-chevron" class="text-[10px] text-amber-300/80 shrink-0">▼</span>
+                        </button>
+
+                        <div id="obj-panel-body" class="hidden hud-panel rounded-2xl p-3 w-[min(88vw,340px)] bg-slate-950/94 border border-emerald-500/35 shadow-2xl text-xs space-y-2.5">
+                            <!-- Mission Title + Difficulty + Progress Bar -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div id="hud-mission-title" class="text-[11px] font-mono-tech font-bold uppercase tracking-wide text-emerald-300 leading-snug line-clamp-2">
+                                        MÀN 1 // CHIẾN DỊCH RỪNG SÂU
+                                    </div>
+                                    <span id="hud-diff-badge" class="text-[9.5px] font-mono-tech font-extrabold px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/45 shrink-0">KHÓ</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-slate-800/90 overflow-hidden border border-white/10">
+                                    <div id="obj-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Numbered Objective Step Cards -->
+                            <ul id="obj-list" class="space-y-1.5 text-[11.5px] leading-snug"></ul>
+
+                            <!-- 3-Column Tactical Status KPI Pills -->
+                            <div class="grid grid-cols-3 gap-1.5 pt-1">
+                                <div class="rounded-lg bg-slate-900/90 border border-red-500/25 px-2 py-1.5 text-center">
+                                    <div class="text-[9px] font-mono-tech uppercase text-slate-400">Địch</div>
+                                    <div id="hud-enemies" class="font-mono-tech text-xs font-black text-red-400">0</div>
+                                </div>
+                                <div class="rounded-lg bg-slate-900/90 border border-sky-500/25 px-2 py-1.5 text-center">
+                                    <div class="text-[9px] font-mono-tech uppercase text-slate-400">Cam/Laser</div>
+                                    <div id="hud-cams" class="font-mono-tech text-xs font-black text-sky-400">0</div>
+                                </div>
+                                <div class="rounded-lg bg-slate-900/90 border border-amber-500/25 px-2 py-1.5 text-center">
+                                    <div class="text-[9px] font-mono-tech uppercase text-slate-400">Báo động</div>
+                                    <div id="hud-alarms" class="font-mono-tech text-xs font-black text-amber-300">0</div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Focus LZ Button -->
+                            <button id="btn-focus-lz" type="button" class="w-full hud-btn rounded-xl py-1.5 px-2.5 text-[11px] font-bold text-emerald-200 border border-emerald-500/40 hover:border-emerald-400 flex items-center justify-center gap-1.5">
+                                <span>📍</span><span>Soi Điểm Rút Quân (LZ)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Center/Right: Mode Indicator + Quick Controls -->
+                    <div class="hud-panel pointer-events-auto rounded-xl px-1.5 sm:px-2.5 py-1 flex items-center gap-1 sm:gap-1.5 shrink-0">
+                        <span id="mode-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                        <span id="mode-label" class="hidden md:inline text-xs font-extrabold tracking-wider text-amber-300 uppercase whitespace-nowrap">
+                            LÊN KẾ HOẠCH
+                        </span>
+                        <span id="hud-credits" class="font-mono-tech text-[10px] sm:text-[11px] font-bold text-amber-300 px-0.5 sm:px-1" title="Ngân sách tác chiến">$600</span>
+                        <button id="btn-speed" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-200" title="Tốc độ">1x</button>
+                        <button id="btn-sound" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-emerald-300" title="Âm thanh">🔊</button>
+                        <button id="btn-eco-mode" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono-tech font-bold text-emerald-300" title="Chế độ Tiết Kiệm Pin (36fps + giảm tải GPU cho iPhone/Mobile, giữ nguyên 100% hoạt động thao trường)">🔋</button>
+                        <button id="btn-ctrl-mode" class="hidden md:inline-flex items-center gap-1 hud-btn px-2 py-1 rounded-lg text-[10.5px] font-mono-tech font-bold text-emerald-300 whitespace-nowrap" title="Chuyển chế độ điều khiển PC: Cơ bản (WASD trực tiếp) ↔ Nâng cao (Chiến thuật RTS vẽ đường)">🎮 WASD</button>
+                        <button id="btn-restart" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs text-gray-200" title="Chơi lại màn này">↻</button>
+                        <button id="btn-campaign-menu" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-amber-300" title="Danh sách Chiến dịch">☰</button>
+                        <button id="btn-toggle-map" class="hud-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-bold text-emerald-300 flex items-center gap-1" title="Ẩn/Hiện Radar">
+                            <span>🗺</span><span class="hidden lg:inline">RADAR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Secondary Floating Row: Instructor Banner, Toasts & Right Zoom/Minimap -->
+                <div class="flex items-start justify-between gap-2 w-full">
+                    <div class="flex-1 flex flex-col items-center gap-1.5 min-w-0">
+                        <!-- INTERACTIVE INSTRUCTOR BANNER (ONLY VISIBLE IN OP-00) -->
+                        <div id="instructor-banner" class="hidden instructor-banner pointer-events-auto rounded-xl px-2.5 py-1.5 max-w-[92vw] sm:max-w-[520px] w-full text-left">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span id="inst-step-badge" class="text-[9.5px] font-mono-tech font-black px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shrink-0">BƯỚC 1/4</span>
+                                    <span id="inst-title" class="text-[11px] sm:text-xs font-extrabold text-amber-300 truncate">KHU 1: Ẩn nấp &amp; Hạ gục lén</span>
+                                </div>
+                                <button id="btn-toggle-inst" class="hud-btn px-2 py-0.5 rounded text-[10px] font-bold text-gray-300 shrink-0" title="Thu gọn/Mở rộng">▲</button>
+                            </div>
+                            <div id="inst-body" class="mt-1 space-y-1">
+                                <p id="inst-desc" class="text-[11px] sm:text-xs text-gray-100 leading-snug"></p>
+                                <div id="inst-hint" class="text-[10px] text-emerald-300/90 font-mono-tech bg-black/35 rounded-lg px-2 py-1 border border-emerald-800/40"></div>
+                            </div>
+                        </div>
+
+                        <!-- Active Targeting Mode Banner + Cancel Button -->
+                        <div id="targeting-banner" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-40 pointer-events-auto rounded-full px-2.5 py-1 border border-amber-400/65 bg-slate-950/88 backdrop-blur-sm flex items-center gap-2 shadow-lg max-w-[92vw]">
+                            <span id="targeting-label" class="text-[10.5px] font-bold text-amber-200 truncate">🎯 Đang ngắm mục tiêu</span>
+                            <button id="btn-cancel-targeting" type="button" class="px-2 py-0.5 rounded-full bg-red-600/85 hover:bg-red-500 text-white font-black text-[10px] tracking-wide border border-red-300/50 transition shrink-0">✕ Hủy</button>
+                        </div>
+
+                        <!-- Tactical Toast Stack -->
+                        <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1 max-w-[86vw]"></div>
+                    </div>
+
+                    <!-- Right-side Zoom + Collapsible Minimap -->
+                    <div class="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
+                        <div class="hud-panel rounded-xl p-0.5 sm:p-1 flex items-center gap-0.5 sm:gap-1">
+                            <button id="btn-zoom-out" class="hud-btn w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs sm:text-sm font-bold text-gray-200 flex items-center justify-center" title="Thu nhỏ">−</button>
+                            <button id="btn-zoom-reset" class="hud-btn px-1.5 sm:px-2 h-6 sm:h-7 rounded-lg text-[10px] font-mono-tech font-bold text-emerald-300 flex items-center justify-center" title="Vừa khung hình">⟲</button>
+                            <button id="btn-zoom-in" class="hud-btn w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs sm:text-sm font-bold text-gray-200 flex items-center justify-center" title="Phóng to">+</button>
+                        </div>
+
+                        <div id="minimap-box" class="hud-panel rounded-xl p-1 w-32 h-20 sm:w-48 sm:h-32 relative overflow-hidden">
+                            <canvas id="minimapCanvas" width="240" height="156" class="w-full h-full block rounded-lg"></canvas>
+                            <span class="absolute top-1.5 left-2 text-[7.5px] font-mono-tech text-emerald-300/80 pointer-events-none">RADAR</span>
+                        </div>
+            <!-- DESKTOP WIDE-SCREEN RIGHT KEYBIND PANEL (Weapons, Gear & Fire Support) -->
+            <div id="desktop-guide-right" class="hidden xl:flex flex-col w-[212px] mt-1 pointer-events-auto">
+                <div class="hud-panel rounded-xl border border-amber-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
+                    <button id="btn-toggle-guide-right" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 bg-slate-900/85 hover:bg-slate-800/95 border-b border-slate-700/60 cursor-pointer transition text-left" title="Bấm để mở / thu gọn bảng Vũ Khí & Chi Viện">
+                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-amber-300 uppercase">🎯 Vũ Khí &amp; Chi Viện</span>
+                        <span id="guide-right-icon" class="text-[11px] text-amber-300/90 px-1 font-mono-tech font-bold">+</span>
+                    </button>
+                    <div id="desktop-guide-right-body" class="hidden p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-amber-500/50 font-mono-tech text-[9.5px] text-amber-300 shrink-0">F</kbd><span class="text-right text-slate-300">Kỹ năng riêng của lính</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">G</kbd><span class="text-right text-slate-300">Ném Lựu đạn (235m)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[9.5px] text-red-300 shrink-0">L</kbd><span class="text-right text-slate-300">Súng LAW 1 phát (Chỉ huy/CB)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 súng</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">N</kbd><span class="text-right text-slate-300">Bật / Tắt Kính nhìn đêm NVG</span></div>
+                        <div class="pt-1 mt-1 border-t border-slate-700/60 flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/50 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Z</kbd><span class="text-right text-slate-300">Gọi 🛸 UAV Trinh sát</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">X</kbd><span class="text-right text-slate-300">Gọi 💥 Pháo binh (5 quả)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[9.5px] text-red-300 shrink-0">V</kbd><span class="text-right text-slate-300">Gọi ✈️ CAS (Su-30 / Su-22)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">Esc</kbd><span class="text-right text-slate-300">Hủy chế độ ngắm bắn</span></div>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOATING OPERATOR DETAIL TOOLTIP -->
+            <div id="unit-tooltip" class="hidden unit-tooltip rounded-2xl p-3 w-[275px] sm:w-[310px]" style="pointer-events: none;">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div id="tt-avatar" class="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/40 shrink-0"></div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span id="tt-key" class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-black/60"></span>
+                                <span id="tt-name" class="text-xs sm:text-sm font-black text-white truncate"></span>
+                            </div>
+                            <div id="tt-role" class="text-[10px] text-emerald-300 font-semibold truncate"></div>
+                        </div>
+                    </div>
+                    <button id="btn-close-tooltip" class="hud-btn w-6 h-6 rounded-lg text-[10px] text-gray-300 flex items-center justify-center shrink-0">✕</button>
+                </div>
+                <div class="text-[11px] text-gray-300 mb-2 bg-black/40 rounded-lg px-2 py-1 border border-white/5">
+                    🔫 <span class="text-gray-400">Vũ khí:</span> <strong id="tt-weapon" class="text-amber-200"></strong>
+                </div>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px] mb-2">
+                    <div>
+                        <div class="flex justify-between text-gray-300 mb-0.5"><span>Máu</span><span id="tt-stat-hp" class="font-mono-tech text-emerald-300"></span></div>
+                        <div class="h-1.5 bg-black/60 rounded-full overflow-hidden"><div id="tt-bar-hp" class="h-full bg-emerald-400"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-gray-300 mb-0.5"><span>Sát thương</span><span id="tt-stat-dmg" class="font-mono-tech text-red-300"></span></div>
+                        <div class="h-1.5 bg-black/60 rounded-full overflow-hidden"><div id="tt-bar-dmg" class="h-full bg-red-400"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-gray-300 mb-0.5"><span>Tầm bắn</span><span id="tt-stat-rng" class="font-mono-tech text-sky-300"></span></div>
+                        <div class="h-1.5 bg-black/60 rounded-full overflow-hidden"><div id="tt-bar-rng" class="h-full bg-sky-400"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-gray-300 mb-0.5"><span>Tốc độ</span><span id="tt-stat-spd" class="font-mono-tech text-amber-300"></span></div>
+                        <div class="h-1.5 bg-black/60 rounded-full overflow-hidden"><div id="tt-bar-spd" class="h-full bg-amber-400"></div></div>
+                    </div>
+                </div>
+                <div class="text-[10.5px] leading-snug space-y-1 pt-1.5 border-t border-emerald-900/70">
+                    <div><span class="text-amber-300 font-bold">⚡ Kỹ năng (<span id="tt-skill-name"></span>):</span> <span id="tt-skill-desc" class="text-gray-200"></span></div>
+                    <div><span class="text-emerald-300 font-bold">★ Nội tại:</span> <span id="tt-passive" class="text-gray-300"></span></div>
+                </div>
+                <div id="tt-arrow" class="tooltip-arrow" style="left: 48px;"></div>
+            </div>
+
+            <!-- BƯỚC 4: LỚP PHỦ XOAY NGANG CHO ĐIỆN THOẠI DỌC -->
+            <div id="portrait-rotate-overlay" class="fixed inset-0 z-[90] bg-slate-950/95 backdrop-blur-md flex-col items-center justify-center text-center p-6 pointer-events-auto">
+                <div class="text-5xl mb-3 animate-bounce">📱↻</div>
+                <h2 class="text-lg font-black text-amber-300 tracking-wide mb-1.5">XOAY NGANG ĐỂ CHƠI</h2>
+                <p class="text-xs text-slate-300 max-w-xs leading-relaxed">Hãy xoay ngang điện thoại để có tầm nhìn bản đồ rộng nhất và cụm nút điều khiển vừa tay ngón cái.</p>
+            </div>
+
+            <!-- FLOATING CONTEXTUAL SITUATION BUBBLE (Near Selected Operator) -->
+            <button id="ctx-action-bubble" type="button" class="hidden fixed z-30 pointer-events-auto px-3 py-1.5 rounded-full bg-amber-500/95 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] shadow-[0_6px_22px_rgba(245,158,11,0.45)] border border-amber-200 flex items-center gap-1.5 transition-transform active:scale-95" style="transform: translate(-50%, -100%);">
+                <span id="ctx-action-text">🧗 Leo tường?</span>
+            </button>
+
+            <!-- LONG-PRESS BUTTON DESCRIPTION TOOLTIP -->
+            <div id="hud-btn-tooltip" class="hidden fixed z-50 pointer-events-none max-w-[260px] rounded-xl bg-slate-950/95 border border-emerald-400/55 px-3 py-2 shadow-2xl backdrop-blur-md">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <span id="hbt-title" class="text-[11px] font-black text-amber-300"></span>
+                    <span id="hbt-key" class="text-[9.5px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"></span>
+                </div>
+                <p id="hbt-desc" class="text-[10.5px] text-slate-200 leading-snug"></p>
+                <div id="hbt-lock" class="hidden mt-1 text-[10px] font-mono-tech font-bold text-rose-300"></div>
+            </div>
+
+            <!-- BOTTOM-LEFT: 3-GROUP POP-UP TRAY ACTION DOCK + COMPACT SQUAD PILLS -->
+            <div id="squad-hud-container" class="fixed safe-bottom safe-left z-30 flex flex-col items-start gap-1.5 pointer-events-none max-w-[calc(100vw-84px)] sm:max-w-[calc(100vw-130px)]">
+                <!-- FLOATING SUB-TRAYS (Open above the 3 main group buttons!) -->
+                <div id="hud-trays-wrap" class="pointer-events-auto max-w-full">
+                    <!-- Tray 1: Hành động (Stance, Free-fire, Skill, Swap, Climb, NVG) -->
+                    <div id="tray-actions" class="hidden hud-panel rounded-xl px-2 py-1.5 flex flex-wrap items-center gap-1.5 border border-emerald-400/45 shadow-xl bg-slate-950/92">
+                        <button id="btn-skill" data-tip="Kích hoạt kỹ năng đặc biệt riêng của chiến sĩ đang chọn (Ống nhòm, C4, EMP, Hồi máu, Tiếp đạn...)." data-key="F" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-amber-200 flex items-center gap-1 shrink-0">
+                            <span id="btn-skill-label">⚡ Kỹ năng</span>
+                            <span id="btn-skill-cd" class="font-mono-tech text-[9.5px] text-amber-400">SẴN</span>
+                        </button>
+                        <button id="btn-swap-weapon" data-tip="Đổi qua lại giữa 2 khẩu súng đang mang trên người (khi đã nhặt thêm súng địch)." data-key="T" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
+                            <span>🔫</span><span>Đổi súng</span><span id="btn-swap-weapon-lbl" class="font-mono-tech text-[9.5px] text-amber-300">60</span>
+                        </button>
+                        <button id="btn-wall-boost" data-tip="Công kênh 2 người trèo tường / lên nóc nhà hoặc phá nóc trèo xuống (yêu cầu đứng cạnh tường & có đồng đội gần)." data-key="B" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
+                            <span>🧗</span><span id="btn-wall-boost-lbl">Trèo</span><span id="btn-wall-reason" class="hidden font-mono-tech text-[9px] text-amber-300/90">Cần gần tường</span>
+                        </button>
+                        <button id="btn-nvg" data-tip="Bật/tắt Kính nhìn đêm GPNVG-18 giúp tăng tầm nhìn trong bóng tối và sương mù." data-key="N" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-300 flex items-center gap-1 shrink-0">
+                            <span>🟢</span><span>NVG</span>
+                        </button>
+                    </div>
+
+                    <!-- TB1 Training Range Floating Controls (Vehicle Mount/Dismount & Reset Targets) -->
+                    <div id="tb1-controls-bar" class="hidden flex items-center gap-1.5 pointer-events-auto">
+                        <button id="btn-vehicle-toggle" data-key="O" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 border border-emerald-400/60 bg-emerald-950/90 flex items-center gap-1 shadow-lg shrink-0">
+                            <span>🚜</span><span id="btn-vehicle-lbl">Lên xe [O]</span>
+                        </button>
+                        <div id="tb1-veh-weapons" class="hidden flex items-center gap-1 bg-slate-950/92 border border-orange-400/55 rounded-lg px-1.5 py-1 shadow-lg">
+                            <button id="btn-veh-w0" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-bold text-amber-200 shrink-0">💥 Pháo</button>
+                            <button id="btn-veh-w1" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-bold text-yellow-200 shrink-0">🔫 12.7mm</button>
+                            <button id="btn-veh-w2" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-bold text-red-200 shrink-0">🚀 ATGM</button>
+                            <button id="btn-veh-fire" type="button" class="hud-btn rounded px-2 py-1 text-[10.5px] font-black text-white bg-red-700/85 border border-red-400/70 shrink-0" title="Click để ngắm bắn thủ công bằng vũ khí đang chọn của xe">🎯 Khai hỏa</button>
+                            <button id="btn-veh-cam-lock" type="button" class="hud-btn active-cyan rounded px-2 py-1 text-[10.5px] font-bold text-cyan-200 shrink-0" title="Bật/tắt cố định camera bám theo xe thiết giáp khi lái">🎥 Cam: BẬT</button>
+                        </div>
+                        <button id="btn-tb1-memorial" data-key="I" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-yellow-200 border border-yellow-400/70 bg-stone-900/95 flex items-center gap-1 shadow-lg shrink-0" title="Đọc Bia Tưởng Niệm tại Trường bắn TB1">
+                            <span>🕯️</span><span>Đọc Bia Tưởng Niệm [I]</span>
+                        </button>
+                        <button id="btn-tb1-field-armory" type="button" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-amber-200 border border-amber-400/80 bg-amber-950/92 flex items-center gap-1 shadow-lg shrink-0" title="Mở Trạm Cấp Phát Vũ Khí tại chỗ để đổi súng & phụ kiện">
+                            <span>🔫</span><span>Trạm Vũ Khí [Bãi đạn]</span>
+                        </button>
+                        <button id="btn-tb1-battery-fire" type="button" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-orange-200 border border-orange-400/85 bg-orange-950/92 flex items-center gap-1 shadow-lg shrink-0" title="Tập bắn thật từ Trận địa Pháo Khu G">
+                            <span>💥</span><span id="lbl-tb1-battery-fire">Tập bắn Pháo Khu G</span>
+                        </button>
+                        <button id="btn-tb1-chat" type="button" class="hidden hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 border border-emerald-400/80 bg-emerald-950/92 flex items-center gap-1 shadow-lg shrink-0" title="Tán gẫu với chiến sĩ / lính canh đang đứng gần">
+                            <span>💬</span><span id="lbl-tb1-chat">Tán gẫu</span>
+                        </button>
+                        <button id="btn-tb1-veh-info" type="button" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-sky-200 border border-sky-400/60 bg-slate-900/92 flex items-center gap-1 shadow-lg shrink-0" title="Xem hồ sơ kỹ thuật 5 xe thiết giáp TB1 (BMP-1, XCB-01, Stryker, ZBD-05, T-90S)">
+                            <span>ℹ️</span><span>Thông số xe</span>
+                        </button>
+                        <button id="btn-tb1-uav-info" type="button" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 border border-cyan-400/70 bg-slate-900/92 flex items-center gap-1 shadow-lg shrink-0" title="Xem thông số công khai các UAV (Heron, MQ-9, Viettel) và Tổ hợp tên lửa bờ VCM-B">
+                            <span>✈️</span><span>Khí tài & Trực thăng</span>
+                        </button>
+                        <button id="btn-tb1-night" type="button" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-indigo-200 border border-indigo-400/70 bg-slate-900/92 flex items-center gap-1 shadow-lg shrink-0" title="Chuyển đổi chế độ tập luyện Ban Ngày / Ban Đêm (dùng phím [N] bật Kính nhìn đêm NVG)">
+                            <span id="ico-tb1-night">🌙</span><span id="lbl-tb1-night">Ban đêm</span>
+                        </button>
+                        <button id="btn-tb1-reset" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-amber-200 border border-amber-400/60 bg-amber-950/90 flex items-center gap-1 shadow-lg shrink-0" title="Tái tạo toàn bộ mục tiêu, xe tăng bia và dàn SAM tập bắn trên TB1">
+                            <span>🔄</span><span>Nạp lại Bia TB1</span>
+                        </button>
+                    </div>
+                    <div id="tb1-veh-hud" class="hidden hud-panel rounded-xl px-2.5 py-1 text-[10.5px] font-mono-tech font-bold text-cyan-200 border border-cyan-400/50 bg-slate-950/90 shadow-lg"></div>
+
+                    <!-- Tray 2: Vũ khí ném / bắn (Lựu đạn, EMP, UGL 40mm, LAW, Mìn) -->
+                    <div id="tray-weapons" class="hidden hud-panel rounded-xl px-2 py-1.5 flex flex-wrap items-center gap-1.5 border border-amber-400/45 shadow-xl bg-slate-950/92">
+                        <button id="btn-grenade" data-tip="Ném lựu đạn nổ mảnh bán kính 102m — diệt cụm địch, phá thùng nổ và tường yếu." data-key="G" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
+                            <span>💣</span><span>Lựu đạn</span><span id="btn-grenade-cnt" class="font-mono-tech text-[9.5px] text-orange-300">x2</span>
+                        </button>
+                        <button id="btn-first-aid" data-tip="Túi Cứu Thương Dã Chiến (tối đa 2 túi): hồi ngay 75% máu tối đa. Lưu ý: mang nhiều sẽ chạy chậm hơn, ít đạn hơn và KHÔNG thể nhặt vũ khí địch khi còn túi!" data-key="+" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-rose-200 flex items-center gap-1 shrink-0">
+                            <span>🩹</span><span>Cứu thương</span><span id="btn-first-aid-cnt" class="font-mono-tech text-[9.5px] text-rose-300">x1</span>
+                        </button>
+                        <button id="btn-emp-grenade" data-tip="Ném lựu đạn EMP làm tê liệt Ụ súng tự động, Chó Robot, Camera và Laser trong 12 giây." data-key="Y" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-semibold text-cyan-200 flex items-center gap-1 shrink-0">
+                            <span>⚡</span><span>EMP</span><span id="btn-emp-grenade-cnt" class="font-mono-tech text-[9.5px] text-cyan-300">x3</span>
+                        </button>
+                        <button id="btn-ugl" data-tip="Ống phóng lựu 40mm SPL-40 gắn trên súng STV: tầm bắn 480m, nổ ngay khi chạm đích." data-key="U" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-amber-200 flex items-center gap-1 shrink-0">
+                            <span>💥</span><span>40mm</span><span id="btn-ugl-cnt" class="font-mono-tech text-[9.5px] text-amber-300">x5</span>
+                        </button>
+                        <button id="btn-tandem" data-tip="Chống tăng 2 tầng nổ (RPG-29 / Javelin Tandem — mua ở Kho Vũ Khí hoặc chi $220): Tầng 1 kích nổ phá giáp ERA, Tầng 2 xuyên giáp diệt T-90S/T-90M chỉ trong 1 phát (440m)!" data-key="J" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-amber-200 flex items-center gap-1 shrink-0">
+                            <span>🎯</span><span>Tandem</span><span id="btn-tandem-cnt" class="font-mono-tech text-[9.5px] text-amber-300">$220</span>
+                        </button>
+                        <button id="btn-mine" data-tip="Cài Mìn bộ binh / chống tăng không giới hạn tầm — click vị trí bất kỳ để lính tự di chuyển tới cài mìn theo kế hoạch." data-key="M" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-200 flex items-center gap-1 shrink-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#3f6212" stroke="#a3e635" stroke-width="1.8"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M18.9 5.1l-2.1 2.1M7.2 16.8l-2.1 2.1" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#1e293b" stroke="#facc15" stroke-width="1.4"/><circle cx="12" cy="12" r="1.2" fill="#ef4444"/></svg><span>Mìn</span><span id="btn-mine-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">x4</span>
+                        </button>
+                        <button id="btn-law" data-tip="Súng chống tăng cá nhân LAW: xuyên giáp cực mạnh diệt xe bọc thép ZBD-05 và tàu đổ bộ." data-key="L" class="hud-btn hidden rounded-lg px-2 py-1.5 text-[11px] font-semibold text-gray-200 flex items-center gap-1 shrink-0">
+                            <span>🚀</span><span>LAW</span><span id="btn-law-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
+                        </button>
+                    </div>
+
+                    <!-- Tray 3: Hỗ trợ hỏa lực (UAV, Pháo, Không kích CAS) -->
+                    <div id="tray-support" class="hidden hud-panel rounded-xl px-2 py-1.5 flex flex-wrap items-center gap-1.5 border border-cyan-400/45 shadow-xl bg-slate-950/92">
+                        <button id="btn-sup-uav" data-tip="Gọi UAV bay vòng 18s quét sạch sương mù bán kính 410m, lộ toàn bộ địch & bẫy." data-key="Z" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-cyan-200 flex items-center gap-1 shrink-0">
+                            <span>🛸</span><span>UAV</span><span id="sup-uav-cnt" class="font-mono-tech text-[9.5px] text-cyan-300">x3</span>
+                        </button>
+                        <button id="btn-sup-artillery" data-tip="Gọi pháo binh / pháo phản lực (155mm, BM-21 Grad, TOS-1A Nhiệt áp, HIMARS — tùy bản đồ phù hợp)." data-key="X" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-orange-200 flex items-center gap-1 shrink-0">
+                            <span>💥</span><span>Pháo</span><span id="sup-art-cnt" class="font-mono-tech text-[9.5px] text-orange-300">x1</span>
+                        </button>
+                        <select id="art-loadout-select" class="bg-slate-900/90 border border-orange-500/40 rounded-lg px-1.5 py-1 text-[10px] font-semibold text-orange-200 focus:outline-none shrink-0" title="Chọn tổ hợp Pháo binh / Pháo phản lực (tùy bản đồ)">
+                            <option value="art_155">💥 Pháo 155mm • 5 quả ($240 | R=170m)</option>
+                            <option value="bm21_grad">🔥 BM-21 Grad • 18 quả tản mát rộng ($460 | R=340m)</option>
+                            <option value="tos1a_thermo">☄️ TOS-1A Nhiệt áp • 12 quả ($680 | R=260m)</option>
+                            <option value="himars_gmlrs">🎯 M142 HIMARS • 6 quả dẫn đường ($720 | R=105m)</option>
+                        </select>
+                        <button id="btn-sup-cas" data-tip="Gọi không kích (Su-30, Su-22, MQ-9, Su-34, F-35, F-22, B-52, Tu-160 Thiên Nga Trắng, B-2)." data-key="V" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-red-200 flex items-center gap-1 shrink-0">
+                            <span>✈️</span><span>CAS</span><span id="sup-cas-cnt" class="font-mono-tech text-[9.5px] text-red-300">x1</span>
+                        </button>
+                        <select id="cas-loadout-select" class="bg-slate-900/90 border border-red-500/40 rounded-lg px-1.5 py-1 text-[10px] font-semibold text-red-200 focus:outline-none shrink-0" title="Chọn máy bay & vũ khí Không kích CAS">
+                            <option value="su30_bomb">Su-30MK2 • Bom KAB ($380 | 50% SAM)</option>
+                            <option value="su30_atgm">Su-30MK2 • Tên lửa AT ($380 | 50% SAM)</option>
+                            <option value="su22_carpet">Su-22M3 • Rải thảm ($380 | 50% SAM)</option>
+                            <option value="mq9_reaper">🛸 MQ-9 Reaper • Trinh sát + 4× Hellfire ($650 | 28% SAM)</option>
+                            <option value="su34_supercas">⚡ Su-34 Fullback • 2× Kh-59M + 6× FAB-500 ($950 | 30% SAM)</option>
+                            <option value="f35_jdam">✈️ F-35 Tàng hình • 3× JDAM ($1200 | 15% SAM)</option>
+                            <option value="f22_intercept">🦅 F-22 Raptor • Diệt J-20/UAV/SAM ($1450 | 10% SAM)</option>
+                            <option value="b52_carpet">🛩️ B-52 Stratofortress • Rải thảm 20 Bom ($1850 | 38% SAM)</option>
+                            <option value="tu160_swan">🦢 Tu-160 Thiên Nga Trắng • 4× Kh-101 + 10 Bom ($2150 | 18% SAM)</option>
+                            <option value="b2_spirit">🦇 B-2 Spirit • Rải thảm 14 Bom ($2350 | 5% SAM)</option>
+                        </select>
+                        <button id="btn-sup-s125" data-tip="Triển khai Tổ hợp Phòng không S-125-2TM Pechora (4 quả V-601P, có IFF nhận diện địch-ta): chỉ bắn UAV/SAM/thiết giáp địch, không bắn máy bay quân mình!" data-key="P" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1 shrink-0">
+                            <span>🚀</span><span>S-125</span><span id="sup-s125-cnt" class="font-mono-tech text-[9.5px] text-emerald-300">$520</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CLEAN MAIN COMMAND BAR: 1-Tap Stance Toggle + 3 Group Buttons (Ordered bottom->top in landscape phone: Thế đứng, Hành động, Vũ khí, Hỗ trợ!) -->
+                <!-- 1-Click Custom WASD Squad Picker Popover (pick exact teammates to move with WASD!) -->
+                <div id="wasd-group-popover" class="hidden pointer-events-auto hud-panel rounded-xl border border-emerald-400/55 bg-slate-950/95 px-2.5 py-2 shadow-2xl max-w-[94vw] sm:max-w-[460px] mb-1">
+                    <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-emerald-800/60">
+                        <span class="text-[10px] font-mono-tech font-bold text-emerald-300 uppercase tracking-wider">👥 CHỌN ĐỒNG ĐỘI ĐI CÙNG (⌘/Ctrl/Shift + 1-9 hoặc Kéo chuột)</span>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button id="btn-wasd-pick-all" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-[10px] font-bold text-emerald-200">Cả đội</button>
+                            <button id="btn-wasd-pick-solo" type="button" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-[10px] font-bold text-amber-200">1 mình</button>
+                        </div>
+                    </div>
+                    <div id="wasd-group-members" class="flex flex-wrap gap-1.5"></div>
+                    <div class="pt-1.5 mt-1.5 border-t border-emerald-800/50">
+                        <div class="text-[9.5px] font-mono-tech font-bold text-cyan-300 uppercase tracking-wider mb-1">🎖️ ĐỘI HÌNH HÀNH QUÂN (Phím M đổi nhanh)</div>
+                        <div id="wasd-formation-btns" class="flex flex-wrap gap-1"></div>
+                    </div>
+                </div>
+                <div id="hud-cmd-dock" class="flex items-center gap-1 pointer-events-auto max-w-full">
+                    <div id="context-skill-bar" class="hud-panel rounded-xl px-1.5 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+                        <button id="btn-toggle-bottom-hud" data-tip="Thu gọn hoặc mở rộng thanh điều khiển dưới." data-key="H" class="hud-btn rounded-lg px-2 py-1.5 text-[11px] font-bold text-gray-300 shrink-0">▼</button>
+                        <span id="ctx-unit-badge" class="hidden sm:inline text-[10px] font-mono-tech font-bold px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">CHỈ HUY</span>
+                        <button id="btn-free-fire" data-tip="Bắn áp chế liên tục về hướng chỉ định dù chưa thấy địch (bấm Q lần nữa để hủy bắn)." data-key="Q" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-orange-200 flex items-center gap-1.5 shrink-0">
+                            <span>🔥</span><span>Bắn áp chế</span><span id="btn-ff-reason" class="hidden font-mono-tech text-[9px] text-rose-300"></span>
+                        </button>
+                        <button id="btn-stance-toggle" data-tip="Chuyển nhanh một chạm giữa thế 👁 Ẩn Nấp và 🎯 Bắn (phím E)." data-key="E" class="hud-btn active-blue rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+                            <span id="btn-stance-icon">👁</span><span id="btn-stance-text">Ẩn Nấp</span>
+                        </button>
+                        <button id="btn-wasd-group" data-tip="Chọn số lượng chiến sĩ đi cùng khi dùng WASD: Cả đội / Đi đôi (2) / Đi đơn (1). Có thể bấm Tab đổi nhanh hoặc Shift+Click chọn đích danh đồng đội." data-key="Tab" class="hidden hud-btn active-emerald rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+                            <span id="wasd-group-icon">👥</span><span id="wasd-group-text">Cả đội</span>
+                        </button>
+                        <button id="btn-wasd-formation" data-tip="Đổi đội hình hành quân WASD: Dẫm bước chân (Hàng dọc) / Hàng đôi (2 cột) / Tam giác 3 người / Dàn hàng ngang / Vòng bảo vệ." data-key="M" class="hidden hud-btn active-blue rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+                            <span id="wasd-form-icon">👣</span><span id="wasd-form-text">Dẫm bước</span>
+                        </button>
+                        <button id="btn-grp-actions" data-tip="Mở khay Hành động: Bắn áp chế, Kỹ năng riêng, Đổi súng, Trèo tường và NVG." data-key="F/K/B" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 flex items-center gap-1.5 shrink-0">
+                            <span>⚔️</span><span>Hành động</span><span id="grp-actions-badge" class="font-mono-tech text-[9.5px] px-1 rounded bg-emerald-500/20 text-emerald-300">👁</span>
+                        </button>
+                        <button id="btn-grp-weapons" data-tip="Mở khay Vũ khí ném/bắn: chỉ hiện các vũ khí lính đang chọn còn đạn (Lựu đạn, EMP, 40mm, LAW, Mìn)." data-key="G/Y/U" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-amber-200 flex items-center gap-1.5 shrink-0">
+                            <span>💣</span><span>Vũ khí</span><span id="grp-weapons-cnt" class="font-mono-tech text-[9.5px] px-1 rounded bg-amber-500/20 text-amber-300">5</span>
+                        </button>
+                        <button id="btn-grp-support" data-tip="Mở khay Chi viện hỏa lực: UAV trinh sát, Pháo binh và Không kích CAS." data-key="Z/X/V" class="hud-btn rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 flex items-center gap-1.5 shrink-0">
+                            <span>📡</span><span>Hỗ trợ</span><span id="grp-support-cnt" class="font-mono-tech text-[9.5px] px-1 rounded bg-cyan-500/20 text-cyan-300">7</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slim Horizontal Squad Pills -->
+                <div id="squad-cards" class="flex items-end gap-1 overflow-x-auto no-scrollbar max-w-full pointer-events-auto"></div>
+            </div>
+
+            <!-- DESKTOP WIDE-SCREEN LEFT KEYBIND PANEL (Controls & Tactical Movement) -->
+            <div id="desktop-guide-left" class="hidden xl:flex fixed left-2.5 top-1/2 -translate-y-1/2 z-[22] flex-col w-[206px] pointer-events-auto">
+                <div class="hud-panel rounded-xl border border-emerald-500/30 bg-slate-950/78 backdrop-blur-sm shadow-xl overflow-hidden">
+                    <button id="btn-toggle-guide-left" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 bg-slate-900/85 hover:bg-slate-800/95 border-b border-slate-700/60 cursor-pointer transition text-left" title="Bấm để mở / thu gọn bảng Điều Khiển">
+                        <span class="text-[10px] font-mono-tech font-bold tracking-wider text-emerald-300 uppercase">⌨️ Điều Khiển</span>
+                        <span id="guide-left-icon" class="text-[11px] text-emerald-300/90 px-1 font-mono-tech font-bold">+</span>
+                    </button>
+                    <div id="desktop-guide-left-body" class="hidden p-2 space-y-1 text-[10.5px] leading-tight text-slate-200">
+                        <div class="space-y-1 pb-1.5 mb-1 border-b border-slate-700/60">
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-400/60 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">W A S D</kbd><span class="text-right text-emerald-200 font-semibold">Di chuyển / Lái xe (Cơ bản)</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-400/60 font-mono-tech text-[9.5px] text-amber-300 shrink-0">Chuột Trái</kbd><span class="text-right text-amber-200 font-semibold">Ngắm &amp; Bắn liên thanh</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/40 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Giữ Shift</kbd><span class="text-right text-slate-300">Chạy nhanh (+28% tốc)</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/40 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">⌘/Ctrl+1-9</kbd><span class="text-right text-slate-300">Ghép/tách đồng đội đi cùng</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/40 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">⌘/Ctrl+Kéo</kbd><span class="text-right text-slate-300">Quét chuột gom nhóm đi cùng</span></div>
+                            <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-sky-500/40 font-mono-tech text-[9.5px] text-sky-300 shrink-0">Phím M</kbd><span class="text-right text-slate-300">Đổi đội hình (Dẫm bước/2/3...)</span></div>
+                        </div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">1-9 / 0</kbd><span class="text-right text-slate-300">Chọn lính / Xe APC (x2 soi)</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Nhiều lính</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Chạy thời gian</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-emerald-300 shrink-0">E</kbd><span class="text-right text-slate-300">Đổi thế: Ẩn nấp ↔ Bắn</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[9.5px] text-orange-300 shrink-0">Q</kbd><span class="text-right text-slate-300">Bắn áp chế theo hướng</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[9.5px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">C</kbd><span class="text-right text-slate-300">Xóa đường đi đã vẽ</span></div>
+                        <div class="flex items-center justify-between gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[9.5px] text-slate-300 shrink-0">H</kbd><span class="text-right text-slate-300">Thu gọn thanh dưới</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM-RIGHT: THUMB-FRIENDLY PAUSE / EXECUTE FAB -->
+            <div class="fixed safe-bottom safe-right z-30 pointer-events-auto flex flex-col items-end gap-1">
+                <button id="btn-fab-play" class="play-fab fab-planning rounded-2xl w-16 h-16 sm:w-24 sm:h-20 flex flex-col items-center justify-center shadow-2xl">
+                    <span id="fab-icon" class="text-xl sm:text-2xl leading-none font-black">▶</span>
+                    <span id="fab-text" class="text-[9px] sm:text-[11px] font-black uppercase tracking-wider mt-0.5 sm:mt-1">THỰC THI</span>
+                    <span class="hidden sm:inline text-[9px] font-mono-tech opacity-75">[SPACE]</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== INTERACTIVE SPOTLIGHT ("CHIẾU ĐÈN") TUTORIAL OVERLAY ==================== -->
+        <div id="spotlight-overlay" class="hidden fixed inset-0 z-[55] pointer-events-none overflow-hidden">
+            <div id="spotlight-hole" class="fixed rounded-2xl border-[3px] border-yellow-300 transition-all duration-200 pointer-events-none" style="box-shadow: 0 0 0 9999px rgba(2, 8, 16, 0.66), 0 0 26px rgba(253, 224, 71, 0.9);"></div>
+            <div id="spotlight-callout" class="fixed z-[56] pointer-events-auto max-w-[320px] rounded-2xl border-2 border-yellow-300/85 bg-slate-950/95 backdrop-blur-md px-3.5 py-2.5 shadow-2xl text-slate-100">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span id="spotlight-step-badge" class="text-[10px] font-mono-tech font-black px-2 py-0.5 rounded bg-yellow-400 text-black uppercase">BƯỚC 1/6</span>
+                    <div class="flex items-center gap-1">
+                        <button id="btn-next-spotlight" type="button" class="text-[10px] font-bold text-emerald-200 hover:text-white px-2 py-0.5 rounded bg-emerald-600/50 border border-emerald-400/40">Tiếp ➔</button>
+                        <button id="btn-skip-spotlight" type="button" class="text-[10px] font-bold text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-white/10">Tắt ✕</button>
+                    </div>
+                </div>
+                <div id="spotlight-title" class="text-xs sm:text-sm font-black text-yellow-200 leading-snug">Hướng dẫn cơ bản</div>
+                <div id="spotlight-desc" class="text-[11px] text-slate-200 leading-relaxed mt-0.5">Làm theo vùng sáng trên màn hình.</div>
+            </div>
+        </div>
+
+        <!-- ==================== TB1 UAV & VCM-B PUBLIC SPEC CARD ==================== -->
+        <div id="tb1-uav-info-card" class="hidden fixed right-3 top-14 z-40 w-[315px] sm:w-[355px] max-w-[92vw] hud-panel rounded-2xl border border-cyan-400/65 bg-slate-950/95 backdrop-blur-md shadow-2xl overflow-hidden pointer-events-auto">
+            <div class="px-3 py-2 bg-gradient-to-r from-slate-900 to-cyan-950/80 border-b border-cyan-500/30 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div id="tb1-ui-sub" class="text-[9.5px] font-mono-tech font-bold text-cyan-300 uppercase tracking-wider truncate">HỒ SƠ CÔNG KHAI • UAV & TÊN LỬA BỜ</div>
+                    <div id="tb1-ui-title" class="text-sm font-black text-white truncate">VIETTEL VCM-B</div>
+                </div>
+                <button id="btn-close-tb1-uav-info" type="button" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold shrink-0">✕</button>
+            </div>
+            <div id="tb1-ui-tabs" class="px-2.5 pt-2 pb-1.5 flex flex-wrap gap-1 border-b border-slate-800/80 bg-slate-900/60"></div>
+            <div id="tb1-ui-body" class="p-3 space-y-2 text-[11px] text-slate-200 max-h-[68vh] overflow-y-auto"></div>
+        </div>
+
+        <!-- ==================== TB1 VEHICLE TECH SPEC CARD ==================== -->
+        <div id="tb1-veh-info-card" class="hidden fixed right-3 top-14 z-40 w-[300px] sm:w-[330px] max-w-[92vw] hud-panel rounded-2xl border border-sky-400/60 bg-slate-950/94 backdrop-blur-md shadow-2xl overflow-hidden pointer-events-auto">
+            <div class="px-3 py-2 bg-gradient-to-r from-slate-900 to-emerald-950/80 border-b border-sky-500/30 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div id="tb1-vi-sub" class="text-[9.5px] font-mono-tech font-bold text-sky-300 uppercase tracking-wider truncate">HỒ SƠ KỸ THUẬT THIẾT GIÁP</div>
+                    <div id="tb1-vi-title" class="text-sm font-black text-white truncate">XCB-01 (VN)</div>
+                </div>
+                <button id="btn-close-veh-info" type="button" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-red-700/80 text-xs font-bold text-slate-200 border border-white/15 shrink-0">✕</button>
+            </div>
+            <div id="tb1-vi-tabs" class="px-2 py-1.5 bg-black/45 border-b border-white/10 flex flex-wrap gap-1"></div>
+            <div id="tb1-vi-body" class="p-3 space-y-2 text-[11px] text-slate-200 max-h-[58vh] overflow-y-auto"></div>
+        </div>
+
+        <!-- ==================== TB1 IN-FIELD WEAPON & EQUIPMENT SUPPLY MODAL ==================== -->
+        <div id="modal-tb1-armory" class="hidden fixed inset-0 z-[72] flex items-center justify-center bg-black/80 backdrop-blur-md p-3">
+            <div class="w-full max-w-2xl max-h-[88dvh] flex flex-col rounded-2xl border-2 border-amber-400/70 bg-slate-950/96 shadow-2xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-amber-500/35 bg-gradient-to-r from-amber-950/75 via-slate-900 to-emerald-950/70 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-mono-tech font-bold text-amber-300 uppercase tracking-widest">TRẠM CẤP PHÁT QUÂN KHÍ DÃ CHIẾN TB1</div>
+                        <h3 id="tb1-arm-unit-title" class="text-sm sm:text-base font-black text-white">🔫 Đổi Súng &amp; Thiết Bị Tại Chỗ (MIỄN PHÍ)</h3>
+                    </div>
+                    <button id="btn-close-tb1-armory" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-red-700/80 text-xs font-bold text-white border border-white/15">✕ Đóng</button>
+                </div>
+                <div class="p-4 overflow-y-auto space-y-3 text-xs text-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-black/45 border border-white/10 rounded-xl px-3 py-2">
+                        <span class="text-emerald-300 font-bold">Áp dụng cho:</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="btn-tb1-arm-scope-one" type="button" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">👤 Chiến sĩ đang chọn</button>
+                            <button id="btn-tb1-arm-scope-all" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">👥 Cả đội hình</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-[10.5px] font-mono-tech font-bold text-amber-300 uppercase mb-1.5">Kho Súng Trường, Bắn Tỉa, Tiểu Liên &amp; Súng Ngắn</div>
+                        <div id="tb1-arm-weapons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10">
+                        <div class="text-[10.5px] font-mono-tech font-bold text-cyan-300 uppercase mb-1.5">Phụ Kiện &amp; Tiếp Tế Quân Trang</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="btn-tb1-arm-acog" type="button" class="hud-btn px-3 py-1.5 rounded-lg text-[11px] font-bold text-cyan-200">🔭 Ống ngắm ACOG (+18% tầm)</button>
+                            <button id="btn-tb1-arm-nvg" type="button" class="hud-btn px-3 py-1.5 rounded-lg text-[11px] font-bold text-emerald-200">🟢 Bật/Tắt Kính đêm NVG</button>
+                            <button id="btn-tb1-arm-heal" type="button" class="hud-btn px-3 py-1.5 rounded-lg text-[11px] font-bold text-pink-200">➕ Hồi 100% Máu &amp; Nạp Đạn</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TB1 MEMORIAL STELE MODAL ==================== -->
+        <div id="modal-tb1-memorial" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/82 backdrop-blur-md p-3 sm:p-5">
+            <div class="w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-2xl border-2 border-yellow-500/60 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 shadow-2xl overflow-hidden">
+                <div class="px-5 py-4 border-b border-yellow-500/35 bg-gradient-to-r from-red-950/70 via-stone-900/90 to-red-950/70 text-center">
+                    <div class="text-yellow-400 text-xl leading-none mb-1">★</div>
+                    <div class="text-[11px] font-mono-tech font-bold tracking-[0.22em] text-yellow-300 uppercase">TỔ QUỐC GHI CÔNG</div>
+                    <h3 class="text-base sm:text-lg font-black text-amber-100 tracking-wide mt-1">BIA TƯỞNG NIỆM — TRƯỜNG BẮN QUỐC GIA TB1</h3>
+                </div>
+                <div class="p-5 sm:p-6 overflow-y-auto space-y-3 text-[13px] sm:text-[14px] leading-relaxed text-stone-200">
+                    <p>Vào lúc 8 giờ 25 phút ngày 12/11/2026, trong quá trình thực hiện nhiệm vụ huấn luyện sẵn sàng chiến đấu tại Trường bắn quốc gia TB1 (thuộc xã Biên Sơn, thành phố Bắc Ninh); Kíp xe Thiết giáp BMP-1 của Trung đoàn 102, Sư đoàn 308, Quân đoàn 12 đã gặp sự cố, dẫn đến bị chìm, 06 chiến sĩ đã hy sinh.</p>
+                    <p class="text-amber-200/95 font-medium">Thủ tướng Chính phủ đã ký quyết định số 2226/QĐ-TTg ngày 13/11/2026 cấp Bằng “Tổ quốc ghi công” đối với 06 liệt sĩ đã hy sinh trong thực hiện nhiệm vụ:</p>
+                    <ol class="space-y-2 pl-1 text-stone-100 bg-stone-900/75 border border-yellow-500/25 rounded-xl p-3.5">
+                        <li>1. Hạ sĩ Phạm Văn Tâm, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Xã Hồ Vương, tỉnh Thanh Hoá.</li>
+                        <li>2. Hạ sĩ Nguyễn Tiến Đức, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Phường Nghĩa Đô, Thành phố Hà Nội.</li>
+                        <li>3. Trung sĩ Mai Thanh Phương, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Xã Ba Đình, tỉnh Thanh Hoá.</li>
+                        <li>4. Trung sĩ Nguyễn An Ninh, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Xã Vũ Dương, tỉnh Ninh Bình.</li>
+                        <li>5. Hạ sĩ Lâm Duy Khánh, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Xã Ninh Cường, tỉnh Ninh Bình.</li>
+                        <li>6. Trung sĩ Hoàng Long Nhật, Chiến sĩ Tiểu đội 4, Trung đội 5, Đại đội 10, Tiểu đoàn 9, Trung đoàn 102, Sư đoàn 308, Quân đoàn 12. Nguyên quán: Xã Phú Xuyên, Thành phố Hà Nội.</li>
+                    </ol>
+                    <p class="italic text-stone-300">Hiện tại, các cơ quan chức năng đang xúc tiến thủ tục trình xét truy tặng cho các liệt sĩ.</p>
+                </div>
+                <div class="px-5 py-3 border-t border-yellow-500/25 bg-stone-950/90 flex items-center justify-center">
+                    <button id="btn-close-tb1-memorial" type="button" class="px-5 py-2 rounded-xl bg-amber-900/60 hover:bg-amber-800/80 border border-yellow-400/60 text-amber-100 text-xs sm:text-sm font-bold tracking-wide transition">
+                        🕯️ Kính cẩn nghiêng mình (Đóng)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CAMPAIGN DOSSIER (MISSION SELECT) ==================== -->
+        <div id="modal-dossier" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-2.5" style="touch-action: pan-y;">
+            <div class="flex flex-col gap-2 w-full h-full max-h-[calc(100dvh-16px)]">
+                <div class="flex items-stretch justify-between gap-2.5 w-full flex-1 min-h-0">
+                <!-- DESKTOP MENU LEFT SIDEBAR: PHÍM TẮT & ĐIỀU KHIỂN -->
+                <aside class="hidden xl:flex flex-col self-start max-h-full w-[264px] shrink-0 hud-panel rounded-2xl border border-emerald-500/35 overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-emerald-900/70 bg-gradient-to-r from-emerald-950/70 to-transparent">
+                        <div class="text-[9.5px] font-mono-tech text-emerald-400 tracking-widest uppercase">SỔ TAY TÁC CHIẾN</div>
+                        <h2 class="text-xs font-black text-white tracking-wide mt-0.5">⌨️ PHÍM TẮT &amp; ĐIỀU KHIỂN</h2>
+                    </div>
+                    <div class="p-3 space-y-2.5 overflow-y-auto text-[11px] leading-snug text-slate-200 flex-1">
+                        <div class="space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-emerald-400">Đội hình &amp; Thời gian</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-amber-300 shrink-0">1-9 / 0</kbd><span class="text-right text-slate-300">Chọn lính / Xe APC (x2 soi)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-amber-300 shrink-0">A / Shift</kbd><span class="text-right text-slate-300">Chọn cả đội / Chọn nhiều</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-cyan-300 shrink-0">Kéo chuột</kbd><span class="text-right text-slate-300">Quét hộp chọn nhóm RTS</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">Space</kbd><span class="text-right text-slate-300">Dừng / Tiếp tục trận đấu</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-slate-300 shrink-0">C / H</kbd><span class="text-right text-slate-300">Xóa đường / Ẩn thanh dưới</span></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-cyan-400">Chiến thuật &amp; Địa hình</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">E</kbd><span class="text-right text-slate-300">Đổi thế: Ẩn nấp ↔ Bắn</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">Q</kbd><span class="text-right text-slate-300">Bắn áp chế theo hướng</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/60 font-mono-tech text-[10px] text-cyan-300 shrink-0">B</kbd><span class="text-right text-slate-300">Công kênh vượt tường / Phá nóc</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-tech text-[10px] text-emerald-300 shrink-0">R / T</kbd><span class="text-right text-slate-300">Nhặt súng địch / Đổi 2 khẩu</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-500/50 font-mono-tech text-[10px] text-emerald-300 shrink-0">N / Esc</kbd><span class="text-right text-slate-300">Kính đêm NVG / Hủy ngắm</span></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 rounded-lg bg-emerald-950/35 p-2 text-[10.5px] text-emerald-200/90 space-y-1">
+                            <div class="font-bold text-emerald-300">💡 Mẹo sống sót nhanh:</div>
+                            <div>• Đứng bụi cây / bao cát để giảm tầm nhìn địch.</div>
+                            <div>• Trèo Điểm cao tăng <strong class="text-cyan-300">+30%</strong> tầm bắn.</div>
+                            <div>• Phá <strong class="text-red-300">📡 Phòng không SAM</strong> trước khi gọi CAS để đạt 100% thành công!</div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="hud-panel modal-shell rounded-2xl flex-1 min-w-0 max-w-5xl xl:max-w-none w-full flex flex-col border-emerald-600/40 overflow-hidden">
+                <!-- Header (K20 QĐNDVN Field Camouflage Banner) -->
+                <div class="px-3.5 py-2.5 sm:px-5 sm:py-4 k20-header-camo flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:flex w-11 h-12 rounded-sm bg-gradient-to-b from-[#3d7452] via-[#276542] to-[#1d3e2b] border-2 border-[#dcd7c9] shadow-[2px_2px_0_#0f1812] items-center justify-center relative shrink-0" title="Phù hiệu Tác chiến Đặc nhiệm">
+                            <div class="absolute inset-0.5 rounded-lg border border-dashed border-[#c5ba84]/40 pointer-events-none"></div>
+                            <span class="text-2xl leading-none text-[#facc15] drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">★</span>
+                        </div>
+                        <div>
+                            <div class="text-[10px] sm:text-xs font-mono-tech text-[#e5d999] tracking-[0.18em] uppercase flex items-center gap-1.5">
+                                <span class="inline-block w-2 h-2 rounded-full bg-[#dc2626] ring-2 ring-[#eab308]/60"></span>
+                                <span>BẢN MỞ RỘNG TỔNG LỰC // CAS • PHÁO BINH • UAV • KHO VŨ KHÍ</span>
+                            </div>
+                            <h1 class="text-xl sm:text-3xl font-black text-[#f7f8ef] tracking-tight mt-0.5 drop-shadow">
+                                CHIẾN DỊCH BÓNG MA
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Credits & Armory Button -->
+                        <button id="btn-open-armory" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-amber-600/25 hover:from-amber-500/40 hover:to-amber-500/40 border border-amber-400/60 text-xs font-extrabold text-amber-200 flex items-center gap-1.5 transition">
+                            <span>🛒 KHO VŨ KHÍ</span>
+                            <span id="dossier-credits" class="font-mono-tech px-1.5 py-0.5 rounded bg-black/50 text-amber-300">$600</span>
+                        </button>
+                        <button id="btn-show-controls" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300">
+                            📖 Địa hình &amp; Điều khiển
+                        </button>
+                        <button id="btn-close-dossier" class="hidden hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-200">
+                            ✕ Quay lại màn
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls & Tactical Guide (collapsible) -->
+                <div id="controls-guide-box" class="hidden px-5 py-3 bg-black/55 border-b border-emerald-900/60 text-xs text-gray-300">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-cyan-300 mb-1">✈️ Hỗ Trợ Hỏa Lực &amp; UAV Trinh Sát</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>🛸 UAV (Phím Z):</b> Bay vòng quét sạch Sương mù chiến trường, vạch trần địch, camera &amp; thùng nổ!</li>
+                                <li>• <b>💥 Pháo Binh (Phím X):</b> Dội 5 quả pháo hạng nặng xuống vùng chọn, phá luôn tường yếu &amp; kho C4.</li>
+                                <li>• <b>✈️ Không Kích CAS (Phím V):</b> Cường kích A-10 lao qua xả pháo 30mm &amp; rocket dọc tuyến cực mạnh!</li>
+                                <li>• <b>💰 Chọn ít quân → Thưởng cực cao:</b> Đi Solo 1 người nhận <b>2.6x</b> tiền thưởng để mua đồ!</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-amber-300 mb-1">🗺️ Địa Hình Tận Dụng &amp; Chủng Địch</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>🕳️ Hầm ngầm (A↔B)</b> luồn sau lưng địch; <b>🗼 Điểm cao</b> tăng +30% tầm &amp; +22% DMG.</li>
+                                <li>• <b>🛢️ Thùng nổ</b> bắn kích nổ diện rộng; <b>🧱 Bao cát</b> giảm 40% sát thương đạn.</li>
+                                <li>• <b>🛡️ Giáp Nặng</b> chống đạn mặt trước; <b>🎯 Xạ Thủ</b> tia laser xa; <b>📡 Sĩ Quan</b> gọi tiếp viện!</li>
+                                <li>• <b>🌫️ Màn Mù Thông Tin (OP-06, OP-07):</b> Không có tình báo trước — bắt buộc trinh sát hoặc gọi UAV!</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-800/40">
+                            <div class="font-bold text-emerald-300 mb-1">🎮 Điều Khiển Nhanh (PC &amp; Cảm Ứng)</div>
+                            <ul class="space-y-0.5 text-[11px] text-gray-300">
+                                <li>• <b>Phím 1-5 / Chạm thẻ:</b> Chọn đặc nhiệm. <b>SPACE / Nút lớn:</b> Lên kế hoạch / Thực thi.</li>
+                                <li>• <b>Kéo từ đặc nhiệm</b> hoặc <b>Click/Chạm bản đồ</b> để vẽ đường đi.</li>
+                                <li>• <b>Cuộn chuột / 2 ngón:</b> Zoom &amp; Lia bản đồ lớn (tới 2400×1500).</li>
+                                <li>• <b>Q/E:</b> Ẩn/Bắn. <b>F:</b> Kỹ năng. <b>G:</b> Lựu đạn (phá mục tiêu, ko phá tường). <b>Z/X/V:</b> UAV/Pháo/CAS. <b>🏊 Bơi:</b> Đi xuyên sông/biển nhưng không thể bắn!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign Cards Grid -->
+                <div class="p-3 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0">
+                    <!-- INTERACTIVE HD VECTOR DARK-RADAR COMMAND MAP (TRUE COASTLINES + RED DANGER ZONES + ZOOM IN/OUT & PAN!) -->
+                    <div id="theater-radar-strip" class="relative mb-3 w-full max-w-[680px] mx-auto rounded-2xl border border-emerald-500/45 bg-gradient-to-b from-[#041013] via-[#05161b] to-[#020a0d] overflow-hidden shadow-[0_0_32px_rgba(16,185,129,0.18)]">
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-emerald-900/60 bg-black/55">
+                            <span class="text-[10px] font-mono-tech font-bold text-emerald-300 tracking-wider uppercase flex items-center gap-1.5">
+                                <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                🛰️ BẢN ĐỒ RADAR ĐIỂM NÓNG TOÀN CẦU
+                                <span class="hidden md:inline text-[9px] text-rose-300/90 font-semibold ml-1">• 🔴 VÙNG NGUY HIỂM: NGA, IRAN, AFGHANISTAN, TRIỀU TIÊN, VENEZUELA, BIỂN ĐÔNG</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="radar-active-label" class="text-[10px] font-mono-tech text-amber-300 font-bold mr-1">🌐 TẤT CẢ (43)</span>
+                                <button id="btn-map-zin" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-mono-tech font-bold text-[11px] transition" title="Phóng to radar">+</button>
+                                <button id="btn-map-zout" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-mono-tech font-bold text-[11px] transition" title="Thu nhỏ radar">−</button>
+                                <button id="btn-map-zreset" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono-tech font-bold text-[10px] transition" title="Đặt lại 100%">100%</button>
+                            </div>
+                        </div>
+                        <div id="world-map-viewport" class="relative w-full aspect-[1024/480] select-none overflow-hidden bg-[#020b0e] cursor-grab active:cursor-grabbing">
+                            <div id="world-map-stage" class="w-full h-full origin-center" style="transform: translate(0px, 0px) scale(1); will-change: transform;">
+                                <svg viewBox="0 0 1024 480" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
+                                    <defs>
+                                        <radialGradient id="radGlowHD" cx="55%" cy="48%" r="58%">
+                                            <stop offset="0%" stop-color="rgba(16,185,129,0.16)"/>
+                                            <stop offset="68%" stop-color="rgba(6,78,59,0.06)"/>
+                                            <stop offset="100%" stop-color="rgba(2,11,14,0)"/>
+                                        </radialGradient>
+                                        <linearGradient id="sweepGradHD" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="rgba(52,211,153,0)"/>
+                                            <stop offset="100%" stop-color="rgba(52,211,153,0.34)"/>
+                                        </linearGradient>
+                                        <pattern id="dotGridHD" width="16" height="16" patternUnits="userSpaceOnUse">
+                                            <circle cx="8" cy="8" r="0.7" fill="rgba(52,211,153,0.16)"/>
+                                        </pattern>
+                                        <pattern id="redHazardHD" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                            <rect width="9" height="9" fill="rgba(220,38,38,0.32)"/>
+                                            <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(248,113,113,0.52)" stroke-width="2"/>
+                                        </pattern>
+                                        <filter id="redGlowHD" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                        </filter>
+                                    </defs>
+
+                                    <!-- Dark War-Room Tactical Grid & Coordinate Lines -->
+                                    <rect width="1024" height="480" fill="url(#dotGridHD)"/>
+                                    <rect width="1024" height="480" fill="url(#radGlowHD)"/>
+                                    <g stroke="rgba(16,185,129,0.12)" stroke-width="0.8">
+                                        <line x1="0" y1="96" x2="1024" y2="96"/><line x1="0" y1="192" x2="1024" y2="192"/>
+                                        <line x1="0" y1="288" x2="1024" y2="288"/><line x1="0" y1="384" x2="1024" y2="384"/>
+                                        <line x1="128" y1="0" x2="128" y2="480"/><line x1="256" y1="0" x2="256" y2="480"/>
+                                        <line x1="384" y1="0" x2="384" y2="480"/><line x1="512" y1="0" x2="512" y2="480"/>
+                                        <line x1="640" y1="0" x2="640" y2="480"/><line x1="768" y1="0" x2="768" y2="480"/>
+                                        <line x1="896" y1="0" x2="896" y2="480"/>
+                                    </g>
+                                    <g fill="rgba(52,211,153,0.38)" font-size="8.5" font-family="JetBrains Mono, monospace">
+                                        <text x="8" y="92">60°N</text><text x="8" y="188">30°N</text><text x="8" y="284">0° EQ</text><text x="8" y="380">30°S</text>
+                                    </g>
+
+                                    <!-- TRUE HIGH-DEFINITION VECTOR WORLD CONTINENTS & ISLANDS (Extracted from Equal Earth!) -->
+                                    <g fill="rgba(16,185,129,0.20)" stroke="rgba(52,211,153,0.68)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+                                        <path d="M972,435 L976,439 L976,447 L978,449 L978,476 L990,477 L991,441 L982,438 L980,435 Z"/>
+                                        <path d="M7,435 L5,437 L11,446 L11,475 L13,477 L20,477 L21,436 Z"/>
+                                        <path d="M961,435 L955,436 L952,434 L943,436 L943,471 L945,477 L949,477 L951,470 L956,467 L951,463 L951,459 L958,451 L951,448 L949,442 L957,436 L961,437 Z"/>
+                                        <path d="M0,365 L0,381 L5,384 L24,412 L48,435 L53,443 L60,446 L75,460 L100,477 L115,476 L93,463 L54,432 L21,396 Z"/>
+                                        <path d="M0,335 L9,337 L13,332 L5,331 L1,332 Z"/>
+                                        <path d="M883,301 L878,305 L875,319 L870,322 L862,317 L864,305 L849,301 L844,310 L840,312 L835,311 L820,324 L816,331 L795,340 L790,347 L786,377 L780,382 L782,385 L788,387 L795,383 L804,383 L814,377 L827,375 L832,378 L833,385 L840,391 L840,397 L846,401 L846,405 L842,408 L841,413 L847,413 L852,408 L851,401 L863,396 L889,373 L889,368 L893,364 L895,350 L891,331 L886,328 L887,316 L883,311 Z"/>
+                                        <path d="M869,272 L876,278 L876,281 L880,285 L881,293 L888,291 L900,295 L901,287 L905,285 L916,285 L919,281 L914,275 L900,282 L885,270 L877,271 L872,269 Z"/>
+                                        <path d="M763,236 L763,242 L771,248 L771,253 L768,256 L771,261 L771,269 L774,271 L776,278 L778,277 L776,269 L773,267 L773,259 L776,255 L788,251 L793,254 L799,264 L803,263 L807,265 L812,259 L812,243 L818,239 L812,233 L809,235 L804,233 L800,241 L801,246 L795,250 L781,247 L774,242 L769,233 Z"/>
+                                        <path d="M816,189 L818,209 L824,213 L827,230 L836,236 L839,227 L838,222 L834,219 L835,213 L821,200 L820,190 Z"/>
+                                        <path d="M328,192 L318,189 L314,199 L317,200 L322,194 Z"/>
+                                        <path d="M357,183 L358,191 L355,194 L359,195 L363,191 Z"/>
+                                        <path d="M254,172 L264,179 L266,183 L265,189 L268,192 L274,189 L288,194 L293,191 L300,192 L299,189 L293,186 L292,181 L281,185 L265,173 Z"/>
+                                        <path d="M838,120 L835,123 L835,129 L844,129 L846,127 L844,123 Z"/>
+                                        <path d="M90,52 L62,73 L29,105 L12,127 L7,130 L6,136 L0,140 L0,152 L1,147 L6,143 L9,136 L26,114 L61,79 L90,57 Z"/>
+                                        <path d="M873,51 L873,56 L898,74 L927,101 L948,126 L957,141 L964,147 L964,152 L980,184 L988,209 L992,230 L994,268 L992,287 L987,292 L990,294 L986,316 L980,321 L974,320 L972,322 L973,327 L979,331 L979,335 L963,366 L963,370 L943,396 L938,398 L930,393 L921,400 L911,398 L907,401 L909,408 L901,414 L886,421 L887,425 L897,423 L902,417 L921,407 L927,410 L927,415 L897,443 L872,463 L850,475 L850,477 L862,477 L870,473 L874,475 L876,467 L895,455 L931,422 L947,403 L960,383 L967,378 L967,373 L971,370 L973,359 L976,357 L976,351 L983,340 L995,301 L998,272 L998,247 L993,214 L986,191 L988,185 L982,181 L969,152 L946,119 L945,114 L906,76 Z"/>
+                                        <path d="M435,42 L444,45 L453,41 L450,39 L437,39 Z"/>
+                                        <path d="M130,28 L119,35 L124,38 L124,42 L128,47 L130,44 L141,39 L134,35 Z"/>
+                                        <path d="M710,25 L699,25 L701,34 L698,36 L706,37 L706,29 Z"/>
+                                        <path d="M859,42 L828,25 L824,31 L838,36 L839,43 L842,46 L842,50 L836,53 L830,47 L824,47 L819,44 L814,38 L816,31 L793,33 L789,31 L785,39 L786,41 L791,41 L792,37 L798,33 L804,33 L808,36 L809,47 L801,54 L796,51 L784,63 L772,66 L763,62 L763,58 L767,52 L764,50 L764,45 L770,41 L768,39 L761,44 L754,40 L755,32 L766,29 L760,28 L741,17 L735,22 L735,26 L728,30 L718,26 L723,29 L722,36 L726,39 L731,36 L733,37 L733,30 L738,27 L747,31 L746,36 L737,39 L743,44 L743,52 L757,47 L762,50 L762,55 L756,58 L754,63 L749,65 L747,69 L739,72 L733,67 L726,65 L722,67 L716,63 L712,65 L708,63 L703,57 L702,51 L698,53 L687,49 L689,41 L682,45 L682,51 L678,53 L674,51 L673,46 L677,43 L672,40 L673,33 L664,33 L659,30 L659,26 L664,23 L670,23 L676,28 L681,28 L691,24 L683,20 L677,22 L664,17 L654,22 L646,21 L625,28 L612,26 L605,33 L596,33 L596,40 L593,44 L582,49 L577,46 L577,40 L591,33 L589,31 L590,23 L586,22 L580,26 L580,31 L574,35 L570,34 L564,37 L559,34 L534,31 L529,33 L524,32 L504,41 L503,46 L499,49 L500,69 L490,75 L482,71 L476,64 L465,66 L459,71 L461,77 L466,75 L471,78 L472,87 L479,92 L479,100 L471,105 L462,105 L454,113 L465,126 L465,131 L456,138 L456,149 L439,162 L439,172 L432,179 L437,182 L437,194 L431,202 L428,215 L433,214 L437,216 L442,224 L444,233 L451,235 L458,241 L467,238 L479,239 L496,232 L501,235 L502,240 L508,243 L509,256 L515,269 L516,279 L523,284 L522,290 L527,293 L524,303 L519,306 L521,320 L515,326 L522,343 L523,359 L530,375 L529,381 L532,385 L549,384 L559,377 L569,363 L575,359 L575,352 L581,347 L579,345 L579,333 L586,327 L597,325 L601,327 L601,351 L607,353 L611,350 L616,335 L620,332 L623,306 L620,305 L611,311 L605,308 L602,310 L597,307 L597,303 L602,300 L608,302 L594,295 L594,274 L599,266 L600,256 L605,251 L612,249 L613,242 L621,238 L619,230 L623,222 L621,219 L614,220 L610,218 L609,210 L633,195 L639,189 L645,175 L643,167 L652,163 L660,163 L666,167 L674,179 L682,183 L689,203 L688,208 L692,211 L698,225 L706,228 L709,235 L712,234 L716,227 L707,222 L706,212 L711,209 L707,206 L707,199 L715,188 L730,175 L737,177 L738,183 L746,186 L749,191 L756,192 L759,203 L770,208 L772,216 L779,223 L787,215 L787,206 L789,203 L783,198 L787,183 L792,180 L795,182 L801,171 L805,169 L811,174 L815,169 L813,165 L809,166 L804,163 L804,158 L808,154 L806,147 L803,145 L802,139 L792,131 L792,126 L796,121 L801,119 L806,122 L810,131 L816,130 L815,124 L809,120 L810,113 L806,110 L806,106 L812,103 L817,95 L824,90 L819,81 L808,71 L803,72 L798,69 L802,73 L802,77 L796,81 L792,81 L786,77 L781,79 L782,87 L777,90 L771,86 L771,82 L776,79 L774,72 L779,69 L785,73 L790,71 L791,69 L787,66 L787,61 L796,54 L812,56 L814,52 L819,50 L827,54 L826,62 L843,78 L846,76 L845,67 L838,59 L838,54 L858,45 Z"/>
+                                        <path d="M898,7 L898,33 L900,35 L938,35 L946,30 L986,29 L983,17 L978,11 L972,10 L970,6 L939,5 L936,7 L930,5 L902,5 Z"/>
+                                        <path d="M436,5 L412,5 L414,12 L409,15 L389,15 L384,12 L379,15 L373,13 L367,15 L362,12 L364,5 L349,5 L351,12 L346,15 L338,13 L333,16 L319,15 L309,19 L301,17 L300,21 L295,24 L286,19 L280,21 L268,19 L262,23 L251,24 L242,32 L234,31 L222,34 L208,32 L201,36 L188,33 L170,34 L165,36 L167,45 L160,49 L164,50 L175,47 L186,55 L188,62 L186,69 L182,72 L185,75 L186,90 L190,94 L195,91 L200,94 L200,98 L195,101 L189,96 L184,99 L180,112 L172,117 L173,125 L170,130 L176,134 L176,138 L173,141 L176,143 L175,156 L179,161 L180,168 L183,171 L187,169 L192,172 L192,183 L196,189 L212,199 L216,198 L220,200 L231,211 L240,215 L244,226 L258,229 L265,235 L262,249 L256,255 L256,258 L251,261 L254,267 L253,280 L256,284 L257,291 L262,295 L270,313 L288,328 L288,332 L293,335 L293,345 L291,347 L295,350 L297,365 L296,371 L288,374 L296,377 L294,383 L298,386 L300,394 L298,407 L307,416 L307,421 L304,423 L310,427 L309,432 L314,435 L315,443 L329,449 L331,448 L322,442 L322,432 L325,428 L321,424 L321,414 L328,401 L335,397 L336,389 L344,384 L342,372 L349,365 L349,354 L356,345 L363,343 L368,336 L372,314 L369,312 L369,308 L374,305 L374,298 L380,291 L379,281 L372,278 L369,273 L362,272 L349,265 L342,271 L332,266 L332,260 L336,256 L336,246 L339,243 L328,235 L324,236 L320,234 L315,228 L314,221 L319,217 L315,211 L306,220 L298,217 L295,219 L285,214 L281,207 L280,213 L272,218 L269,223 L265,225 L260,222 L254,226 L250,224 L247,213 L251,209 L251,201 L243,196 L244,191 L241,183 L244,179 L237,178 L226,189 L217,184 L215,173 L217,166 L221,163 L217,160 L218,152 L224,146 L230,143 L236,143 L235,137 L238,134 L238,128 L243,125 L249,129 L258,124 L264,128 L262,134 L256,137 L250,135 L248,138 L249,143 L252,145 L255,143 L265,145 L273,135 L273,131 L279,128 L284,122 L293,118 L294,113 L302,110 L308,100 L316,98 L324,101 L337,96 L339,92 L332,89 L333,84 L337,82 L341,84 L343,90 L347,88 L355,91 L360,88 L354,83 L354,79 L357,77 L354,70 L347,65 L344,49 L358,38 L350,30 L339,25 L340,19 L353,15 L360,19 L374,19 L378,21 L380,29 L378,31 L377,45 L381,50 L389,52 L404,39 L439,29 L440,25 L444,22 L445,16 L434,12 Z"/>
+                                    </g>
+
+                                    <!-- 🔴 HIGH-THREAT RED DANGER ZONES (NGA, IRAN, TRIỀU TIÊN, BIỂN ĐÔNG!) -->
+                                    <g filter="url(#redGlowHD)" pointer-events="none">
+                                        <!-- 🔴 NGA (Russia) -->
+                                        <path d="M558,64 L615,44 L710,42 L808,52 L858,68 L835,98 L774,108 L712,102 L652,104 L596,112 L556,102 Z"
+                                              fill="url(#redHazardHD)" stroke="#ef4444" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <rect x="634" y="64" width="90" height="18" rx="4" fill="rgba(69,10,10,0.92)" stroke="#f87171" stroke-width="1.1"/>
+                                        <text x="679" y="76.5" text-anchor="middle" fill="#fecaca" font-size="9.5" font-weight="900" font-family="JetBrains Mono, monospace">⚠ NGA</text>
+
+                                        <!-- 🔴 IRAN -->
+                                        <ellipse cx="618" cy="158" rx="22" ry="18" fill="url(#redHazardHD)" stroke="#f87171" stroke-width="1.8"/>
+                                        <rect x="590" y="130" width="56" height="16" rx="4" fill="rgba(69,10,10,0.92)" stroke="#f87171" stroke-width="1"/>
+                                        <text x="618" y="141.5" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="900" font-family="JetBrains Mono, monospace">⚠ IRAN</text>
+
+                                        <!-- 🔴 AFGHANISTAN (OP-42 Devi Shakti Kabul Flashpoint) -->
+                                        <ellipse cx="660" cy="156" rx="17" ry="14" fill="url(#redHazardHD)" stroke="#fb923c" stroke-width="1.8"/>
+                                        <rect x="652" y="128" width="90" height="16" rx="4" fill="rgba(69,10,10,0.92)" stroke="#fb923c" stroke-width="1"/>
+                                        <text x="697" y="139.5" text-anchor="middle" fill="#fed7aa" font-size="8.4" font-weight="900" font-family="JetBrains Mono, monospace">⚠ AFGHANISTAN</text>
+
+                                        <!-- 🔴 TRIỀU TIÊN -->
+                                        <ellipse cx="806" cy="136" rx="14" ry="13" fill="url(#redHazardHD)" stroke="#ef4444" stroke-width="1.8"/>
+                                        <rect x="822" y="123" width="84" height="16" rx="4" fill="rgba(69,10,10,0.92)" stroke="#f87171" stroke-width="1"/>
+                                        <text x="864" y="134.5" text-anchor="middle" fill="#fecaca" font-size="8.8" font-weight="900" font-family="JetBrains Mono, monospace">⚠ TRIỀU TIÊN</text>
+
+                                        <!-- 🔴 BIỂN ĐÔNG (East Sea Flashpoint) -->
+                                        <ellipse cx="784" cy="218" rx="27" ry="24" fill="rgba(239,68,68,0.24)" stroke="#f87171" stroke-width="1.7" stroke-dasharray="5 3"/>
+
+                                        <!-- 🔴 VENEZUELA (Caracas OP-40 Flashpoint) -->
+                                        <ellipse cx="296" cy="226" rx="18" ry="14" fill="url(#redHazardHD)" stroke="#ef4444" stroke-width="1.8"/>
+                                        <rect x="318" y="217" width="84" height="16" rx="4" fill="rgba(69,10,10,0.92)" stroke="#f87171" stroke-width="1"/>
+                                        <text x="360" y="228.5" text-anchor="middle" fill="#fecaca" font-size="8.8" font-weight="900" font-family="JetBrains Mono, monospace">⚠ VENEZUELA</text>
+                                    </g>
+
+                                    <!-- Concentric Radar Rings + Live Rotating Radar Sweep -->
+                                    <g fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1" pointer-events="none">
+                                        <circle cx="784" cy="218" r="52" stroke-dasharray="4 4"/>
+                                        <circle cx="784" cy="218" r="112" stroke-dasharray="6 5"/>
+                                        <circle cx="784" cy="218" r="185" stroke-dasharray="8 6" stroke="rgba(16,185,129,0.12)"/>
+                                    </g>
+                                    <g transform="translate(784, 218)" pointer-events="none">
+                                        <g>
+                                            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8.5s" repeatCount="indefinite"/>
+                                            <path d="M0,0 L185,-44 A190,190 0 0,1 185,44 Z" fill="url(#sweepGradHD)" opacity="0.68"/>
+                                            <line x1="0" y1="0" x2="188" y2="0" stroke="rgba(110,231,183,0.75)" stroke-width="1.5"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- Dashed Command Links Left -> Right -->
+                                    <g fill="none" stroke="rgba(148,163,184,0.42)" stroke-width="1.4" stroke-dasharray="5 5" pointer-events="none">
+                                        <path d="M225,132 Q366,76 508,106"/>
+                                        <path d="M508,106 Q562,124 614,162"/>
+                                        <path d="M614,162 Q682,182 746,204"/>
+                                        <path d="M746,204 Q766,210 784,218"/>
+                                    </g>
+
+                                    <!-- 5 Interactive Clickable Theater Hotspot Pins (STRICTLY LEFT -> RIGHT!) -->
+                                    <g class="radar-pin cursor-pointer" data-theater="training">
+                                        <circle cx="225" cy="132" r="16" fill="rgba(16,185,129,0.24)" stroke="#34d399" stroke-width="2"/>
+                                        <circle cx="225" cy="132" r="5.5" fill="#6ee7b7"/>
+                                        <rect x="142" y="152" width="166" height="22" rx="6" fill="rgba(2,11,14,0.92)" stroke="#34d399" stroke-width="1.2"/>
+                                        <text x="225" y="166.5" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">🎓 HUẤN LUYỆN &amp; CƠ BẢN</text>
+                                    </g>
+
+                                    <g class="radar-pin cursor-pointer" data-theater="global">
+                                        <circle cx="508" cy="106" r="16" fill="rgba(99,102,241,0.26)" stroke="#818cf8" stroke-width="2"/>
+                                        <circle cx="508" cy="106" r="5.5" fill="#a5b4fc"/>
+                                        <rect x="424" y="62" width="168" height="22" rx="6" fill="rgba(2,11,14,0.92)" stroke="#818cf8" stroke-width="1.2"/>
+                                        <text x="508" y="76.5" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">🌍 CHÂU ÂU &amp; TOÀN CẦU</text>
+                                    </g>
+
+                                    <g class="radar-pin cursor-pointer" data-theater="mideast">
+                                        <circle cx="614" cy="162" r="16" fill="rgba(245,158,11,0.26)" stroke="#fbbf24" stroke-width="2"/>
+                                        <circle cx="614" cy="162" r="5.5" fill="#fde047"/>
+                                        <rect x="546" y="182" width="136" height="22" rx="6" fill="rgba(2,11,14,0.92)" stroke="#fbbf24" stroke-width="1.2"/>
+                                        <text x="614" y="196.5" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">🏜️ TRUNG ĐÔNG</text>
+                                    </g>
+
+                                    <g class="radar-pin cursor-pointer" data-theater="sea_vn">
+                                        <circle cx="746" cy="204" r="16" fill="rgba(244,63,94,0.28)" stroke="#fb7185" stroke-width="2"/>
+                                        <circle cx="746" cy="204" r="5.5" fill="#fda4af"/>
+                                        <rect x="626" y="232" width="146" height="22" rx="6" fill="rgba(2,11,14,0.92)" stroke="#fb7185" stroke-width="1.2"/>
+                                        <text x="699" y="246.5" text-anchor="middle" fill="#fecdd3" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">🇻🇳 LỊCH SỬ &amp; ĐNÁ</text>
+                                    </g>
+
+                                    <g class="radar-pin cursor-pointer" data-theater="eastsea">
+                                        <circle cx="784" cy="218" r="17" fill="rgba(34,211,238,0.26)" stroke="#22d3ee" stroke-width="2"/>
+                                        <circle cx="784" cy="218" r="5.5" fill="#67e8f9"/>
+                                        <rect x="808" y="206" width="136" height="22" rx="6" fill="rgba(2,11,14,0.94)" stroke="#22d3ee" stroke-width="1.2"/>
+                                        <text x="876" y="220.5" text-anchor="middle" fill="#a5f3fc" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">🌊 BIỂN ĐÔNG</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured TB1 National Shooting Range Hero Showcase (OP-00) -->
+                    <div class="tb1-hero-card mb-4 rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/75 overflow-hidden">
+                        <!-- Subtle tactical corner reticles -->
+                        <div class="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-emerald-400/80 rounded-tl-sm"></div>
+                        <div class="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-emerald-400/80 rounded-tr-sm"></div>
+                        <div class="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-amber-400/70 rounded-bl-sm"></div>
+                        <div class="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-emerald-400/80 rounded-br-sm"></div>
+
+                        <div class="relative z-10 flex flex-col lg:flex-row items-stretch justify-between gap-4">
+                            <!-- Left Main Info Column -->
+                            <div class="flex-1 min-w-0 space-y-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-mono-tech font-black px-2.5 py-0.5 rounded-md bg-gradient-to-r from-emerald-400 to-lime-300 text-slate-950 uppercase tracking-wider shadow-sm whitespace-nowrap">
+                                        <span>★</span><span>NỔI BẬT • TRƯỜNG BẮN TỔNG HỢP</span>
+                                    </span>
+                                    <span class="text-[10.5px] font-mono-tech font-bold px-2 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-500/45 text-emerald-300 whitespace-nowrap">
+                                        OP-00 // 6400×4000 • LỤC NGẠN
+                                    </span>
+                                    <span class="text-[10.5px] font-mono-tech font-bold px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/45 text-amber-300 whitespace-nowrap">
+                                        ∞ ĐẠN &amp; CHI VIỆN MIỄN PHÍ
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-emerald-100 to-emerald-300 bg-clip-text text-transparent leading-tight">
+                                        TRƯỜNG BẮN QUỐC GIA KHU VỰC 1 — TB1
+                                    </h2>
+                                    <p class="text-[12px] sm:text-[12.5px] text-slate-200/95 leading-relaxed mt-1">
+                                        Sa bàn tác chiến cỡ lớn đầy đủ địa hình: <b class="text-white">Núi đá 500m, Sông Lục Nam, Làng CQB, Khu Phòng hóa CBRN &amp; C-295M</b> — thực hành bắn bia <b class="text-emerald-200">RPK, B41 (bia VT-4/MBT-2000/ZBD-04)</b>, pháo binh bắn loạt &amp; tập lái thiết giáp tự do.
+                                    </p>
+                                </div>
+
+                                <!-- 4 Compact Tactical Capability Chips -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-emerald-400 font-bold uppercase">💥 Trận Địa Pháo</div>
+                                        <div class="text-[11px] font-bold text-white truncate">155mm • Grad • TOS • HIMARS</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-cyan-300 font-bold uppercase">🛡️ 5 Xe Thiết Giáp</div>
+                                        <div class="text-[11px] font-bold text-white truncate">T-90S • ZBD-05 • XCB-01</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-amber-300 font-bold uppercase">✈️ Không Kích CAS</div>
+                                        <div class="text-[11px] font-bold text-white truncate">Su-30 • B-2 • B-52 • Tu-160</div>
+                                    </div>
+                                    <div class="rounded-lg bg-black/45 border border-emerald-500/30 px-2.5 py-1.5">
+                                        <div class="text-[10px] font-mono-tech text-lime-300 font-bold uppercase">🎯 Thao Trường Sống</div>
+                                        <div class="text-[11px] font-bold text-white truncate">Bia Số 4 • B41 • CBRN</div>
+                                    </div>
+                                </div>
+
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-950/50 border border-amber-400/45 text-[10.5px] font-mono-tech font-extrabold tracking-wider text-amber-200 uppercase">
+                                    <span class="text-amber-400">★</span>
+                                    <span>THAO TRƯỜNG ĐỔ MỒ HÔI • CHIẾN TRƯỜNG BỚT ĐỔ MÁU</span>
+                                </div>
+                            </div>
+
+                            <!-- Right Primary Action Column (TB1 Hero CTA prominent on top!) -->
+                            <div class="lg:w-[252px] shrink-0 flex flex-col justify-center gap-2.5 lg:border-l lg:border-emerald-500/25 lg:pl-4">
+                                <button id="btn-start-tb1" class="tb1-cta-primary w-full px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-lime-300 hover:from-emerald-300 hover:via-teal-200 hover:to-lime-200 text-slate-950 font-black tracking-wide transition transform hover:scale-[1.02] active:scale-[0.99] text-center flex flex-col items-center justify-center gap-0.5" title="Trường bắn tổng hợp TB1 6400×4000 — Đạn vô hạn & 5 xe thiết giáp tập lái">
+                                    <span class="text-[14px] sm:text-[15px] leading-tight">🎯 VÀO TRƯỜNG BẮN TB1</span>
+                                    <span class="text-[10px] font-mono-tech font-extrabold text-emerald-950/85 uppercase tracking-wider">Bản đồ lớn • Bắn thử &amp; Tập lái ngay</span>
+                                </button>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="btn-start-bootcamp" class="px-2.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/55 text-amber-200 font-bold text-[11px] tracking-wide transition whitespace-nowrap text-center" title="Map cơ bản 1400×900 có chế độ chiếu đèn từng nút cho người mới">
+                                        🎓 Huấn luyện
+                                    </button>
+                                    <button id="btn-skip-to-op01" class="hud-btn px-2.5 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:text-amber-300 whitespace-nowrap text-center">
+                                        Vào OP-01 ➔
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick-Start Basic Controls Guide (clean 1-line summary bar; click to expand full controls & skills) -->
+                    <div id="quickstart-guide" class="mb-3.5 rounded-xl bg-black/40 border border-white/10 px-3 py-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-300">
+                                <span class="text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-white/10 text-emerald-300">🎮 HƯỚNG DẪN NHANH</span>
+                                <span class="text-gray-300"><b class="text-white">1–9</b> Chọn lính • <b class="text-white">E</b> Bắn↔Ẩn • <b class="text-white">F</b> Kỹ năng • <b class="text-white">B</b> Trèo tường (2 người) • <b class="text-white">T</b> Đổi súng • <b class="text-white">R</b> Nhặt súng</span>
+                            </div>
+                            <button id="btn-toggle-quickstart" type="button" class="hud-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold text-emerald-300 shrink-0">Xem chi tiết &amp; Kỹ năng ▼</button>
+                        </div>
+                        <div id="quickstart-body" class="hidden mt-2.5 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px] text-gray-300">
+                            <div class="bg-emerald-950/35 rounded-xl p-2.5 border border-emerald-800/40 space-y-1">
+                                <div class="font-bold text-emerald-300">🚶 Đội Hình &amp; Di Chuyển</div>
+                                <div>• Phím <b class="text-white">1–9</b> (Xe Bọc Thép <b class="text-white">0</b>) chọn đặc nhiệm.</div>
+                                <div>• <b class="text-white">Click bản đồ</b> đi thẳng tới điểm mới (<b class="text-white">Shift+Click</b> nối lộ trình).</div>
+                                <div>• Lính tự vòng tránh vật cản &amp; né tầm nhìn địch.</div>
+                            </div>
+                            <div class="bg-amber-950/30 rounded-xl p-2.5 border border-amber-700/40 space-y-1">
+                                <div class="font-bold text-amber-300">🎯 Bắn, Ẩn &amp; Kỹ Năng</div>
+                                <div>• Phím <b class="text-amber-200">E</b> bật/tắt <b class="text-white">Bắn ↔ Ẩn</b> (<b class="text-white">Q</b> về Ẩn nhanh).</div>
+                                <div>• <b class="text-white">Click vào địch / Camera</b> để chọn thứ tự bắn <b class="text-amber-300">#1→#2→#3</b>.</div>
+                                <div>• <b class="text-white">F</b> dùng kỹ năng (<b class="text-white">Esc</b> hủy) • <b class="text-white">G</b> ném lựu đạn.</div>
+                            </div>
+                            <div class="bg-cyan-950/30 rounded-xl p-2.5 border border-cyan-800/40 space-y-1">
+                                <div class="font-bold text-cyan-300">🗺️ Bản Đồ &amp; Lập Kế Hoạch</div>
+                                <div>• <b class="text-white">Space</b>: Tạm dừng lập kế hoạch / Thực thi.</div>
+                                <div>• <b class="text-white">Chuột phải</b> hoặc <b class="text-white">Vuốt 2 ngón Trackpad</b>: Lia bản đồ.</div>
+                                <div>• <b class="text-white">Lăn chuột</b> hoặc <b class="text-white">Chụm/Mở 2 ngón</b>: Phóng to / thu nhỏ.</div>
+                            </div>
+                            <div class="bg-rose-950/30 rounded-xl p-2.5 border border-rose-800/40 space-y-1">
+                                <div class="font-bold text-rose-300">✈️ Chi Viện &amp; Sinh Tồn</div>
+                                <div>• <b class="text-white">Z</b> UAV • <b class="text-white">X</b> Pháo binh • <b class="text-white">V</b> Không kích A-10.</div>
+                                <div>• Nấp bụi cây/bao cát để khó bị địch định vị tiếng súng.</div>
+                                <div>• Có thể bắn hỏng <b class="text-white">Camera</b> &amp; cõng đồng đội về LZ!</div>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 bg-slate-950/60 rounded-xl p-2.5 border border-emerald-700/40 space-y-1.5">
+                                <div class="font-bold text-amber-300">⚡ Kỹ Năng Từng Thành Viên (Nhấn phím <span class="text-white">F</span> khi đang chọn)</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5 text-[10.5px]">
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-amber-300">[1] Chỉ huy:</b> Ném <b>Mồi nhử</b> dụ địch rời vị trí; hạ gục lén cả Giáp nặng từ sau.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-sky-300">[2] Bắn tỉa:</b> Phát bắn <b>Xuyên giáp</b> diệt địch/Camera/Thùng nổ từ xa (+30% tầm trên Điểm cao).</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-orange-300">[3] Công binh:</b> <b>Đặt C4</b> phá Tường yếu &amp; Kho mục tiêu; cắt Cầu dao điện nhanh.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-cyan-300">[4] Liên lạc:</b> <b>Xung nhiễu EMP</b> tắt Camera/Laser/Sĩ quan điện đài 12s; tăng tốc Pháo/CAS.</div>
+                                    <div class="bg-black/40 rounded-lg px-2 py-1.5 border border-white/5"><b class="text-pink-300">[5] Quân Y:</b> <b>Hồi +65 HP</b> diện rộng 140m; chạy nhanh nhất đội &amp; cứu Con tin nhanh ×2.5.</div>
+                                </div>
+                                <div class="text-[10px] text-gray-400 pt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
+                                    <span><b class="text-emerald-300">[6] Đột kích (Phòng thủ):</b> Xung kích hồi +30 HP &amp; bắn loạt 3 địch.</span>
+                                    <span><b class="text-blue-300">[7] Xạ thủ 2:</b> Bắn tỉa xuyên giáp.</span>
+                                    <span><b class="text-rose-300">[8] Đại liên:</b> Bão đạn áp chế 5 địch.</span>
+                                    <span><b class="text-amber-400">[9] Công binh 2:</b> Đặt bẫy C4.</span>
+                                    <span><b class="text-lime-300">[0]/[6] Xe Bọc Thép:</b> Tên lửa Chống tăng AT.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-gray-400 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <span id="dossier-summary-text">43 Chiến dịch tác chiến (<strong class="text-orange-300">OP-42 Devi Shakti Kabul</strong> • <strong class="text-sky-300">OP-41 Bão Tuyết</strong> • <strong class="text-amber-300">OP-40 Caracas</strong>)</span>
+                        <span id="dossier-diff-hint" class="font-mono-tech text-amber-300">Độ khó: ĐẶC NHIỆM (KHÓ) — Phát hiện xác &amp; Quân tiếp viện BẬT</span>
+                    </div>
+
+                    <!-- 5 REGIONAL THEATER TABS + ALL TAB -->
+                    <div id="theater-tabs" class="justify-center flex flex-wrap gap-2 mb-3 [&>button]:whitespace-nowrap"></div>
+
+                    <!-- QUICK FILTER PILLS + SORT TOGGLE + SEARCH -->
+                    <div id="mission-filter-bar" class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 mb-3.5 bg-black/35 border border-emerald-900/50 rounded-xl p-2.5">
+                        <div id="mode-filter-pills" class="flex flex-wrap items-center justify-center lg:justify-start gap-1.5"></div>
+                        <div class="flex items-center gap-2 w-full lg:w-auto shrink-0">
+                            <input id="mission-search-input" type="text" placeholder="🔍 Tìm tên chiến dịch hoặc mã OP..." class="flex-1 lg:w-60 bg-black/55 border border-emerald-800/60 focus:border-amber-400/80 rounded-lg px-3 py-1.5 text-[11.5px] text-white placeholder-gray-400 outline-none" />
+                            <button id="btn-sort-missions" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono-tech font-bold text-[11px] whitespace-nowrap shrink-0 transition" title="Đổi thứ tự sắp xếp: Dễ → Khó / Khó → Dễ / Mới nhất">⬆️ Dễ → Khó</button>
+                        </div>
+                    </div>
+
+                    <div id="mission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                </div>
+
+                </div>
+
+                <!-- DESKTOP MENU RIGHT SIDEBAR: ĐẶC NHIỆM, VŨ KHÍ & CHI VIỆN -->
+                <aside class="hidden xl:flex flex-col self-start max-h-full w-[272px] shrink-0 hud-panel rounded-2xl border border-amber-500/35 overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-amber-900/60 bg-gradient-to-r from-amber-950/50 to-transparent">
+                        <div class="text-[9.5px] font-mono-tech text-amber-400 tracking-widest uppercase">TRANG BỊ &amp; HỎA LỰC</div>
+                        <h2 class="text-xs font-black text-white tracking-wide mt-0.5">🎯 ĐẶC NHIỆM &amp; CHI VIỆN</h2>
+                    </div>
+                    <div class="p-3 space-y-2.5 overflow-y-auto text-[11px] leading-snug text-slate-200 flex-1">
+                        <div class="space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-amber-400">Kỹ năng đặc nhiệm (Phím F)</div>
+                            <div class="text-slate-300"><strong class="text-amber-300">[1] Chỉ huy:</strong> Ném Mồi nhử + mang <strong class="text-red-300">🚀 LAW</strong>.</div>
+                            <div class="text-slate-300"><strong class="text-sky-300">[2] Bắn tỉa:</strong> Đạn xuyên giáp + bắn thùng nổ từ xa.</div>
+                            <div class="text-slate-300"><strong class="text-orange-300">[3] Công binh:</strong> Đặt C4 phá tường/kho + mang <strong class="text-red-300">🚀 LAW</strong>.</div>
+                            <div class="text-slate-300"><strong class="text-cyan-300">[4] Liên lạc:</strong> EMP tắt Camera/Laser/Chó Robot (14s).</div>
+                            <div class="text-slate-300"><strong class="text-pink-300">[5] Quân y:</strong> Hồi +65 HP diện rộng, cứu con tin x2.5.</div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[9.5px] font-mono-tech font-bold uppercase tracking-wider text-red-400">Vũ khí nặng &amp; Không kích</div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">G</kbd><span class="text-right text-slate-300">Lựu đạn cá nhân (235m)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[10px] text-red-300 shrink-0">L</kbd><span class="text-right text-slate-300">Súng chống tăng LAW (1 phát)</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-cyan-500/50 font-mono-tech text-[10px] text-cyan-300 shrink-0">Z</kbd><span class="text-right text-slate-300">🛸 UAV Trinh sát quét địch</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-orange-500/50 font-mono-tech text-[10px] text-orange-300 shrink-0">X</kbd><span class="text-right text-slate-300">💥 Pháo binh dội 5 quả</span></div>
+                            <div class="flex items-center justify-between gap-2"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-red-500/60 font-mono-tech text-[10px] text-red-300 shrink-0">V</kbd><span class="text-right text-slate-300">✈️ CAS (Su-30MK2 / Su-22M3)</span></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 rounded-lg bg-red-950/30 p-2 text-[10.5px] text-red-200/90 space-y-1">
+                            <div class="font-bold text-red-300">✈️ 3 Chế độ Không kích CAS:</div>
+                            <div>• <strong>Su-30MK2 KAB:</strong> Bom dẫn đường tâm nổ cực lớn.</div>
+                            <div>• <strong>Su-30MK2 ATGM:</strong> 2 tên lửa khóa diệt APC/SAM.</div>
+                            <div>• <strong>Su-22M3:</strong> Rải thảm 10 quả bom dọc hành lang.</div>
+                        </div>
+                    </div>
+                </aside>
+                </div>
+
+                <!-- STANDALONE FOOTER BLOCK -->
+                <footer class="hud-panel w-full shrink-0 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#dcd7c9]">
+                    <span class="font-mono-tech tracking-wider text-emerald-400/80 uppercase">Chiến Dịch Bóng Ma // Liên hệ tác giả</span>
+                    <div class="flex items-center gap-2">
+                        <a href="https://www.tiktok.com/@misasef23" target="_blank" rel="noopener noreferrer" class="hud-btn px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-gray-200 hover:text-white border-pink-500/35 hover:border-pink-400/70 transition">
+                            <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span class="font-semibold">TikTok @misasef23</span>
+                        </a>
+                        <a href="https://github.com/misasef23-eng" target="_blank" rel="noopener noreferrer" class="hud-btn px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-gray-200 hover:text-white border-emerald-500/35 hover:border-emerald-400/70 transition">
+                            <svg class="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            <span class="font-semibold">GitHub misasef23-eng</span>
+                        </a>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <!-- ==================== PRE-MISSION DEPLOYMENT MODAL (SQUAD SIZE & BOUNTY) ==================== -->
+        <div id="modal-deploy" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-5" style="touch-action: pan-y;">
+            <div class="hud-panel modal-shell rounded-2xl max-w-3xl w-full flex flex-col border-amber-500/50 overflow-hidden">
+                <div class="px-5 py-4 border-b border-emerald-900/70 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-950/40 to-transparent">
+                    <div>
+                        <div id="dep-code" class="text-[10px] font-mono-tech text-amber-400 tracking-widest uppercase">OP-01 // TRIỂN KHAI ĐỘI HÌNH</div>
+                        <h2 id="dep-title" class="text-lg sm:text-2xl font-black text-white">CHIẾN DỊCH RỪNG SÂU</h2>
+                    </div>
+                    <button id="btn-close-deploy" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300">✕ Đóng</button>
+                </div>
+
+                <div class="p-3.5 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0 space-y-3.5">
+                    <!-- Pre-Mission Difficulty Selector & Live Stat Breakdown (chosen right when entering a map!) -->
+                    <div id="dossier-diff-card" class="rounded-xl px-3.5 py-2.5 border border-amber-500/40 bg-amber-950/30 space-y-2 text-[10.5px] transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[10px] font-mono-tech text-slate-300 uppercase font-bold">🎚️ Độ khó:</span>
+                                <span id="diff-card-badge" class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] border bg-amber-500/20 text-amber-300 border-amber-500/40">KHÓ</span>
+                                <span id="diff-card-title" class="font-bold text-amber-200">Chế độ Đặc Nhiệm (Khó) — Cân bằng thực tế</span>
+                            </div>
+                            <div class="flex items-center bg-black/60 border border-emerald-800/60 rounded-xl p-1 gap-1 shrink-0" title="Bấm để chọn & xem chi tiết thông số độ khó">
+                                <button type="button" id="diff-normal" data-diff="normal" title="Thường: Thưởng ×1.0 • Địch yếu (-22% sát thương, -14% tầm nhìn) • Tắt phát hiện xác" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-300">Thường</button>
+                                <button type="button" id="diff-hard" data-diff="hard" title="Khó: Thưởng ×1.35 • Địch tinh nhuệ (+5% sát thương) • Bật phát hiện xác & tiếp viện 3 lính" class="hud-btn active-amber px-2.5 py-1 rounded-lg text-[11px] font-bold">Khó</button>
+                                <button type="button" id="diff-nightmare" data-diff="nightmare" title="Siêu Khó: Thưởng ×1.75 • Địch siêu gắt (+30% sát thương, +20% tầm nhìn, gọi tiếp viện 4 lính cực nhanh)" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-red-300">Siêu Khó</button>
+                            </div>
+                        </div>
+                        <div id="diff-card-pills" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px]"></div>
+                    </div>
+
+                    <!-- Historical Event / Fictional Scenario Dossier -->
+                    <div id="dep-history-box" class="rounded-xl p-3 text-[11px] leading-relaxed border"></div>
+
+                    <p id="dep-briefing" class="text-xs text-gray-300 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5"></p>
+
+                    <!-- Pre-Mission Tactical Intel Dossier (Terrain, Enemy Weapons & Squad Tips) -->
+                    <div id="dep-intel-box" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]"></div>
+
+                    <!-- Custom Weapon & Attachments Loadout (AK-47M, AK-74M, M4A1, SCAR-H, SVD + Suppressor/ACOG/ExtMag) -->
+                    <div id="dep-loadout-box" class="bg-black/40 p-3 rounded-xl border border-white/10 space-y-2 text-[11px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-amber-300">🔫 TRANG BỊ SÚNG &amp; PHỤ KIỆN ĐỘI HÌNH</span>
+                            <span class="text-[10px] text-gray-400">Có thể nhặt thêm súng &amp; đạn từ xác địch trong trận (Phím R / Click)</span>
+                        </div>
+                        <div id="dep-weapon-btns" class="flex flex-wrap gap-1.5"></div>
+                        <div id="dep-weapon-desc" class="text-[10.5px] text-emerald-300/90 font-mono-tech"></div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+                            <span class="text-[10.5px] text-gray-400 font-semibold">Phụ kiện:</span>
+                            <button type="button" id="att-suppressor" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">🔇 Giảm thanh (-45% ồn)</button>
+                            <button type="button" id="att-acog" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">🔭 Ống ngắm ACOG (+18% tầm)</button>
+                            <button type="button" id="att-extmag" class="hud-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">📦 Băng đạn mở rộng (+50% đạn)</button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[10px] text-rose-300 font-bold">🚀 Đạn Chống Tăng LAW/người:</span>
+                                <div id="dep-law-btns" class="flex items-center gap-1">
+                                    <button type="button" data-law-cnt="0" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">0</button>
+                                    <button type="button" data-law-cnt="1" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">1</button>
+                                    <button type="button" data-law-cnt="2" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">2</button>
+                                    <button type="button" data-law-cnt="3" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">3</button>
+                                    <button type="button" data-law-cnt="4" class="dep-law-btn hud-btn px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold">4</button>
+                                </div>
+                                <span id="dep-law-note" class="text-[9.5px] text-gray-400 font-mono-tech"></span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] text-amber-300 font-bold">🎯 2 Tầng Tandem (Phá ERA):</span>
+                                <span id="dep-tandem-stock" class="font-mono-tech text-[10.5px] font-bold text-cyan-300 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/40">x1</span>
+                                <button type="button" id="btn-dep-buy-tandem" class="hud-btn px-2 py-0.5 rounded text-[10px] font-bold text-amber-200">+ Mua 1 ($220)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Defense Survival Duration Selector (OP-18 / OP-19) -->
+                    <div id="dep-survive-box" class="hidden bg-rose-950/35 p-3 rounded-xl border border-rose-500/45 space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-xs font-black text-rose-300 tracking-wide">⏱️ THỜI GIAN CẦM CỰ CHỜ QUÂN TIẾP VIỆN</span>
+                            <span class="text-[10px] font-mono-tech text-amber-300">Cầm cự càng lâu — thưởng càng cao!</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-surv-min="3" class="dep-surv-btn hud-btn py-2 rounded-lg text-xs font-bold">3 PHÚT <span class="text-[10px] text-emerald-300">(×1.0)</span></button>
+                            <button type="button" data-surv-min="5" class="dep-surv-btn hud-btn py-2 rounded-lg text-xs font-bold active-amber">5 PHÚT <span class="text-[10px] text-amber-300">(×1.4)</span></button>
+                            <button type="button" data-surv-min="7" class="dep-surv-btn hud-btn py-2 rounded-lg text-xs font-bold">7 PHÚT <span class="text-[10px] text-rose-300">(×1.85)</span></button>
+                        </div>
+                    </div>
+
+                    
+
+                    <!-- Squad Selection (1 to 4 Operators) -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="text-xs font-extrabold text-white uppercase tracking-wide">
+                                1. Chọn đặc nhiệm tham chiến (<span id="dep-squad-count" class="text-amber-300">5/5</span>)
+                            </div>
+                            <span class="text-[11px] text-emerald-300 font-mono-tech">Càng ít người → Hệ số thưởng càng cao!</span>
+                        </div>
+                        <div id="dep-squad-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                    </div>
+
+                    <!-- Fog of War & Bounty Breakdown -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-black/45 p-3 rounded-xl border border-cyan-800/50 flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-cyan-300">🌫️ Sương Mù (Mù Thông Tin)</span>
+                                <button id="btn-toggle-fog-opt" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">TẮT</button>
+                            </div>
+                            <p id="dep-fog-desc" class="text-[11px] text-gray-400 leading-snug">
+                                Bật chế độ không có tình báo trước để nhận thêm <b>+25% tiền thưởng</b>. Dùng UAV Trinh Sát để quét địch!
+                            </p>
+                            <div class="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-white/10">
+                                <span class="text-xs font-bold text-emerald-300">🌙 Tác Chiến Ban Đêm (+15% thưởng)</span>
+                                <button id="btn-toggle-night-opt" class="hud-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">TẮT</button>
+                            </div>
+                            <p id="dep-night-desc" class="text-[11px] text-gray-400 leading-snug">
+                                Địch thường giảm <b>-22% tầm nhìn</b> trong đêm. Bấm phím <b>N</b> trong trận để bật/tắt <b>🟢 Kính Nhìn Đêm (NVG)</b>!
+                            </p>
+                            <div class="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-white/10">
+                                <span class="text-xs font-bold text-rose-300">🩹 Túi Cứu Thương (First Aid Kit)</span>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" id="btn-dep-fa-0" class="hud-btn px-2 py-0.5 rounded-md text-[11px] font-bold">0</button>
+                                    <button type="button" id="btn-dep-fa-1" class="hud-btn px-2 py-0.5 rounded-md text-[11px] font-bold">1</button>
+                                    <button type="button" id="btn-dep-fa-2" class="hud-btn px-2 py-0.5 rounded-md text-[11px] font-bold">2</button>
+                                </div>
+                            </div>
+                            <p id="dep-fa-desc" class="text-[11px] text-gray-400 leading-snug">
+                                Mang theo nhu cầu tối đa <b>2 túi/lính</b> (mỗi túi hồi <b>75% HP</b>). Càng mang nhiều càng <b>chạy chậm</b>, <b>ít đạn hơn</b> &amp; <b>không nhặt được vũ khí địch</b> khi còn túi!
+                            </p>
+                        </div>
+
+                        <div class="bg-black/45 p-3 rounded-xl border border-amber-700/50 space-y-1 text-xs">
+                            <div class="flex justify-between text-gray-400"><span>Thưởng gốc nhiệm vụ:</span><span id="dep-base-reward" class="font-mono-tech text-white">$450</span></div>
+                            <div class="flex justify-between text-gray-400"><span>Hệ số quân số (<span id="dep-size-lbl">4 người</span>):</span><span id="dep-size-mult" class="font-mono-tech text-amber-300">×1.00</span></div>
+                            <div class="flex justify-between text-gray-400"><span>Hệ số độ khó &amp; Sương mù:</span><span id="dep-extra-mult" class="font-mono-tech text-emerald-300">×1.35</span></div>
+                            <div class="pt-1.5 border-t border-white/10 flex justify-between items-center font-extrabold">
+                                <span class="text-amber-300">DỰ KIẾN TIỀN THƯỞNG:</span>
+                                <span id="dep-total-reward" class="font-mono-tech text-base text-amber-400">$610</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-t border-emerald-900/70 bg-black/50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <button id="btn-deploy-armory" class="hud-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                        <span>🛒 Kho Vũ Khí</span>
+                        <span id="dep-credits" class="font-mono-tech text-amber-400">$600</span>
+                    </button>
+                    <button id="btn-confirm-deploy" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-black text-xs sm:text-sm tracking-wide shadow-lg transition">
+                        ▶ BẮT ĐẦU CHIẾN DỊCH
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ARMORY & UPGRADES MODAL ==================== -->
+        <div id="modal-armory" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-5" style="touch-action: pan-y;">
+            <div class="hud-panel modal-shell rounded-2xl max-w-4xl w-full flex flex-col border-amber-500/50 overflow-hidden">
+                <div class="px-5 py-4 border-b border-emerald-900/70 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-amber-950/45 to-transparent">
+                    <div>
+                        <div class="text-[10px] font-mono-tech text-amber-400 tracking-widest uppercase">QUÂN NHU ĐẶC NHIỆM // ARMORY &amp; SUPPORT</div>
+                        <h2 class="text-lg sm:text-2xl font-black text-white">KHO VŨ KHÍ &amp; HỖ TRỢ HỎA LỰC</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="px-3 py-1.5 rounded-xl bg-black/60 border border-amber-500/50 font-mono-tech text-sm font-black text-amber-300">
+                            💰 <span id="armory-credits">$600</span>
+                        </div>
+                        <button id="btn-close-armory" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-200">✕ Đóng</button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 sm:p-5 overflow-y-auto dossier-scroll flex-1 min-h-0 space-y-4">
+                    <!-- Fire Support & UAV Stock -->
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-cyan-300 mb-2.5">1. Mua &amp; Nâng Cấp Gói Hỗ Trợ Hỏa Lực / UAV</h3>
+                        <div id="armory-support-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <!-- Squad Permanent Upgrades -->
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-amber-300 mb-2.5">2. Nâng Cấp Vũ Khí &amp; Trang Bị Toàn Đội (Vĩnh Viễn)</h3>
+                        <div id="armory-upgrade-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== POST-MISSION DEBRIEF MODAL ==================== -->
+        <div id="modal-end" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3" style="touch-action: pan-y;">
+            <div class="hud-panel modal-shell overflow-y-auto dossier-scroll rounded-2xl max-w-md w-full p-4 sm:p-6 text-center border-amber-500/50">
+                <div id="end-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-mono-tech font-bold uppercase tracking-widest mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    NHIỆM VỤ HOÀN THÀNH
+                </div>
+                <h2 id="end-title" class="text-2xl font-black text-white mb-1">CHIẾN THẮNG!</h2>
+                <p id="end-subtitle" class="text-xs text-gray-300 mb-3"></p>
+
+                <div id="end-style-box" class="my-2.5 py-2.5 px-4 rounded-xl bg-black/50 border border-emerald-900/70">
+                    <div class="text-[10px] uppercase tracking-widest text-gray-400">Xếp Hạng Phong Cách</div>
+                    <div id="end-style-rank" class="text-2xl font-black text-amber-400 tracking-wide mt-0.5">BÓNG MA</div>
+                    <div id="end-style-desc" class="text-[11px] text-emerald-300/90 mt-0.5">Hoàn hảo!</div>
+                </div>
+
+                <!-- Bounty Earned Box -->
+                <div id="end-reward-box" class="my-2.5 py-2.5 px-4 rounded-xl bg-amber-950/40 border border-amber-500/50 flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-amber-300/90">Tiền Thưởng Chiến Dịch</div>
+                        <div id="end-reward-detail" class="text-[10.5px] text-gray-300">Đội 2 người (×1.9) • Khó</div>
+                    </div>
+                    <div id="end-reward-amount" class="font-mono-tech text-xl font-black text-amber-400">+$1,200</div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs mb-4">
+                    <div class="bg-black/45 p-2 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Thời gian</div>
+                        <div id="stat-time" class="font-mono-tech font-bold text-white mt-0.5">00:00</div>
+                    </div>
+                    <div class="bg-black/45 p-2 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Thương vong</div>
+                        <div id="stat-casualties" class="font-mono-tech font-bold text-emerald-400 mt-0.5">0/4</div>
+                    </div>
+                    <div class="bg-black/45 p-2 rounded-lg border border-white/5">
+                        <div class="text-gray-400 text-[10px]">Báo động</div>
+                        <div id="stat-alarms" class="font-mono-tech font-bold text-amber-400 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <button id="btn-next-mission" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-black text-xs sm:text-sm tracking-wide transition">
+                        CHIẾN DỊCH TIẾP THEO ➔
+                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button id="btn-end-armory" class="hud-btn py-2 rounded-xl text-xs font-bold text-amber-300">🛒 Kho đồ</button>
+                        <button id="btn-replay-mission" class="hud-btn py-2 rounded-xl text-xs font-bold text-emerald-300">↻ Chơi lại</button>
+                        <button id="btn-end-dossier" class="hud-btn py-2 rounded-xl text-xs font-bold text-gray-200">☰ Màn chơi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modular Game Scripts (ordered for zero-build local & static hosting) -->
+    <script src="js/01-config.js"></script>
+    <script src="js/02-audio.js"></script>
+    <script src="js/03-operators.js"></script>
+    <script src="js/04-missions.js"></script>
+    <script src="js/05-state-and-loader.js"></script>
+    <script src="js/06-terrain-render.js"></script>
+    <script src="js/07-simulation.js"></script>
+    <script src="js/08-supports-skills.js"></script>
+    <script src="js/09-tb1-systems.js"></script>
+    <script src="js/10-renderer.js"></script>
+    <script src="js/11-input.js"></script>
+    <script src="js/12-ui-and-main.js"></script>
+</body>
+</html>

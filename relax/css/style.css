@@ -1,0 +1,417 @@
+/* =========================================================================
+ * CHIẾN DỊCH BÓNG MA — Giao diện, Theme K20, HUD & Mobile Eco Mode
+ * ========================================================================= */
+
+:root {
+    --px-dark: #111b15;
+    --px-forest: #24573a;
+    --px-sage: #558464;
+    --px-brown: #483a34;
+    --px-bone: #dcd7c9;
+    --px-cyan: #2ea8e0;
+    --px-gold: #eab308;
+    /* Crisp stepped Digital Pixel Camo SVG (shape-rendering="crispEdges") matching photo palette */
+    --px-camo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' shape-rendering='crispEdges'%3E%3Crect width='160' height='160' fill='%231d3326'/%3E%3Crect x='0' y='0' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='16' y='16' width='24' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='40' y='0' width='24' height='24' fill='%23483a34' opacity='0.65'/%3E%3Crect x='56' y='24' width='32' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='64' y='8' width='16' height='16' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='80' y='0' width='24' height='16' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='104' y='8' width='32' height='24' fill='%23558464' opacity='0.40'/%3E%3Crect x='128' y='24' width='32' height='16' fill='%23483a34' opacity='0.62'/%3E%3Crect x='0' y='40' width='24' height='24' fill='%23483a34' opacity='0.65'/%3E%3Crect x='24' y='48' width='16' height='16' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='32' y='64' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='64' y='48' width='24' height='24' fill='%23276542' opacity='0.52'/%3E%3Crect x='88' y='40' width='24' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='104' y='56' width='24' height='16' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='128' y='48' width='32' height='24' fill='%23558464' opacity='0.40'/%3E%3Crect x='8' y='80' width='32' height='16' fill='%23558464' opacity='0.42'/%3E%3Crect x='24' y='96' width='24' height='24' fill='%23483a34' opacity='0.66'/%3E%3Crect x='48' y='88' width='24' height='16' fill='%23dcd7c9' opacity='0.27'/%3E%3Crect x='72' y='80' width='32' height='24' fill='%23483a34' opacity='0.64'/%3E%3Crect x='96' y='104' width='32' height='16' fill='%23558464' opacity='0.44'/%3E%3Crect x='128' y='88' width='24' height='24' fill='%23276542' opacity='0.54'/%3E%3Crect x='144' y='72' width='16' height='16' fill='%23dcd7c9' opacity='0.25'/%3E%3Crect x='0' y='120' width='24' height='24' fill='%23dcd7c9' opacity='0.26'/%3E%3Crect x='16' y='136' width='32' height='24' fill='%23558464' opacity='0.42'/%3E%3Crect x='48' y='128' width='32' height='16' fill='%23483a34' opacity='0.65'/%3E%3Crect x='64' y='144' width='24' height='16' fill='%23276542' opacity='0.52'/%3E%3Crect x='88' y='128' width='24' height='24' fill='%23dcd7c9' opacity='0.28'/%3E%3Crect x='112' y='120' width='32' height='24' fill='%23483a34' opacity='0.64'/%3E%3Crect x='136' y='144' width='24' height='16' fill='%23558464' opacity='0.42'/%3E%3C/svg%3E");
+}
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--px-dark);
+    background-image: var(--px-camo);
+    background-size: 160px 160px;
+    image-rendering: pixelated;
+    font-family: 'Inter', sans-serif;
+    color: #ece8dc;
+}
+.font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+}
+#game-wrapper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #111b15;
+    background-image: linear-gradient(180deg, rgba(17, 27, 21, 0.72), rgba(14, 21, 17, 0.88)), var(--px-camo);
+    background-size: cover, 160px 160px;
+}
+.safe-top {
+    top: max(8px, env(safe-area-inset-top));
+}
+.safe-bottom {
+    bottom: max(10px, env(safe-area-inset-bottom));
+}
+.safe-left {
+    left: max(8px, env(safe-area-inset-left));
+}
+.safe-right {
+    right: max(8px, env(safe-area-inset-right));
+}
+.modal-shell {
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    touch-action: pan-y;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+#gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+    image-rendering: auto;
+}
+/* Crisp Pixel-Tactical Panel (Squared Corners + Hard Pixel Drop Shadow + Subtle 8px Grid) */
+.hud-panel {
+    background-color: rgba(21, 35, 27, 0.92);
+    background-image:
+        linear-gradient(rgba(220, 215, 201, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220, 215, 201, 0.03) 1px, transparent 1px);
+    background-size: 8px 8px;
+    border-radius: 4px !important;
+    border: 2px solid rgba(85, 132, 100, 0.62);
+    box-shadow: 3px 3px 0 rgba(10, 16, 12, 0.88), inset 0 1px 0 rgba(220, 215, 201, 0.16);
+}
+.k20-header-camo {
+    background-image:
+        linear-gradient(90deg, rgba(22, 42, 30, 0.88) 0%, rgba(36, 87, 58, 0.70) 52%, rgba(72, 58, 52, 0.78) 100%),
+        var(--px-camo);
+    background-size: cover, 160px 160px;
+    border-bottom: 2px solid rgba(220, 215, 201, 0.34);
+}
+/* Crisp Pixel-Beveled Tactical Button */
+.hud-btn {
+    background: linear-gradient(180deg, #2d5c40 0%, #1e3f2c 100%);
+    border-radius: 3px !important;
+    border: 1.5px solid rgba(125, 173, 140, 0.55);
+    color: #ece8dc;
+    box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.9);
+    transition: transform 0.08s steps(2), border-color 0.12s ease, background 0.12s ease, box-shadow 0.08s ease;
+    touch-action: manipulation;
+}
+.hud-btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #3c7453 0%, #275339 100%);
+    border-color: #dcd7c9;
+}
+.hud-btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(12, 20, 15, 0.9);
+}
+.hud-btn.active-amber {
+    background: linear-gradient(180deg, #9a6b1e 0%, #6b4812 100%);
+    border-color: #facc15;
+    color: #fef9c3;
+    box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92), 0 0 8px rgba(234, 179, 8, 0.35);
+}
+.hud-btn.active-emerald {
+    background: linear-gradient(180deg, #3f8458 0%, #26593a 100%);
+    border-color: #dcd7c9;
+    color: #ffffff;
+    box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
+}
+.hud-btn.active-blue {
+    background: linear-gradient(180deg, #2478a8 0%, #185175 100%);
+    border-color: #7dd3fc;
+    color: #f0f9ff;
+}
+.hud-btn.active-cyan {
+    background: linear-gradient(180deg, #2383b5 0%, #16597d 100%);
+    border-color: #7dd3fc;
+    color: #f0f9ff;
+    box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
+}
+.hud-btn.active-red {
+    background: linear-gradient(180deg, #9f2929 0%, #6b1a1a 100%);
+    border-color: #fca5a5;
+    color: #fef2f2;
+    box-shadow: 2px 2px 0 rgba(12, 20, 15, 0.92);
+}
+.hud-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+/* Pixel-Camo Squad Unit Card */
+.unit-card {
+    background: linear-gradient(180deg, #274835 0%, #1b2f23 60%, #26201d 100%);
+    border-radius: 3px !important;
+    border: 2px solid rgba(112, 158, 126, 0.5);
+    box-shadow: 2px 2px 0 rgba(10, 16, 12, 0.92), inset 0 1px 0 rgba(220, 215, 201, 0.14);
+    transition: transform 0.1s steps(2), border-color 0.12s ease, box-shadow 0.12s ease;
+    touch-action: manipulation;
+}
+.unit-card.selected {
+    border-color: #dcd7c9;
+    box-shadow: 2px 2px 0 #101a14, 0 0 0 2px rgba(46, 168, 224, 0.55);
+    transform: translateY(-2px);
+}
+.unit-card.dead {
+    opacity: 0.42;
+    filter: grayscale(100%);
+    border-color: rgba(185, 28, 28, 0.55);
+}
+.play-fab {
+    border-radius: 4px !important;
+    transition: transform 0.1s steps(2), box-shadow 0.14s ease;
+    touch-action: manipulation;
+}
+.play-fab:active {
+    transform: translate(2px, 2px);
+}
+@keyframes pulseAmber {
+    0%, 100% { box-shadow: 3px 3px 0 #121d16, 0 0 14px rgba(234, 179, 8, 0.45); }
+    50% { box-shadow: 3px 3px 0 #121d16, 0 0 4px rgba(234, 179, 8, 0.15); }
+}
+.fab-planning {
+    background: linear-gradient(180deg, #eab308 0%, #b47809 100%);
+    color: #161d17;
+    border: 2px solid #dcd7c9;
+    animation: pulseAmber 2s infinite;
+}
+.fab-executing {
+    background: linear-gradient(180deg, #3c8657 0%, #24573a 100%);
+    color: #f5f2e9;
+    border: 2px solid #dcd7c9;
+    box-shadow: 3px 3px 0 #121d16;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.toast-msg {
+    border-radius: 3px !important;
+    animation: toastIn 0.16s steps(4);
+}
+.dossier-scroll {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+.dossier-scroll::-webkit-scrollbar { width: 6px; }
+.dossier-scroll::-webkit-scrollbar-track { background: #14221a; }
+.dossier-scroll::-webkit-scrollbar-thumb { background: #558464; border-radius: 0; }
+.dossier-scroll::-webkit-scrollbar-thumb:hover { background: #dcd7c9; }
+.unit-tooltip {
+    position: fixed;
+    z-index: 60;
+    border-radius: 4px !important;
+    background: rgba(20, 34, 26, 0.97);
+    border: 2px solid #dcd7c9;
+    box-shadow: 4px 4px 0 rgba(10, 16, 12, 0.92);
+    transition: opacity 0.1s ease;
+}
+.tooltip-arrow {
+    position: absolute;
+    bottom: -7px;
+    width: 11px;
+    height: 11px;
+    background: rgba(20, 34, 26, 0.97);
+    border-right: 2px solid #dcd7c9;
+    border-bottom: 2px solid #dcd7c9;
+    transform: translateX(-50%) rotate(45deg);
+}
+.instructor-banner {
+    border-radius: 4px !important;
+    background: linear-gradient(180deg, rgba(36, 87, 58, 0.96) 0%, rgba(25, 53, 37, 0.96) 100%);
+    border: 2px solid #dcd7c9;
+    box-shadow: 4px 4px 0 rgba(10, 16, 12, 0.9);
+}
+/* Digital Pixel Camo Backdrop on Main Menu */
+#modal-dossier {
+    background-color: rgba(15, 25, 19, 0.90) !important;
+    background-image: linear-gradient(180deg, rgba(16, 28, 21, 0.65), rgba(14, 21, 17, 0.82)), var(--px-camo) !important;
+    background-size: cover, 160px 160px !important;
+}
+/* Pixel kbd keycaps */
+kbd {
+    border-radius: 2px !important;
+    box-shadow: 1px 1px 0 rgba(10, 16, 12, 0.9);
+}
+
+/* === BƯỚC 3, 4, 5: MOBILE LANDSCAPE, TOUCH POLISH & IPAD LAYOUT === */
+.hud-btn, #ctx-action-bubble { touch-action: manipulation; }
+
+/* BƯỚC 4: Ẩn toàn bộ HUD dưới khi đang ở chế độ ngắm (chỉ giữ Banner + nút Hủy!) */
+#squad-hud-container.hud-targeting-active #hud-trays-wrap,
+#squad-hud-container.hud-targeting-active #hud-cmd-dock,
+#squad-hud-container.hud-targeting-active #squad-cards {
+    display: none !important;
+}
+
+/* BƯỚC 4: Điện thoại dọc -> lớp phủ "Xoay ngang để chơi" */
+#portrait-rotate-overlay {
+    display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 540px) {
+    #portrait-rotate-overlay {
+        display: flex !important;
+    }
+}
+
+/* BƯỚC 4: Cảm ứng (pointer: coarse) -> Nút >= 44px, khoảng cách >= 8px, bỏ nhãn phím tắt, bong bóng gợi ý to hơn */
+@media (pointer: coarse) {
+    #squad-hud-container .hud-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: 12px;
+    }
+    #context-skill-bar,
+    #tray-actions, #tray-weapons, #tray-support {
+        gap: 8px !important;
+    }
+    #hbt-key { display: none !important; }
+    #ctx-action-bubble {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+}
+
+/* BƯỚC 3: ĐIỆN THOẠI NGANG — BỐ CỤC KHÔNG CHỒNG LẤP (@media (pointer: coarse) and (max-height: 500px)) */
+@media (pointer: coarse) and (max-height: 500px) {
+    /* Thu gọn nút Play/Pause ở góc phải dưới để không che bất kỳ nút nào */
+    #btn-fab-play {
+        width: 64px !important;
+        height: 44px !important;
+        border-radius: 12px !important;
+        padding: 2px 4px !important;
+    }
+    #btn-fab-play #fab-icon { font-size: 14px !important; }
+    #btn-fab-play #fab-text { font-size: 8.5px !important; margin-top: 1px !important; }
+    #btn-fab-play span:last-child { display: none !important; }
+
+    /* Thanh nút điều khiển xếp ngang gọn ngay bên TRÁI nút Thực thi (bottom-right), KHÔNG che thanh trên cùng! */
+    #hud-cmd-dock {
+        position: fixed !important;
+        right: calc(max(8px, env(safe-area-inset-right)) + 70px);
+        bottom: max(6px, env(safe-area-inset-bottom));
+        left: auto !important;
+        max-width: calc(100vw - 260px);
+        z-index: 35;
+    }
+    #context-skill-bar {
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 4px 5px !important;
+        gap: 5px !important;
+        overflow-x: auto !important;
+    }
+    #context-skill-bar #btn-toggle-bottom-hud,
+    #context-skill-bar #ctx-unit-badge {
+        display: none !important;
+    }
+    #context-skill-bar .hud-btn {
+        justify-content: center;
+        min-width: 38px !important;
+        min-height: 36px !important;
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+        gap: 4px !important;
+        white-space: nowrap;
+    }
+    /* Khay con bung gọn NGAY PHÍA TRÊN thanh điều khiển dưới */
+    #hud-trays-wrap {
+        position: fixed !important;
+        right: max(8px, env(safe-area-inset-right));
+        bottom: calc(max(6px, env(safe-area-inset-bottom)) + 52px);
+        max-width: calc(100vw - 16px);
+        z-index: 36;
+    }
+    #tray-actions, #tray-weapons, #tray-support {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px !important;
+        padding: 5px 6px !important;
+    }
+    #tray-actions .hud-btn, #tray-weapons .hud-btn, #tray-support .hud-btn {
+        min-width: 38px !important;
+        min-height: 36px !important;
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
+    }
+    #cas-loadout-select, #art-loadout-select {
+        max-width: 175px !important;
+        font-size: 10px !important;
+        padding: 4px !important;
+    }
+    /* Thẻ lính cố định góc trái dưới, chừa đủ chỗ cho cụm nút bên phải */
+    #squad-cards {
+        position: fixed !important;
+        left: max(6px, env(safe-area-inset-left));
+        bottom: max(6px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 385px) !important;
+        z-index: 32;
+    }
+    /* Ẩn nhãn chữ dài "LÊN KẾ HOẠCH" trên điện thoại ngang để thanh trên cùng siêu thoáng */
+    #mode-label { display: none !important; }
+}
+
+/* BƯỚC 5: BỐ CỤC iPAD (@media (pointer: coarse) and (min-height: 600px)) */
+@media (pointer: coarse) and (min-height: 600px) {
+    #hud-trays-wrap {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    #tray-actions, #tray-weapons, #tray-support {
+        display: flex !important;
+    }
+    #btn-grp-actions, #btn-grp-weapons, #btn-grp-support {
+        display: none !important;
+    }
+}
+    
+.tb1-hero-card {
+    position: relative;
+    background:
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 36%, transparent 65%),
+        radial-gradient(circle at 14% 88%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(8, 36, 26, 0.96) 0%, rgba(10, 26, 22, 0.95) 55%, rgba(7, 16, 14, 0.97) 100%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(110, 231, 183, 0.28), 0 0 28px rgba(16, 185, 129, 0.16);
+}
+@keyframes tb1CtaGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45), 0 10px 24px rgba(16, 185, 129, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0), 0 12px 30px rgba(52, 211, 153, 0.55); }
+}
+.tb1-cta-primary {
+    animation: tb1CtaGlow 2.4s ease-in-out infinite;
+}
+/* Mobile / iPhone & Eco Mode: disable costly WebKit backdrop-blur over live Canvas */
+@media (pointer: coarse), (max-width: 1024px) {
+    .backdrop-blur-md, .backdrop-blur-sm, .backdrop-blur, .hud-panel {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .hud-panel {
+        background-color: rgba(8, 16, 12, 0.92) !important;
+    }
+}
+body.eco-mode .backdrop-blur-md,
+body.eco-mode .backdrop-blur-sm,
+body.eco-mode .backdrop-blur,
+body.eco-mode .hud-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+body.eco-mode .hud-panel {
+    background-color: rgba(8, 16, 12, 0.93) !important;
+}
+body.eco-mode .tb1-cta-primary {
+    animation: none !important;
+}
