@@ -38,11 +38,10 @@ function applyEcoModeUI() {
     const btn = document.getElementById('btn-eco-mode');
     if (btn) {
         btn.classList.toggle('active-emerald', !!ecoMode);
-        btn.classList.toggle('active-amber', !ecoMode);
-        btn.textContent = ecoMode ? '36 FPS' : '60 FPS';
+        btn.innerHTML = ecoMode ? '🔋<span class="hidden sm:inline ml-0.5">ECO</span>' : '⚡';
         btn.title = ecoMode
-            ? 'Đang ở 36 FPS (Tiết kiệm pin • Mát máy điện thoại — bấm để chuyển lên 60 FPS)'
-            : 'Đang ở 60 FPS (Mượt tối đa — bấm để chuyển về 36 FPS tiết kiệm pin)';
+            ? 'Tiết Kiệm Pin ĐANG BẬT (36fps • DPR 1.25 • Mát máy iPhone, bấm để tắt)'
+            : 'Chế độ Hiệu Năng Cao 60fps (Bấm để bật Tiết Kiệm Pin cho iPhone/Mobile)';
     }
 }
 
@@ -57,8 +56,8 @@ function toggleEcoMode() {
     if (typeof showToast === 'function') {
         showToast(
             ecoMode
-                ? '🟢 Đã chuyển sang 36 FPS (Tiết kiệm pin, mát máy — mọi hoạt động thao trường vẫn chạy 100%!)'
-                : '🟠 Đã chuyển sang 60 FPS (Độ mượt & nét tối đa).',
+                ? '🔋 Đã BẬT Tiết Kiệm Pin (36fps • giảm tải GPU cho iPhone — mọi hoạt động thao trường vẫn chạy 100%!)'
+                : '⚡ Đã chuyển sang chế độ Hiệu Năng Cao (60fps • DPR tối đa).',
             ecoMode ? 'emerald' : 'amber'
         );
     }
